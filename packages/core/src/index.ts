@@ -337,3 +337,8 @@ export {
   planeComponent,
   planeIntersectionCount,
 } from "./spice-runtime/domains/plane-geometry.js";
+
+export {
+  snapshotPlateInput,
+  readPlateResult,
+} from "./spice-runtime/domains/plate-math.js";

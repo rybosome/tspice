@@ -1235,6 +1235,20 @@
       "dependsOn": ["e11-ellipse-geometry"],
       "prs": ["https://github.com/rybosome/tspice/pull/748"],
       "nextAction": "Source-bound local and canonical Linux Node 22 native-required executions observed. Await final complete PR matrix and confirm rebaseability."
+    },
+    {
+      "id": "e17-plate-math",
+      "routines": [
+        "dskrb2_c",
+        "pltar_c",
+        "pltexp_c",
+        "pltnp_c",
+        "pltnrm_c",
+        "pltvol_c"
+      ],
+      "dependsOn": [],
+      "prs": ["https://github.com/rybosome/tspice/pull/752"],
+      "nextAction": "Source-bound local and canonical Linux Node 22 native-required executions observed. Await final complete PR matrix and confirm rebaseability."
     }
   ]
 }

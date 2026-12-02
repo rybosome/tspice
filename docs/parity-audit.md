@@ -568,3 +568,7 @@ E11 consumes E10's plane representation and adds seven direct raw methods with 3
 ## Triaxial ellipsoid geometry
 
 E12 builds on the E11 ellipse results and adds seven numerical routines with 49 registered workflows and 100 target invocations. Tests cover all components, ordinary misses, true toolkit errors, source-defined nested error paths and the numerical range of the transformations. [Ellipsoid geometry](step8-ellipsoid-geometry.md) [Routine audits](../data/parity-audits/e12-ellipsoid-geometry.json)
+
+## Type 2 DSK plate geometry
+
+Six direct routines have 45 registered workflows. Their audit compares triangle and mesh measures, nearest points, coordinate bounds, toolkit error traces and allocation ownership. [Plate geometry](step8-plate-math.md) [Routine evidence](../data/parity-audits/e17-plate-math.json)
