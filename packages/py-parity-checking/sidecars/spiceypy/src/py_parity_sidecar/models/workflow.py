@@ -444,6 +444,9 @@ from .geometry import (
     StepGeometryGetfvn,
     StepGeometryFovray,
     StepGeometryFovtrg,
+    StepGeometryDnearp,
+    StepGeometrySurfpv,
+    StepGeometryTangpt,
     StepGeometryPhaseq,
     StepGeometryLspcn,
     StepGeometryTrgsep,
@@ -1198,6 +1201,9 @@ WorkflowStep: TypeAlias = (
     | StepGeometryGetfvn
     | StepGeometryFovray
     | StepGeometryFovtrg
+    | StepGeometryDnearp
+    | StepGeometrySurfpv
+    | StepGeometryTangpt
     | StepGeometryPhaseq
     | StepGeometryLspcn
     | StepGeometryTrgsep

@@ -347,3 +347,5 @@ export {
   fovRayDirection,
   fovWorkspace,
 } from "./spice-runtime/domains/field-of-view.js";
+
+export { surfaceVector } from "./spice-runtime/domains/surface-derivatives.js";

@@ -2,6 +2,7 @@ import { execFileSync } from "node:child_process";
 import { stageCheckedTextSources } from "./checked-text-sources.mjs";
 import fs from "node:fs";
 import { stageAberrationCache } from "./stage-aberration-cache.mjs";
+import { stageCheckedGeometrySources } from "./checked-geometry-sources.mjs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -246,6 +247,11 @@ stageCheckedTextSources(
   cspiceCspiceDir,
 );
 stageAberrationCache(
+  path.join(cspiceSourceRoot, "src", "cspice"),
+  cspiceCspiceDir,
+);
+
+stageCheckedGeometrySources(
   path.join(cspiceSourceRoot, "src", "cspice"),
   cspiceCspiceDir,
 );
@@ -741,6 +747,9 @@ const exportedFunctions = [
   "_tspice_getfvn",
   "_tspice_fovray",
   "_tspice_fovtrg",
+  "_tspice_dnearp",
+  "_tspice_surfpv",
+  "_tspice_tangpt",
   "_tspice_phaseq",
   "_tspice_lspcn",
   "_tspice_trgsep",

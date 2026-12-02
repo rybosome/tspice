@@ -30,6 +30,9 @@ import type {
   StepGeometryGetfvn,
   StepGeometryFovray,
   StepGeometryFovtrg,
+  StepGeometryDnearp,
+  StepGeometrySurfpv,
+  StepGeometryTangpt,
   StepGeometryPhaseq,
   StepGeometryLspcn,
   StepGeometryTrgsep,
@@ -54,6 +57,9 @@ type GeometryStep =
   | StepGeometryGetfvn
   | StepGeometryFovray
   | StepGeometryFovtrg
+  | StepGeometryDnearp
+  | StepGeometrySurfpv
+  | StepGeometryTangpt
   | StepGeometryPhaseq
   | StepGeometryLspcn
   | StepGeometryTrgsep
@@ -279,6 +285,37 @@ export function runGeometryStep(
           step.abcorr,
           step.observer,
           step.et,
+        ),
+      };
+    case "geometry.dnearp":
+      return {
+        op: step.op,
+        value: context.spice.raw.dnearp(step.state, step.a, step.b, step.c),
+      };
+    case "geometry.surfpv":
+      return {
+        op: step.op,
+        value: context.spice.raw.surfpv(
+          step.vertex,
+          step.direction,
+          step.a,
+          step.b,
+          step.c,
+        ),
+      };
+    case "geometry.tangpt":
+      return {
+        op: step.op,
+        value: context.spice.raw.tangpt(
+          step.method,
+          step.target,
+          step.et,
+          step.fixref,
+          step.abcorr,
+          step.corloc,
+          step.observer,
+          step.dref,
+          step.dvec,
         ),
       };
     case "geometry.phaseq":

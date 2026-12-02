@@ -8,6 +8,7 @@ import type {
   Found,
   FieldOfView,
   SpiceVector3,
+  GeometryApi,
   SpiceIntCell,
   SpiceWindow,
 } from "@rybosome/tspice-backend-contract";
@@ -1246,6 +1247,9 @@ export type NativeAddon = {
     observer: string,
     et: number,
   ): boolean;
+  dnearp: GeometryApi["dnearp"];
+  surfpv: GeometryApi["surfpv"];
+  tangpt: GeometryApi["tangpt"];
   phaseq(
     et: number,
     target: string,

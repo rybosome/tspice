@@ -1466,3 +1466,7 @@ a prefix while leaving the descriptor cardinality unchanged. [Cardinality, width
 ### Instrument geometry
 
 `getfov`, `getfvn`, `fovray` and `fovtrg` use their same-named public C routines on the serialized native and compiled WASM paths. Both lookup methods preserve complete ordered vectors and the caller's string capacities. A missing instrument name takes the initialized translation path with the original GETFVN diagnostic. The two visibility predicates compare the actual toolkit booleans. [Field-of-view semantics and evidence](step8-field-of-view.md)
+
+### Surface derivatives and tangent geometry
+
+The raw geometry methods `dnearp`, `surfpv` and `tangpt` use their matching CSPICE entry points in the shared shim. DNEARP retains position and altitude when the derivative is undefined. SURFPV returns a state only for a defined moving intercept. TANGPT returns all six target-fixed geometric quantities. The locked-library oracle, initialized name and intercept checks, and checked native/WASM geometry subroutines are documented with the public semantics. [Surface derivatives and tangent geometry](step8-surface-derivatives.md)

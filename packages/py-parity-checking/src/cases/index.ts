@@ -452,6 +452,9 @@ import geometryGetfovCasesRaw from "./geometry/getfov.cases.json" with { type: "
 import geometryGetfvnCasesRaw from "./geometry/getfvn.cases.json" with { type: "json" };
 import geometryFovrayCasesRaw from "./geometry/fovray.cases.json" with { type: "json" };
 import geometryFovtrgCasesRaw from "./geometry/fovtrg.cases.json" with { type: "json" };
+import geometryDnearpCasesRaw from "./geometry/dnearp.cases.json" with { type: "json" };
+import geometrySurfpvCasesRaw from "./geometry/surfpv.cases.json" with { type: "json" };
+import geometryTangptCasesRaw from "./geometry/tangpt.cases.json" with { type: "json" };
 import geometryPhaseqCasesRaw from "./geometry/phaseq.cases.json" with { type: "json" };
 import geometryLspcnCasesRaw from "./geometry/lspcn.cases.json" with { type: "json" };
 import geometryTrgsepCasesRaw from "./geometry/trgsep.cases.json" with { type: "json" };
@@ -978,6 +981,9 @@ export const geometryCases: ParityCase[] = [
   ...(geometryGetfvnCasesRaw as ParityCase[]),
   ...(geometryFovrayCasesRaw as ParityCase[]),
   ...(geometryFovtrgCasesRaw as ParityCase[]),
+  ...(geometryDnearpCasesRaw as ParityCase[]),
+  ...(geometrySurfpvCasesRaw as ParityCase[]),
+  ...(geometryTangptCasesRaw as ParityCase[]),
   ...(geometryPhaseqCasesRaw as ParityCase[]),
   ...(geometryLspcnCasesRaw as ParityCase[]),
   ...(geometryTrgsepCasesRaw as ParityCase[]),

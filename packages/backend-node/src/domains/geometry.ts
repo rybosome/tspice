@@ -1,3 +1,4 @@
+import { surfaceVector } from "@rybosome/tspice-core";
 import type {
   Found,
   GeometryApi,
@@ -105,6 +106,46 @@ export function createGeometryApi(native: NativeAddon): GeometryApi {
         spiceStringByteLength(text, "fovtrg argument");
       geometryNumber(et, "et");
       return native.fovtrg(inst, target, tshape, tframe, abcorr, observer, et);
+    },
+    dnearp: (state, a, b, c) =>
+      native.dnearp(
+        surfaceVector(state, 6, "state"),
+        geometryNumber(a, "a"),
+        geometryNumber(b, "b"),
+        geometryNumber(c, "c"),
+      ),
+    surfpv: (vertex, direction, a, b, c) =>
+      native.surfpv(
+        surfaceVector(vertex, 6, "vertex"),
+        surfaceVector(direction, 6, "direction"),
+        geometryNumber(a, "a"),
+        geometryNumber(b, "b"),
+        geometryNumber(c, "c"),
+      ),
+    tangpt: (
+      method,
+      target,
+      et,
+      fixref,
+      abcorr,
+      corloc,
+      observer,
+      dref,
+      dvec,
+    ) => {
+      for (const s of [method, target, fixref, abcorr, corloc, observer, dref])
+        spiceStringByteLength(s, "tangpt");
+      return native.tangpt(
+        method,
+        target,
+        geometryNumber(et, "et"),
+        fixref,
+        abcorr,
+        corloc,
+        observer,
+        dref,
+        surfaceVector(dvec, 3, "dvec"),
+      );
     },
     phaseq: (et, target, illmn, observer, abcorr) => {
       geometryNumber(et, "phaseq(et)");
