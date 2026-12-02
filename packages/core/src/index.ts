@@ -349,3 +349,9 @@ export {
 } from "./spice-runtime/domains/field-of-view.js";
 
 export { surfaceVector } from "./spice-runtime/domains/surface-derivatives.js";
+
+export {
+  legacySurfaceInput,
+  legacySurfaceVector,
+  edtermStorage,
+} from "./spice-runtime/domains/legacy-surface.js";

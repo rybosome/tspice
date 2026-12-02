@@ -572,3 +572,7 @@ E12 builds on the E11 ellipse results and adds seven numerical routines with 49 
 ## Type 2 DSK plate geometry
 
 Six direct routines have 45 registered workflows. Their audit compares triangle and mesh measures, nearest points, coordinate bounds, toolkit error traces and allocation ownership. [Plate geometry](step8-plate-math.md) [Routine evidence](../data/parity-audits/e17-plate-math.json)
+
+## Legacy surface geometry
+
+E14 independently compares the five canonical legacy operations, center and intercept epochs, default frame changes, misses and whole finite-source terminators. [Scientific checks and source staging](step8-legacy-surface-geometry.md) · [Per-routine judgments](../data/parity-audits/e14-legacy-surface-geometry.json)

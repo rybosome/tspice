@@ -450,6 +450,11 @@ from .geometry import (
     StepGeometryPhaseq,
     StepGeometryLspcn,
     StepGeometryTrgsep,
+    StepGeometryIllum,
+    StepGeometrySrfxpt,
+    StepGeometrySubpt,
+    StepGeometrySubsol,
+    StepGeometryEdterm,
     StepGeometryOccult,
     StepGeometryPl2nvc,
     StepGeometrySincpt,
@@ -1207,6 +1212,11 @@ WorkflowStep: TypeAlias = (
     | StepGeometryPhaseq
     | StepGeometryLspcn
     | StepGeometryTrgsep
+    | StepGeometryIllum
+    | StepGeometrySrfxpt
+    | StepGeometrySubpt
+    | StepGeometrySubsol
+    | StepGeometryEdterm
     | StepGeometryOccult
     | StepGeometryNvp2pl
     | StepGeometryPl2nvp

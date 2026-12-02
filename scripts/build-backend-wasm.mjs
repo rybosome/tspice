@@ -1,3 +1,4 @@
+import { stageLegacyGeometry } from "./stage-legacy-geometry.mjs";
 import { execFileSync } from "node:child_process";
 import { stageCheckedTextSources } from "./checked-text-sources.mjs";
 import fs from "node:fs";
@@ -252,6 +253,11 @@ stageAberrationCache(
 );
 
 stageCheckedGeometrySources(
+  path.join(cspiceSourceRoot, "src", "cspice"),
+  cspiceCspiceDir,
+);
+
+stageLegacyGeometry(
   path.join(cspiceSourceRoot, "src", "cspice"),
   cspiceCspiceDir,
 );
@@ -750,6 +756,11 @@ const exportedFunctions = [
   "_tspice_dnearp",
   "_tspice_surfpv",
   "_tspice_tangpt",
+  "_tspice_illum",
+  "_tspice_srfxpt",
+  "_tspice_subpt",
+  "_tspice_subsol",
+  "_tspice_edterm",
   "_tspice_phaseq",
   "_tspice_lspcn",
   "_tspice_trgsep",

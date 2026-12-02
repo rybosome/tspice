@@ -1270,6 +1270,13 @@
       "dependsOn": ["e16-geometry-quantities"],
       "prs": ["https://github.com/rybosome/tspice/pull/764"],
       "nextAction": "Source-bound local and canonical Linux Node 22 native-required executions observed. Await final complete PR matrix and confirm rebaseability."
+    },
+    {
+      "id": "e14-legacy-surface-geometry",
+      "routines": ["illum_c", "srfxpt_c", "subpt_c", "subsol_c", "edterm_c"],
+      "dependsOn": ["e16-geometry-quantities"],
+      "prs": ["https://github.com/rybosome/tspice/pull/776"],
+      "nextAction": "Source-bound local and canonical Linux Node 22 native-required executions observed. Await final complete PR matrix and confirm rebaseability."
     }
   ]
 }

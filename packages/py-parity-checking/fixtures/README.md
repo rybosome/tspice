@@ -229,3 +229,7 @@ derive limb contact directly from the authored linear tracks and radii.
 ### Instrument field of view
 
 `kernels/audit-fov.ti` is a repository-authored, MIT-licensed synthetic IK. Its four arbitrary instruments define a circle, ellipse, angle-defined rectangle and rotated polygon. No mission or external observations are included. Its SHA-256 is `03d07f7b5c7dc19f359811f245d6a147b15879d685da1f2838f11d11cf70b64c`. Visibility cases reuse the manufactured linear tracks, frame definitions and semiaxes in `audit-geometry.bsp` and `audit-geometry.tf`.
+
+### Legacy target frame association
+
+`audit-legacy-frame.tf` associates synthetic body 100101 with the already defined `AUDIT_GEOMETRY_FIXED` frame. The original geometry frame and ephemeris fixtures supply its orientation, triaxial radii, observer, Sun and illuminator tracks. EDTERM uses its explicit frame without this assignment. [Geometry and fixture checks](../../../docs/step8-legacy-surface-geometry.md)

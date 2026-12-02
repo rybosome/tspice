@@ -442,6 +442,16 @@ E10 adds eight direct canonical mappings on Node and WASM. All use the existing 
 | `geometry.lspcn(body, et, abcorr)`                                                    | Checked N0067 LSPCN composition | Body, finite ET, correction | Planetocentric solar longitude in radians | Scalar comparison                          | The text or binary PCK supplies the north pole. The geometric heliocentric state defines the orbital plane. Every linked stage checks status before its output is read. [Composition and oracle](step8-geometry-quantities.md) |
 | `geometry.trgsep(et, targ1, shape1, frame1, targ2, shape2, frame2, observer, abcorr)` | `trgsep_c`                      | Finite ET and eight strings | Signed angular gap in radians             | Scalar comparison                          | POINT has zero radius. SPHERE uses the greatest semi-axis. Negative values indicate apparent overlap. Both frame strings must be nonempty. [Fixture and oracle](step8-geometry-quantities.md)                                  |
 
+[Default frames, center versus intercept epochs and legacy error handling](step8-legacy-surface-geometry.md)
+
+| Raw method | Canonical entry | Defined result                                                                                                                                               |
+| ---------- | --------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `illum`    | `illum_c`       | Compute solar phase, incidence and emission at a point on the target ellipsoid in its default body-fixed frame.                                              |
+| `srfxpt`   | `srfxpt_c`      | Find the nearest forward ellipsoid intercept in the default target frame, with distance, intercept epoch, target-to-observer position and actual found flag. |
+| `subpt`    | `subpt_c`       | Find the nearest or radial sub-observer point and the corresponding signed or radial altitude in km.                                                         |
+| `subsol`   | `subsol_c`      | Find the nearest or radial sub-solar point in the default target frame at the legacy observer-corrected epoch.                                               |
+| `edterm`   | `edterm_c`      | Compute an ordered finite-source umbral or penumbral ring, target-center epoch and target-to-observer position in the supplied frame.                        |
+
 ---
 
 ## Domain: `strings` (`StringsApi`)
