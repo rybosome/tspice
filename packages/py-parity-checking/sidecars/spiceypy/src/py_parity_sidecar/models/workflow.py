@@ -411,6 +411,28 @@ from .geometry import (
     StepGeometryIlumin,
     StepGeometryIllumf,
     StepGeometryIllumg,
+    StepGeometryNvp2pl,
+    StepGeometryPl2nvp,
+    StepGeometryPl2psv,
+    StepGeometryPsv2pl,
+    StepGeometryInrypl,
+    StepGeometryVprjp,
+    StepGeometryVprjpi,
+    StepGeometryNplnpt,
+    StepGeometryCgv2el,
+    StepGeometryEl2cgv,
+    StepGeometrySaelgv,
+    StepGeometryPjelpl,
+    StepGeometryInelpl,
+    StepGeometryInedpl,
+    StepGeometryNpelpt,
+    StepGeometryNearpt,
+    StepGeometryNpedln,
+    StepGeometryEdlimb,
+    StepGeometryEdnmpt,
+    StepGeometryEdpnt,
+    StepGeometrySurfnm,
+    StepGeometrySurfpt,
     StepGeometryNvc2pl,
     StepGeometryOccult,
     StepGeometryPl2nvc,
@@ -1154,6 +1176,28 @@ WorkflowStep: TypeAlias = (
     | StepGeometryIllumg
     | StepGeometryIllumf
     | StepGeometryOccult
+    | StepGeometryNvp2pl
+    | StepGeometryPl2nvp
+    | StepGeometryPl2psv
+    | StepGeometryPsv2pl
+    | StepGeometryInrypl
+    | StepGeometryVprjp
+    | StepGeometryVprjpi
+    | StepGeometryNplnpt
+    | StepGeometryCgv2el
+    | StepGeometryEl2cgv
+    | StepGeometrySaelgv
+    | StepGeometryPjelpl
+    | StepGeometryInelpl
+    | StepGeometryInedpl
+    | StepGeometryNpelpt
+    | StepGeometryNearpt
+    | StepGeometryNpedln
+    | StepGeometryEdlimb
+    | StepGeometryEdnmpt
+    | StepGeometryEdpnt
+    | StepGeometrySurfnm
+    | StepGeometrySurfpt
     | StepGeometryNvc2pl
     | StepGeometryPl2nvc
     | StepGeometryGfGfsstp

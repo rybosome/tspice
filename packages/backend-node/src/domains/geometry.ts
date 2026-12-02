@@ -9,6 +9,15 @@ import type {
   SpiceVector3,
   SubPointResult,
 } from "@rybosome/tspice-backend-contract";
+import {
+  ellipseIntersectionCount,
+  packEllipse,
+  unpackEllipse,
+  copyPlaneComponents,
+  copyPlaneVector,
+  planeComponent,
+  planeIntersectionCount,
+} from "@rybosome/tspice-core";
 import { invariant } from "@rybosome/tspice-core";
 
 import type { NativeAddon } from "../runtime/addon.js";
@@ -356,6 +365,231 @@ export function createGeometryApi(native: NativeAddon): GeometryApi {
       return out;
     },
 
+    cgv2el: (center, vec1, vec2) => {
+      const out = native.cgv2el(
+        copyPlaneVector(center, "cgv2el(center)", true),
+        copyPlaneVector(vec1, "cgv2el(vec1)", true),
+        copyPlaneVector(vec2, "cgv2el(vec2)", true),
+      );
+      return unpackEllipse(out, "cgv2el result");
+    },
+    el2cgv: (ellipse) => {
+      const out = native.el2cgv(packEllipse(ellipse, "el2cgv(ellipse)"));
+      return {
+        center: copyPlaneVector(out.center, "el2cgv(center)", false),
+        smajor: copyPlaneVector(out.smajor, "el2cgv(smajor)", false),
+        sminor: copyPlaneVector(out.sminor, "el2cgv(sminor)", false),
+      };
+    },
+    saelgv: (vec1, vec2) => {
+      const out = native.saelgv(
+        copyPlaneVector(vec1, "saelgv(vec1)", true),
+        copyPlaneVector(vec2, "saelgv(vec2)", true),
+      );
+      return {
+        smajor: copyPlaneVector(out.smajor, "saelgv(smajor)", false),
+        sminor: copyPlaneVector(out.sminor, "saelgv(sminor)", false),
+      };
+    },
+    pjelpl: (ellipse, plane) => {
+      const out = native.pjelpl(
+        packEllipse(ellipse, "pjelpl(ellipse)"),
+        copyPlaneComponents(plane, "pjelpl(plane)", true),
+      );
+      return unpackEllipse(out, "pjelpl result");
+    },
+    inedpl: (a, b, c, plane) => {
+      const out = native.inedpl(
+        planeComponent(a, "inedpl(a)", true),
+        planeComponent(b, "inedpl(b)", true),
+        planeComponent(c, "inedpl(c)", true),
+        copyPlaneComponents(plane, "inedpl(plane)", true),
+      );
+      const found = out.found;
+      if (found === false) return { found: false };
+      if (found !== true) throw new TypeError("Invalid INEDPL found flag");
+      return {
+        ellipse: unpackEllipse(out.ellipse, "inedpl result"),
+        found: true,
+      };
+    },
+    inelpl: (ellipse, plane) => {
+      const out = native.inelpl(
+        packEllipse(ellipse, "inelpl(ellipse)"),
+        copyPlaneComponents(plane, "inelpl(plane)", true),
+      );
+      const nxpts = ellipseIntersectionCount(out.nxpts);
+      if (nxpts === -1 || nxpts === 0) return { nxpts };
+      return {
+        nxpts,
+        xpt1: copyPlaneVector(out.xpt1, "inelpl(xpt1)", false),
+        xpt2: copyPlaneVector(out.xpt2, "inelpl(xpt2)", false),
+      };
+    },
+    npelpt: (point, ellipse) => {
+      const out = native.npelpt(
+        copyPlaneVector(point, "npelpt(point)", true),
+        packEllipse(ellipse, "npelpt(ellipse)"),
+      );
+      return {
+        pnear: copyPlaneVector(out.pnear, "npelpt(pnear)", false),
+        dist: planeComponent(out.dist, "npelpt(dist)", false),
+      };
+    },
+    nearpt: (position, a, b, c) => {
+      const out = native.nearpt(
+        copyPlaneVector(position, "nearpt(position)", true),
+        planeComponent(a, "nearpt(a)", true),
+        planeComponent(b, "nearpt(b)", true),
+        planeComponent(c, "nearpt(c)", true),
+      );
+      return {
+        npoint: copyPlaneVector(out.npoint, "nearpt(npoint)", false),
+        alt: planeComponent(out.alt, "nearpt(alt)", false),
+      };
+    },
+    npedln: (a, b, c, linept, linedr) => {
+      const out = native.npedln(
+        planeComponent(a, "npedln(a)", true),
+        planeComponent(b, "npedln(b)", true),
+        planeComponent(c, "npedln(c)", true),
+        copyPlaneVector(linept, "npedln(linept)", true),
+        copyPlaneVector(linedr, "npedln(linedr)", true),
+      );
+      return {
+        pnear: copyPlaneVector(out.pnear, "npedln(pnear)", false),
+        dist: planeComponent(out.dist, "npedln(dist)", false),
+      };
+    },
+    edlimb: (a, b, c, viewpt) => {
+      const out = native.edlimb(
+        planeComponent(a, "edlimb(a)", true),
+        planeComponent(b, "edlimb(b)", true),
+        planeComponent(c, "edlimb(c)", true),
+        copyPlaneVector(viewpt, "edlimb(viewpt)", true),
+      );
+      return unpackEllipse(out, "edlimb result");
+    },
+    ednmpt: (a, b, c, normal) => {
+      const out = native.ednmpt(
+        planeComponent(a, "ednmpt(a)", true),
+        planeComponent(b, "ednmpt(b)", true),
+        planeComponent(c, "ednmpt(c)", true),
+        copyPlaneVector(normal, "ednmpt(normal)", true),
+      );
+      return copyPlaneVector(out, "ednmpt(point)", false);
+    },
+    edpnt: (point, a, b, c) => {
+      const out = native.edpnt(
+        copyPlaneVector(point, "edpnt(point)", true),
+        planeComponent(a, "edpnt(a)", true),
+        planeComponent(b, "edpnt(b)", true),
+        planeComponent(c, "edpnt(c)", true),
+      );
+      return copyPlaneVector(out, "edpnt(surface)", false);
+    },
+    surfnm: (a, b, c, point) => {
+      const out = native.surfnm(
+        planeComponent(a, "surfnm(a)", true),
+        planeComponent(b, "surfnm(b)", true),
+        planeComponent(c, "surfnm(c)", true),
+        copyPlaneVector(point, "surfnm(point)", true),
+      );
+      return copyPlaneVector(out, "surfnm(normal)", false);
+    },
+    surfpt: (position, direction, a, b, c) => {
+      const out = native.surfpt(
+        copyPlaneVector(position, "surfpt(position)", true),
+        copyPlaneVector(direction, "surfpt(direction)", true),
+        planeComponent(a, "surfpt(a)", true),
+        planeComponent(b, "surfpt(b)", true),
+        planeComponent(c, "surfpt(c)", true),
+      );
+      const found = out.found;
+      if (found === false) return { found: false };
+      if (found !== true) throw new TypeError("Invalid SURFPT found flag");
+      return {
+        point: copyPlaneVector(out.point, "surfpt(point)", false),
+        found: true,
+      };
+    },
+    nvp2pl: (normal, point) => {
+      const out = native.nvp2pl(
+        copyPlaneVector(normal, "nvp2pl(normal)", true),
+        copyPlaneVector(point, "nvp2pl(point)", true),
+      );
+      return copyPlaneComponents(out, "nvp2pl result", false);
+    },
+    pl2nvp: (plane) => {
+      const out = native.pl2nvp(
+        copyPlaneComponents(plane, "pl2nvp(plane)", true),
+      );
+      return {
+        normal: copyPlaneVector(out.normal, "pl2nvp result", false),
+        point: copyPlaneVector(out.point, "pl2nvp result", false),
+      };
+    },
+    pl2psv: (plane) => {
+      const out = native.pl2psv(
+        copyPlaneComponents(plane, "pl2psv(plane)", true),
+      );
+      return {
+        point: copyPlaneVector(out.point, "pl2psv result", false),
+        span1: copyPlaneVector(out.span1, "pl2psv result", false),
+        span2: copyPlaneVector(out.span2, "pl2psv result", false),
+      };
+    },
+    psv2pl: (point, span1, span2) => {
+      const out = native.psv2pl(
+        copyPlaneVector(point, "psv2pl(point)", true),
+        copyPlaneVector(span1, "psv2pl(span1)", true),
+        copyPlaneVector(span2, "psv2pl(span2)", true),
+      );
+      return copyPlaneComponents(out, "psv2pl result", false);
+    },
+    inrypl: (vertex, dir, plane) => {
+      const out = native.inrypl(
+        copyPlaneVector(vertex, "inrypl(vertex)", true),
+        copyPlaneVector(dir, "inrypl(dir)", true),
+        copyPlaneComponents(plane, "inrypl(plane)", true),
+      );
+      return {
+        nxpts: planeIntersectionCount(out.nxpts),
+        xpt: copyPlaneVector(out.xpt, "inrypl result", false),
+      };
+    },
+    vprjp: (vin, plane) => {
+      const out = native.vprjp(
+        copyPlaneVector(vin, "vprjp(vin)", true),
+        copyPlaneComponents(plane, "vprjp(plane)", true),
+      );
+      return copyPlaneVector(out, "vprjp result", false);
+    },
+    vprjpi: (vin, projpl, invpl) => {
+      const out = native.vprjpi(
+        copyPlaneVector(vin, "vprjpi(vin)", true),
+        copyPlaneComponents(projpl, "vprjpi(projpl)", true),
+        copyPlaneComponents(invpl, "vprjpi(invpl)", true),
+      );
+      if (out.found === false) return { found: false };
+      if (out.found !== true)
+        throw new TypeError("Invalid VPRJPI found result");
+      return {
+        vout: copyPlaneVector(out.vout, "vprjpi result", false),
+        found: true,
+      };
+    },
+    nplnpt: (linpt, lindir, point) => {
+      const out = native.nplnpt(
+        copyPlaneVector(linpt, "nplnpt(linpt)", true),
+        copyPlaneVector(lindir, "nplnpt(lindir)", true),
+        copyPlaneVector(point, "nplnpt(point)", true),
+      );
+      return {
+        pnear: copyPlaneVector(out.pnear, "nplnpt result", false),
+        dist: planeComponent(out.dist, "nplnpt(dist)", false),
+      };
+    },
     nvc2pl: (normal, konst) => {
       assertFiniteNumberArrayFixed(normal, 3, "nvc2pl(): normal");
       invariant(

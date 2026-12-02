@@ -3,6 +3,8 @@ from __future__ import annotations
 import math
 from typing import Any, Mapping
 
+from .models.geometry import StoredEllipse
+
 from .models import (
     CaseRequest,
     StepCellsWindowsCard,
@@ -448,6 +450,28 @@ from .models import (
     StepGeometryIlumin,
     StepGeometryIllumf,
     StepGeometryIllumg,
+    StepGeometryNvp2pl,
+    StepGeometryPl2nvp,
+    StepGeometryPl2psv,
+    StepGeometryPsv2pl,
+    StepGeometryInrypl,
+    StepGeometryVprjp,
+    StepGeometryVprjpi,
+    StepGeometryNplnpt,
+    StepGeometryCgv2el,
+    StepGeometryEl2cgv,
+    StepGeometrySaelgv,
+    StepGeometryPjelpl,
+    StepGeometryInelpl,
+    StepGeometryInedpl,
+    StepGeometryNpelpt,
+    StepGeometryNearpt,
+    StepGeometryNpedln,
+    StepGeometryEdlimb,
+    StepGeometryEdnmpt,
+    StepGeometryEdpnt,
+    StepGeometrySurfnm,
+    StepGeometrySurfpt,
     StepGeometryNvc2pl,
     StepGeometryOccult,
     StepGeometryPl2nvc,
@@ -740,6 +764,15 @@ def _expect_vec3(value: Any, *, label: str) -> tuple[float, float, float]:
         _expect_number(value[0], label=f"{label}[0]"),
         _expect_number(value[1], label=f"{label}[1]"),
         _expect_number(value[2], label=f"{label}[2]"),
+    )
+
+
+def _expect_ellipse(value: Any, *, label: str) -> StoredEllipse:
+    ellipse = _expect_mapping(value, label=label)
+    return StoredEllipse(
+        center=_expect_vec3(ellipse.get("center"), label=f"{label}.center"),
+        semiMajor=_expect_vec3(ellipse.get("semiMajor"), label=f"{label}.semiMajor"),
+        semiMinor=_expect_vec3(ellipse.get("semiMinor"), label=f"{label}.semiMinor"),
     )
 
 
@@ -5071,6 +5104,180 @@ def _decode_step(raw_step: Any) -> WorkflowStep:
                 abcorr=_expect_string(step.get("abcorr"), label="geometry.occult.abcorr"),
                 observer=_expect_string(step.get("observer"), label="geometry.occult.observer"),
                 et=_expect_number(step.get("et"), label="geometry.occult.et"),
+            )
+
+        case "geometry.nvp2pl":
+            return StepGeometryNvp2pl(
+                op=op,
+                normal=_expect_vec3(step.get("normal"), label="geometry.nvp2pl.normal"),
+                point=_expect_vec3(step.get("point"), label="geometry.nvp2pl.point"),
+            )
+
+        case "geometry.pl2nvp":
+            return StepGeometryPl2nvp(
+                op=op,
+                plane=_expect_vec4(step.get("plane"), label="geometry.pl2nvp.plane"),
+            )
+
+        case "geometry.pl2psv":
+            return StepGeometryPl2psv(
+                op=op,
+                plane=_expect_vec4(step.get("plane"), label="geometry.pl2psv.plane"),
+            )
+
+        case "geometry.psv2pl":
+            return StepGeometryPsv2pl(
+                op=op,
+                point=_expect_vec3(step.get("point"), label="geometry.psv2pl.point"),
+                span1=_expect_vec3(step.get("span1"), label="geometry.psv2pl.span1"),
+                span2=_expect_vec3(step.get("span2"), label="geometry.psv2pl.span2"),
+            )
+
+        case "geometry.inrypl":
+            return StepGeometryInrypl(
+                op=op,
+                vertex=_expect_vec3(step.get("vertex"), label="geometry.inrypl.vertex"),
+                dir=_expect_vec3(step.get("dir"), label="geometry.inrypl.dir"),
+                plane=_expect_vec4(step.get("plane"), label="geometry.inrypl.plane"),
+            )
+
+        case "geometry.vprjp":
+            return StepGeometryVprjp(
+                op=op,
+                vin=_expect_vec3(step.get("vin"), label="geometry.vprjp.vin"),
+                plane=_expect_vec4(step.get("plane"), label="geometry.vprjp.plane"),
+            )
+
+        case "geometry.vprjpi":
+            return StepGeometryVprjpi(
+                op=op,
+                vin=_expect_vec3(step.get("vin"), label="geometry.vprjpi.vin"),
+                projpl=_expect_vec4(step.get("projpl"), label="geometry.vprjpi.projpl"),
+                invpl=_expect_vec4(step.get("invpl"), label="geometry.vprjpi.invpl"),
+            )
+
+        case "geometry.nplnpt":
+            return StepGeometryNplnpt(
+                op=op,
+                linpt=_expect_vec3(step.get("linpt"), label="geometry.nplnpt.linpt"),
+                lindir=_expect_vec3(step.get("lindir"), label="geometry.nplnpt.lindir"),
+                point=_expect_vec3(step.get("point"), label="geometry.nplnpt.point"),
+            )
+
+        case "geometry.cgv2el":
+            return StepGeometryCgv2el(
+                op=op,
+                center=_expect_vec3(step.get("center"), label="geometry.cgv2el.center"),
+                vec1=_expect_vec3(step.get("vec1"), label="geometry.cgv2el.vec1"),
+                vec2=_expect_vec3(step.get("vec2"), label="geometry.cgv2el.vec2"),
+            )
+
+        case "geometry.el2cgv":
+            return StepGeometryEl2cgv(
+                op=op,
+                ellipse=_expect_ellipse(step.get("ellipse"), label="geometry.el2cgv.ellipse"),
+            )
+
+        case "geometry.saelgv":
+            return StepGeometrySaelgv(
+                op=op,
+                vec1=_expect_vec3(step.get("vec1"), label="geometry.saelgv.vec1"),
+                vec2=_expect_vec3(step.get("vec2"), label="geometry.saelgv.vec2"),
+            )
+
+        case "geometry.pjelpl":
+            return StepGeometryPjelpl(
+                op=op,
+                ellipse=_expect_ellipse(step.get("ellipse"), label="geometry.pjelpl.ellipse"),
+                plane=_expect_vec4(step.get("plane"), label="geometry.pjelpl.plane"),
+            )
+
+        case "geometry.inelpl":
+            return StepGeometryInelpl(
+                op=op,
+                ellipse=_expect_ellipse(step.get("ellipse"), label="geometry.inelpl.ellipse"),
+                plane=_expect_vec4(step.get("plane"), label="geometry.inelpl.plane"),
+            )
+
+        case "geometry.inedpl":
+            return StepGeometryInedpl(
+                op=op,
+                a=_expect_number(step.get("a"), label="geometry.inedpl.a"),
+                b=_expect_number(step.get("b"), label="geometry.inedpl.b"),
+                c=_expect_number(step.get("c"), label="geometry.inedpl.c"),
+                plane=_expect_vec4(step.get("plane"), label="geometry.inedpl.plane"),
+            )
+
+        case "geometry.npelpt":
+            return StepGeometryNpelpt(
+                op=op,
+                point=_expect_vec3(step.get("point"), label="geometry.npelpt.point"),
+                ellipse=_expect_ellipse(step.get("ellipse"), label="geometry.npelpt.ellipse"),
+            )
+
+        case "geometry.nearpt":
+            return StepGeometryNearpt(
+                op=op,
+                position=_expect_vec3(step.get("position"), label="geometry.nearpt.position"),
+                a=_expect_number(step.get("a"), label="geometry.nearpt.a"),
+                b=_expect_number(step.get("b"), label="geometry.nearpt.b"),
+                c=_expect_number(step.get("c"), label="geometry.nearpt.c"),
+            )
+
+        case "geometry.npedln":
+            return StepGeometryNpedln(
+                op=op,
+                a=_expect_number(step.get("a"), label="geometry.npedln.a"),
+                b=_expect_number(step.get("b"), label="geometry.npedln.b"),
+                c=_expect_number(step.get("c"), label="geometry.npedln.c"),
+                linept=_expect_vec3(step.get("linept"), label="geometry.npedln.linept"),
+                linedr=_expect_vec3(step.get("linedr"), label="geometry.npedln.linedr"),
+            )
+
+        case "geometry.edlimb":
+            return StepGeometryEdlimb(
+                op=op,
+                a=_expect_number(step.get("a"), label="geometry.edlimb.a"),
+                b=_expect_number(step.get("b"), label="geometry.edlimb.b"),
+                c=_expect_number(step.get("c"), label="geometry.edlimb.c"),
+                viewpt=_expect_vec3(step.get("viewpt"), label="geometry.edlimb.viewpt"),
+            )
+
+        case "geometry.ednmpt":
+            return StepGeometryEdnmpt(
+                op=op,
+                a=_expect_number(step.get("a"), label="geometry.ednmpt.a"),
+                b=_expect_number(step.get("b"), label="geometry.ednmpt.b"),
+                c=_expect_number(step.get("c"), label="geometry.ednmpt.c"),
+                normal=_expect_vec3(step.get("normal"), label="geometry.ednmpt.normal"),
+            )
+
+        case "geometry.edpnt":
+            return StepGeometryEdpnt(
+                op=op,
+                point=_expect_vec3(step.get("point"), label="geometry.edpnt.point"),
+                a=_expect_number(step.get("a"), label="geometry.edpnt.a"),
+                b=_expect_number(step.get("b"), label="geometry.edpnt.b"),
+                c=_expect_number(step.get("c"), label="geometry.edpnt.c"),
+            )
+
+        case "geometry.surfnm":
+            return StepGeometrySurfnm(
+                op=op,
+                a=_expect_number(step.get("a"), label="geometry.surfnm.a"),
+                b=_expect_number(step.get("b"), label="geometry.surfnm.b"),
+                c=_expect_number(step.get("c"), label="geometry.surfnm.c"),
+                point=_expect_vec3(step.get("point"), label="geometry.surfnm.point"),
+            )
+
+        case "geometry.surfpt":
+            return StepGeometrySurfpt(
+                op=op,
+                position=_expect_vec3(step.get("position"), label="geometry.surfpt.position"),
+                direction=_expect_vec3(step.get("direction"), label="geometry.surfpt.direction"),
+                a=_expect_number(step.get("a"), label="geometry.surfpt.a"),
+                b=_expect_number(step.get("b"), label="geometry.surfpt.b"),
+                c=_expect_number(step.get("c"), label="geometry.surfpt.c"),
             )
 
         case "geometry.nvc2pl":

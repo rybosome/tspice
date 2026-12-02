@@ -327,3 +327,13 @@ export {
   copyCorrectionInput,
   decodeCorrectionResult,
 } from "./spice-runtime/domains/spk-corrections.js";
+
+export {
+  ellipseIntersectionCount,
+  packEllipse,
+  unpackEllipse,
+  copyPlaneComponents,
+  copyPlaneVector,
+  planeComponent,
+  planeIntersectionCount,
+} from "./spice-runtime/domains/plane-geometry.js";

@@ -1977,5 +1977,90 @@ export function getNodeBinding(): NativeAddon {
     typeof native.srfscc === "function",
     "Expected native addon to export srfscc",
   );
+  invariant(
+    typeof native.cgv2el === "function",
+    "Native addon missing cgv2el()",
+  );
+  invariant(
+    typeof native.el2cgv === "function",
+    "Native addon missing el2cgv()",
+  );
+  invariant(
+    typeof native.saelgv === "function",
+    "Native addon missing saelgv()",
+  );
+  invariant(
+    typeof native.pjelpl === "function",
+    "Native addon missing pjelpl()",
+  );
+  invariant(
+    typeof native.inedpl === "function",
+    "Native addon missing inedpl()",
+  );
+  invariant(
+    typeof native.inelpl === "function",
+    "Native addon missing inelpl()",
+  );
+  invariant(
+    typeof native.npelpt === "function",
+    "Native addon missing npelpt()",
+  );
+  invariant(
+    typeof native.nearpt === "function",
+    "Native addon missing nearpt()",
+  );
+  invariant(
+    typeof native.npedln === "function",
+    "Native addon missing npedln()",
+  );
+  invariant(
+    typeof native.edlimb === "function",
+    "Native addon missing edlimb()",
+  );
+  invariant(
+    typeof native.ednmpt === "function",
+    "Native addon missing ednmpt()",
+  );
+  invariant(typeof native.edpnt === "function", "Native addon missing edpnt()");
+  invariant(
+    typeof native.surfnm === "function",
+    "Native addon missing surfnm()",
+  );
+  invariant(
+    typeof native.surfpt === "function",
+    "Native addon missing surfpt()",
+  );
+  invariant(
+    typeof native.nvp2pl === "function",
+    "Expected native addon to export nvp2pl",
+  );
+  invariant(
+    typeof native.pl2nvp === "function",
+    "Expected native addon to export pl2nvp",
+  );
+  invariant(
+    typeof native.pl2psv === "function",
+    "Expected native addon to export pl2psv",
+  );
+  invariant(
+    typeof native.psv2pl === "function",
+    "Expected native addon to export psv2pl",
+  );
+  invariant(
+    typeof native.inrypl === "function",
+    "Expected native addon to export inrypl",
+  );
+  invariant(
+    typeof native.vprjp === "function",
+    "Expected native addon to export vprjp",
+  );
+  invariant(
+    typeof native.vprjpi === "function",
+    "Expected native addon to export vprjpi",
+  );
+  invariant(
+    typeof native.nplnpt === "function",
+    "Expected native addon to export nplnpt",
+  );
   return native;
 }

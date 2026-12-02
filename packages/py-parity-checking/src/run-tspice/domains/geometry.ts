@@ -3,6 +3,28 @@ import type {
   StepGeometryIlumin,
   StepGeometryIllumf,
   StepGeometryIllumg,
+  StepGeometryNvp2pl,
+  StepGeometryPl2nvp,
+  StepGeometryPl2psv,
+  StepGeometryPsv2pl,
+  StepGeometryInrypl,
+  StepGeometryVprjp,
+  StepGeometryVprjpi,
+  StepGeometryNplnpt,
+  StepGeometryCgv2el,
+  StepGeometryEl2cgv,
+  StepGeometrySaelgv,
+  StepGeometryPjelpl,
+  StepGeometryInelpl,
+  StepGeometryInedpl,
+  StepGeometryNpelpt,
+  StepGeometryNearpt,
+  StepGeometryNpedln,
+  StepGeometryEdlimb,
+  StepGeometryEdnmpt,
+  StepGeometryEdpnt,
+  StepGeometrySurfnm,
+  StepGeometrySurfpt,
   StepGeometryNvc2pl,
   StepGeometryOccult,
   StepGeometryPl2nvc,
@@ -22,6 +44,28 @@ type GeometryStep =
   | StepGeometryIllumg
   | StepGeometryIllumf
   | StepGeometryOccult
+  | StepGeometryNvp2pl
+  | StepGeometryPl2nvp
+  | StepGeometryPl2psv
+  | StepGeometryPsv2pl
+  | StepGeometryInrypl
+  | StepGeometryVprjp
+  | StepGeometryVprjpi
+  | StepGeometryNplnpt
+  | StepGeometryCgv2el
+  | StepGeometryEl2cgv
+  | StepGeometrySaelgv
+  | StepGeometryPjelpl
+  | StepGeometryInelpl
+  | StepGeometryInedpl
+  | StepGeometryNpelpt
+  | StepGeometryNearpt
+  | StepGeometryNpedln
+  | StepGeometryEdlimb
+  | StepGeometryEdnmpt
+  | StepGeometryEdpnt
+  | StepGeometrySurfnm
+  | StepGeometrySurfpt
   | StepGeometryNvc2pl
   | StepGeometryPl2nvc;
 
@@ -193,6 +237,119 @@ export function runGeometryStep(
       return { op: step.op, value: out };
     }
 
+    case "geometry.nvp2pl":
+      return {
+        op: step.op,
+        value: context.spice.raw.nvp2pl(step.normal, step.point),
+      };
+    case "geometry.pl2nvp":
+      return { op: step.op, value: context.spice.raw.pl2nvp(step.plane) };
+    case "geometry.pl2psv":
+      return { op: step.op, value: context.spice.raw.pl2psv(step.plane) };
+    case "geometry.psv2pl":
+      return {
+        op: step.op,
+        value: context.spice.raw.psv2pl(step.point, step.span1, step.span2),
+      };
+    case "geometry.inrypl":
+      return {
+        op: step.op,
+        value: context.spice.raw.inrypl(step.vertex, step.dir, step.plane),
+      };
+    case "geometry.vprjp":
+      return {
+        op: step.op,
+        value: context.spice.raw.vprjp(step.vin, step.plane),
+      };
+    case "geometry.vprjpi":
+      return {
+        op: step.op,
+        value: context.spice.raw.vprjpi(step.vin, step.projpl, step.invpl),
+      };
+    case "geometry.nplnpt":
+      return {
+        op: step.op,
+        value: context.spice.raw.nplnpt(step.linpt, step.lindir, step.point),
+      };
+    case "geometry.cgv2el":
+      return {
+        op: step.op,
+        value: context.spice.raw.cgv2el(step.center, step.vec1, step.vec2),
+      };
+    case "geometry.el2cgv":
+      return { op: step.op, value: context.spice.raw.el2cgv(step.ellipse) };
+    case "geometry.saelgv":
+      return {
+        op: step.op,
+        value: context.spice.raw.saelgv(step.vec1, step.vec2),
+      };
+    case "geometry.pjelpl":
+      return {
+        op: step.op,
+        value: context.spice.raw.pjelpl(step.ellipse, step.plane),
+      };
+    case "geometry.inelpl":
+      return {
+        op: step.op,
+        value: context.spice.raw.inelpl(step.ellipse, step.plane),
+      };
+    case "geometry.inedpl":
+      return {
+        op: step.op,
+        value: context.spice.raw.inedpl(step.a, step.b, step.c, step.plane),
+      };
+    case "geometry.npelpt":
+      return {
+        op: step.op,
+        value: context.spice.raw.npelpt(step.point, step.ellipse),
+      };
+    case "geometry.nearpt":
+      return {
+        op: step.op,
+        value: context.spice.raw.nearpt(step.position, step.a, step.b, step.c),
+      };
+    case "geometry.npedln":
+      return {
+        op: step.op,
+        value: context.spice.raw.npedln(
+          step.a,
+          step.b,
+          step.c,
+          step.linept,
+          step.linedr,
+        ),
+      };
+    case "geometry.edlimb":
+      return {
+        op: step.op,
+        value: context.spice.raw.edlimb(step.a, step.b, step.c, step.viewpt),
+      };
+    case "geometry.ednmpt":
+      return {
+        op: step.op,
+        value: context.spice.raw.ednmpt(step.a, step.b, step.c, step.normal),
+      };
+    case "geometry.edpnt":
+      return {
+        op: step.op,
+        value: context.spice.raw.edpnt(step.point, step.a, step.b, step.c),
+      };
+    case "geometry.surfnm":
+      return {
+        op: step.op,
+        value: context.spice.raw.surfnm(step.a, step.b, step.c, step.point),
+      };
+    case "geometry.surfpt":
+      return {
+        op: step.op,
+        value: context.spice.raw.surfpt(
+          step.position,
+          step.direction,
+          step.a,
+          step.b,
+          step.c,
+        ),
+      };
     case "geometry.nvc2pl": {
       const out = context.spice.raw.nvc2pl(step.normal, step.konst);
       return { op: step.op, value: toPlane(out, "geometry.nvc2pl") };

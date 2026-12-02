@@ -5,6 +5,8 @@ export type {
   SpiceConicElements,
   SpiceEquinoctialElements,
   SpiceExtendedConicElements,
+  SpiceEllipse,
+  SpiceEllipseInput,
   SpiceBackend,
   SpiceQuaternion,
 } from "@rybosome/tspice-backend-contract";

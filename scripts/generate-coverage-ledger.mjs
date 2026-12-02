@@ -462,7 +462,8 @@ export function buildLedger(root = defaultRoot, options = {}) {
         (!definition &&
           (symbol === "eul2m_" ||
             symbol === "sce2t_" ||
-            symbol === "daffpa_")) ||
+            symbol === "daffpa_" ||
+            symbol === "surfpt_")) ||
         (!definition &&
           ["ekrcec_", "ekrced_", "ekrcei_", "ekcii_", "eknelt_"].includes(
             symbol,

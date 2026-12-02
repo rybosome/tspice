@@ -1566,6 +1566,7 @@ export type StepCoordsVectorsMtxv = {
 };
 
 export type Vec3 = Vector3;
+export type Ellipse = { center: Vec3; semiMajor: Vec3; semiMinor: Vec3 };
 export type SpicePlane = [number, number, number, number];
 
 export type CellsWindowsTargetKind = "int" | "double" | "char" | "window";
@@ -3839,6 +3840,127 @@ export type StepGeometryOccult = {
   et: number;
 };
 
+export type StepGeometryNvp2pl = {
+  op: "geometry.nvp2pl";
+  normal: Vec3;
+  point: Vec3;
+};
+export type StepGeometryPl2nvp = { op: "geometry.pl2nvp"; plane: SpicePlane };
+export type StepGeometryPl2psv = { op: "geometry.pl2psv"; plane: SpicePlane };
+export type StepGeometryPsv2pl = {
+  op: "geometry.psv2pl";
+  point: Vec3;
+  span1: Vec3;
+  span2: Vec3;
+};
+export type StepGeometryInrypl = {
+  op: "geometry.inrypl";
+  vertex: Vec3;
+  dir: Vec3;
+  plane: SpicePlane;
+};
+export type StepGeometryVprjp = {
+  op: "geometry.vprjp";
+  vin: Vec3;
+  plane: SpicePlane;
+};
+export type StepGeometryVprjpi = {
+  op: "geometry.vprjpi";
+  vin: Vec3;
+  projpl: SpicePlane;
+  invpl: SpicePlane;
+};
+export type StepGeometryNplnpt = {
+  op: "geometry.nplnpt";
+  linpt: Vec3;
+  lindir: Vec3;
+  point: Vec3;
+};
+export type StepGeometryCgv2el = {
+  op: "geometry.cgv2el";
+  center: Vec3;
+  vec1: Vec3;
+  vec2: Vec3;
+};
+export type StepGeometryEl2cgv = { op: "geometry.el2cgv"; ellipse: Ellipse };
+export type StepGeometrySaelgv = {
+  op: "geometry.saelgv";
+  vec1: Vec3;
+  vec2: Vec3;
+};
+export type StepGeometryPjelpl = {
+  op: "geometry.pjelpl";
+  ellipse: Ellipse;
+  plane: SpicePlane;
+};
+export type StepGeometryInelpl = {
+  op: "geometry.inelpl";
+  ellipse: Ellipse;
+  plane: SpicePlane;
+};
+export type StepGeometryInedpl = {
+  op: "geometry.inedpl";
+  a: number;
+  b: number;
+  c: number;
+  plane: SpicePlane;
+};
+export type StepGeometryNpelpt = {
+  op: "geometry.npelpt";
+  point: Vec3;
+  ellipse: Ellipse;
+};
+export type StepGeometryNearpt = {
+  op: "geometry.nearpt";
+  position: Vec3;
+  a: number;
+  b: number;
+  c: number;
+};
+export type StepGeometryNpedln = {
+  op: "geometry.npedln";
+  a: number;
+  b: number;
+  c: number;
+  linept: Vec3;
+  linedr: Vec3;
+};
+export type StepGeometryEdlimb = {
+  op: "geometry.edlimb";
+  a: number;
+  b: number;
+  c: number;
+  viewpt: Vec3;
+};
+export type StepGeometryEdnmpt = {
+  op: "geometry.ednmpt";
+  a: number;
+  b: number;
+  c: number;
+  normal: Vec3;
+};
+export type StepGeometryEdpnt = {
+  op: "geometry.edpnt";
+  point: Vec3;
+  a: number;
+  b: number;
+  c: number;
+};
+export type StepGeometrySurfnm = {
+  op: "geometry.surfnm";
+  a: number;
+  b: number;
+  c: number;
+  point: Vec3;
+};
+export type StepGeometrySurfpt = {
+  op: "geometry.surfpt";
+  position: Vec3;
+  direction: Vec3;
+  a: number;
+  b: number;
+  c: number;
+};
 export type StepGeometryNvc2pl = {
   op: "geometry.nvc2pl";
   normal: Vec3;
@@ -4486,6 +4608,28 @@ export type WorkflowStep =
   | StepGeometryIllumg
   | StepGeometryIllumf
   | StepGeometryOccult
+  | StepGeometryNvp2pl
+  | StepGeometryPl2nvp
+  | StepGeometryPl2psv
+  | StepGeometryPsv2pl
+  | StepGeometryInrypl
+  | StepGeometryVprjp
+  | StepGeometryVprjpi
+  | StepGeometryNplnpt
+  | StepGeometryCgv2el
+  | StepGeometryEl2cgv
+  | StepGeometrySaelgv
+  | StepGeometryPjelpl
+  | StepGeometryInelpl
+  | StepGeometryInedpl
+  | StepGeometryNpelpt
+  | StepGeometryNearpt
+  | StepGeometryNpedln
+  | StepGeometryEdlimb
+  | StepGeometryEdnmpt
+  | StepGeometryEdpnt
+  | StepGeometrySurfnm
+  | StepGeometrySurfpt
   | StepGeometryNvc2pl
   | StepGeometryPl2nvc
   | StepGeometryGfGfsstp
@@ -5460,6 +5604,43 @@ export type StepOutput =
       };
     }
   | { op: "geometry.occult"; value: number }
+  | { op: "geometry.nvp2pl"; value: SpicePlane }
+  | { op: "geometry.pl2nvp"; value: { normal: Vec3; point: Vec3 } }
+  | { op: "geometry.pl2psv"; value: { point: Vec3; span1: Vec3; span2: Vec3 } }
+  | { op: "geometry.psv2pl"; value: SpicePlane }
+  | { op: "geometry.inrypl"; value: { nxpts: -1 | 0 | 1; xpt: Vec3 } }
+  | { op: "geometry.vprjp"; value: Vec3 }
+  | {
+      op: "geometry.vprjpi";
+      value: { found: false } | { found: true; vout: Vec3 };
+    }
+  | { op: "geometry.nplnpt"; value: { pnear: Vec3; dist: number } }
+  | { op: "geometry.cgv2el"; value: Ellipse }
+  | {
+      op: "geometry.el2cgv";
+      value: { center: Vec3; smajor: Vec3; sminor: Vec3 };
+    }
+  | { op: "geometry.saelgv"; value: { smajor: Vec3; sminor: Vec3 } }
+  | { op: "geometry.pjelpl"; value: Ellipse }
+  | {
+      op: "geometry.inelpl";
+      value: { nxpts: -1 | 0 } | { nxpts: 1 | 2; xpt1: Vec3; xpt2: Vec3 };
+    }
+  | {
+      op: "geometry.inedpl";
+      value: { found: false } | { found: true; ellipse: Ellipse };
+    }
+  | { op: "geometry.npelpt"; value: { pnear: Vec3; dist: number } }
+  | { op: "geometry.nearpt"; value: { npoint: Vec3; alt: number } }
+  | { op: "geometry.npedln"; value: { pnear: Vec3; dist: number } }
+  | { op: "geometry.edlimb"; value: Ellipse }
+  | { op: "geometry.ednmpt"; value: Vec3 }
+  | { op: "geometry.edpnt"; value: Vec3 }
+  | { op: "geometry.surfnm"; value: Vec3 }
+  | {
+      op: "geometry.surfpt";
+      value: { found: false } | { found: true; point: Vec3 };
+    }
   | { op: "geometry.nvc2pl"; value: SpicePlane }
   | {
       op: "geometry.pl2nvc";

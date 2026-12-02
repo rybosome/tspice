@@ -1189,6 +1189,52 @@
       "dependsOn": ["b06-error-observation"],
       "prs": ["https://github.com/rybosome/tspice/pull/779"],
       "nextAction": "Verify the combined source on both required lanes and canonical CI."
+    },
+    {
+      "id": "e10-plane-geometry",
+      "routines": [
+        "nvp2pl_c",
+        "pl2nvp_c",
+        "pl2psv_c",
+        "psv2pl_c",
+        "inrypl_c",
+        "vprjp_c",
+        "vprjpi_c",
+        "nplnpt_c"
+      ],
+      "dependsOn": [],
+      "prs": ["https://github.com/rybosome/tspice/pull/729"],
+      "nextAction": "Revalidate this inherited geometric surface on the E12 source, retaining historical source-bound observations and PRs."
+    },
+    {
+      "id": "e11-ellipse-geometry",
+      "routines": [
+        "cgv2el_c",
+        "el2cgv_c",
+        "saelgv_c",
+        "pjelpl_c",
+        "inedpl_c",
+        "inelpl_c",
+        "npelpt_c"
+      ],
+      "dependsOn": ["e10-plane-geometry"],
+      "prs": ["https://github.com/rybosome/tspice/pull/733"],
+      "nextAction": "Revalidate this inherited geometric surface on the E12 source, retaining historical source-bound observations and PRs."
+    },
+    {
+      "id": "e12-ellipsoid-geometry",
+      "routines": [
+        "nearpt_c",
+        "npedln_c",
+        "edlimb_c",
+        "ednmpt_c",
+        "edpnt_c",
+        "surfnm_c",
+        "surfpt_c"
+      ],
+      "dependsOn": ["e11-ellipse-geometry"],
+      "prs": ["https://github.com/rybosome/tspice/pull/748"],
+      "nextAction": "Source-bound local and canonical Linux Node 22 native-required executions observed. Await final complete PR matrix and confirm rebaseability."
     }
   ]
 }

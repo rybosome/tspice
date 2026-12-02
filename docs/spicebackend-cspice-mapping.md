@@ -391,6 +391,43 @@ The raw adapters retain complete numeric outputs and toolkit errors. The shared 
 
 ## Domain: `geometry` (`GeometryApi`)
 
+The following ellipsoid operations accept finite readonly vectors and scalar semiaxes. All point and ellipse fields are owned. [Geometry, error semantics and independent evidence](step8-ellipsoid-geometry.md)
+
+| Raw method                         | Toolkit route                                                    | Returned result               |
+| ---------------------------------- | ---------------------------------------------------------------- | ----------------------------- |
+| `nearpt(position,a,b,c)`           | `nearpt_c`                                                       | `{npoint,alt}`                |
+| `npedln(a,b,c,linept,linedr)`      | `npedln_c`                                                       | `{pnear,dist}`                |
+| `edlimb(a,b,c,viewpt)`             | `edlimb_c`                                                       | `SpiceEllipse`                |
+| `ednmpt(a,b,c,normal)`             | `ednmpt_c`                                                       | `SpiceVector3`                |
+| `edpnt(point,a,b,c)`               | `edpnt_c`                                                        | `SpiceVector3`                |
+| `surfnm(a,b,c,point)`              | `surfnm_c`                                                       | `SpiceVector3`                |
+| `surfpt(position,direction,a,b,c)` | `surfpt_` with initialized output and preserved `surfpt_c` trace | `Found<{point:SpiceVector3}>` |
+
+Seven direct raw routines accept an owned three-vector ellipse representation. Inputs also accept readonly tuples. No kernels are required. [Ellipse fields and conditional outputs](step8-ellipse-geometry.md)
+
+| Method                     | Native entrypoint | Return shape                                         |
+| -------------------------- | ----------------- | ---------------------------------------------------- |
+| `cgv2el(center,vec1,vec2)` | `cgv2el_c`        | `SpiceEllipse`                                       |
+| `el2cgv(ellipse)`          | `el2cgv_c`        | `{center,smajor,sminor}`                             |
+| `saelgv(vec1,vec2)`        | `saelgv_c`        | `{smajor,sminor}`                                    |
+| `pjelpl(ellipse,plane)`    | `pjelpl_c`        | `SpiceEllipse`                                       |
+| `inedpl(a,b,c,plane)`      | `inedpl_c`        | `Found<{ellipse}>`                                   |
+| `inelpl(ellipse,plane)`    | `inelpl_c`        | `{nxpts}` with `xpt1` and `xpt2` for positive counts |
+| `npelpt(point,ellipse)`    | `npelpt_c`        | `{pnear,dist}`                                       |
+
+E10 adds eight direct canonical mappings on Node and WASM. All use the existing four-word plane representation and kernel-independent vectors. [Plane and line geometry semantics, component comparisons and primary references](step8-plane-geometry.md)
+
+| Raw method | CSPICE     | Result                                                |
+| ---------- | ---------- | ----------------------------------------------------- |
+| `nvp2pl`   | `nvp2pl_c` | Normalized plane through a point                      |
+| `pl2nvp`   | `pl2nvp_c` | Normal and closest plane point                        |
+| `pl2psv`   | `pl2psv_c` | Plane point and two ordered spanning vectors          |
+| `psv2pl`   | `psv2pl_c` | Plane from a point and independent spans              |
+| `inrypl`   | `inrypl_c` | Intersection count and all three returned coordinates |
+| `vprjp`    | `vprjp_c`  | Orthogonal projection onto an offset plane            |
+| `vprjpi`   | `vprjpi_c` | Found flag and three inverse coordinates on a hit     |
+| `nplnpt`   | `nplnpt_c` | Closest point on an infinite line and distance        |
+
 | domain.method                                                                         | CSPICE entrypoint(s) | Args (TS shape)                                                                                                                                                     | Returns (TS shape)                                                                        | Comparison notes (tolerance/normalization)       | Statefulness / required kernels                                                                                                                                            |
 | ------------------------------------------------------------------------------------- | -------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------- | ------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `geometry.subpnt(method, target, et, fixref, abcorr, observer)`                       | `subpnt_c`           | `(method: string, target: string, et: number, fixref: string, abcorr: AbCorr \| string, observer: string): SubPointResult`                                          | `{ spoint: SpiceVector3; trgepc: number; srfvec: SpiceVector3 }`                          | float tolerance on vectors + `trgepc`            | **stateful**: requires SPK (observer/target positions) and body shape/frames (often PCK + FK); method choice may require additional kernels (e.g. DSK for high-res shapes) |

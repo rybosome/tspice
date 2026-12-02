@@ -419,6 +419,28 @@ import fileIoGetfatCasesRaw from "./file-io/getfat.cases.json" with { type: "jso
 import geometryIllumfCasesRaw from "./geometry/illumf.cases.json" with { type: "json" };
 import geometryIllumgCasesRaw from "./geometry/illumg.cases.json" with { type: "json" };
 import geometryIluminCasesRaw from "./geometry/ilumin.cases.json" with { type: "json" };
+import geometryNvp2plCasesRaw from "./geometry/nvp2pl.cases.json" with { type: "json" };
+import geometryPl2nvpCasesRaw from "./geometry/pl2nvp.cases.json" with { type: "json" };
+import geometryPl2psvCasesRaw from "./geometry/pl2psv.cases.json" with { type: "json" };
+import geometryPsv2plCasesRaw from "./geometry/psv2pl.cases.json" with { type: "json" };
+import geometryInryplCasesRaw from "./geometry/inrypl.cases.json" with { type: "json" };
+import geometryVprjpCasesRaw from "./geometry/vprjp.cases.json" with { type: "json" };
+import geometryVprjpiCasesRaw from "./geometry/vprjpi.cases.json" with { type: "json" };
+import geometryNplnptCasesRaw from "./geometry/nplnpt.cases.json" with { type: "json" };
+import geometryCgv2elCasesRaw from "./geometry/cgv2el.cases.json" with { type: "json" };
+import geometryEl2cgvCasesRaw from "./geometry/el2cgv.cases.json" with { type: "json" };
+import geometrySaelgvCasesRaw from "./geometry/saelgv.cases.json" with { type: "json" };
+import geometryPjelplCasesRaw from "./geometry/pjelpl.cases.json" with { type: "json" };
+import geometryInelplCasesRaw from "./geometry/inelpl.cases.json" with { type: "json" };
+import geometryInedplCasesRaw from "./geometry/inedpl.cases.json" with { type: "json" };
+import geometryNpelptCasesRaw from "./geometry/npelpt.cases.json" with { type: "json" };
+import geometryNearptCasesRaw from "./geometry/nearpt.cases.json" with { type: "json" };
+import geometryNpedlnCasesRaw from "./geometry/npedln.cases.json" with { type: "json" };
+import geometryEdlimbCasesRaw from "./geometry/edlimb.cases.json" with { type: "json" };
+import geometryEdnmptCasesRaw from "./geometry/ednmpt.cases.json" with { type: "json" };
+import geometryEdpntCasesRaw from "./geometry/edpnt.cases.json" with { type: "json" };
+import geometrySurfnmCasesRaw from "./geometry/surfnm.cases.json" with { type: "json" };
+import geometrySurfptCasesRaw from "./geometry/surfpt.cases.json" with { type: "json" };
 import geometryNvc2plCasesRaw from "./geometry/nvc2pl.cases.json" with { type: "json" };
 import geometryOccultCasesRaw from "./geometry/occult.cases.json" with { type: "json" };
 import geometryPl2nvcCasesRaw from "./geometry/pl2nvc.cases.json" with { type: "json" };
@@ -934,6 +956,28 @@ export const geometryCases: ParityCase[] = [
   ...(geometryIllumgCasesRaw as ParityCase[]),
   ...(geometryIllumfCasesRaw as ParityCase[]),
   ...(geometryOccultCasesRaw as ParityCase[]),
+  ...(geometryNvp2plCasesRaw as ParityCase[]),
+  ...(geometryPl2nvpCasesRaw as ParityCase[]),
+  ...(geometryPl2psvCasesRaw as ParityCase[]),
+  ...(geometryPsv2plCasesRaw as ParityCase[]),
+  ...(geometryInryplCasesRaw as ParityCase[]),
+  ...(geometryVprjpCasesRaw as ParityCase[]),
+  ...(geometryVprjpiCasesRaw as ParityCase[]),
+  ...(geometryNplnptCasesRaw as ParityCase[]),
+  ...(geometryCgv2elCasesRaw as ParityCase[]),
+  ...(geometryEl2cgvCasesRaw as ParityCase[]),
+  ...(geometrySaelgvCasesRaw as ParityCase[]),
+  ...(geometryPjelplCasesRaw as ParityCase[]),
+  ...(geometryInelplCasesRaw as ParityCase[]),
+  ...(geometryInedplCasesRaw as ParityCase[]),
+  ...(geometryNpelptCasesRaw as ParityCase[]),
+  ...(geometryNearptCasesRaw as ParityCase[]),
+  ...(geometryNpedlnCasesRaw as ParityCase[]),
+  ...(geometryEdlimbCasesRaw as ParityCase[]),
+  ...(geometryEdnmptCasesRaw as ParityCase[]),
+  ...(geometryEdpntCasesRaw as ParityCase[]),
+  ...(geometrySurfnmCasesRaw as ParityCase[]),
+  ...(geometrySurfptCasesRaw as ParityCase[]),
   ...(geometryNvc2plCasesRaw as ParityCase[]),
   ...(geometryPl2nvcCasesRaw as ParityCase[]),
 ];

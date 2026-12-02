@@ -218,6 +218,16 @@
         "reason": "The C wrapper returns an unwritten private integer on errors. Use initialized eknelt_ under the canonical outer trace, preserving one-based input conversion and actual query results.",
         "expectedEntrypoints": ["eknelt_", "chkin_c", "chkout_c"]
       }
+    },
+    "surfpt": {
+      "node": {
+        "reason": "The N0067 surfpt_c wrapper copies an undefined private logical on early errors. Invoke the same external SURFPT implementation with an initialized logical under the exact outer trace, then consume coordinates only for a successful hit.",
+        "expectedEntrypoints": ["surfpt_", "chkin_c", "chkout_c"]
+      },
+      "wasm": {
+        "reason": "The N0067 surfpt_c wrapper copies an undefined private logical on early errors. Invoke the same external SURFPT implementation with an initialized logical under the exact outer trace, then consume coordinates only for a successful hit.",
+        "expectedEntrypoints": ["surfpt_", "chkin_c", "chkout_c"]
+      }
     }
   }
 }

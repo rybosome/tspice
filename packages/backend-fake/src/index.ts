@@ -2252,6 +2252,72 @@ export function createFakeBackend(
       throw new Error("Fake backend: spkuds() is not implemented");
     },
 
+    cgv2el: () => {
+      throw new Error("Fake backend does not model cgv2el()");
+    },
+    el2cgv: () => {
+      throw new Error("Fake backend does not model el2cgv()");
+    },
+    saelgv: () => {
+      throw new Error("Fake backend does not model saelgv()");
+    },
+    pjelpl: () => {
+      throw new Error("Fake backend does not model pjelpl()");
+    },
+    inedpl: () => {
+      throw new Error("Fake backend does not model inedpl()");
+    },
+    inelpl: () => {
+      throw new Error("Fake backend does not model inelpl()");
+    },
+    npelpt: () => {
+      throw new Error("Fake backend does not model npelpt()");
+    },
+    nearpt: () => {
+      throw new Error("Fake backend does not model nearpt()");
+    },
+    npedln: () => {
+      throw new Error("Fake backend does not model npedln()");
+    },
+    edlimb: () => {
+      throw new Error("Fake backend does not model edlimb()");
+    },
+    ednmpt: () => {
+      throw new Error("Fake backend does not model ednmpt()");
+    },
+    edpnt: () => {
+      throw new Error("Fake backend does not model edpnt()");
+    },
+    surfnm: () => {
+      throw new Error("Fake backend does not model surfnm()");
+    },
+    surfpt: () => {
+      throw new Error("Fake backend does not model surfpt()");
+    },
+    nvp2pl: () => {
+      throw new Error("Fake backend: nvp2pl() is not implemented");
+    },
+    pl2nvp: () => {
+      throw new Error("Fake backend: pl2nvp() is not implemented");
+    },
+    pl2psv: () => {
+      throw new Error("Fake backend: pl2psv() is not implemented");
+    },
+    psv2pl: () => {
+      throw new Error("Fake backend: psv2pl() is not implemented");
+    },
+    inrypl: () => {
+      throw new Error("Fake backend: inrypl() is not implemented");
+    },
+    vprjp: () => {
+      throw new Error("Fake backend: vprjp() is not implemented");
+    },
+    vprjpi: () => {
+      throw new Error("Fake backend: vprjpi() is not implemented");
+    },
+    nplnpt: () => {
+      throw new Error("Fake backend: nplnpt() is not implemented");
+    },
     nvc2pl: (normal, konst) => {
       if (!Array.isArray(normal) || normal.length !== 3) {
         throw new TypeError(

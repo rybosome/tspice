@@ -605,6 +605,28 @@ export function dispatchStep(
     case "geometry.illumg":
     case "geometry.illumf":
     case "geometry.occult":
+    case "geometry.nvp2pl":
+    case "geometry.pl2nvp":
+    case "geometry.pl2psv":
+    case "geometry.psv2pl":
+    case "geometry.inrypl":
+    case "geometry.vprjp":
+    case "geometry.vprjpi":
+    case "geometry.nplnpt":
+    case "geometry.cgv2el":
+    case "geometry.el2cgv":
+    case "geometry.saelgv":
+    case "geometry.pjelpl":
+    case "geometry.inelpl":
+    case "geometry.inedpl":
+    case "geometry.npelpt":
+    case "geometry.nearpt":
+    case "geometry.npedln":
+    case "geometry.edlimb":
+    case "geometry.ednmpt":
+    case "geometry.edpnt":
+    case "geometry.surfnm":
+    case "geometry.surfpt":
     case "geometry.nvc2pl":
     case "geometry.pl2nvc":
       return runGeometryStep(context, step);

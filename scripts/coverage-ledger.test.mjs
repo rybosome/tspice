@@ -509,6 +509,20 @@ test("the SCE2T alias requires its linked SPICELIB call and outer trace", (t) =>
   }
 });
 
+test("the ray mapping requires the real SURFPT symbol and scoped public trace", (t) => {
+  const f = fixture(t);
+  const file = "packages/backend-shim-c/src/domains/geometry.c";
+  for (const [before, after] of [
+    ["surfpt_((doublereal *)position", "unrelated_((doublereal *)position"],
+    ['chkin_c("surfpt_c");', 'unused_entry("surfpt_c");'],
+    ['chkout_c("surfpt_c");', 'unused_exit("surfpt_c");'],
+  ]) {
+    f.edit(file, before, after);
+    assert.throws(f.build, /Stale non-direct mapping policy for node.surfpt/);
+    f.edit(file, after, before);
+  }
+});
+
 test("CI native expectation forwarding is distinct from exporting it in the shell", (t) => {
   const f = fixture(t);
   const file = path.join(f.root, "turbo.json");
@@ -643,6 +657,47 @@ test("maintained audit separates reviewed findings from verified backend executi
   const ledger = f.build();
   assert.equal(ledger.audit.baselineRoutines, 162);
   assert.equal(ledger.audit.expansionRoutines, 399);
+  for (const name of [
+    "nearpt",
+    "npedln",
+    "edlimb",
+    "ednmpt",
+    "edpnt",
+    "surfnm",
+    "surfpt",
+  ]) {
+    const routine = ledger.routines.find((row) => row.routine === name + "_c");
+    for (const backend of ["node", "wasm"]) {
+      const mapping = routine.mapping[backend];
+      assert.ok(
+        mapping.cspiceEntrypoints.includes(
+          name === "surfpt" ? "surfpt_" : name + "_c",
+        ),
+      );
+      if (name === "surfpt")
+        assert.equal(mapping.classification, "alias-or-composed");
+    }
+  }
+  // Each ellipse route must retain its actual same-named canonical entrypoint,
+  // including INEDPL's guarded distorted-plane preflight.
+  for (const name of [
+    "cgv2el",
+    "el2cgv",
+    "saelgv",
+    "pjelpl",
+    "inedpl",
+    "inelpl",
+    "npelpt",
+  ]) {
+    const routine = ledger.routines.find(
+      (entry) => entry.routine === name + "_c",
+    );
+    for (const backend of ["node", "wasm"])
+      assert.ok(
+        routine.mapping[backend].cspiceEntrypoints.includes(name + "_c"),
+      );
+  }
+
   // Each success route reaches its public C entrypoint. The three guarded paths
   // must also retain the linked numerical routine used to reject invalid input.
   for (const name of [

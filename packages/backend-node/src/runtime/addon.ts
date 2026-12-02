@@ -901,6 +901,69 @@ export type NativeAddon = {
 
   spkcov(spk: string, idcode: number, cover: SpiceWindow): void;
 
+  cgv2el(center: number[], vec1: number[], vec2: number[]): unknown;
+  el2cgv(ellipse: number[]): {
+    center: unknown;
+    smajor: unknown;
+    sminor: unknown;
+  };
+  saelgv(vec1: number[], vec2: number[]): { smajor: unknown; sminor: unknown };
+  pjelpl(ellipse: number[], plane: number[]): unknown;
+  inedpl(
+    a: number,
+    b: number,
+    c: number,
+    plane: number[],
+  ): { ellipse?: unknown; found: unknown };
+  inelpl(
+    ellipse: number[],
+    plane: number[],
+  ): { nxpts: unknown; xpt1?: unknown; xpt2?: unknown };
+  npelpt(point: number[], ellipse: number[]): { pnear: unknown; dist: unknown };
+  nearpt(
+    position: number[],
+    a: number,
+    b: number,
+    c: number,
+  ): { npoint: unknown; alt: unknown };
+  npedln(
+    a: number,
+    b: number,
+    c: number,
+    linept: number[],
+    linedr: number[],
+  ): { pnear: unknown; dist: unknown };
+  edlimb(a: number, b: number, c: number, viewpt: number[]): unknown;
+  ednmpt(a: number, b: number, c: number, normal: number[]): unknown;
+  edpnt(point: number[], a: number, b: number, c: number): unknown;
+  surfnm(a: number, b: number, c: number, point: number[]): unknown;
+  surfpt(
+    position: number[],
+    direction: number[],
+    a: number,
+    b: number,
+    c: number,
+  ): { point?: unknown; found: unknown };
+  nvp2pl(normal: number[], point: number[]): unknown;
+  pl2nvp(plane: number[]): { normal: unknown; point: unknown };
+  pl2psv(plane: number[]): { point: unknown; span1: unknown; span2: unknown };
+  psv2pl(point: number[], span1: number[], span2: number[]): unknown;
+  inrypl(
+    vertex: number[],
+    dir: number[],
+    plane: number[],
+  ): { nxpts: unknown; xpt: unknown };
+  vprjp(vin: number[], plane: number[]): unknown;
+  vprjpi(
+    vin: number[],
+    projpl: number[],
+    invpl: number[],
+  ): { vout?: unknown; found: unknown };
+  nplnpt(
+    linpt: number[],
+    lindir: number[],
+    point: number[],
+  ): { pnear: unknown; dist: unknown };
   nvc2pl(normal: number[], konst: number): number[];
   pl2nvc(plane: number[]): { normal: number[]; konst: number };
   spkobj(spk: string, ids: SpiceIntCell): void;

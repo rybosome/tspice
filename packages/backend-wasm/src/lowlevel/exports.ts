@@ -1681,6 +1681,196 @@ export type EmscriptenModule = {
   ): number;
 
   // Plane helpers
+  _tspice_cgv2el(
+    centerPtr: number,
+    vec1Ptr: number,
+    vec2Ptr: number,
+    ellipsePtr: number,
+    errPtr: number,
+    errMaxBytes: number,
+  ): number;
+  _tspice_el2cgv(
+    ellipsePtr: number,
+    centerPtr: number,
+    smajorPtr: number,
+    sminorPtr: number,
+    errPtr: number,
+    errMaxBytes: number,
+  ): number;
+  _tspice_saelgv(
+    vec1Ptr: number,
+    vec2Ptr: number,
+    smajorPtr: number,
+    sminorPtr: number,
+    errPtr: number,
+    errMaxBytes: number,
+  ): number;
+  _tspice_pjelpl(
+    ellipsePtr: number,
+    planePtr: number,
+    projectedPtr: number,
+    errPtr: number,
+    errMaxBytes: number,
+  ): number;
+  _tspice_inedpl(
+    a: number,
+    b: number,
+    c: number,
+    planePtr: number,
+    ellipsePtr: number,
+    foundPtr: number,
+    errPtr: number,
+    errMaxBytes: number,
+  ): number;
+  _tspice_inelpl(
+    ellipsePtr: number,
+    planePtr: number,
+    nxptsPtr: number,
+    xpt1Ptr: number,
+    xpt2Ptr: number,
+    errPtr: number,
+    errMaxBytes: number,
+  ): number;
+  _tspice_npelpt(
+    pointPtr: number,
+    ellipsePtr: number,
+    pnearPtr: number,
+    distPtr: number,
+    errPtr: number,
+    errMaxBytes: number,
+  ): number;
+  _tspice_nearpt(
+    positionPtr: number,
+    a: number,
+    b: number,
+    c: number,
+    npointPtr: number,
+    altPtr: number,
+    errPtr: number,
+    errMaxBytes: number,
+  ): number;
+  _tspice_npedln(
+    a: number,
+    b: number,
+    c: number,
+    lineptPtr: number,
+    linedrPtr: number,
+    pnearPtr: number,
+    distPtr: number,
+    errPtr: number,
+    errMaxBytes: number,
+  ): number;
+  _tspice_edlimb(
+    a: number,
+    b: number,
+    c: number,
+    viewptPtr: number,
+    limbPtr: number,
+    errPtr: number,
+    errMaxBytes: number,
+  ): number;
+  _tspice_ednmpt(
+    a: number,
+    b: number,
+    c: number,
+    normalPtr: number,
+    pointPtr: number,
+    errPtr: number,
+    errMaxBytes: number,
+  ): number;
+  _tspice_edpnt(
+    pointPtr: number,
+    a: number,
+    b: number,
+    c: number,
+    surfacePtr: number,
+    errPtr: number,
+    errMaxBytes: number,
+  ): number;
+  _tspice_surfnm(
+    a: number,
+    b: number,
+    c: number,
+    pointPtr: number,
+    normalPtr: number,
+    errPtr: number,
+    errMaxBytes: number,
+  ): number;
+  _tspice_surfpt(
+    positionPtr: number,
+    directionPtr: number,
+    a: number,
+    b: number,
+    c: number,
+    pointPtr: number,
+    foundPtr: number,
+    errPtr: number,
+    errMaxBytes: number,
+  ): number;
+  _tspice_nvp2pl(
+    normalPtr: number,
+    pointPtr: number,
+    outResultPtr: number,
+    errPtr: number,
+    errMaxBytes: number,
+  ): number;
+  _tspice_pl2nvp(
+    planePtr: number,
+    outNormalPtr: number,
+    outPointPtr: number,
+    errPtr: number,
+    errMaxBytes: number,
+  ): number;
+  _tspice_pl2psv(
+    planePtr: number,
+    outPointPtr: number,
+    outSpan1Ptr: number,
+    outSpan2Ptr: number,
+    errPtr: number,
+    errMaxBytes: number,
+  ): number;
+  _tspice_psv2pl(
+    pointPtr: number,
+    span1Ptr: number,
+    span2Ptr: number,
+    outResultPtr: number,
+    errPtr: number,
+    errMaxBytes: number,
+  ): number;
+  _tspice_inrypl(
+    vertexPtr: number,
+    dirPtr: number,
+    planePtr: number,
+    outNxptsPtr: number,
+    outXptPtr: number,
+    errPtr: number,
+    errMaxBytes: number,
+  ): number;
+  _tspice_vprjp(
+    vinPtr: number,
+    planePtr: number,
+    outVoutPtr: number,
+    errPtr: number,
+    errMaxBytes: number,
+  ): number;
+  _tspice_vprjpi(
+    vinPtr: number,
+    projplPtr: number,
+    invplPtr: number,
+    outVoutPtr: number,
+    outFoundPtr: number,
+    errPtr: number,
+    errMaxBytes: number,
+  ): number;
+  _tspice_nplnpt(
+    linptPtr: number,
+    lindirPtr: number,
+    pointPtr: number,
+    outPnearPtr: number,
+    outDistPtr: number,
+    errPtr: number,
+    errMaxBytes: number,
+  ): number;
   _tspice_nvc2pl(
     normal3Ptr: number,
     konst: number,
@@ -5100,6 +5290,196 @@ export type EmscriptenModule = {
   ): number;
 
   // Plane helpers
+  _tspice_cgv2el(
+    centerPtr: number,
+    vec1Ptr: number,
+    vec2Ptr: number,
+    ellipsePtr: number,
+    errPtr: number,
+    errMaxBytes: number,
+  ): number;
+  _tspice_el2cgv(
+    ellipsePtr: number,
+    centerPtr: number,
+    smajorPtr: number,
+    sminorPtr: number,
+    errPtr: number,
+    errMaxBytes: number,
+  ): number;
+  _tspice_saelgv(
+    vec1Ptr: number,
+    vec2Ptr: number,
+    smajorPtr: number,
+    sminorPtr: number,
+    errPtr: number,
+    errMaxBytes: number,
+  ): number;
+  _tspice_pjelpl(
+    ellipsePtr: number,
+    planePtr: number,
+    projectedPtr: number,
+    errPtr: number,
+    errMaxBytes: number,
+  ): number;
+  _tspice_inedpl(
+    a: number,
+    b: number,
+    c: number,
+    planePtr: number,
+    ellipsePtr: number,
+    foundPtr: number,
+    errPtr: number,
+    errMaxBytes: number,
+  ): number;
+  _tspice_inelpl(
+    ellipsePtr: number,
+    planePtr: number,
+    nxptsPtr: number,
+    xpt1Ptr: number,
+    xpt2Ptr: number,
+    errPtr: number,
+    errMaxBytes: number,
+  ): number;
+  _tspice_npelpt(
+    pointPtr: number,
+    ellipsePtr: number,
+    pnearPtr: number,
+    distPtr: number,
+    errPtr: number,
+    errMaxBytes: number,
+  ): number;
+  _tspice_nearpt(
+    positionPtr: number,
+    a: number,
+    b: number,
+    c: number,
+    npointPtr: number,
+    altPtr: number,
+    errPtr: number,
+    errMaxBytes: number,
+  ): number;
+  _tspice_npedln(
+    a: number,
+    b: number,
+    c: number,
+    lineptPtr: number,
+    linedrPtr: number,
+    pnearPtr: number,
+    distPtr: number,
+    errPtr: number,
+    errMaxBytes: number,
+  ): number;
+  _tspice_edlimb(
+    a: number,
+    b: number,
+    c: number,
+    viewptPtr: number,
+    limbPtr: number,
+    errPtr: number,
+    errMaxBytes: number,
+  ): number;
+  _tspice_ednmpt(
+    a: number,
+    b: number,
+    c: number,
+    normalPtr: number,
+    pointPtr: number,
+    errPtr: number,
+    errMaxBytes: number,
+  ): number;
+  _tspice_edpnt(
+    pointPtr: number,
+    a: number,
+    b: number,
+    c: number,
+    surfacePtr: number,
+    errPtr: number,
+    errMaxBytes: number,
+  ): number;
+  _tspice_surfnm(
+    a: number,
+    b: number,
+    c: number,
+    pointPtr: number,
+    normalPtr: number,
+    errPtr: number,
+    errMaxBytes: number,
+  ): number;
+  _tspice_surfpt(
+    positionPtr: number,
+    directionPtr: number,
+    a: number,
+    b: number,
+    c: number,
+    pointPtr: number,
+    foundPtr: number,
+    errPtr: number,
+    errMaxBytes: number,
+  ): number;
+  _tspice_nvp2pl(
+    normalPtr: number,
+    pointPtr: number,
+    outResultPtr: number,
+    errPtr: number,
+    errMaxBytes: number,
+  ): number;
+  _tspice_pl2nvp(
+    planePtr: number,
+    outNormalPtr: number,
+    outPointPtr: number,
+    errPtr: number,
+    errMaxBytes: number,
+  ): number;
+  _tspice_pl2psv(
+    planePtr: number,
+    outPointPtr: number,
+    outSpan1Ptr: number,
+    outSpan2Ptr: number,
+    errPtr: number,
+    errMaxBytes: number,
+  ): number;
+  _tspice_psv2pl(
+    pointPtr: number,
+    span1Ptr: number,
+    span2Ptr: number,
+    outResultPtr: number,
+    errPtr: number,
+    errMaxBytes: number,
+  ): number;
+  _tspice_inrypl(
+    vertexPtr: number,
+    dirPtr: number,
+    planePtr: number,
+    outNxptsPtr: number,
+    outXptPtr: number,
+    errPtr: number,
+    errMaxBytes: number,
+  ): number;
+  _tspice_vprjp(
+    vinPtr: number,
+    planePtr: number,
+    outVoutPtr: number,
+    errPtr: number,
+    errMaxBytes: number,
+  ): number;
+  _tspice_vprjpi(
+    vinPtr: number,
+    projplPtr: number,
+    invplPtr: number,
+    outVoutPtr: number,
+    outFoundPtr: number,
+    errPtr: number,
+    errMaxBytes: number,
+  ): number;
+  _tspice_nplnpt(
+    linptPtr: number,
+    lindirPtr: number,
+    pointPtr: number,
+    outPnearPtr: number,
+    outDistPtr: number,
+    errPtr: number,
+    errMaxBytes: number,
+  ): number;
   _tspice_nvc2pl(
     normal3Ptr: number,
     konst: number,
@@ -7139,6 +7519,28 @@ const REQUIRED_FUNCTION_EXPORTS = [
   "_tspice_spkgps",
   "_tspice_illumg",
   "_tspice_illumf",
+  "_tspice_cgv2el",
+  "_tspice_el2cgv",
+  "_tspice_saelgv",
+  "_tspice_pjelpl",
+  "_tspice_inedpl",
+  "_tspice_inelpl",
+  "_tspice_npelpt",
+  "_tspice_nearpt",
+  "_tspice_npedln",
+  "_tspice_edlimb",
+  "_tspice_ednmpt",
+  "_tspice_edpnt",
+  "_tspice_surfnm",
+  "_tspice_surfpt",
+  "_tspice_nvp2pl",
+  "_tspice_pl2nvp",
+  "_tspice_pl2psv",
+  "_tspice_psv2pl",
+  "_tspice_inrypl",
+  "_tspice_vprjp",
+  "_tspice_vprjpi",
+  "_tspice_nplnpt",
   "_tspice_nvc2pl",
   "_tspice_pl2nvc",
   "_tspice_getelm",

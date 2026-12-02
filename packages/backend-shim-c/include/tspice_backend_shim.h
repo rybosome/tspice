@@ -1033,6 +1033,93 @@ int tspice_spkssb(
 
 // --- plane helpers ---
 
+// Ellipse parameters use center, semi-major, then semi-minor in nine doubles.
+int tspice_cgv2el(
+    const double *center, const double *vec1, const double *vec2, double *outEllipse, char *err, int errMaxBytes);
+int tspice_el2cgv(
+    const double *ellipse, double *outCenter, double *outSmajor, double *outSminor, char *err, int errMaxBytes);
+int tspice_saelgv(
+    const double *vec1, const double *vec2, double *outSmajor, double *outSminor, char *err, int errMaxBytes);
+int tspice_pjelpl(
+    const double *ellipse, const double *plane, double *outProjected, char *err, int errMaxBytes);
+int tspice_inedpl(
+    double a, double b, double c, const double *plane, double *outEllipse, int *outFound, char *err, int errMaxBytes);
+int tspice_inelpl(
+    const double *ellipse, const double *plane, int *outNxpts, double *outXpt1, double *outXpt2, char *err, int errMaxBytes);
+int tspice_npelpt(
+    const double *point, const double *ellipse, double *outPnear, double *outDist, char *err, int errMaxBytes);
+
+int tspice_nearpt(
+    const double *position, double a, double b, double c, double *outNpoint, double *outAlt, char *err, int errMaxBytes);
+int tspice_npedln(
+    double a, double b, double c, const double *linept, const double *linedr, double *outPnear, double *outDist, char *err, int errMaxBytes);
+int tspice_edlimb(
+    double a, double b, double c, const double *viewpt, double *outLimb, char *err, int errMaxBytes);
+int tspice_ednmpt(
+    double a, double b, double c, const double *normal, double *outPoint, char *err, int errMaxBytes);
+int tspice_edpnt(
+    const double *point, double a, double b, double c, double *outSurface, char *err, int errMaxBytes);
+int tspice_surfnm(
+    double a, double b, double c, const double *point, double *outNormal, char *err, int errMaxBytes);
+int tspice_surfpt(
+    const double *position, const double *direction, double a, double b, double c, double *outPoint, int *outFound, char *err, int errMaxBytes);
+
+int tspice_nvp2pl(
+    const double *normal,
+    const double *point,
+    double *outResult,
+    char *err,
+    int errMaxBytes);
+int tspice_pl2nvp(
+    const double *plane,
+    double *outNormal,
+    double *outPoint,
+    char *err,
+    int errMaxBytes);
+int tspice_pl2psv(
+    const double *plane,
+    double *outPoint,
+    double *outSpan1,
+    double *outSpan2,
+    char *err,
+    int errMaxBytes);
+int tspice_psv2pl(
+    const double *point,
+    const double *span1,
+    const double *span2,
+    double *outResult,
+    char *err,
+    int errMaxBytes);
+int tspice_inrypl(
+    const double *vertex,
+    const double *dir,
+    const double *plane,
+    int *outNxpts,
+    double *outXpt,
+    char *err,
+    int errMaxBytes);
+int tspice_vprjp(
+    const double *vin,
+    const double *plane,
+    double *outVout,
+    char *err,
+    int errMaxBytes);
+int tspice_vprjpi(
+    const double *vin,
+    const double *projpl,
+    const double *invpl,
+    double *outVout,
+    int *outFound,
+    char *err,
+    int errMaxBytes);
+int tspice_nplnpt(
+    const double *linpt,
+    const double *lindir,
+    const double *point,
+    double *outPnear,
+    double *outDist,
+    char *err,
+    int errMaxBytes);
 // nvc2pl_c: normal vector + constant -> plane.
 //
 // Output plane is written as 4 doubles: [normalX, normalY, normalZ, constant]
