@@ -1635,7 +1635,8 @@
       ],
       "id": "local-cp04-3c3e3f368191-node",
       "kind": "local",
-      "observation": "The isolated Linux Node 22 validation runner exercised both complete lanes on 3c3e3f368191d553e84ecc599d449055df985b1c. The native-required lane completed 8056 comparisons without unexpected skips. https://github.com/rybosome/tspice/actions/runs/45336611602/job/138250075470"
+      "observation": "The isolated Linux Node 22 validation runner exercised both complete lanes on 3c3e3f368191d553e84ecc599d449055df985b1c. The native-required lane completed 8056 comparisons without unexpected skips. https://github.com/rybosome/tspice/actions/runs/45336611602/job/138250075470",
+      "historical": true
     },
     {
       "backend": "node",
@@ -1729,7 +1730,8 @@
       "kind": "ci",
       "commit": "5759b72e80d904295926aa968ee1c07006abdf51",
       "url": "https://github.com/rybosome/tspice/actions/runs/45348374307/job/138288412178",
-      "observation": "The canonical Linux Node 22 native-required job tested the source revision tree and exercised 8056 live comparisons without unexpected skips."
+      "observation": "The canonical Linux Node 22 native-required job tested the source revision tree and exercised 8056 live comparisons without unexpected skips.",
+      "historical": true
     },
     {
       "backend": "wasm",
@@ -1821,7 +1823,8 @@
       ],
       "id": "local-cp04-3c3e3f368191-wasm",
       "kind": "local",
-      "observation": "The isolated Linux Node 22 validation runner exercised both complete lanes on 3c3e3f368191d553e84ecc599d449055df985b1c. The native-required lane completed 8056 comparisons without unexpected skips. https://github.com/rybosome/tspice/actions/runs/45336611602/job/138250075470"
+      "observation": "The isolated Linux Node 22 validation runner exercised both complete lanes on 3c3e3f368191d553e84ecc599d449055df985b1c. The native-required lane completed 8056 comparisons without unexpected skips. https://github.com/rybosome/tspice/actions/runs/45336611602/job/138250075470",
+      "historical": true
     },
     {
       "backend": "wasm",
@@ -1915,7 +1918,380 @@
       "kind": "ci",
       "commit": "5759b72e80d904295926aa968ee1c07006abdf51",
       "url": "https://github.com/rybosome/tspice/actions/runs/45348374307/job/138288412178",
-      "observation": "The canonical Linux Node 22 native-required job tested the source revision tree and exercised 8056 live comparisons without unexpected skips."
+      "observation": "The canonical Linux Node 22 native-required job tested the source revision tree and exercised 8056 live comparisons without unexpected skips.",
+      "historical": true
+    },
+    {
+      "backend": "node",
+      "command": "TSPICE_EXPECT_NATIVE=true pnpm run check:native:required",
+      "result": "passed",
+      "nativeRequired": true,
+      "sourceDigest": "ad48b99159e1139094b36b7b2c0eddcc3add1fdbe8dd3a45bac8b8ff9a38a97c",
+      "caseIds": [
+        "coords-vectors-dazldr-directions",
+        "coords-vectors-dazldr-distance-scales",
+        "coords-vectors-dazldr-mixed-positions",
+        "coords-vectors-dazldr-near-axis",
+        "coords-vectors-dazldr-origin",
+        "coords-vectors-dazldr-z-axis",
+        "coords-vectors-dcyldr-distance-scales",
+        "coords-vectors-dcyldr-mixed-positions",
+        "coords-vectors-dcyldr-near-axis",
+        "coords-vectors-dcyldr-origin",
+        "coords-vectors-dcyldr-z-axis",
+        "coords-vectors-dgeodr-mixed-positions",
+        "coords-vectors-dgeodr-near-axis",
+        "coords-vectors-dgeodr-nearest-point-bound",
+        "coords-vectors-dgeodr-origin",
+        "coords-vectors-dgeodr-reference-shapes",
+        "coords-vectors-dgeodr-unit-flattening",
+        "coords-vectors-dgeodr-z-axis",
+        "coords-vectors-dgeodr-zero-equator",
+        "coords-vectors-dlatdr-distance-scales",
+        "coords-vectors-dlatdr-mixed-positions",
+        "coords-vectors-dlatdr-near-axis",
+        "coords-vectors-dlatdr-origin",
+        "coords-vectors-dlatdr-z-axis",
+        "coords-vectors-dpgrdr-blank-body",
+        "coords-vectors-dpgrdr-earth-moon-sun",
+        "coords-vectors-dpgrdr-invalid-override",
+        "coords-vectors-dpgrdr-mixed-positions",
+        "coords-vectors-dpgrdr-near-axis",
+        "coords-vectors-dpgrdr-nearest-point-bound",
+        "coords-vectors-dpgrdr-no-orientation",
+        "coords-vectors-dpgrdr-origin",
+        "coords-vectors-dpgrdr-reference-shapes",
+        "coords-vectors-dpgrdr-spin-and-overrides",
+        "coords-vectors-dpgrdr-unit-flattening",
+        "coords-vectors-dpgrdr-unknown-body",
+        "coords-vectors-dpgrdr-z-axis",
+        "coords-vectors-dpgrdr-zero-equator",
+        "coords-vectors-drdazl-angular-periods",
+        "coords-vectors-drdazl-directions",
+        "coords-vectors-drdazl-distance-scales",
+        "coords-vectors-drdazl-mixed-positions",
+        "coords-vectors-drdazl-negative-radius",
+        "coords-vectors-drdazl-zero-radius",
+        "coords-vectors-drdcyl-angular-periods",
+        "coords-vectors-drdcyl-distance-scales",
+        "coords-vectors-drdcyl-mixed-positions",
+        "coords-vectors-drdcyl-negative-radius",
+        "coords-vectors-drdcyl-zero-radius",
+        "coords-vectors-drdgeo-mixed-positions",
+        "coords-vectors-drdgeo-poles-below-surface",
+        "coords-vectors-drdgeo-reference-shapes",
+        "coords-vectors-drdgeo-unit-flattening",
+        "coords-vectors-drdgeo-zero-equator",
+        "coords-vectors-drdlat-angular-periods",
+        "coords-vectors-drdlat-distance-scales",
+        "coords-vectors-drdlat-mixed-positions",
+        "coords-vectors-drdlat-negative-radius",
+        "coords-vectors-drdlat-zero-radius",
+        "coords-vectors-drdpgr-blank-body",
+        "coords-vectors-drdpgr-earth-moon-sun",
+        "coords-vectors-drdpgr-invalid-override",
+        "coords-vectors-drdpgr-mixed-positions",
+        "coords-vectors-drdpgr-no-orientation",
+        "coords-vectors-drdpgr-poles-below-surface",
+        "coords-vectors-drdpgr-reference-shapes",
+        "coords-vectors-drdpgr-spin-and-overrides",
+        "coords-vectors-drdpgr-unit-flattening",
+        "coords-vectors-drdpgr-unknown-body",
+        "coords-vectors-drdpgr-zero-equator",
+        "coords-vectors-drdsph-angular-periods",
+        "coords-vectors-drdsph-distance-scales",
+        "coords-vectors-drdsph-mixed-positions",
+        "coords-vectors-drdsph-negative-radius",
+        "coords-vectors-drdsph-zero-radius",
+        "coords-vectors-dsphdr-distance-scales",
+        "coords-vectors-dsphdr-mixed-positions",
+        "coords-vectors-dsphdr-near-axis",
+        "coords-vectors-dsphdr-origin",
+        "coords-vectors-dsphdr-z-axis"
+      ],
+      "id": "local-cp05-ebe2b110db04-node",
+      "kind": "local",
+      "observation": "Required JS and native lanes passed locally on macOS arm64 with Node 22 and the locked SpiceyPy oracle at ebe2b110db04905133c17057425c55c6944291b2. The native-required lane executed 9298 live comparisons across both backends with zero unexpected skips. The local run logs and exit codes are retained with the checkpoint records."
+    },
+    {
+      "backend": "node",
+      "command": "TSPICE_EXPECT_NATIVE=true pnpm run check:native:required",
+      "result": "passed",
+      "nativeRequired": true,
+      "sourceDigest": "ad48b99159e1139094b36b7b2c0eddcc3add1fdbe8dd3a45bac8b8ff9a38a97c",
+      "caseIds": [
+        "coords-vectors-dazldr-directions",
+        "coords-vectors-dazldr-distance-scales",
+        "coords-vectors-dazldr-mixed-positions",
+        "coords-vectors-dazldr-near-axis",
+        "coords-vectors-dazldr-origin",
+        "coords-vectors-dazldr-z-axis",
+        "coords-vectors-dcyldr-distance-scales",
+        "coords-vectors-dcyldr-mixed-positions",
+        "coords-vectors-dcyldr-near-axis",
+        "coords-vectors-dcyldr-origin",
+        "coords-vectors-dcyldr-z-axis",
+        "coords-vectors-dgeodr-mixed-positions",
+        "coords-vectors-dgeodr-near-axis",
+        "coords-vectors-dgeodr-nearest-point-bound",
+        "coords-vectors-dgeodr-origin",
+        "coords-vectors-dgeodr-reference-shapes",
+        "coords-vectors-dgeodr-unit-flattening",
+        "coords-vectors-dgeodr-z-axis",
+        "coords-vectors-dgeodr-zero-equator",
+        "coords-vectors-dlatdr-distance-scales",
+        "coords-vectors-dlatdr-mixed-positions",
+        "coords-vectors-dlatdr-near-axis",
+        "coords-vectors-dlatdr-origin",
+        "coords-vectors-dlatdr-z-axis",
+        "coords-vectors-dpgrdr-blank-body",
+        "coords-vectors-dpgrdr-earth-moon-sun",
+        "coords-vectors-dpgrdr-invalid-override",
+        "coords-vectors-dpgrdr-mixed-positions",
+        "coords-vectors-dpgrdr-near-axis",
+        "coords-vectors-dpgrdr-nearest-point-bound",
+        "coords-vectors-dpgrdr-no-orientation",
+        "coords-vectors-dpgrdr-origin",
+        "coords-vectors-dpgrdr-reference-shapes",
+        "coords-vectors-dpgrdr-spin-and-overrides",
+        "coords-vectors-dpgrdr-unit-flattening",
+        "coords-vectors-dpgrdr-unknown-body",
+        "coords-vectors-dpgrdr-z-axis",
+        "coords-vectors-dpgrdr-zero-equator",
+        "coords-vectors-drdazl-angular-periods",
+        "coords-vectors-drdazl-directions",
+        "coords-vectors-drdazl-distance-scales",
+        "coords-vectors-drdazl-mixed-positions",
+        "coords-vectors-drdazl-negative-radius",
+        "coords-vectors-drdazl-zero-radius",
+        "coords-vectors-drdcyl-angular-periods",
+        "coords-vectors-drdcyl-distance-scales",
+        "coords-vectors-drdcyl-mixed-positions",
+        "coords-vectors-drdcyl-negative-radius",
+        "coords-vectors-drdcyl-zero-radius",
+        "coords-vectors-drdgeo-mixed-positions",
+        "coords-vectors-drdgeo-poles-below-surface",
+        "coords-vectors-drdgeo-reference-shapes",
+        "coords-vectors-drdgeo-unit-flattening",
+        "coords-vectors-drdgeo-zero-equator",
+        "coords-vectors-drdlat-angular-periods",
+        "coords-vectors-drdlat-distance-scales",
+        "coords-vectors-drdlat-mixed-positions",
+        "coords-vectors-drdlat-negative-radius",
+        "coords-vectors-drdlat-zero-radius",
+        "coords-vectors-drdpgr-blank-body",
+        "coords-vectors-drdpgr-earth-moon-sun",
+        "coords-vectors-drdpgr-invalid-override",
+        "coords-vectors-drdpgr-mixed-positions",
+        "coords-vectors-drdpgr-no-orientation",
+        "coords-vectors-drdpgr-poles-below-surface",
+        "coords-vectors-drdpgr-reference-shapes",
+        "coords-vectors-drdpgr-spin-and-overrides",
+        "coords-vectors-drdpgr-unit-flattening",
+        "coords-vectors-drdpgr-unknown-body",
+        "coords-vectors-drdpgr-zero-equator",
+        "coords-vectors-drdsph-angular-periods",
+        "coords-vectors-drdsph-distance-scales",
+        "coords-vectors-drdsph-mixed-positions",
+        "coords-vectors-drdsph-negative-radius",
+        "coords-vectors-drdsph-zero-radius",
+        "coords-vectors-dsphdr-distance-scales",
+        "coords-vectors-dsphdr-mixed-positions",
+        "coords-vectors-dsphdr-near-axis",
+        "coords-vectors-dsphdr-origin",
+        "coords-vectors-dsphdr-z-axis"
+      ],
+      "id": "ci-cp05-ebe2b110db04-node",
+      "kind": "ci",
+      "commit": "d9cf6197938def5e0747455ea82ccd09c3e18132",
+      "url": "https://github.com/rybosome/tspice/actions/runs/46953246169/job/143720229327",
+      "observation": "The canonical job check-native (ubuntu-latest, 20) / run tested the source revision tree and exercised 9298 live comparisons without unexpected skips."
+    },
+    {
+      "backend": "wasm",
+      "command": "TSPICE_EXPECT_NATIVE=true pnpm run check:native:required",
+      "result": "passed",
+      "nativeRequired": true,
+      "sourceDigest": "ad48b99159e1139094b36b7b2c0eddcc3add1fdbe8dd3a45bac8b8ff9a38a97c",
+      "caseIds": [
+        "coords-vectors-dazldr-directions",
+        "coords-vectors-dazldr-distance-scales",
+        "coords-vectors-dazldr-mixed-positions",
+        "coords-vectors-dazldr-near-axis",
+        "coords-vectors-dazldr-origin",
+        "coords-vectors-dazldr-z-axis",
+        "coords-vectors-dcyldr-distance-scales",
+        "coords-vectors-dcyldr-mixed-positions",
+        "coords-vectors-dcyldr-near-axis",
+        "coords-vectors-dcyldr-origin",
+        "coords-vectors-dcyldr-z-axis",
+        "coords-vectors-dgeodr-mixed-positions",
+        "coords-vectors-dgeodr-near-axis",
+        "coords-vectors-dgeodr-nearest-point-bound",
+        "coords-vectors-dgeodr-origin",
+        "coords-vectors-dgeodr-reference-shapes",
+        "coords-vectors-dgeodr-unit-flattening",
+        "coords-vectors-dgeodr-z-axis",
+        "coords-vectors-dgeodr-zero-equator",
+        "coords-vectors-dlatdr-distance-scales",
+        "coords-vectors-dlatdr-mixed-positions",
+        "coords-vectors-dlatdr-near-axis",
+        "coords-vectors-dlatdr-origin",
+        "coords-vectors-dlatdr-z-axis",
+        "coords-vectors-dpgrdr-blank-body",
+        "coords-vectors-dpgrdr-earth-moon-sun",
+        "coords-vectors-dpgrdr-invalid-override",
+        "coords-vectors-dpgrdr-mixed-positions",
+        "coords-vectors-dpgrdr-near-axis",
+        "coords-vectors-dpgrdr-nearest-point-bound",
+        "coords-vectors-dpgrdr-no-orientation",
+        "coords-vectors-dpgrdr-origin",
+        "coords-vectors-dpgrdr-reference-shapes",
+        "coords-vectors-dpgrdr-spin-and-overrides",
+        "coords-vectors-dpgrdr-unit-flattening",
+        "coords-vectors-dpgrdr-unknown-body",
+        "coords-vectors-dpgrdr-z-axis",
+        "coords-vectors-dpgrdr-zero-equator",
+        "coords-vectors-drdazl-angular-periods",
+        "coords-vectors-drdazl-directions",
+        "coords-vectors-drdazl-distance-scales",
+        "coords-vectors-drdazl-mixed-positions",
+        "coords-vectors-drdazl-negative-radius",
+        "coords-vectors-drdazl-zero-radius",
+        "coords-vectors-drdcyl-angular-periods",
+        "coords-vectors-drdcyl-distance-scales",
+        "coords-vectors-drdcyl-mixed-positions",
+        "coords-vectors-drdcyl-negative-radius",
+        "coords-vectors-drdcyl-zero-radius",
+        "coords-vectors-drdgeo-mixed-positions",
+        "coords-vectors-drdgeo-poles-below-surface",
+        "coords-vectors-drdgeo-reference-shapes",
+        "coords-vectors-drdgeo-unit-flattening",
+        "coords-vectors-drdgeo-zero-equator",
+        "coords-vectors-drdlat-angular-periods",
+        "coords-vectors-drdlat-distance-scales",
+        "coords-vectors-drdlat-mixed-positions",
+        "coords-vectors-drdlat-negative-radius",
+        "coords-vectors-drdlat-zero-radius",
+        "coords-vectors-drdpgr-blank-body",
+        "coords-vectors-drdpgr-earth-moon-sun",
+        "coords-vectors-drdpgr-invalid-override",
+        "coords-vectors-drdpgr-mixed-positions",
+        "coords-vectors-drdpgr-no-orientation",
+        "coords-vectors-drdpgr-poles-below-surface",
+        "coords-vectors-drdpgr-reference-shapes",
+        "coords-vectors-drdpgr-spin-and-overrides",
+        "coords-vectors-drdpgr-unit-flattening",
+        "coords-vectors-drdpgr-unknown-body",
+        "coords-vectors-drdpgr-zero-equator",
+        "coords-vectors-drdsph-angular-periods",
+        "coords-vectors-drdsph-distance-scales",
+        "coords-vectors-drdsph-mixed-positions",
+        "coords-vectors-drdsph-negative-radius",
+        "coords-vectors-drdsph-zero-radius",
+        "coords-vectors-dsphdr-distance-scales",
+        "coords-vectors-dsphdr-mixed-positions",
+        "coords-vectors-dsphdr-near-axis",
+        "coords-vectors-dsphdr-origin",
+        "coords-vectors-dsphdr-z-axis"
+      ],
+      "id": "local-cp05-ebe2b110db04-wasm",
+      "kind": "local",
+      "observation": "Required JS and native lanes passed locally on macOS arm64 with Node 22 and the locked SpiceyPy oracle at ebe2b110db04905133c17057425c55c6944291b2. The native-required lane executed 9298 live comparisons across both backends with zero unexpected skips. The local run logs and exit codes are retained with the checkpoint records."
+    },
+    {
+      "backend": "wasm",
+      "command": "TSPICE_EXPECT_NATIVE=true pnpm run check:native:required",
+      "result": "passed",
+      "nativeRequired": true,
+      "sourceDigest": "ad48b99159e1139094b36b7b2c0eddcc3add1fdbe8dd3a45bac8b8ff9a38a97c",
+      "caseIds": [
+        "coords-vectors-dazldr-directions",
+        "coords-vectors-dazldr-distance-scales",
+        "coords-vectors-dazldr-mixed-positions",
+        "coords-vectors-dazldr-near-axis",
+        "coords-vectors-dazldr-origin",
+        "coords-vectors-dazldr-z-axis",
+        "coords-vectors-dcyldr-distance-scales",
+        "coords-vectors-dcyldr-mixed-positions",
+        "coords-vectors-dcyldr-near-axis",
+        "coords-vectors-dcyldr-origin",
+        "coords-vectors-dcyldr-z-axis",
+        "coords-vectors-dgeodr-mixed-positions",
+        "coords-vectors-dgeodr-near-axis",
+        "coords-vectors-dgeodr-nearest-point-bound",
+        "coords-vectors-dgeodr-origin",
+        "coords-vectors-dgeodr-reference-shapes",
+        "coords-vectors-dgeodr-unit-flattening",
+        "coords-vectors-dgeodr-z-axis",
+        "coords-vectors-dgeodr-zero-equator",
+        "coords-vectors-dlatdr-distance-scales",
+        "coords-vectors-dlatdr-mixed-positions",
+        "coords-vectors-dlatdr-near-axis",
+        "coords-vectors-dlatdr-origin",
+        "coords-vectors-dlatdr-z-axis",
+        "coords-vectors-dpgrdr-blank-body",
+        "coords-vectors-dpgrdr-earth-moon-sun",
+        "coords-vectors-dpgrdr-invalid-override",
+        "coords-vectors-dpgrdr-mixed-positions",
+        "coords-vectors-dpgrdr-near-axis",
+        "coords-vectors-dpgrdr-nearest-point-bound",
+        "coords-vectors-dpgrdr-no-orientation",
+        "coords-vectors-dpgrdr-origin",
+        "coords-vectors-dpgrdr-reference-shapes",
+        "coords-vectors-dpgrdr-spin-and-overrides",
+        "coords-vectors-dpgrdr-unit-flattening",
+        "coords-vectors-dpgrdr-unknown-body",
+        "coords-vectors-dpgrdr-z-axis",
+        "coords-vectors-dpgrdr-zero-equator",
+        "coords-vectors-drdazl-angular-periods",
+        "coords-vectors-drdazl-directions",
+        "coords-vectors-drdazl-distance-scales",
+        "coords-vectors-drdazl-mixed-positions",
+        "coords-vectors-drdazl-negative-radius",
+        "coords-vectors-drdazl-zero-radius",
+        "coords-vectors-drdcyl-angular-periods",
+        "coords-vectors-drdcyl-distance-scales",
+        "coords-vectors-drdcyl-mixed-positions",
+        "coords-vectors-drdcyl-negative-radius",
+        "coords-vectors-drdcyl-zero-radius",
+        "coords-vectors-drdgeo-mixed-positions",
+        "coords-vectors-drdgeo-poles-below-surface",
+        "coords-vectors-drdgeo-reference-shapes",
+        "coords-vectors-drdgeo-unit-flattening",
+        "coords-vectors-drdgeo-zero-equator",
+        "coords-vectors-drdlat-angular-periods",
+        "coords-vectors-drdlat-distance-scales",
+        "coords-vectors-drdlat-mixed-positions",
+        "coords-vectors-drdlat-negative-radius",
+        "coords-vectors-drdlat-zero-radius",
+        "coords-vectors-drdpgr-blank-body",
+        "coords-vectors-drdpgr-earth-moon-sun",
+        "coords-vectors-drdpgr-invalid-override",
+        "coords-vectors-drdpgr-mixed-positions",
+        "coords-vectors-drdpgr-no-orientation",
+        "coords-vectors-drdpgr-poles-below-surface",
+        "coords-vectors-drdpgr-reference-shapes",
+        "coords-vectors-drdpgr-spin-and-overrides",
+        "coords-vectors-drdpgr-unit-flattening",
+        "coords-vectors-drdpgr-unknown-body",
+        "coords-vectors-drdpgr-zero-equator",
+        "coords-vectors-drdsph-angular-periods",
+        "coords-vectors-drdsph-distance-scales",
+        "coords-vectors-drdsph-mixed-positions",
+        "coords-vectors-drdsph-negative-radius",
+        "coords-vectors-drdsph-zero-radius",
+        "coords-vectors-dsphdr-distance-scales",
+        "coords-vectors-dsphdr-mixed-positions",
+        "coords-vectors-dsphdr-near-axis",
+        "coords-vectors-dsphdr-origin",
+        "coords-vectors-dsphdr-z-axis"
+      ],
+      "id": "ci-cp05-ebe2b110db04-wasm",
+      "kind": "ci",
+      "commit": "d9cf6197938def5e0747455ea82ccd09c3e18132",
+      "url": "https://github.com/rybosome/tspice/actions/runs/46953246169/job/143720229327",
+      "observation": "The canonical job check-native (ubuntu-latest, 20) / run tested the source revision tree and exercised 9298 live comparisons without unexpected skips."
     }
   ],
   "routines": [
@@ -1976,13 +2352,15 @@
             "reviewed",
             "verified",
             "reviewed",
+            "verified",
+            "reviewed",
             "verified"
           ],
           "route": "direct",
           "trace": "CoordsVectorsApi.dazldr -> serialized native N-API and checked inputs -> tspice_dazldr -> dazldr_c -> checked owned nine-number result. Scientific oracle calls locked SpiceyPy dazldr.",
           "executions": [
-            "local-cp04-3c3e3f368191-node",
-            "ci-cp04-3c3e3f368191-node"
+            "local-cp05-ebe2b110db04-node",
+            "ci-cp05-ebe2b110db04-node"
           ]
         },
         "wasm": {
@@ -1997,13 +2375,15 @@
             "reviewed",
             "verified",
             "reviewed",
+            "verified",
+            "reviewed",
             "verified"
           ],
           "route": "direct",
           "trace": "CoordsVectorsApi.dazldr -> validated WASM call and scoped allocations -> tspice_dazldr -> dazldr_c -> checked owned nine-number result. Scientific oracle calls locked SpiceyPy dazldr.",
           "executions": [
-            "local-cp04-3c3e3f368191-wasm",
-            "ci-cp04-3c3e3f368191-wasm"
+            "local-cp05-ebe2b110db04-wasm",
+            "ci-cp05-ebe2b110db04-wasm"
           ]
         }
       }
@@ -2060,13 +2440,15 @@
             "reviewed",
             "verified",
             "reviewed",
+            "verified",
+            "reviewed",
             "verified"
           ],
           "route": "direct",
           "trace": "CoordsVectorsApi.dcyldr -> serialized native N-API and checked inputs -> tspice_dcyldr -> dcyldr_c -> checked owned nine-number result. Scientific oracle calls locked SpiceyPy dcyldr.",
           "executions": [
-            "local-cp04-3c3e3f368191-node",
-            "ci-cp04-3c3e3f368191-node"
+            "local-cp05-ebe2b110db04-node",
+            "ci-cp05-ebe2b110db04-node"
           ]
         },
         "wasm": {
@@ -2081,13 +2463,15 @@
             "reviewed",
             "verified",
             "reviewed",
+            "verified",
+            "reviewed",
             "verified"
           ],
           "route": "direct",
           "trace": "CoordsVectorsApi.dcyldr -> validated WASM call and scoped allocations -> tspice_dcyldr -> dcyldr_c -> checked owned nine-number result. Scientific oracle calls locked SpiceyPy dcyldr.",
           "executions": [
-            "local-cp04-3c3e3f368191-wasm",
-            "ci-cp04-3c3e3f368191-wasm"
+            "local-cp05-ebe2b110db04-wasm",
+            "ci-cp05-ebe2b110db04-wasm"
           ]
         }
       }
@@ -2174,13 +2558,15 @@
             "reviewed",
             "verified",
             "reviewed",
+            "verified",
+            "reviewed",
             "verified"
           ],
           "route": "direct",
           "trace": "CoordsVectorsApi.dgeodr -> serialized native N-API and checked inputs -> tspice_dgeodr -> dgeodr_c -> checked owned nine-number result. N0067 input/diagnostic preflight and independent locked callee documented in the source review.",
           "executions": [
-            "local-cp04-3c3e3f368191-node",
-            "ci-cp04-3c3e3f368191-node"
+            "local-cp05-ebe2b110db04-node",
+            "ci-cp05-ebe2b110db04-node"
           ]
         },
         "wasm": {
@@ -2196,13 +2582,15 @@
             "reviewed",
             "verified",
             "reviewed",
+            "verified",
+            "reviewed",
             "verified"
           ],
           "route": "direct",
           "trace": "CoordsVectorsApi.dgeodr -> validated WASM call and scoped allocations -> tspice_dgeodr -> dgeodr_c -> checked owned nine-number result. N0067 input/diagnostic preflight and independent locked callee documented in the source review.",
           "executions": [
-            "local-cp04-3c3e3f368191-wasm",
-            "ci-cp04-3c3e3f368191-wasm"
+            "local-cp05-ebe2b110db04-wasm",
+            "ci-cp05-ebe2b110db04-wasm"
           ]
         }
       }
@@ -2259,13 +2647,15 @@
             "reviewed",
             "verified",
             "reviewed",
+            "verified",
+            "reviewed",
             "verified"
           ],
           "route": "direct",
           "trace": "CoordsVectorsApi.dlatdr -> serialized native N-API and checked inputs -> tspice_dlatdr -> dlatdr_c -> checked owned nine-number result. Scientific oracle calls locked SpiceyPy dlatdr.",
           "executions": [
-            "local-cp04-3c3e3f368191-node",
-            "ci-cp04-3c3e3f368191-node"
+            "local-cp05-ebe2b110db04-node",
+            "ci-cp05-ebe2b110db04-node"
           ]
         },
         "wasm": {
@@ -2280,13 +2670,15 @@
             "reviewed",
             "verified",
             "reviewed",
+            "verified",
+            "reviewed",
             "verified"
           ],
           "route": "direct",
           "trace": "CoordsVectorsApi.dlatdr -> validated WASM call and scoped allocations -> tspice_dlatdr -> dlatdr_c -> checked owned nine-number result. Scientific oracle calls locked SpiceyPy dlatdr.",
           "executions": [
-            "local-cp04-3c3e3f368191-wasm",
-            "ci-cp04-3c3e3f368191-wasm"
+            "local-cp05-ebe2b110db04-wasm",
+            "ci-cp05-ebe2b110db04-wasm"
           ]
         }
       }
@@ -2416,13 +2808,15 @@
             "reviewed",
             "verified",
             "reviewed",
+            "verified",
+            "reviewed",
             "verified"
           ],
           "route": "direct",
           "trace": "CoordsVectorsApi.dpgrdr -> serialized native N-API and checked inputs -> tspice_dpgrdr -> dpgrdr_c -> checked owned nine-number result. N0067 input/diagnostic preflight and independent locked callee documented in the source review.",
           "executions": [
-            "local-cp04-3c3e3f368191-node",
-            "ci-cp04-3c3e3f368191-node"
+            "local-cp05-ebe2b110db04-node",
+            "ci-cp05-ebe2b110db04-node"
           ]
         },
         "wasm": {
@@ -2438,13 +2832,15 @@
             "reviewed",
             "verified",
             "reviewed",
+            "verified",
+            "reviewed",
             "verified"
           ],
           "route": "direct",
           "trace": "CoordsVectorsApi.dpgrdr -> validated WASM call and scoped allocations -> tspice_dpgrdr -> dpgrdr_c -> checked owned nine-number result. N0067 input/diagnostic preflight and independent locked callee documented in the source review.",
           "executions": [
-            "local-cp04-3c3e3f368191-wasm",
-            "ci-cp04-3c3e3f368191-wasm"
+            "local-cp05-ebe2b110db04-wasm",
+            "ci-cp05-ebe2b110db04-wasm"
           ]
         }
       }
@@ -2506,13 +2902,15 @@
             "reviewed",
             "verified",
             "reviewed",
+            "verified",
+            "reviewed",
             "verified"
           ],
           "route": "direct",
           "trace": "CoordsVectorsApi.drdazl -> serialized native N-API and checked inputs -> tspice_drdazl -> drdazl_c -> checked owned nine-number result. Scientific oracle calls locked SpiceyPy drdazl.",
           "executions": [
-            "local-cp04-3c3e3f368191-node",
-            "ci-cp04-3c3e3f368191-node"
+            "local-cp05-ebe2b110db04-node",
+            "ci-cp05-ebe2b110db04-node"
           ]
         },
         "wasm": {
@@ -2527,13 +2925,15 @@
             "reviewed",
             "verified",
             "reviewed",
+            "verified",
+            "reviewed",
             "verified"
           ],
           "route": "direct",
           "trace": "CoordsVectorsApi.drdazl -> validated WASM call and scoped allocations -> tspice_drdazl -> drdazl_c -> checked owned nine-number result. Scientific oracle calls locked SpiceyPy drdazl.",
           "executions": [
-            "local-cp04-3c3e3f368191-wasm",
-            "ci-cp04-3c3e3f368191-wasm"
+            "local-cp05-ebe2b110db04-wasm",
+            "ci-cp05-ebe2b110db04-wasm"
           ]
         }
       }
@@ -2590,13 +2990,15 @@
             "reviewed",
             "verified",
             "reviewed",
+            "verified",
+            "reviewed",
             "verified"
           ],
           "route": "direct",
           "trace": "CoordsVectorsApi.drdcyl -> serialized native N-API and checked inputs -> tspice_drdcyl -> drdcyl_c -> checked owned nine-number result. Scientific oracle calls locked SpiceyPy drdcyl.",
           "executions": [
-            "local-cp04-3c3e3f368191-node",
-            "ci-cp04-3c3e3f368191-node"
+            "local-cp05-ebe2b110db04-node",
+            "ci-cp05-ebe2b110db04-node"
           ]
         },
         "wasm": {
@@ -2611,13 +3013,15 @@
             "reviewed",
             "verified",
             "reviewed",
+            "verified",
+            "reviewed",
             "verified"
           ],
           "route": "direct",
           "trace": "CoordsVectorsApi.drdcyl -> validated WASM call and scoped allocations -> tspice_drdcyl -> drdcyl_c -> checked owned nine-number result. Scientific oracle calls locked SpiceyPy drdcyl.",
           "executions": [
-            "local-cp04-3c3e3f368191-wasm",
-            "ci-cp04-3c3e3f368191-wasm"
+            "local-cp05-ebe2b110db04-wasm",
+            "ci-cp05-ebe2b110db04-wasm"
           ]
         }
       }
@@ -2674,13 +3078,15 @@
             "reviewed",
             "verified",
             "reviewed",
+            "verified",
+            "reviewed",
             "verified"
           ],
           "route": "direct",
           "trace": "CoordsVectorsApi.drdgeo -> serialized native N-API and checked inputs -> tspice_drdgeo -> drdgeo_c -> checked owned nine-number result. Scientific oracle calls locked SpiceyPy drdgeo.",
           "executions": [
-            "local-cp04-3c3e3f368191-node",
-            "ci-cp04-3c3e3f368191-node"
+            "local-cp05-ebe2b110db04-node",
+            "ci-cp05-ebe2b110db04-node"
           ]
         },
         "wasm": {
@@ -2695,13 +3101,15 @@
             "reviewed",
             "verified",
             "reviewed",
+            "verified",
+            "reviewed",
             "verified"
           ],
           "route": "direct",
           "trace": "CoordsVectorsApi.drdgeo -> validated WASM call and scoped allocations -> tspice_drdgeo -> drdgeo_c -> checked owned nine-number result. Scientific oracle calls locked SpiceyPy drdgeo.",
           "executions": [
-            "local-cp04-3c3e3f368191-wasm",
-            "ci-cp04-3c3e3f368191-wasm"
+            "local-cp05-ebe2b110db04-wasm",
+            "ci-cp05-ebe2b110db04-wasm"
           ]
         }
       }
@@ -2758,13 +3166,15 @@
             "reviewed",
             "verified",
             "reviewed",
+            "verified",
+            "reviewed",
             "verified"
           ],
           "route": "direct",
           "trace": "CoordsVectorsApi.drdlat -> serialized native N-API and checked inputs -> tspice_drdlat -> drdlat_c -> checked owned nine-number result. Scientific oracle calls locked SpiceyPy drdlat.",
           "executions": [
-            "local-cp04-3c3e3f368191-node",
-            "ci-cp04-3c3e3f368191-node"
+            "local-cp05-ebe2b110db04-node",
+            "ci-cp05-ebe2b110db04-node"
           ]
         },
         "wasm": {
@@ -2779,13 +3189,15 @@
             "reviewed",
             "verified",
             "reviewed",
+            "verified",
+            "reviewed",
             "verified"
           ],
           "route": "direct",
           "trace": "CoordsVectorsApi.drdlat -> validated WASM call and scoped allocations -> tspice_drdlat -> drdlat_c -> checked owned nine-number result. Scientific oracle calls locked SpiceyPy drdlat.",
           "executions": [
-            "local-cp04-3c3e3f368191-wasm",
-            "ci-cp04-3c3e3f368191-wasm"
+            "local-cp05-ebe2b110db04-wasm",
+            "ci-cp05-ebe2b110db04-wasm"
           ]
         }
       }
@@ -2887,13 +3299,15 @@
             "reviewed",
             "verified",
             "reviewed",
+            "verified",
+            "reviewed",
             "verified"
           ],
           "route": "direct",
           "trace": "CoordsVectorsApi.drdpgr -> serialized native N-API and checked inputs -> tspice_drdpgr -> drdpgr_c -> checked owned nine-number result. N0067 input/diagnostic preflight and independent locked callee documented in the source review.",
           "executions": [
-            "local-cp04-3c3e3f368191-node",
-            "ci-cp04-3c3e3f368191-node"
+            "local-cp05-ebe2b110db04-node",
+            "ci-cp05-ebe2b110db04-node"
           ]
         },
         "wasm": {
@@ -2909,13 +3323,15 @@
             "reviewed",
             "verified",
             "reviewed",
+            "verified",
+            "reviewed",
             "verified"
           ],
           "route": "direct",
           "trace": "CoordsVectorsApi.drdpgr -> validated WASM call and scoped allocations -> tspice_drdpgr -> drdpgr_c -> checked owned nine-number result. N0067 input/diagnostic preflight and independent locked callee documented in the source review.",
           "executions": [
-            "local-cp04-3c3e3f368191-wasm",
-            "ci-cp04-3c3e3f368191-wasm"
+            "local-cp05-ebe2b110db04-wasm",
+            "ci-cp05-ebe2b110db04-wasm"
           ]
         }
       }
@@ -2972,13 +3388,15 @@
             "reviewed",
             "verified",
             "reviewed",
+            "verified",
+            "reviewed",
             "verified"
           ],
           "route": "direct",
           "trace": "CoordsVectorsApi.drdsph -> serialized native N-API and checked inputs -> tspice_drdsph -> drdsph_c -> checked owned nine-number result. Scientific oracle calls locked SpiceyPy drdsph.",
           "executions": [
-            "local-cp04-3c3e3f368191-node",
-            "ci-cp04-3c3e3f368191-node"
+            "local-cp05-ebe2b110db04-node",
+            "ci-cp05-ebe2b110db04-node"
           ]
         },
         "wasm": {
@@ -2993,13 +3411,15 @@
             "reviewed",
             "verified",
             "reviewed",
+            "verified",
+            "reviewed",
             "verified"
           ],
           "route": "direct",
           "trace": "CoordsVectorsApi.drdsph -> validated WASM call and scoped allocations -> tspice_drdsph -> drdsph_c -> checked owned nine-number result. Scientific oracle calls locked SpiceyPy drdsph.",
           "executions": [
-            "local-cp04-3c3e3f368191-wasm",
-            "ci-cp04-3c3e3f368191-wasm"
+            "local-cp05-ebe2b110db04-wasm",
+            "ci-cp05-ebe2b110db04-wasm"
           ]
         }
       }
@@ -3056,13 +3476,15 @@
             "reviewed",
             "verified",
             "reviewed",
+            "verified",
+            "reviewed",
             "verified"
           ],
           "route": "direct",
           "trace": "CoordsVectorsApi.dsphdr -> serialized native N-API and checked inputs -> tspice_dsphdr -> dsphdr_c -> checked owned nine-number result. Scientific oracle calls locked SpiceyPy dsphdr.",
           "executions": [
-            "local-cp04-3c3e3f368191-node",
-            "ci-cp04-3c3e3f368191-node"
+            "local-cp05-ebe2b110db04-node",
+            "ci-cp05-ebe2b110db04-node"
           ]
         },
         "wasm": {
@@ -3077,13 +3499,15 @@
             "reviewed",
             "verified",
             "reviewed",
+            "verified",
+            "reviewed",
             "verified"
           ],
           "route": "direct",
           "trace": "CoordsVectorsApi.dsphdr -> validated WASM call and scoped allocations -> tspice_dsphdr -> dsphdr_c -> checked owned nine-number result. Scientific oracle calls locked SpiceyPy dsphdr.",
           "executions": [
-            "local-cp04-3c3e3f368191-wasm",
-            "ci-cp04-3c3e3f368191-wasm"
+            "local-cp05-ebe2b110db04-wasm",
+            "ci-cp05-ebe2b110db04-wasm"
           ]
         }
       }

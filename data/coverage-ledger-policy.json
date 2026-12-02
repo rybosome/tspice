@@ -218,6 +218,60 @@
         "reason": "The C wrapper returns an unwritten private integer on errors. Use initialized eknelt_ under the canonical outer trace, preserving one-based input conversion and actual query results.",
         "expectedEntrypoints": ["eknelt_", "chkin_c", "chkout_c"]
       }
+    },
+    "surfpt": {
+      "node": {
+        "reason": "The N0067 surfpt_c wrapper copies an undefined private logical on early errors. Invoke the same external SURFPT implementation with an initialized logical under the exact outer trace, then consume coordinates only for a successful hit.",
+        "expectedEntrypoints": ["surfpt_", "chkin_c", "chkout_c"]
+      },
+      "wasm": {
+        "reason": "The N0067 surfpt_c wrapper copies an undefined private logical on early errors. Invoke the same external SURFPT implementation with an initialized logical under the exact outer trace, then consume coordinates only for a successful hit.",
+        "expectedEntrypoints": ["surfpt_", "chkin_c", "chkout_c"]
+      }
+    },
+    "lspcn": {
+      "node": {
+        "reason": "The original lspcn_c handles only the empty-body guard. On nonempty input the shared adapter uses the original N0067 SPICELIB stages with initialized storage and checked status before consuming each output.",
+        "expectedEntrypoints": [
+          "lspcn_c",
+          "bods2c_",
+          "tipbod_",
+          "spkgeo_",
+          "ucrss_",
+          "twovec_",
+          "spkezr_",
+          "mxv_",
+          "recrad_",
+          "chkin_c",
+          "chkout_c"
+        ]
+      },
+      "wasm": {
+        "reason": "The original lspcn_c handles only the empty-body guard. On nonempty input the shared adapter uses the original N0067 SPICELIB stages with initialized storage and checked status before consuming each output.",
+        "expectedEntrypoints": [
+          "lspcn_c",
+          "bods2c_",
+          "tipbod_",
+          "spkgeo_",
+          "ucrss_",
+          "twovec_",
+          "spkezr_",
+          "mxv_",
+          "recrad_",
+          "chkin_c",
+          "chkout_c"
+        ]
+      }
+    },
+    "dskxsi": {
+      "node": {
+        "reason": "N0067 dskxsi_c converts private uninitialized DSK descriptor fields after misses and errors. Preserve its trace, input string diagnostics and linked SPICELIB implementation with initialized output and found-only copies.",
+        "expectedEntrypoints": ["dskxsi_", "chkin_c", "chkout_c"]
+      },
+      "wasm": {
+        "reason": "N0067 dskxsi_c converts private uninitialized DSK descriptor fields after misses and errors. Preserve its trace, input string diagnostics and linked SPICELIB implementation with initialized output and found-only copies.",
+        "expectedEntrypoints": ["dskxsi_", "chkin_c", "chkout_c"]
+      }
     }
   }
 }

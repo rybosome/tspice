@@ -13,6 +13,32 @@ import type {
   StepDskDasopr,
   StepDskDlabfs,
   StepDskDskb02,
+  StepDskPltar,
+  StepDskPltexp,
+  StepDskPltnp,
+  StepDskPltnrm,
+  StepDskPltvol,
+  StepDskDskrb2,
+  StepDskDskd02,
+  StepDskDski02,
+  StepDskIllumPl02,
+  StepDskIllumPlidPl02,
+  StepDskLimbPl02,
+  StepDskLlgridPl02,
+  StepDskSubptPl02,
+  StepDskSubsolPl02,
+  StepDskTermPl02,
+  StepDskDskx02,
+  StepDskDskxsi,
+  StepDskDskxv,
+  StepDskDskgtl,
+  StepDskDskstl,
+  StepDskDskn02,
+  StepDskDskp02,
+  StepDskDskv02,
+  StepDskDskz02,
+  StepDskDskcls,
+  StepDskDlafns,
   StepDskDskgd,
   StepDskDskmi2,
   StepDskDskobj,
@@ -37,6 +63,32 @@ type DskStep =
   | StepDskDasopr
   | StepDskDascls
   | StepDskDlabfs
+  | StepDskPltar
+  | StepDskPltexp
+  | StepDskPltnp
+  | StepDskPltnrm
+  | StepDskPltvol
+  | StepDskDskrb2
+  | StepDskDskd02
+  | StepDskDski02
+  | StepDskIllumPl02
+  | StepDskIllumPlidPl02
+  | StepDskLimbPl02
+  | StepDskLlgridPl02
+  | StepDskSubptPl02
+  | StepDskSubsolPl02
+  | StepDskTermPl02
+  | StepDskDskx02
+  | StepDskDskxsi
+  | StepDskDskxv
+  | StepDskDskgtl
+  | StepDskDskstl
+  | StepDskDskn02
+  | StepDskDskp02
+  | StepDskDskv02
+  | StepDskDskz02
+  | StepDskDskcls
+  | StepDskDlafns
   | StepDskDskgd
   | StepDskDskb02;
 
@@ -87,7 +139,7 @@ function resolveDskPathRef(
     return virtualPath;
   }
 
-  const scratchPath = toVirtualKernelPath(pathRef);
+  const scratchPath = toVirtualKernelPath(pathRef, context.paths);
   context.state.dsk.resolvedPathRefs.set(key, scratchPath);
   return scratchPath;
 }
@@ -285,6 +337,8 @@ export function runDskStep(
     }
 
     case "dsk.dskopn": {
+      if (toPathRef(step.path).kind !== "scratch")
+        throw new Error("DSK writer workflows require a scratch path");
       const handle = context.spice.raw.dskopn(
         resolveDskPathRef(context, step.path),
         step.ifname,
@@ -388,6 +442,292 @@ export function runDskStep(
       return { op: step.op, value: { found: true } };
     }
 
+    case "dsk.pltar":
+      return {
+        op: step.op,
+        value: context.spice.raw.pltar(step.vertices, step.plates),
+      };
+    case "dsk.pltexp":
+      return {
+        op: step.op,
+        value: context.spice.raw.pltexp(step.iverts, step.delta),
+      };
+    case "dsk.pltnp":
+      return {
+        op: step.op,
+        value: context.spice.raw.pltnp(step.point, step.v1, step.v2, step.v3),
+      };
+    case "dsk.pltnrm":
+      return {
+        op: step.op,
+        value: context.spice.raw.pltnrm(step.v1, step.v2, step.v3),
+      };
+    case "dsk.pltvol":
+      return {
+        op: step.op,
+        value: context.spice.raw.pltvol(step.vertices, step.plates),
+      };
+    case "dsk.dskrb2":
+      return {
+        op: step.op,
+        value: context.spice.raw.dskrb2(
+          step.vertices,
+          step.plates,
+          step.corsys,
+          step.corpar,
+        ),
+      };
+    case "dsk.dskd02": {
+      const tracked = requireTrackedHandle(context, step.handleId);
+      const value = context.spice.raw.dskd02(
+        tracked.handle,
+        requireDlaDescriptor(context, step.dladscId),
+        step.item,
+        step.start,
+        step.room,
+      );
+      return { op: step.op, value };
+    }
+    case "dsk.dski02": {
+      const tracked = requireTrackedHandle(context, step.handleId);
+      const value = context.spice.raw.dski02(
+        tracked.handle,
+        requireDlaDescriptor(context, step.dladscId),
+        step.item,
+        step.start,
+        step.room,
+      );
+      return { op: step.op, value };
+    }
+    case "dsk.dskgtl":
+      return { op: step.op, value: context.spice.raw.dskgtl(step.key) };
+    case "dsk.dskstl": {
+      const raw = context.spice.raw;
+      if (
+        step.key >= 1 &&
+        step.key <= 4 &&
+        !context.state.dsk.savedTolerances.has(step.key)
+      ) {
+        const saved = raw.dskgtl(step.key);
+        context.state.dsk.savedTolerances.set(step.key, saved);
+        registerFinalizer(context, "restore DSK tolerance", () =>
+          raw.dskstl(step.key, saved),
+        );
+      }
+      raw.dskstl(step.key, step.value);
+      return { op: step.op, value: null };
+    }
+    case "dsk.illum_pl02":
+      return {
+        op: step.op,
+        value: context.spice.raw.illum_pl02(
+          requireTrackedHandle(context, step.handleId).handle,
+          requireDlaDescriptor(context, step.dladscId),
+          step.target,
+          step.et,
+          step.abcorr,
+          step.obsrvr,
+          step.spoint,
+        ),
+      };
+    case "dsk.illum_plid_pl02":
+      return {
+        op: step.op,
+        value: context.spice.raw.illum_plid_pl02(
+          requireTrackedHandle(context, step.handleId).handle,
+          requireDlaDescriptor(context, step.dladscId),
+          step.target,
+          step.et,
+          step.abcorr,
+          step.obsrvr,
+          step.spoint,
+          step.plid,
+        ),
+      };
+    case "dsk.limb_pl02":
+      return {
+        op: step.op,
+        value: context.spice.raw.limb_pl02(
+          requireTrackedHandle(context, step.handleId).handle,
+          requireDlaDescriptor(context, step.dladscId),
+          step.target,
+          step.et,
+          step.fixref,
+          step.abcorr,
+          step.obsrvr,
+          step.npts,
+        ),
+      };
+    case "dsk.llgrid_pl02":
+      return {
+        op: step.op,
+        value: context.spice.raw.llgrid_pl02(
+          requireTrackedHandle(context, step.handleId).handle,
+          requireDlaDescriptor(context, step.dladscId),
+          step.grid,
+        ),
+      };
+    case "dsk.subpt_pl02":
+      return {
+        op: step.op,
+        value: context.spice.raw.subpt_pl02(
+          requireTrackedHandle(context, step.handleId).handle,
+          requireDlaDescriptor(context, step.dladscId),
+          step.method,
+          step.target,
+          step.et,
+          step.abcorr,
+          step.obsrvr,
+        ),
+      };
+    case "dsk.subsol_pl02":
+      return {
+        op: step.op,
+        value: context.spice.raw.subsol_pl02(
+          requireTrackedHandle(context, step.handleId).handle,
+          requireDlaDescriptor(context, step.dladscId),
+          step.method,
+          step.target,
+          step.et,
+          step.abcorr,
+          step.obsrvr,
+        ),
+      };
+    case "dsk.term_pl02":
+      return {
+        op: step.op,
+        value: context.spice.raw.term_pl02(
+          requireTrackedHandle(context, step.handleId).handle,
+          requireDlaDescriptor(context, step.dladscId),
+          step.trmtyp,
+          step.source,
+          step.target,
+          step.et,
+          step.fixref,
+          step.abcorr,
+          step.obsrvr,
+          step.npts,
+        ),
+      };
+    case "dsk.dskx02": {
+      const handle = requireTrackedHandle(context, step.handleId).handle;
+      return {
+        op: step.op,
+        value: context.spice.raw.dskx02(
+          handle,
+          requireDlaDescriptor(context, step.dladscId),
+          step.vertex,
+          step.raydir,
+        ),
+      };
+    }
+    case "dsk.dskxv":
+      return {
+        op: step.op,
+        value: context.spice.raw.dskxv(
+          step.pri,
+          step.target,
+          step.srflst,
+          step.et,
+          step.fixref,
+          step.vertices,
+          step.dirs,
+        ),
+      };
+    case "dsk.dskxsi": {
+      const raw = context.spice.raw,
+        out = raw.dskxsi(
+          step.pri,
+          step.target,
+          step.srflst,
+          step.et,
+          step.fixref,
+          step.vertex,
+          step.raydir,
+          step.maxd,
+          step.maxi,
+        );
+      if (!out.found) return { op: step.op, value: { found: false } };
+      for (let i = 0; i < raw.ktotal("DSK"); i++) {
+        const entry = raw.kdata(i, "DSK");
+        if (entry.found && entry.handle === out.handle) {
+          const sourceFile = entry.file
+            .replaceAll("\\", "/")
+            .split("/")
+            .at(-1)!;
+          return {
+            op: step.op,
+            value: {
+              found: true,
+              xpt: out.xpt,
+              sourceFile,
+              dladsc: out.dladsc,
+              dskdsc: out.dskdsc,
+              dc: out.dc,
+              ic: out.ic,
+            },
+          };
+        }
+      }
+      throw new Error("DSK source handle is absent from KEEPER");
+    }
+    case "dsk.dskn02": {
+      const tracked = requireTrackedHandle(context, step.handleId);
+      const value = context.spice.raw.dskn02(
+        tracked.handle,
+        requireDlaDescriptor(context, step.dladscId),
+        step.plid,
+      );
+      return { op: step.op, value };
+    }
+    case "dsk.dskp02": {
+      const tracked = requireTrackedHandle(context, step.handleId);
+      const value = context.spice.raw.dskp02(
+        tracked.handle,
+        requireDlaDescriptor(context, step.dladscId),
+        step.start,
+        step.room,
+      );
+      return { op: step.op, value };
+    }
+    case "dsk.dskv02": {
+      const tracked = requireTrackedHandle(context, step.handleId);
+      const value = context.spice.raw.dskv02(
+        tracked.handle,
+        requireDlaDescriptor(context, step.dladscId),
+        step.start,
+        step.room,
+      );
+      return { op: step.op, value };
+    }
+    case "dsk.dskz02": {
+      const tracked = requireTrackedHandle(context, step.handleId);
+      const value = context.spice.raw.dskz02(
+        tracked.handle,
+        requireDlaDescriptor(context, step.dladscId),
+      );
+      return { op: step.op, value };
+    }
+    case "dsk.dskcls": {
+      const tracked = requireTrackedHandle(context, step.handleId);
+      context.spice.raw.dskcls(tracked.handle, step.optmiz);
+      context.state.dsk.handles.set(step.handleId, {
+        handle: tracked.handle,
+        isOpen: false,
+      });
+      return { op: step.op, value: null };
+    }
+    case "dsk.dlafns": {
+      const tracked = requireTrackedHandle(context, step.handleId);
+      const value = context.spice.raw.dlafns(
+        tracked.handle,
+        requireDlaDescriptor(context, step.dladscId),
+      );
+      if (value.found)
+        context.state.dsk.dlaDescriptors.set(step.nextId, value.descr);
+      else context.state.dsk.dlaDescriptors.delete(step.nextId);
+      return { op: step.op, value: { found: value.found } };
+    }
     case "dsk.dskgd": {
       const tracked = requireTrackedHandle(context, step.handleId);
       const dladsc = requireDlaDescriptor(context, step.dladscId);

@@ -327,3 +327,54 @@ export {
   copyCorrectionInput,
   decodeCorrectionResult,
 } from "./spice-runtime/domains/spk-corrections.js";
+
+export {
+  ellipseIntersectionCount,
+  packEllipse,
+  unpackEllipse,
+  copyPlaneComponents,
+  copyPlaneVector,
+  planeComponent,
+  planeIntersectionCount,
+} from "./spice-runtime/domains/plane-geometry.js";
+
+export {
+  snapshotPlateInput,
+  readPlateResult,
+} from "./spice-runtime/domains/plate-math.js";
+
+export {
+  fovRayDirection,
+  fovWorkspace,
+} from "./spice-runtime/domains/field-of-view.js";
+
+export { surfaceVector } from "./spice-runtime/domains/surface-derivatives.js";
+
+export {
+  legacySurfaceInput,
+  legacySurfaceVector,
+  edtermStorage,
+} from "./spice-runtime/domains/legacy-surface.js";
+
+export {
+  snapshotDskDataDescriptor,
+  dskPageStorage,
+  dskDataRows,
+} from "./spice-runtime/domains/dsk-data.js";
+
+export {
+  legacyPlateRows,
+  maxLegacyPlateRows,
+  surfaceGrid,
+  surfaceCutLimits,
+  surfaceVectors,
+  surfaceCutCount,
+} from "./spice-runtime/domains/surface-grid.js";
+export {
+  dskRay,
+  dskRayBatch,
+  surfaceTextBytes,
+  dskRaySelection,
+  dskPoint,
+  dskRaySource,
+} from "./spice-runtime/domains/dsk-rays.js";

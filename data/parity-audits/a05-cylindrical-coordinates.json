@@ -1154,7 +1154,8 @@
       ],
       "id": "local-cp04-3c3e3f368191-node",
       "kind": "local",
-      "observation": "The isolated Linux Node 22 validation runner exercised both complete lanes on 3c3e3f368191d553e84ecc599d449055df985b1c. The native-required lane completed 8056 comparisons without unexpected skips. https://github.com/rybosome/tspice/actions/runs/45336611602/job/138250075470"
+      "observation": "The isolated Linux Node 22 validation runner exercised both complete lanes on 3c3e3f368191d553e84ecc599d449055df985b1c. The native-required lane completed 8056 comparisons without unexpected skips. https://github.com/rybosome/tspice/actions/runs/45336611602/job/138250075470",
+      "historical": true
     },
     {
       "backend": "node",
@@ -1208,7 +1209,8 @@
       "kind": "ci",
       "commit": "5759b72e80d904295926aa968ee1c07006abdf51",
       "url": "https://github.com/rybosome/tspice/actions/runs/45348374307/job/138288412178",
-      "observation": "The canonical Linux Node 22 native-required job tested the source revision tree and exercised 8056 live comparisons without unexpected skips."
+      "observation": "The canonical Linux Node 22 native-required job tested the source revision tree and exercised 8056 live comparisons without unexpected skips.",
+      "historical": true
     },
     {
       "backend": "wasm",
@@ -1260,7 +1262,8 @@
       ],
       "id": "local-cp04-3c3e3f368191-wasm",
       "kind": "local",
-      "observation": "The isolated Linux Node 22 validation runner exercised both complete lanes on 3c3e3f368191d553e84ecc599d449055df985b1c. The native-required lane completed 8056 comparisons without unexpected skips. https://github.com/rybosome/tspice/actions/runs/45336611602/job/138250075470"
+      "observation": "The isolated Linux Node 22 validation runner exercised both complete lanes on 3c3e3f368191d553e84ecc599d449055df985b1c. The native-required lane completed 8056 comparisons without unexpected skips. https://github.com/rybosome/tspice/actions/runs/45336611602/job/138250075470",
+      "historical": true
     },
     {
       "backend": "wasm",
@@ -1314,7 +1317,220 @@
       "kind": "ci",
       "commit": "5759b72e80d904295926aa968ee1c07006abdf51",
       "url": "https://github.com/rybosome/tspice/actions/runs/45348374307/job/138288412178",
-      "observation": "The canonical Linux Node 22 native-required job tested the source revision tree and exercised 8056 live comparisons without unexpected skips."
+      "observation": "The canonical Linux Node 22 native-required job tested the source revision tree and exercised 8056 live comparisons without unexpected skips.",
+      "historical": true
+    },
+    {
+      "backend": "node",
+      "command": "TSPICE_EXPECT_NATIVE=true pnpm run check:native:required",
+      "result": "passed",
+      "nativeRequired": true,
+      "sourceDigest": "424e6d50df3da858bd88447e227f128685e69276e4383c4eed7f62fbd38ef184",
+      "caseIds": [
+        "coords-vectors-cyllat-axis-and-origin",
+        "coords-vectors-cyllat-mixed-signs",
+        "coords-vectors-cyllat-negative-radius",
+        "coords-vectors-cyllat-scaled-magnitudes",
+        "coords-vectors-cyllat-unwrapped-longitude",
+        "coords-vectors-cylrec-axis-and-origin",
+        "coords-vectors-cylrec-mixed-signs",
+        "coords-vectors-cylrec-negative-radius",
+        "coords-vectors-cylrec-scaled-magnitudes",
+        "coords-vectors-cylrec-unwrapped-longitude",
+        "coords-vectors-cylsph-axis-and-origin",
+        "coords-vectors-cylsph-mixed-signs",
+        "coords-vectors-cylsph-negative-radius",
+        "coords-vectors-cylsph-scaled-magnitudes",
+        "coords-vectors-cylsph-unwrapped-longitude",
+        "coords-vectors-latcyl-mixed-signs",
+        "coords-vectors-latcyl-negative-radius",
+        "coords-vectors-latcyl-scaled-magnitudes",
+        "coords-vectors-latcyl-unwrapped-angles",
+        "coords-vectors-latcyl-zero-and-poles",
+        "coords-vectors-latsph-mixed-signs",
+        "coords-vectors-latsph-negative-radius",
+        "coords-vectors-latsph-scaled-magnitudes",
+        "coords-vectors-latsph-unwrapped-angles",
+        "coords-vectors-latsph-zero-and-poles",
+        "coords-vectors-reccyl-asymmetric-components",
+        "coords-vectors-reccyl-axis-and-origin",
+        "coords-vectors-reccyl-four-quadrants",
+        "coords-vectors-reccyl-longitude-boundaries",
+        "coords-vectors-reccyl-scaled-magnitudes",
+        "coords-vectors-sphcyl-mixed-signs",
+        "coords-vectors-sphcyl-negative-radius",
+        "coords-vectors-sphcyl-scaled-magnitudes",
+        "coords-vectors-sphcyl-unwrapped-angles",
+        "coords-vectors-sphcyl-zero-and-poles",
+        "coords-vectors-sphlat-mixed-signs",
+        "coords-vectors-sphlat-negative-radius",
+        "coords-vectors-sphlat-scaled-magnitudes",
+        "coords-vectors-sphlat-unwrapped-angles",
+        "coords-vectors-sphlat-zero-and-poles"
+      ],
+      "id": "local-cp05-ebe2b110db04-node",
+      "kind": "local",
+      "observation": "Required JS and native lanes passed locally on macOS arm64 with Node 22 and the locked SpiceyPy oracle at ebe2b110db04905133c17057425c55c6944291b2. The native-required lane executed 9298 live comparisons across both backends with zero unexpected skips. The local run logs and exit codes are retained with the checkpoint records."
+    },
+    {
+      "backend": "node",
+      "command": "TSPICE_EXPECT_NATIVE=true pnpm run check:native:required",
+      "result": "passed",
+      "nativeRequired": true,
+      "sourceDigest": "424e6d50df3da858bd88447e227f128685e69276e4383c4eed7f62fbd38ef184",
+      "caseIds": [
+        "coords-vectors-cyllat-axis-and-origin",
+        "coords-vectors-cyllat-mixed-signs",
+        "coords-vectors-cyllat-negative-radius",
+        "coords-vectors-cyllat-scaled-magnitudes",
+        "coords-vectors-cyllat-unwrapped-longitude",
+        "coords-vectors-cylrec-axis-and-origin",
+        "coords-vectors-cylrec-mixed-signs",
+        "coords-vectors-cylrec-negative-radius",
+        "coords-vectors-cylrec-scaled-magnitudes",
+        "coords-vectors-cylrec-unwrapped-longitude",
+        "coords-vectors-cylsph-axis-and-origin",
+        "coords-vectors-cylsph-mixed-signs",
+        "coords-vectors-cylsph-negative-radius",
+        "coords-vectors-cylsph-scaled-magnitudes",
+        "coords-vectors-cylsph-unwrapped-longitude",
+        "coords-vectors-latcyl-mixed-signs",
+        "coords-vectors-latcyl-negative-radius",
+        "coords-vectors-latcyl-scaled-magnitudes",
+        "coords-vectors-latcyl-unwrapped-angles",
+        "coords-vectors-latcyl-zero-and-poles",
+        "coords-vectors-latsph-mixed-signs",
+        "coords-vectors-latsph-negative-radius",
+        "coords-vectors-latsph-scaled-magnitudes",
+        "coords-vectors-latsph-unwrapped-angles",
+        "coords-vectors-latsph-zero-and-poles",
+        "coords-vectors-reccyl-asymmetric-components",
+        "coords-vectors-reccyl-axis-and-origin",
+        "coords-vectors-reccyl-four-quadrants",
+        "coords-vectors-reccyl-longitude-boundaries",
+        "coords-vectors-reccyl-scaled-magnitudes",
+        "coords-vectors-sphcyl-mixed-signs",
+        "coords-vectors-sphcyl-negative-radius",
+        "coords-vectors-sphcyl-scaled-magnitudes",
+        "coords-vectors-sphcyl-unwrapped-angles",
+        "coords-vectors-sphcyl-zero-and-poles",
+        "coords-vectors-sphlat-mixed-signs",
+        "coords-vectors-sphlat-negative-radius",
+        "coords-vectors-sphlat-scaled-magnitudes",
+        "coords-vectors-sphlat-unwrapped-angles",
+        "coords-vectors-sphlat-zero-and-poles"
+      ],
+      "id": "ci-cp05-ebe2b110db04-node",
+      "kind": "ci",
+      "commit": "d9cf6197938def5e0747455ea82ccd09c3e18132",
+      "url": "https://github.com/rybosome/tspice/actions/runs/46953246169/job/143720229327",
+      "observation": "The canonical job check-native (ubuntu-latest, 20) / run tested the source revision tree and exercised 9298 live comparisons without unexpected skips."
+    },
+    {
+      "backend": "wasm",
+      "command": "TSPICE_EXPECT_NATIVE=true pnpm run check:native:required",
+      "result": "passed",
+      "nativeRequired": true,
+      "sourceDigest": "424e6d50df3da858bd88447e227f128685e69276e4383c4eed7f62fbd38ef184",
+      "caseIds": [
+        "coords-vectors-cyllat-axis-and-origin",
+        "coords-vectors-cyllat-mixed-signs",
+        "coords-vectors-cyllat-negative-radius",
+        "coords-vectors-cyllat-scaled-magnitudes",
+        "coords-vectors-cyllat-unwrapped-longitude",
+        "coords-vectors-cylrec-axis-and-origin",
+        "coords-vectors-cylrec-mixed-signs",
+        "coords-vectors-cylrec-negative-radius",
+        "coords-vectors-cylrec-scaled-magnitudes",
+        "coords-vectors-cylrec-unwrapped-longitude",
+        "coords-vectors-cylsph-axis-and-origin",
+        "coords-vectors-cylsph-mixed-signs",
+        "coords-vectors-cylsph-negative-radius",
+        "coords-vectors-cylsph-scaled-magnitudes",
+        "coords-vectors-cylsph-unwrapped-longitude",
+        "coords-vectors-latcyl-mixed-signs",
+        "coords-vectors-latcyl-negative-radius",
+        "coords-vectors-latcyl-scaled-magnitudes",
+        "coords-vectors-latcyl-unwrapped-angles",
+        "coords-vectors-latcyl-zero-and-poles",
+        "coords-vectors-latsph-mixed-signs",
+        "coords-vectors-latsph-negative-radius",
+        "coords-vectors-latsph-scaled-magnitudes",
+        "coords-vectors-latsph-unwrapped-angles",
+        "coords-vectors-latsph-zero-and-poles",
+        "coords-vectors-reccyl-asymmetric-components",
+        "coords-vectors-reccyl-axis-and-origin",
+        "coords-vectors-reccyl-four-quadrants",
+        "coords-vectors-reccyl-longitude-boundaries",
+        "coords-vectors-reccyl-scaled-magnitudes",
+        "coords-vectors-sphcyl-mixed-signs",
+        "coords-vectors-sphcyl-negative-radius",
+        "coords-vectors-sphcyl-scaled-magnitudes",
+        "coords-vectors-sphcyl-unwrapped-angles",
+        "coords-vectors-sphcyl-zero-and-poles",
+        "coords-vectors-sphlat-mixed-signs",
+        "coords-vectors-sphlat-negative-radius",
+        "coords-vectors-sphlat-scaled-magnitudes",
+        "coords-vectors-sphlat-unwrapped-angles",
+        "coords-vectors-sphlat-zero-and-poles"
+      ],
+      "id": "local-cp05-ebe2b110db04-wasm",
+      "kind": "local",
+      "observation": "Required JS and native lanes passed locally on macOS arm64 with Node 22 and the locked SpiceyPy oracle at ebe2b110db04905133c17057425c55c6944291b2. The native-required lane executed 9298 live comparisons across both backends with zero unexpected skips. The local run logs and exit codes are retained with the checkpoint records."
+    },
+    {
+      "backend": "wasm",
+      "command": "TSPICE_EXPECT_NATIVE=true pnpm run check:native:required",
+      "result": "passed",
+      "nativeRequired": true,
+      "sourceDigest": "424e6d50df3da858bd88447e227f128685e69276e4383c4eed7f62fbd38ef184",
+      "caseIds": [
+        "coords-vectors-cyllat-axis-and-origin",
+        "coords-vectors-cyllat-mixed-signs",
+        "coords-vectors-cyllat-negative-radius",
+        "coords-vectors-cyllat-scaled-magnitudes",
+        "coords-vectors-cyllat-unwrapped-longitude",
+        "coords-vectors-cylrec-axis-and-origin",
+        "coords-vectors-cylrec-mixed-signs",
+        "coords-vectors-cylrec-negative-radius",
+        "coords-vectors-cylrec-scaled-magnitudes",
+        "coords-vectors-cylrec-unwrapped-longitude",
+        "coords-vectors-cylsph-axis-and-origin",
+        "coords-vectors-cylsph-mixed-signs",
+        "coords-vectors-cylsph-negative-radius",
+        "coords-vectors-cylsph-scaled-magnitudes",
+        "coords-vectors-cylsph-unwrapped-longitude",
+        "coords-vectors-latcyl-mixed-signs",
+        "coords-vectors-latcyl-negative-radius",
+        "coords-vectors-latcyl-scaled-magnitudes",
+        "coords-vectors-latcyl-unwrapped-angles",
+        "coords-vectors-latcyl-zero-and-poles",
+        "coords-vectors-latsph-mixed-signs",
+        "coords-vectors-latsph-negative-radius",
+        "coords-vectors-latsph-scaled-magnitudes",
+        "coords-vectors-latsph-unwrapped-angles",
+        "coords-vectors-latsph-zero-and-poles",
+        "coords-vectors-reccyl-asymmetric-components",
+        "coords-vectors-reccyl-axis-and-origin",
+        "coords-vectors-reccyl-four-quadrants",
+        "coords-vectors-reccyl-longitude-boundaries",
+        "coords-vectors-reccyl-scaled-magnitudes",
+        "coords-vectors-sphcyl-mixed-signs",
+        "coords-vectors-sphcyl-negative-radius",
+        "coords-vectors-sphcyl-scaled-magnitudes",
+        "coords-vectors-sphcyl-unwrapped-angles",
+        "coords-vectors-sphcyl-zero-and-poles",
+        "coords-vectors-sphlat-mixed-signs",
+        "coords-vectors-sphlat-negative-radius",
+        "coords-vectors-sphlat-scaled-magnitudes",
+        "coords-vectors-sphlat-unwrapped-angles",
+        "coords-vectors-sphlat-zero-and-poles"
+      ],
+      "id": "ci-cp05-ebe2b110db04-wasm",
+      "kind": "ci",
+      "commit": "d9cf6197938def5e0747455ea82ccd09c3e18132",
+      "url": "https://github.com/rybosome/tspice/actions/runs/46953246169/job/143720229327",
+      "observation": "The canonical job check-native (ubuntu-latest, 20) / run tested the source revision tree and exercised 9298 live comparisons without unexpected skips."
     }
   ],
   "routines": [
@@ -1372,13 +1588,15 @@
             "reviewed",
             "verified",
             "reviewed",
+            "verified",
+            "reviewed",
             "verified"
           ],
           "route": "direct",
           "trace": "raw.cyllat -> Node typed adapter -> registered native handler under global mutex -> tspice_cyllat shared C shim -> cyllat_c; all output fields copied and propagated.",
           "executions": [
-            "local-cp04-3c3e3f368191-node",
-            "ci-cp04-3c3e3f368191-node"
+            "local-cp05-ebe2b110db04-node",
+            "ci-cp05-ebe2b110db04-node"
           ]
         },
         "wasm": {
@@ -1395,13 +1613,15 @@
             "reviewed",
             "verified",
             "reviewed",
+            "verified",
+            "reviewed",
             "verified"
           ],
           "route": "direct",
           "trace": "raw.cyllat -> WASM typed adapter -> configured/binary _tspice_cyllat -> tspice_cyllat shared C shim -> cyllat_c; all output fields copied and propagated.",
           "executions": [
-            "local-cp04-3c3e3f368191-wasm",
-            "ci-cp04-3c3e3f368191-wasm"
+            "local-cp05-ebe2b110db04-wasm",
+            "ci-cp05-ebe2b110db04-wasm"
           ]
         }
       }
@@ -1460,13 +1680,15 @@
             "reviewed",
             "verified",
             "reviewed",
+            "verified",
+            "reviewed",
             "verified"
           ],
           "route": "direct",
           "trace": "raw.cylrec -> Node typed adapter -> registered native handler under global mutex -> tspice_cylrec shared C shim -> cylrec_c; all output fields copied and propagated.",
           "executions": [
-            "local-cp04-3c3e3f368191-node",
-            "ci-cp04-3c3e3f368191-node"
+            "local-cp05-ebe2b110db04-node",
+            "ci-cp05-ebe2b110db04-node"
           ]
         },
         "wasm": {
@@ -1483,13 +1705,15 @@
             "reviewed",
             "verified",
             "reviewed",
+            "verified",
+            "reviewed",
             "verified"
           ],
           "route": "direct",
           "trace": "raw.cylrec -> WASM typed adapter -> configured/binary _tspice_cylrec -> tspice_cylrec shared C shim -> cylrec_c; all output fields copied and propagated.",
           "executions": [
-            "local-cp04-3c3e3f368191-wasm",
-            "ci-cp04-3c3e3f368191-wasm"
+            "local-cp05-ebe2b110db04-wasm",
+            "ci-cp05-ebe2b110db04-wasm"
           ]
         }
       }
@@ -1548,13 +1772,15 @@
             "reviewed",
             "verified",
             "reviewed",
+            "verified",
+            "reviewed",
             "verified"
           ],
           "route": "direct",
           "trace": "raw.cylsph -> Node typed adapter -> registered native handler under global mutex -> tspice_cylsph shared C shim -> cylsph_c; all output fields copied and propagated.",
           "executions": [
-            "local-cp04-3c3e3f368191-node",
-            "ci-cp04-3c3e3f368191-node"
+            "local-cp05-ebe2b110db04-node",
+            "ci-cp05-ebe2b110db04-node"
           ]
         },
         "wasm": {
@@ -1571,13 +1797,15 @@
             "reviewed",
             "verified",
             "reviewed",
+            "verified",
+            "reviewed",
             "verified"
           ],
           "route": "direct",
           "trace": "raw.cylsph -> WASM typed adapter -> configured/binary _tspice_cylsph -> tspice_cylsph shared C shim -> cylsph_c; all output fields copied and propagated.",
           "executions": [
-            "local-cp04-3c3e3f368191-wasm",
-            "ci-cp04-3c3e3f368191-wasm"
+            "local-cp05-ebe2b110db04-wasm",
+            "ci-cp05-ebe2b110db04-wasm"
           ]
         }
       }
@@ -1636,13 +1864,15 @@
             "reviewed",
             "verified",
             "reviewed",
+            "verified",
+            "reviewed",
             "verified"
           ],
           "route": "direct",
           "trace": "raw.latcyl -> Node typed adapter -> registered native handler under global mutex -> tspice_latcyl shared C shim -> latcyl_c; all output fields copied and propagated.",
           "executions": [
-            "local-cp04-3c3e3f368191-node",
-            "ci-cp04-3c3e3f368191-node"
+            "local-cp05-ebe2b110db04-node",
+            "ci-cp05-ebe2b110db04-node"
           ]
         },
         "wasm": {
@@ -1659,13 +1889,15 @@
             "reviewed",
             "verified",
             "reviewed",
+            "verified",
+            "reviewed",
             "verified"
           ],
           "route": "direct",
           "trace": "raw.latcyl -> WASM typed adapter -> configured/binary _tspice_latcyl -> tspice_latcyl shared C shim -> latcyl_c; all output fields copied and propagated.",
           "executions": [
-            "local-cp04-3c3e3f368191-wasm",
-            "ci-cp04-3c3e3f368191-wasm"
+            "local-cp05-ebe2b110db04-wasm",
+            "ci-cp05-ebe2b110db04-wasm"
           ]
         }
       }
@@ -1724,13 +1956,15 @@
             "reviewed",
             "verified",
             "reviewed",
+            "verified",
+            "reviewed",
             "verified"
           ],
           "route": "direct",
           "trace": "raw.latsph -> Node typed adapter -> registered native handler under global mutex -> tspice_latsph shared C shim -> latsph_c; all output fields copied and propagated.",
           "executions": [
-            "local-cp04-3c3e3f368191-node",
-            "ci-cp04-3c3e3f368191-node"
+            "local-cp05-ebe2b110db04-node",
+            "ci-cp05-ebe2b110db04-node"
           ]
         },
         "wasm": {
@@ -1747,13 +1981,15 @@
             "reviewed",
             "verified",
             "reviewed",
+            "verified",
+            "reviewed",
             "verified"
           ],
           "route": "direct",
           "trace": "raw.latsph -> WASM typed adapter -> configured/binary _tspice_latsph -> tspice_latsph shared C shim -> latsph_c; all output fields copied and propagated.",
           "executions": [
-            "local-cp04-3c3e3f368191-wasm",
-            "ci-cp04-3c3e3f368191-wasm"
+            "local-cp05-ebe2b110db04-wasm",
+            "ci-cp05-ebe2b110db04-wasm"
           ]
         }
       }
@@ -1826,13 +2062,15 @@
             "reviewed",
             "verified",
             "reviewed",
+            "verified",
+            "reviewed",
             "verified"
           ],
           "route": "direct",
           "trace": "raw.reccyl -> Node typed adapter -> registered native handler under global mutex -> tspice_reccyl shared C shim -> reccyl_c; all output fields copied and propagated.",
           "executions": [
-            "local-cp04-3c3e3f368191-node",
-            "ci-cp04-3c3e3f368191-node"
+            "local-cp05-ebe2b110db04-node",
+            "ci-cp05-ebe2b110db04-node"
           ]
         },
         "wasm": {
@@ -1850,13 +2088,15 @@
             "reviewed",
             "verified",
             "reviewed",
+            "verified",
+            "reviewed",
             "verified"
           ],
           "route": "direct",
           "trace": "raw.reccyl -> WASM typed adapter -> configured/binary _tspice_reccyl -> tspice_reccyl shared C shim -> reccyl_c; all output fields copied and propagated.",
           "executions": [
-            "local-cp04-3c3e3f368191-wasm",
-            "ci-cp04-3c3e3f368191-wasm"
+            "local-cp05-ebe2b110db04-wasm",
+            "ci-cp05-ebe2b110db04-wasm"
           ]
         }
       }
@@ -1915,13 +2155,15 @@
             "reviewed",
             "verified",
             "reviewed",
+            "verified",
+            "reviewed",
             "verified"
           ],
           "route": "direct",
           "trace": "raw.sphcyl -> Node typed adapter -> registered native handler under global mutex -> tspice_sphcyl shared C shim -> sphcyl_c; all output fields copied and propagated.",
           "executions": [
-            "local-cp04-3c3e3f368191-node",
-            "ci-cp04-3c3e3f368191-node"
+            "local-cp05-ebe2b110db04-node",
+            "ci-cp05-ebe2b110db04-node"
           ]
         },
         "wasm": {
@@ -1938,13 +2180,15 @@
             "reviewed",
             "verified",
             "reviewed",
+            "verified",
+            "reviewed",
             "verified"
           ],
           "route": "direct",
           "trace": "raw.sphcyl -> WASM typed adapter -> configured/binary _tspice_sphcyl -> tspice_sphcyl shared C shim -> sphcyl_c; all output fields copied and propagated.",
           "executions": [
-            "local-cp04-3c3e3f368191-wasm",
-            "ci-cp04-3c3e3f368191-wasm"
+            "local-cp05-ebe2b110db04-wasm",
+            "ci-cp05-ebe2b110db04-wasm"
           ]
         }
       }
@@ -2003,13 +2247,15 @@
             "reviewed",
             "verified",
             "reviewed",
+            "verified",
+            "reviewed",
             "verified"
           ],
           "route": "direct",
           "trace": "raw.sphlat -> Node typed adapter -> registered native handler under global mutex -> tspice_sphlat shared C shim -> sphlat_c; all output fields copied and propagated.",
           "executions": [
-            "local-cp04-3c3e3f368191-node",
-            "ci-cp04-3c3e3f368191-node"
+            "local-cp05-ebe2b110db04-node",
+            "ci-cp05-ebe2b110db04-node"
           ]
         },
         "wasm": {
@@ -2026,13 +2272,15 @@
             "reviewed",
             "verified",
             "reviewed",
+            "verified",
+            "reviewed",
             "verified"
           ],
           "route": "direct",
           "trace": "raw.sphlat -> WASM typed adapter -> configured/binary _tspice_sphlat -> tspice_sphlat shared C shim -> sphlat_c; all output fields copied and propagated.",
           "executions": [
-            "local-cp04-3c3e3f368191-wasm",
-            "ci-cp04-3c3e3f368191-wasm"
+            "local-cp05-ebe2b110db04-wasm",
+            "ci-cp05-ebe2b110db04-wasm"
           ]
         }
       }

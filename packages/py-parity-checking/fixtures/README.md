@@ -215,3 +215,29 @@ cleanup. Only the MIT-licensed generator is checked in.
 ## Synthetic two-line element records
 
 `audit-tle.json` contains four repository-authored civil-orbit test pairs with fictional identifiers 99001–99004. The raw 68-column fields specify independently chosen inclinations, nodes, eccentricities, arguments, anomalies, rates and epoch days. Each 69th column is reproducible by summing the first 68 columns' digits plus one per minus sign and taking the result modulo ten. The public test verifies all eight checksums. The low survey, synchronous relay, nonresonant medium and eccentric half-day records correspond to different SGP4 branches. They are distributed under the repository license. The eight model constants in the same file follow the primary NAIF example; time conversion uses the existing `naif0012.tls`. [EVSGP4 constants and units](https://naif.jpl.nasa.gov/pub/naif/toolkit_docs/C/cspice/evsgp4_c.html)
+
+### Solar longitude and apparent angular separation
+
+The E16 workflows use the existing synthetic geometry SPK and FK described
+above. The independent element choices in `kernels/audit-seasonal-pole.tpc`
+give body 100101 a fixed north pole at right ascension 37° and declination 53°.
+Its prime meridian starts at 11° and advances by 300° per day. This
+repository-authored text PCK is distributed under the repository MIT license.
+The tests project the pole onto the fixture's heliocentric orbital plane and
+derive limb contact directly from the authored linear tracks and radii.
+
+### Instrument field of view
+
+`kernels/audit-fov.ti` is a repository-authored, MIT-licensed synthetic IK. Its four arbitrary instruments define a circle, ellipse, angle-defined rectangle and rotated polygon. No mission or external observations are included. Its SHA-256 is `03d07f7b5c7dc19f359811f245d6a147b15879d685da1f2838f11d11cf70b64c`. Visibility cases reuse the manufactured linear tracks, frame definitions and semiaxes in `audit-geometry.bsp` and `audit-geometry.tf`.
+
+### Legacy target frame association
+
+`audit-legacy-frame.tf` associates synthetic body 100101 with the already defined `AUDIT_GEOMETRY_FIXED` frame. The original geometry frame and ephemeris fixtures supply its orientation, triaxial radii, observer, Sun and illuminator tracks. EDTERM uses its explicit frame without this assignment. [Geometry and fixture checks](../../../docs/step8-legacy-surface-geometry.md)
+
+### DSK ray source selection
+
+`generate-dsk-rays.py` uses locked SpiceyPy to write `kernels/audit-dsk-ray-outer.bds`. The project-authored octahedron has semiaxes of 6, 4 and 2 km, surface 102 and coverage from ET −30 to +30 seconds. The pre-existing `audit-geometry.bds` contains a smaller octahedron on surface 101 and covers a longer interval. Both share the authored target-centered frame in `audit-geometry.tf`. [Geometry, independent reads and fixture hashes](../../../docs/step8-dsk-intersections.md)
+
+### Disconnected shape and missing surface cuts
+
+`generate-surface-cuts.py` builds `kernels/audit-surface-cuts.bds` with locked SpiceyPy from two project-authored, outward-oriented octahedra. Surface 103 contains a central body and a separated northern component. Surface 104 contains the northern component alone. The target frame and observer/source ephemerides come from the existing synthetic geometry fixtures. [Shape coordinates, missing intercepts and multi-point cuts](../../../docs/step8-extended-surfaces.md)

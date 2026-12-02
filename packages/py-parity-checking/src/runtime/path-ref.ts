@@ -89,12 +89,36 @@ export function resolveFixturePath(
 }
 
 /** Convert a logical PathRef into a stable virtual kernel path used by tspice. */
-export function toVirtualKernelPath(pathRefLike: PathRefLike): string {
+export function toVirtualKernelPath(
+  pathRefLike: PathRefLike,
+  paths?: RuntimePaths,
+): string {
   const pathRef = toPathRef(pathRefLike);
   if (pathRef.kind === "fixture") {
     return `py-parity/${pathRef.rel}`;
   }
-  return `py-parity/scratch/${pathRef.rel}`;
+  const scope = paths ? path.basename(paths.scratchRoot) + "/" : "";
+  return `py-parity/scratch/${scope}${pathRef.rel}`;
+}
+
+/** Return a backend-reported path without physical roots or the per-case scratch scope. */
+export function normalizeReportedPath(
+  paths: RuntimePaths,
+  value: string,
+): string {
+  if (value === "") return "";
+  const normalized = value.replace(/\\/g, "/");
+  const fixtureRoot = paths.fixturesRoot.replace(/\\/g, "/") + "/";
+  const scratchRoot = paths.scratchRoot.replace(/\\/g, "/") + "/";
+  if (normalized.startsWith(fixtureRoot))
+    return normalized.slice(fixtureRoot.length);
+  if (normalized.startsWith(scratchRoot))
+    return "scratch/" + normalized.slice(scratchRoot.length);
+  const relative = normalized.replace(/^.*?\/py-parity\/|^py-parity\//, "");
+  const scoped = `scratch/${path.basename(paths.scratchRoot)}/`;
+  return relative.startsWith(scoped)
+    ? "scratch/" + relative.slice(scoped.length)
+    : relative;
 }
 
 /** Normalize backend-reported kernel paths to stable basename-only parity values. */

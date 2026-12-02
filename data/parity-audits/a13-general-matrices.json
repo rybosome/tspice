@@ -1292,7 +1292,8 @@
       ],
       "id": "local-cp04-3c3e3f368191-node",
       "kind": "local",
-      "observation": "The isolated Linux Node 22 validation runner exercised both complete lanes on 3c3e3f368191d553e84ecc599d449055df985b1c. The native-required lane completed 8056 comparisons without unexpected skips. https://github.com/rybosome/tspice/actions/runs/45336611602/job/138250075470"
+      "observation": "The isolated Linux Node 22 validation runner exercised both complete lanes on 3c3e3f368191d553e84ecc599d449055df985b1c. The native-required lane completed 8056 comparisons without unexpected skips. https://github.com/rybosome/tspice/actions/runs/45336611602/job/138250075470",
+      "historical": true
     },
     {
       "backend": "node",
@@ -1366,7 +1367,8 @@
       "kind": "ci",
       "commit": "5759b72e80d904295926aa968ee1c07006abdf51",
       "url": "https://github.com/rybosome/tspice/actions/runs/45348374307/job/138288412178",
-      "observation": "The canonical Linux Node 22 native-required job tested the source revision tree and exercised 8056 live comparisons without unexpected skips."
+      "observation": "The canonical Linux Node 22 native-required job tested the source revision tree and exercised 8056 live comparisons without unexpected skips.",
+      "historical": true
     },
     {
       "backend": "wasm",
@@ -1438,7 +1440,8 @@
       ],
       "id": "local-cp04-3c3e3f368191-wasm",
       "kind": "local",
-      "observation": "The isolated Linux Node 22 validation runner exercised both complete lanes on 3c3e3f368191d553e84ecc599d449055df985b1c. The native-required lane completed 8056 comparisons without unexpected skips. https://github.com/rybosome/tspice/actions/runs/45336611602/job/138250075470"
+      "observation": "The isolated Linux Node 22 validation runner exercised both complete lanes on 3c3e3f368191d553e84ecc599d449055df985b1c. The native-required lane completed 8056 comparisons without unexpected skips. https://github.com/rybosome/tspice/actions/runs/45336611602/job/138250075470",
+      "historical": true
     },
     {
       "backend": "wasm",
@@ -1512,7 +1515,300 @@
       "kind": "ci",
       "commit": "5759b72e80d904295926aa968ee1c07006abdf51",
       "url": "https://github.com/rybosome/tspice/actions/runs/45348374307/job/138288412178",
-      "observation": "The canonical Linux Node 22 native-required job tested the source revision tree and exercised 8056 live comparisons without unexpected skips."
+      "observation": "The canonical Linux Node 22 native-required job tested the source revision tree and exercised 8056 live comparisons without unexpected skips.",
+      "historical": true
+    },
+    {
+      "backend": "node",
+      "command": "TSPICE_EXPECT_NATIVE=true pnpm run check:native:required",
+      "result": "passed",
+      "nativeRequired": true,
+      "sourceDigest": "d6714c4a0fa5325e1059dd77a4daf5b0efcc606caa8ef7445203c3c657bc27bc",
+      "caseIds": [
+        "coords-vectors-mequg-empty-axes",
+        "coords-vectors-mequg-growing-and-shrinking",
+        "coords-vectors-mequg-row-column-scalar",
+        "coords-vectors-mequg-small-and-large",
+        "coords-vectors-mequg-stride-and-interior-cycles",
+        "coords-vectors-mequg-unequal-rectangles",
+        "coords-vectors-mtxmg-negative-inner",
+        "coords-vectors-mtxmg-ordered-cancellation",
+        "coords-vectors-mtxmg-row-selection",
+        "coords-vectors-mtxmg-scalar-row-and-column",
+        "coords-vectors-mtxmg-scaled-fractions",
+        "coords-vectors-mtxmg-unequal-rectangles",
+        "coords-vectors-mtxmg-zero-columns",
+        "coords-vectors-mtxmg-zero-contraction",
+        "coords-vectors-mtxmg-zero-outer",
+        "coords-vectors-mtxvg-ordered-cancellation",
+        "coords-vectors-mtxvg-row-selection",
+        "coords-vectors-mtxvg-scalar-row-and-column",
+        "coords-vectors-mtxvg-scaled-fractions",
+        "coords-vectors-mtxvg-unequal-rectangles",
+        "coords-vectors-mtxvg-zero-contraction",
+        "coords-vectors-mtxvg-zero-outer",
+        "coords-vectors-mxmg-negative-inner",
+        "coords-vectors-mxmg-ordered-cancellation",
+        "coords-vectors-mxmg-row-selection",
+        "coords-vectors-mxmg-scalar-row-and-column",
+        "coords-vectors-mxmg-scaled-fractions",
+        "coords-vectors-mxmg-unequal-rectangles",
+        "coords-vectors-mxmg-zero-columns",
+        "coords-vectors-mxmg-zero-contraction",
+        "coords-vectors-mxmg-zero-outer",
+        "coords-vectors-mxmtg-ordered-cancellation",
+        "coords-vectors-mxmtg-row-selection",
+        "coords-vectors-mxmtg-scalar-row-and-column",
+        "coords-vectors-mxmtg-scaled-fractions",
+        "coords-vectors-mxmtg-unequal-rectangles",
+        "coords-vectors-mxmtg-zero-columns",
+        "coords-vectors-mxmtg-zero-contraction",
+        "coords-vectors-mxmtg-zero-outer",
+        "coords-vectors-mxvg-ordered-cancellation",
+        "coords-vectors-mxvg-row-selection",
+        "coords-vectors-mxvg-scalar-row-and-column",
+        "coords-vectors-mxvg-scaled-fractions",
+        "coords-vectors-mxvg-unequal-rectangles",
+        "coords-vectors-mxvg-zero-contraction",
+        "coords-vectors-mxvg-zero-outer",
+        "coords-vectors-vtmvg-ordered-cancellation",
+        "coords-vectors-vtmvg-row-selection",
+        "coords-vectors-vtmvg-scalar-row-and-column",
+        "coords-vectors-vtmvg-scaled-fractions",
+        "coords-vectors-vtmvg-unequal-rectangles",
+        "coords-vectors-vtmvg-zero-contraction",
+        "coords-vectors-vtmvg-zero-outer",
+        "coords-vectors-xposeg-empty-axes",
+        "coords-vectors-xposeg-growing-and-shrinking",
+        "coords-vectors-xposeg-nonpositive-no-write",
+        "coords-vectors-xposeg-row-column-scalar",
+        "coords-vectors-xposeg-small-and-large",
+        "coords-vectors-xposeg-stride-and-interior-cycles",
+        "coords-vectors-xposeg-unequal-rectangles"
+      ],
+      "id": "local-cp05-ebe2b110db04-node",
+      "kind": "local",
+      "observation": "Required JS and native lanes passed locally on macOS arm64 with Node 22 and the locked SpiceyPy oracle at ebe2b110db04905133c17057425c55c6944291b2. The native-required lane executed 9298 live comparisons across both backends with zero unexpected skips. The local run logs and exit codes are retained with the checkpoint records."
+    },
+    {
+      "backend": "node",
+      "command": "TSPICE_EXPECT_NATIVE=true pnpm run check:native:required",
+      "result": "passed",
+      "nativeRequired": true,
+      "sourceDigest": "d6714c4a0fa5325e1059dd77a4daf5b0efcc606caa8ef7445203c3c657bc27bc",
+      "caseIds": [
+        "coords-vectors-mequg-empty-axes",
+        "coords-vectors-mequg-growing-and-shrinking",
+        "coords-vectors-mequg-row-column-scalar",
+        "coords-vectors-mequg-small-and-large",
+        "coords-vectors-mequg-stride-and-interior-cycles",
+        "coords-vectors-mequg-unequal-rectangles",
+        "coords-vectors-mtxmg-negative-inner",
+        "coords-vectors-mtxmg-ordered-cancellation",
+        "coords-vectors-mtxmg-row-selection",
+        "coords-vectors-mtxmg-scalar-row-and-column",
+        "coords-vectors-mtxmg-scaled-fractions",
+        "coords-vectors-mtxmg-unequal-rectangles",
+        "coords-vectors-mtxmg-zero-columns",
+        "coords-vectors-mtxmg-zero-contraction",
+        "coords-vectors-mtxmg-zero-outer",
+        "coords-vectors-mtxvg-ordered-cancellation",
+        "coords-vectors-mtxvg-row-selection",
+        "coords-vectors-mtxvg-scalar-row-and-column",
+        "coords-vectors-mtxvg-scaled-fractions",
+        "coords-vectors-mtxvg-unequal-rectangles",
+        "coords-vectors-mtxvg-zero-contraction",
+        "coords-vectors-mtxvg-zero-outer",
+        "coords-vectors-mxmg-negative-inner",
+        "coords-vectors-mxmg-ordered-cancellation",
+        "coords-vectors-mxmg-row-selection",
+        "coords-vectors-mxmg-scalar-row-and-column",
+        "coords-vectors-mxmg-scaled-fractions",
+        "coords-vectors-mxmg-unequal-rectangles",
+        "coords-vectors-mxmg-zero-columns",
+        "coords-vectors-mxmg-zero-contraction",
+        "coords-vectors-mxmg-zero-outer",
+        "coords-vectors-mxmtg-ordered-cancellation",
+        "coords-vectors-mxmtg-row-selection",
+        "coords-vectors-mxmtg-scalar-row-and-column",
+        "coords-vectors-mxmtg-scaled-fractions",
+        "coords-vectors-mxmtg-unequal-rectangles",
+        "coords-vectors-mxmtg-zero-columns",
+        "coords-vectors-mxmtg-zero-contraction",
+        "coords-vectors-mxmtg-zero-outer",
+        "coords-vectors-mxvg-ordered-cancellation",
+        "coords-vectors-mxvg-row-selection",
+        "coords-vectors-mxvg-scalar-row-and-column",
+        "coords-vectors-mxvg-scaled-fractions",
+        "coords-vectors-mxvg-unequal-rectangles",
+        "coords-vectors-mxvg-zero-contraction",
+        "coords-vectors-mxvg-zero-outer",
+        "coords-vectors-vtmvg-ordered-cancellation",
+        "coords-vectors-vtmvg-row-selection",
+        "coords-vectors-vtmvg-scalar-row-and-column",
+        "coords-vectors-vtmvg-scaled-fractions",
+        "coords-vectors-vtmvg-unequal-rectangles",
+        "coords-vectors-vtmvg-zero-contraction",
+        "coords-vectors-vtmvg-zero-outer",
+        "coords-vectors-xposeg-empty-axes",
+        "coords-vectors-xposeg-growing-and-shrinking",
+        "coords-vectors-xposeg-nonpositive-no-write",
+        "coords-vectors-xposeg-row-column-scalar",
+        "coords-vectors-xposeg-small-and-large",
+        "coords-vectors-xposeg-stride-and-interior-cycles",
+        "coords-vectors-xposeg-unequal-rectangles"
+      ],
+      "id": "ci-cp05-ebe2b110db04-node",
+      "kind": "ci",
+      "commit": "d9cf6197938def5e0747455ea82ccd09c3e18132",
+      "url": "https://github.com/rybosome/tspice/actions/runs/46953246169/job/143720229327",
+      "observation": "The canonical job check-native (ubuntu-latest, 20) / run tested the source revision tree and exercised 9298 live comparisons without unexpected skips."
+    },
+    {
+      "backend": "wasm",
+      "command": "TSPICE_EXPECT_NATIVE=true pnpm run check:native:required",
+      "result": "passed",
+      "nativeRequired": true,
+      "sourceDigest": "d6714c4a0fa5325e1059dd77a4daf5b0efcc606caa8ef7445203c3c657bc27bc",
+      "caseIds": [
+        "coords-vectors-mequg-empty-axes",
+        "coords-vectors-mequg-growing-and-shrinking",
+        "coords-vectors-mequg-row-column-scalar",
+        "coords-vectors-mequg-small-and-large",
+        "coords-vectors-mequg-stride-and-interior-cycles",
+        "coords-vectors-mequg-unequal-rectangles",
+        "coords-vectors-mtxmg-negative-inner",
+        "coords-vectors-mtxmg-ordered-cancellation",
+        "coords-vectors-mtxmg-row-selection",
+        "coords-vectors-mtxmg-scalar-row-and-column",
+        "coords-vectors-mtxmg-scaled-fractions",
+        "coords-vectors-mtxmg-unequal-rectangles",
+        "coords-vectors-mtxmg-zero-columns",
+        "coords-vectors-mtxmg-zero-contraction",
+        "coords-vectors-mtxmg-zero-outer",
+        "coords-vectors-mtxvg-ordered-cancellation",
+        "coords-vectors-mtxvg-row-selection",
+        "coords-vectors-mtxvg-scalar-row-and-column",
+        "coords-vectors-mtxvg-scaled-fractions",
+        "coords-vectors-mtxvg-unequal-rectangles",
+        "coords-vectors-mtxvg-zero-contraction",
+        "coords-vectors-mtxvg-zero-outer",
+        "coords-vectors-mxmg-negative-inner",
+        "coords-vectors-mxmg-ordered-cancellation",
+        "coords-vectors-mxmg-row-selection",
+        "coords-vectors-mxmg-scalar-row-and-column",
+        "coords-vectors-mxmg-scaled-fractions",
+        "coords-vectors-mxmg-unequal-rectangles",
+        "coords-vectors-mxmg-zero-columns",
+        "coords-vectors-mxmg-zero-contraction",
+        "coords-vectors-mxmg-zero-outer",
+        "coords-vectors-mxmtg-ordered-cancellation",
+        "coords-vectors-mxmtg-row-selection",
+        "coords-vectors-mxmtg-scalar-row-and-column",
+        "coords-vectors-mxmtg-scaled-fractions",
+        "coords-vectors-mxmtg-unequal-rectangles",
+        "coords-vectors-mxmtg-zero-columns",
+        "coords-vectors-mxmtg-zero-contraction",
+        "coords-vectors-mxmtg-zero-outer",
+        "coords-vectors-mxvg-ordered-cancellation",
+        "coords-vectors-mxvg-row-selection",
+        "coords-vectors-mxvg-scalar-row-and-column",
+        "coords-vectors-mxvg-scaled-fractions",
+        "coords-vectors-mxvg-unequal-rectangles",
+        "coords-vectors-mxvg-zero-contraction",
+        "coords-vectors-mxvg-zero-outer",
+        "coords-vectors-vtmvg-ordered-cancellation",
+        "coords-vectors-vtmvg-row-selection",
+        "coords-vectors-vtmvg-scalar-row-and-column",
+        "coords-vectors-vtmvg-scaled-fractions",
+        "coords-vectors-vtmvg-unequal-rectangles",
+        "coords-vectors-vtmvg-zero-contraction",
+        "coords-vectors-vtmvg-zero-outer",
+        "coords-vectors-xposeg-empty-axes",
+        "coords-vectors-xposeg-growing-and-shrinking",
+        "coords-vectors-xposeg-nonpositive-no-write",
+        "coords-vectors-xposeg-row-column-scalar",
+        "coords-vectors-xposeg-small-and-large",
+        "coords-vectors-xposeg-stride-and-interior-cycles",
+        "coords-vectors-xposeg-unequal-rectangles"
+      ],
+      "id": "local-cp05-ebe2b110db04-wasm",
+      "kind": "local",
+      "observation": "Required JS and native lanes passed locally on macOS arm64 with Node 22 and the locked SpiceyPy oracle at ebe2b110db04905133c17057425c55c6944291b2. The native-required lane executed 9298 live comparisons across both backends with zero unexpected skips. The local run logs and exit codes are retained with the checkpoint records."
+    },
+    {
+      "backend": "wasm",
+      "command": "TSPICE_EXPECT_NATIVE=true pnpm run check:native:required",
+      "result": "passed",
+      "nativeRequired": true,
+      "sourceDigest": "d6714c4a0fa5325e1059dd77a4daf5b0efcc606caa8ef7445203c3c657bc27bc",
+      "caseIds": [
+        "coords-vectors-mequg-empty-axes",
+        "coords-vectors-mequg-growing-and-shrinking",
+        "coords-vectors-mequg-row-column-scalar",
+        "coords-vectors-mequg-small-and-large",
+        "coords-vectors-mequg-stride-and-interior-cycles",
+        "coords-vectors-mequg-unequal-rectangles",
+        "coords-vectors-mtxmg-negative-inner",
+        "coords-vectors-mtxmg-ordered-cancellation",
+        "coords-vectors-mtxmg-row-selection",
+        "coords-vectors-mtxmg-scalar-row-and-column",
+        "coords-vectors-mtxmg-scaled-fractions",
+        "coords-vectors-mtxmg-unequal-rectangles",
+        "coords-vectors-mtxmg-zero-columns",
+        "coords-vectors-mtxmg-zero-contraction",
+        "coords-vectors-mtxmg-zero-outer",
+        "coords-vectors-mtxvg-ordered-cancellation",
+        "coords-vectors-mtxvg-row-selection",
+        "coords-vectors-mtxvg-scalar-row-and-column",
+        "coords-vectors-mtxvg-scaled-fractions",
+        "coords-vectors-mtxvg-unequal-rectangles",
+        "coords-vectors-mtxvg-zero-contraction",
+        "coords-vectors-mtxvg-zero-outer",
+        "coords-vectors-mxmg-negative-inner",
+        "coords-vectors-mxmg-ordered-cancellation",
+        "coords-vectors-mxmg-row-selection",
+        "coords-vectors-mxmg-scalar-row-and-column",
+        "coords-vectors-mxmg-scaled-fractions",
+        "coords-vectors-mxmg-unequal-rectangles",
+        "coords-vectors-mxmg-zero-columns",
+        "coords-vectors-mxmg-zero-contraction",
+        "coords-vectors-mxmg-zero-outer",
+        "coords-vectors-mxmtg-ordered-cancellation",
+        "coords-vectors-mxmtg-row-selection",
+        "coords-vectors-mxmtg-scalar-row-and-column",
+        "coords-vectors-mxmtg-scaled-fractions",
+        "coords-vectors-mxmtg-unequal-rectangles",
+        "coords-vectors-mxmtg-zero-columns",
+        "coords-vectors-mxmtg-zero-contraction",
+        "coords-vectors-mxmtg-zero-outer",
+        "coords-vectors-mxvg-ordered-cancellation",
+        "coords-vectors-mxvg-row-selection",
+        "coords-vectors-mxvg-scalar-row-and-column",
+        "coords-vectors-mxvg-scaled-fractions",
+        "coords-vectors-mxvg-unequal-rectangles",
+        "coords-vectors-mxvg-zero-contraction",
+        "coords-vectors-mxvg-zero-outer",
+        "coords-vectors-vtmvg-ordered-cancellation",
+        "coords-vectors-vtmvg-row-selection",
+        "coords-vectors-vtmvg-scalar-row-and-column",
+        "coords-vectors-vtmvg-scaled-fractions",
+        "coords-vectors-vtmvg-unequal-rectangles",
+        "coords-vectors-vtmvg-zero-contraction",
+        "coords-vectors-vtmvg-zero-outer",
+        "coords-vectors-xposeg-empty-axes",
+        "coords-vectors-xposeg-growing-and-shrinking",
+        "coords-vectors-xposeg-nonpositive-no-write",
+        "coords-vectors-xposeg-row-column-scalar",
+        "coords-vectors-xposeg-small-and-large",
+        "coords-vectors-xposeg-stride-and-interior-cycles",
+        "coords-vectors-xposeg-unequal-rectangles"
+      ],
+      "id": "ci-cp05-ebe2b110db04-wasm",
+      "kind": "ci",
+      "commit": "d9cf6197938def5e0747455ea82ccd09c3e18132",
+      "url": "https://github.com/rybosome/tspice/actions/runs/46953246169/job/143720229327",
+      "observation": "The canonical job check-native (ubuntu-latest, 20) / run tested the source revision tree and exercised 9298 live comparisons without unexpected skips."
     }
   ],
   "routines": [
@@ -1587,13 +1883,15 @@
             "reviewed",
             "verified",
             "reviewed",
+            "verified",
+            "reviewed",
             "verified"
           ],
           "route": "direct",
           "trace": "raw.mequg -> finite shape-checked, owned Node snapshots and mutex-serialized native addon -> tspice_mequg -> mequg_c. Independent oracle: exact locked C copy ABI.",
           "executions": [
-            "local-cp04-3c3e3f368191-node",
-            "ci-cp04-3c3e3f368191-node"
+            "local-cp05-ebe2b110db04-node",
+            "ci-cp05-ebe2b110db04-node"
           ]
         },
         "wasm": {
@@ -1609,13 +1907,15 @@
             "reviewed",
             "verified",
             "reviewed",
+            "verified",
+            "reviewed",
             "verified"
           ],
           "route": "direct",
           "trace": "raw.mequg -> module-local shape-checked snapshots, transactional allocation and typed WASM export -> tspice_mequg -> mequg_c. Independent oracle: exact locked C copy ABI.",
           "executions": [
-            "local-cp04-3c3e3f368191-wasm",
-            "ci-cp04-3c3e3f368191-wasm"
+            "local-cp05-ebe2b110db04-wasm",
+            "ci-cp05-ebe2b110db04-wasm"
           ]
         }
       }
@@ -1710,13 +2010,15 @@
             "reviewed",
             "verified",
             "reviewed",
+            "verified",
+            "reviewed",
             "verified"
           ],
           "route": "direct",
           "trace": "raw.mtxmg -> finite shape-checked, owned Node snapshots and mutex-serialized native addon -> tspice_mtxmg -> mtxmg_c. Independent oracle: locked SpiceyPy wrapper on positive shapes, exact locked C ABI on degenerate shapes.",
           "executions": [
-            "local-cp04-3c3e3f368191-node",
-            "ci-cp04-3c3e3f368191-node"
+            "local-cp05-ebe2b110db04-node",
+            "ci-cp05-ebe2b110db04-node"
           ]
         },
         "wasm": {
@@ -1732,13 +2034,15 @@
             "reviewed",
             "verified",
             "reviewed",
+            "verified",
+            "reviewed",
             "verified"
           ],
           "route": "direct",
           "trace": "raw.mtxmg -> module-local shape-checked snapshots, transactional allocation and typed WASM export -> tspice_mtxmg -> mtxmg_c. Independent oracle: locked SpiceyPy wrapper on positive shapes, exact locked C ABI on degenerate shapes.",
           "executions": [
-            "local-cp04-3c3e3f368191-wasm",
-            "ci-cp04-3c3e3f368191-wasm"
+            "local-cp05-ebe2b110db04-wasm",
+            "ci-cp05-ebe2b110db04-wasm"
           ]
         }
       }
@@ -1822,13 +2126,15 @@
             "reviewed",
             "verified",
             "reviewed",
+            "verified",
+            "reviewed",
             "verified"
           ],
           "route": "direct",
           "trace": "raw.mtxvg -> finite shape-checked, owned Node snapshots and mutex-serialized native addon -> tspice_mtxvg -> mtxvg_c. Independent oracle: locked SpiceyPy wrapper on positive shapes, exact locked C ABI on degenerate shapes.",
           "executions": [
-            "local-cp04-3c3e3f368191-node",
-            "ci-cp04-3c3e3f368191-node"
+            "local-cp05-ebe2b110db04-node",
+            "ci-cp05-ebe2b110db04-node"
           ]
         },
         "wasm": {
@@ -1844,13 +2150,15 @@
             "reviewed",
             "verified",
             "reviewed",
+            "verified",
+            "reviewed",
             "verified"
           ],
           "route": "direct",
           "trace": "raw.mtxvg -> module-local shape-checked snapshots, transactional allocation and typed WASM export -> tspice_mtxvg -> mtxvg_c. Independent oracle: locked SpiceyPy wrapper on positive shapes, exact locked C ABI on degenerate shapes.",
           "executions": [
-            "local-cp04-3c3e3f368191-wasm",
-            "ci-cp04-3c3e3f368191-wasm"
+            "local-cp05-ebe2b110db04-wasm",
+            "ci-cp05-ebe2b110db04-wasm"
           ]
         }
       }
@@ -1945,13 +2253,15 @@
             "reviewed",
             "verified",
             "reviewed",
+            "verified",
+            "reviewed",
             "verified"
           ],
           "route": "direct",
           "trace": "raw.mxmg -> finite shape-checked, owned Node snapshots and mutex-serialized native addon -> tspice_mxmg -> mxmg_c. Independent oracle: locked SpiceyPy wrapper on positive shapes, exact locked C ABI on degenerate shapes.",
           "executions": [
-            "local-cp04-3c3e3f368191-node",
-            "ci-cp04-3c3e3f368191-node"
+            "local-cp05-ebe2b110db04-node",
+            "ci-cp05-ebe2b110db04-node"
           ]
         },
         "wasm": {
@@ -1967,13 +2277,15 @@
             "reviewed",
             "verified",
             "reviewed",
+            "verified",
+            "reviewed",
             "verified"
           ],
           "route": "direct",
           "trace": "raw.mxmg -> module-local shape-checked snapshots, transactional allocation and typed WASM export -> tspice_mxmg -> mxmg_c. Independent oracle: locked SpiceyPy wrapper on positive shapes, exact locked C ABI on degenerate shapes.",
           "executions": [
-            "local-cp04-3c3e3f368191-wasm",
-            "ci-cp04-3c3e3f368191-wasm"
+            "local-cp05-ebe2b110db04-wasm",
+            "ci-cp05-ebe2b110db04-wasm"
           ]
         }
       }
@@ -2062,13 +2374,15 @@
             "reviewed",
             "verified",
             "reviewed",
+            "verified",
+            "reviewed",
             "verified"
           ],
           "route": "direct",
           "trace": "raw.mxmtg -> finite shape-checked, owned Node snapshots and mutex-serialized native addon -> tspice_mxmtg -> mxmtg_c. Independent oracle: locked SpiceyPy wrapper on positive shapes, exact locked C ABI on degenerate shapes.",
           "executions": [
-            "local-cp04-3c3e3f368191-node",
-            "ci-cp04-3c3e3f368191-node"
+            "local-cp05-ebe2b110db04-node",
+            "ci-cp05-ebe2b110db04-node"
           ]
         },
         "wasm": {
@@ -2084,13 +2398,15 @@
             "reviewed",
             "verified",
             "reviewed",
+            "verified",
+            "reviewed",
             "verified"
           ],
           "route": "direct",
           "trace": "raw.mxmtg -> module-local shape-checked snapshots, transactional allocation and typed WASM export -> tspice_mxmtg -> mxmtg_c. Independent oracle: locked SpiceyPy wrapper on positive shapes, exact locked C ABI on degenerate shapes.",
           "executions": [
-            "local-cp04-3c3e3f368191-wasm",
-            "ci-cp04-3c3e3f368191-wasm"
+            "local-cp05-ebe2b110db04-wasm",
+            "ci-cp05-ebe2b110db04-wasm"
           ]
         }
       }
@@ -2174,13 +2490,15 @@
             "reviewed",
             "verified",
             "reviewed",
+            "verified",
+            "reviewed",
             "verified"
           ],
           "route": "direct",
           "trace": "raw.mxvg -> finite shape-checked, owned Node snapshots and mutex-serialized native addon -> tspice_mxvg -> mxvg_c. Independent oracle: locked SpiceyPy wrapper on positive shapes, exact locked C ABI on degenerate shapes.",
           "executions": [
-            "local-cp04-3c3e3f368191-node",
-            "ci-cp04-3c3e3f368191-node"
+            "local-cp05-ebe2b110db04-node",
+            "ci-cp05-ebe2b110db04-node"
           ]
         },
         "wasm": {
@@ -2196,13 +2514,15 @@
             "reviewed",
             "verified",
             "reviewed",
+            "verified",
+            "reviewed",
             "verified"
           ],
           "route": "direct",
           "trace": "raw.mxvg -> module-local shape-checked snapshots, transactional allocation and typed WASM export -> tspice_mxvg -> mxvg_c. Independent oracle: locked SpiceyPy wrapper on positive shapes, exact locked C ABI on degenerate shapes.",
           "executions": [
-            "local-cp04-3c3e3f368191-wasm",
-            "ci-cp04-3c3e3f368191-wasm"
+            "local-cp05-ebe2b110db04-wasm",
+            "ci-cp05-ebe2b110db04-wasm"
           ]
         }
       }
@@ -2286,13 +2606,15 @@
             "reviewed",
             "verified",
             "reviewed",
+            "verified",
+            "reviewed",
             "verified"
           ],
           "route": "direct",
           "trace": "raw.vtmvg -> finite shape-checked, owned Node snapshots and mutex-serialized native addon -> tspice_vtmvg -> vtmvg_c. Independent oracle: locked SpiceyPy wrapper on positive shapes, exact locked C ABI on degenerate shapes.",
           "executions": [
-            "local-cp04-3c3e3f368191-node",
-            "ci-cp04-3c3e3f368191-node"
+            "local-cp05-ebe2b110db04-node",
+            "ci-cp05-ebe2b110db04-node"
           ]
         },
         "wasm": {
@@ -2308,13 +2630,15 @@
             "reviewed",
             "verified",
             "reviewed",
+            "verified",
+            "reviewed",
             "verified"
           ],
           "route": "direct",
           "trace": "raw.vtmvg -> module-local shape-checked snapshots, transactional allocation and typed WASM export -> tspice_vtmvg -> vtmvg_c. Independent oracle: locked SpiceyPy wrapper on positive shapes, exact locked C ABI on degenerate shapes.",
           "executions": [
-            "local-cp04-3c3e3f368191-wasm",
-            "ci-cp04-3c3e3f368191-wasm"
+            "local-cp05-ebe2b110db04-wasm",
+            "ci-cp05-ebe2b110db04-wasm"
           ]
         }
       }
@@ -2398,13 +2722,15 @@
             "reviewed",
             "verified",
             "reviewed",
+            "verified",
+            "reviewed",
             "verified"
           ],
           "route": "direct",
           "trace": "raw.xposeg -> finite shape-checked, owned Node snapshots and mutex-serialized native addon -> tspice_xposeg -> xposeg_c. Independent oracle: locked SpiceyPy wrapper on positive shapes, exact locked C ABI on degenerate shapes.",
           "executions": [
-            "local-cp04-3c3e3f368191-node",
-            "ci-cp04-3c3e3f368191-node"
+            "local-cp05-ebe2b110db04-node",
+            "ci-cp05-ebe2b110db04-node"
           ]
         },
         "wasm": {
@@ -2420,13 +2746,15 @@
             "reviewed",
             "verified",
             "reviewed",
+            "verified",
+            "reviewed",
             "verified"
           ],
           "route": "direct",
           "trace": "raw.xposeg -> module-local shape-checked snapshots, transactional allocation and typed WASM export -> tspice_xposeg -> xposeg_c. Independent oracle: locked SpiceyPy wrapper on positive shapes, exact locked C ABI on degenerate shapes.",
           "executions": [
-            "local-cp04-3c3e3f368191-wasm",
-            "ci-cp04-3c3e3f368191-wasm"
+            "local-cp05-ebe2b110db04-wasm",
+            "ci-cp05-ebe2b110db04-wasm"
           ]
         }
       }

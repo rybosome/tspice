@@ -1092,6 +1092,208 @@ export type EmscriptenModule = {
     errMaxBytes: number,
   ): number;
 
+  _tspice_latsrf(
+    method: number,
+    target: number,
+    et: number,
+    fixref: number,
+    npts: number,
+    input: number,
+    out: number,
+    err: number,
+    cap: number,
+  ): number;
+  _tspice_srfnrm(
+    method: number,
+    target: number,
+    et: number,
+    fixref: number,
+    npts: number,
+    input: number,
+    out: number,
+    err: number,
+    cap: number,
+  ): number;
+  _tspice_limbpt(
+    method: number,
+    target: number,
+    et: number,
+    fixref: number,
+    abcorr: number,
+    corloc: number,
+    observer: number,
+    refvec: number,
+    rolstp: number,
+    ncuts: number,
+    schstp: number,
+    soltol: number,
+    maxn: number,
+    npts: number,
+    points: number,
+    epochs: number,
+    vectors: number,
+    err: number,
+    cap: number,
+  ): number;
+  _tspice_termpt(
+    method: number,
+    ilusrc: number,
+    target: number,
+    et: number,
+    fixref: number,
+    abcorr: number,
+    corloc: number,
+    observer: number,
+    refvec: number,
+    rolstp: number,
+    ncuts: number,
+    schstp: number,
+    soltol: number,
+    maxn: number,
+    npts: number,
+    points: number,
+    epochs: number,
+    vectors: number,
+    err: number,
+    cap: number,
+  ): number;
+  _tspice_illum_pl02(
+    handle: number,
+    descr: number,
+    target: number,
+    et: number,
+    abcorr: number,
+    obsrvr: number,
+    spoint: number,
+    out: number,
+    ids: number,
+    err: number,
+    cap: number,
+  ): number;
+  _tspice_illum_plid_pl02(
+    handle: number,
+    descr: number,
+    target: number,
+    et: number,
+    abcorr: number,
+    obsrvr: number,
+    spoint: number,
+    plid: number,
+    out: number,
+    ids: number,
+    err: number,
+    cap: number,
+  ): number;
+  _tspice_limb_pl02(
+    handle: number,
+    descr: number,
+    target: number,
+    et: number,
+    fixref: number,
+    abcorr: number,
+    obsrvr: number,
+    npts: number,
+    out: number,
+    ids: number,
+    err: number,
+    cap: number,
+  ): number;
+  _tspice_llgrid_pl02(
+    handle: number,
+    descr: number,
+    npts: number,
+    grid: number,
+    out: number,
+    ids: number,
+    err: number,
+    cap: number,
+  ): number;
+  _tspice_subpt_pl02(
+    handle: number,
+    descr: number,
+    method: number,
+    target: number,
+    et: number,
+    abcorr: number,
+    obsrvr: number,
+    out: number,
+    ids: number,
+    err: number,
+    cap: number,
+  ): number;
+  _tspice_subsol_pl02(
+    handle: number,
+    descr: number,
+    method: number,
+    target: number,
+    et: number,
+    abcorr: number,
+    obsrvr: number,
+    out: number,
+    ids: number,
+    err: number,
+    cap: number,
+  ): number;
+  _tspice_term_pl02(
+    handle: number,
+    descr: number,
+    trmtyp: number,
+    source: number,
+    target: number,
+    et: number,
+    fixref: number,
+    abcorr: number,
+    obsrvr: number,
+    npts: number,
+    out: number,
+    ids: number,
+    err: number,
+    cap: number,
+  ): number;
+  _tspice_dskx02(
+    handle: number,
+    descr: number,
+    vertex: number,
+    dir: number,
+    plid: number,
+    xpt: number,
+    found: number,
+    err: number,
+    cap: number,
+  ): number;
+  _tspice_dskxsi(
+    pri: number,
+    target: number,
+    nsurf: number,
+    surfaces: number,
+    et: number,
+    fixref: number,
+    vertex: number,
+    dir: number,
+    maxd: number,
+    maxi: number,
+    out: number,
+    ints: number,
+    err: number,
+    cap: number,
+  ): number;
+  _tspice_dskxv(
+    pri: number,
+    target: number,
+    nsurf: number,
+    surfaces: number,
+    et: number,
+    fixref: number,
+    nrays: number,
+    vertices: number,
+    dirs: number,
+    out: number,
+    found: number,
+    err: number,
+    cap: number,
+  ): number;
+  _tspice_dskgtl(key: number, out: number, err: number, cap: number): number;
+  _tspice_dskstl(key: number, value: number, err: number, cap: number): number;
   _tspice_dskgd(
     handle: number,
     dladscInts8Ptr: number,
@@ -1101,6 +1303,127 @@ export type EmscriptenModule = {
     errMaxBytes: number,
   ): number;
 
+  _tspice_pltar(
+    nv: number,
+    vertices: number,
+    np: number,
+    plates: number,
+    out: number,
+    err: number,
+    cap: number,
+  ): number;
+  _tspice_pltexp(
+    iverts: number,
+    delta: number,
+    out: number,
+    err: number,
+    cap: number,
+  ): number;
+  _tspice_pltnp(
+    point: number,
+    v1: number,
+    v2: number,
+    v3: number,
+    out: number,
+    err: number,
+    cap: number,
+  ): number;
+  _tspice_pltnrm(
+    v1: number,
+    v2: number,
+    v3: number,
+    out: number,
+    err: number,
+    cap: number,
+  ): number;
+  _tspice_pltvol(
+    nv: number,
+    vertices: number,
+    np: number,
+    plates: number,
+    out: number,
+    err: number,
+    cap: number,
+  ): number;
+  _tspice_dskrb2(
+    nv: number,
+    vertices: number,
+    np: number,
+    plates: number,
+    corsys: number,
+    npar: number,
+    corpar: number,
+    out: number,
+    err: number,
+    cap: number,
+  ): number;
+  _tspice_dskd02(
+    handle: number,
+    descr: number,
+    item: number,
+    start: number,
+    room: number,
+    storage: number,
+    count: number,
+    out: number,
+    err: number,
+    cap: number,
+  ): number;
+  _tspice_dski02(
+    handle: number,
+    descr: number,
+    item: number,
+    start: number,
+    room: number,
+    storage: number,
+    count: number,
+    out: number,
+    err: number,
+    cap: number,
+  ): number;
+  _tspice_dskn02(
+    handle: number,
+    descr: number,
+    plid: number,
+    out: number,
+    err: number,
+    cap: number,
+  ): number;
+  _tspice_dskp02(
+    handle: number,
+    descr: number,
+    start: number,
+    room: number,
+    storage: number,
+    count: number,
+    out: number,
+    err: number,
+    cap: number,
+  ): number;
+  _tspice_dskv02(
+    handle: number,
+    descr: number,
+    start: number,
+    room: number,
+    storage: number,
+    count: number,
+    out: number,
+    err: number,
+    cap: number,
+  ): number;
+  _tspice_dskz02(
+    handle: number,
+    descr: number,
+    out: number,
+    err: number,
+    cap: number,
+  ): number;
+  _tspice_dskcls(
+    handle: number,
+    optmiz: number,
+    err: number,
+    cap: number,
+  ): number;
   _tspice_dskb02(
     handle: number,
     dladscInts8Ptr: number,
@@ -1681,6 +2004,196 @@ export type EmscriptenModule = {
   ): number;
 
   // Plane helpers
+  _tspice_cgv2el(
+    centerPtr: number,
+    vec1Ptr: number,
+    vec2Ptr: number,
+    ellipsePtr: number,
+    errPtr: number,
+    errMaxBytes: number,
+  ): number;
+  _tspice_el2cgv(
+    ellipsePtr: number,
+    centerPtr: number,
+    smajorPtr: number,
+    sminorPtr: number,
+    errPtr: number,
+    errMaxBytes: number,
+  ): number;
+  _tspice_saelgv(
+    vec1Ptr: number,
+    vec2Ptr: number,
+    smajorPtr: number,
+    sminorPtr: number,
+    errPtr: number,
+    errMaxBytes: number,
+  ): number;
+  _tspice_pjelpl(
+    ellipsePtr: number,
+    planePtr: number,
+    projectedPtr: number,
+    errPtr: number,
+    errMaxBytes: number,
+  ): number;
+  _tspice_inedpl(
+    a: number,
+    b: number,
+    c: number,
+    planePtr: number,
+    ellipsePtr: number,
+    foundPtr: number,
+    errPtr: number,
+    errMaxBytes: number,
+  ): number;
+  _tspice_inelpl(
+    ellipsePtr: number,
+    planePtr: number,
+    nxptsPtr: number,
+    xpt1Ptr: number,
+    xpt2Ptr: number,
+    errPtr: number,
+    errMaxBytes: number,
+  ): number;
+  _tspice_npelpt(
+    pointPtr: number,
+    ellipsePtr: number,
+    pnearPtr: number,
+    distPtr: number,
+    errPtr: number,
+    errMaxBytes: number,
+  ): number;
+  _tspice_nearpt(
+    positionPtr: number,
+    a: number,
+    b: number,
+    c: number,
+    npointPtr: number,
+    altPtr: number,
+    errPtr: number,
+    errMaxBytes: number,
+  ): number;
+  _tspice_npedln(
+    a: number,
+    b: number,
+    c: number,
+    lineptPtr: number,
+    linedrPtr: number,
+    pnearPtr: number,
+    distPtr: number,
+    errPtr: number,
+    errMaxBytes: number,
+  ): number;
+  _tspice_edlimb(
+    a: number,
+    b: number,
+    c: number,
+    viewptPtr: number,
+    limbPtr: number,
+    errPtr: number,
+    errMaxBytes: number,
+  ): number;
+  _tspice_ednmpt(
+    a: number,
+    b: number,
+    c: number,
+    normalPtr: number,
+    pointPtr: number,
+    errPtr: number,
+    errMaxBytes: number,
+  ): number;
+  _tspice_edpnt(
+    pointPtr: number,
+    a: number,
+    b: number,
+    c: number,
+    surfacePtr: number,
+    errPtr: number,
+    errMaxBytes: number,
+  ): number;
+  _tspice_surfnm(
+    a: number,
+    b: number,
+    c: number,
+    pointPtr: number,
+    normalPtr: number,
+    errPtr: number,
+    errMaxBytes: number,
+  ): number;
+  _tspice_surfpt(
+    positionPtr: number,
+    directionPtr: number,
+    a: number,
+    b: number,
+    c: number,
+    pointPtr: number,
+    foundPtr: number,
+    errPtr: number,
+    errMaxBytes: number,
+  ): number;
+  _tspice_nvp2pl(
+    normalPtr: number,
+    pointPtr: number,
+    outResultPtr: number,
+    errPtr: number,
+    errMaxBytes: number,
+  ): number;
+  _tspice_pl2nvp(
+    planePtr: number,
+    outNormalPtr: number,
+    outPointPtr: number,
+    errPtr: number,
+    errMaxBytes: number,
+  ): number;
+  _tspice_pl2psv(
+    planePtr: number,
+    outPointPtr: number,
+    outSpan1Ptr: number,
+    outSpan2Ptr: number,
+    errPtr: number,
+    errMaxBytes: number,
+  ): number;
+  _tspice_psv2pl(
+    pointPtr: number,
+    span1Ptr: number,
+    span2Ptr: number,
+    outResultPtr: number,
+    errPtr: number,
+    errMaxBytes: number,
+  ): number;
+  _tspice_inrypl(
+    vertexPtr: number,
+    dirPtr: number,
+    planePtr: number,
+    outNxptsPtr: number,
+    outXptPtr: number,
+    errPtr: number,
+    errMaxBytes: number,
+  ): number;
+  _tspice_vprjp(
+    vinPtr: number,
+    planePtr: number,
+    outVoutPtr: number,
+    errPtr: number,
+    errMaxBytes: number,
+  ): number;
+  _tspice_vprjpi(
+    vinPtr: number,
+    projplPtr: number,
+    invplPtr: number,
+    outVoutPtr: number,
+    outFoundPtr: number,
+    errPtr: number,
+    errMaxBytes: number,
+  ): number;
+  _tspice_nplnpt(
+    linptPtr: number,
+    lindirPtr: number,
+    pointPtr: number,
+    outPnearPtr: number,
+    outDistPtr: number,
+    errPtr: number,
+    errMaxBytes: number,
+  ): number;
   _tspice_nvc2pl(
     normal3Ptr: number,
     konst: number,
@@ -2061,6 +2574,183 @@ export type EmscriptenModule = {
   ): number;
 
   // Derived geometry primitives
+  _tspice_getfov(
+    instid: number,
+    room: number,
+    shapelen: number,
+    framelen: number,
+    shape: number,
+    frame: number,
+    bsight: number,
+    n: number,
+    bounds: number,
+    err: number,
+    errMaxBytes: number,
+  ): number;
+  _tspice_getfvn(
+    inst: number,
+    room: number,
+    shapelen: number,
+    framelen: number,
+    shape: number,
+    frame: number,
+    bsight: number,
+    n: number,
+    bounds: number,
+    err: number,
+    errMaxBytes: number,
+  ): number;
+  _tspice_fovray(
+    inst: number,
+    dir: number,
+    rframe: number,
+    abcorr: number,
+    observer: number,
+    et: number,
+    visible: number,
+    err: number,
+    errMaxBytes: number,
+  ): number;
+  _tspice_fovtrg(
+    inst: number,
+    target: number,
+    tshape: number,
+    tframe: number,
+    abcorr: number,
+    observer: number,
+    et: number,
+    visible: number,
+    err: number,
+    errMaxBytes: number,
+  ): number;
+  _tspice_dnearp(
+    state: number,
+    a: number,
+    b: number,
+    c: number,
+    near: number,
+    alt: number,
+    found: number,
+    err: number,
+    cap: number,
+  ): number;
+  _tspice_surfpv(
+    vertex: number,
+    direction: number,
+    a: number,
+    b: number,
+    c: number,
+    intercept: number,
+    found: number,
+    err: number,
+    cap: number,
+  ): number;
+  _tspice_tangpt(
+    method: number,
+    target: number,
+    et: number,
+    fixref: number,
+    abcorr: number,
+    corloc: number,
+    observer: number,
+    dref: number,
+    dvec: number,
+    tanpt: number,
+    alt: number,
+    range: number,
+    srfpt: number,
+    trgepc: number,
+    srfvec: number,
+    err: number,
+    cap: number,
+  ): number;
+  _tspice_illum(
+    targetPtr: number,
+    et: number,
+    abcorrPtr: number,
+    observerPtr: number,
+    spointPtr: number,
+    outPtr: number,
+    errPtr: number,
+    errMaxBytes: number,
+  ): number;
+  _tspice_srfxpt(
+    methodPtr: number,
+    targetPtr: number,
+    et: number,
+    abcorrPtr: number,
+    observerPtr: number,
+    drefPtr: number,
+    dvecPtr: number,
+    outPtr: number,
+    errPtr: number,
+    errMaxBytes: number,
+  ): number;
+  _tspice_subpt(
+    methodPtr: number,
+    targetPtr: number,
+    et: number,
+    abcorrPtr: number,
+    observerPtr: number,
+    outPtr: number,
+    errPtr: number,
+    errMaxBytes: number,
+  ): number;
+  _tspice_subsol(
+    methodPtr: number,
+    targetPtr: number,
+    et: number,
+    abcorrPtr: number,
+    observerPtr: number,
+    outPtr: number,
+    errPtr: number,
+    errMaxBytes: number,
+  ): number;
+  _tspice_edterm(
+    trmtypPtr: number,
+    sourcePtr: number,
+    targetPtr: number,
+    et: number,
+    fixrefPtr: number,
+    abcorrPtr: number,
+    observerPtr: number,
+    npts: number,
+    outPtr: number,
+    errPtr: number,
+    errMaxBytes: number,
+  ): number;
+  _tspice_phaseq(
+    et: number,
+    targetPtr: number,
+    illmnPtr: number,
+    observerPtr: number,
+    abcorrPtr: number,
+    outPtr: number,
+    errPtr: number,
+    errMaxBytes: number,
+  ): number;
+  _tspice_lspcn(
+    bodyPtr: number,
+    et: number,
+    abcorrPtr: number,
+    outPtr: number,
+    errPtr: number,
+    errMaxBytes: number,
+  ): number;
+  _tspice_trgsep(
+    et: number,
+    targ1Ptr: number,
+    shape1Ptr: number,
+    frame1Ptr: number,
+    targ2Ptr: number,
+    shape2Ptr: number,
+    frame2Ptr: number,
+    observerPtr: number,
+    abcorrPtr: number,
+    outPtr: number,
+    errPtr: number,
+    errMaxBytes: number,
+  ): number;
   _tspice_subpnt(
     methodPtr: number,
     targetPtr: number,
@@ -5100,6 +5790,196 @@ export type EmscriptenModule = {
   ): number;
 
   // Plane helpers
+  _tspice_cgv2el(
+    centerPtr: number,
+    vec1Ptr: number,
+    vec2Ptr: number,
+    ellipsePtr: number,
+    errPtr: number,
+    errMaxBytes: number,
+  ): number;
+  _tspice_el2cgv(
+    ellipsePtr: number,
+    centerPtr: number,
+    smajorPtr: number,
+    sminorPtr: number,
+    errPtr: number,
+    errMaxBytes: number,
+  ): number;
+  _tspice_saelgv(
+    vec1Ptr: number,
+    vec2Ptr: number,
+    smajorPtr: number,
+    sminorPtr: number,
+    errPtr: number,
+    errMaxBytes: number,
+  ): number;
+  _tspice_pjelpl(
+    ellipsePtr: number,
+    planePtr: number,
+    projectedPtr: number,
+    errPtr: number,
+    errMaxBytes: number,
+  ): number;
+  _tspice_inedpl(
+    a: number,
+    b: number,
+    c: number,
+    planePtr: number,
+    ellipsePtr: number,
+    foundPtr: number,
+    errPtr: number,
+    errMaxBytes: number,
+  ): number;
+  _tspice_inelpl(
+    ellipsePtr: number,
+    planePtr: number,
+    nxptsPtr: number,
+    xpt1Ptr: number,
+    xpt2Ptr: number,
+    errPtr: number,
+    errMaxBytes: number,
+  ): number;
+  _tspice_npelpt(
+    pointPtr: number,
+    ellipsePtr: number,
+    pnearPtr: number,
+    distPtr: number,
+    errPtr: number,
+    errMaxBytes: number,
+  ): number;
+  _tspice_nearpt(
+    positionPtr: number,
+    a: number,
+    b: number,
+    c: number,
+    npointPtr: number,
+    altPtr: number,
+    errPtr: number,
+    errMaxBytes: number,
+  ): number;
+  _tspice_npedln(
+    a: number,
+    b: number,
+    c: number,
+    lineptPtr: number,
+    linedrPtr: number,
+    pnearPtr: number,
+    distPtr: number,
+    errPtr: number,
+    errMaxBytes: number,
+  ): number;
+  _tspice_edlimb(
+    a: number,
+    b: number,
+    c: number,
+    viewptPtr: number,
+    limbPtr: number,
+    errPtr: number,
+    errMaxBytes: number,
+  ): number;
+  _tspice_ednmpt(
+    a: number,
+    b: number,
+    c: number,
+    normalPtr: number,
+    pointPtr: number,
+    errPtr: number,
+    errMaxBytes: number,
+  ): number;
+  _tspice_edpnt(
+    pointPtr: number,
+    a: number,
+    b: number,
+    c: number,
+    surfacePtr: number,
+    errPtr: number,
+    errMaxBytes: number,
+  ): number;
+  _tspice_surfnm(
+    a: number,
+    b: number,
+    c: number,
+    pointPtr: number,
+    normalPtr: number,
+    errPtr: number,
+    errMaxBytes: number,
+  ): number;
+  _tspice_surfpt(
+    positionPtr: number,
+    directionPtr: number,
+    a: number,
+    b: number,
+    c: number,
+    pointPtr: number,
+    foundPtr: number,
+    errPtr: number,
+    errMaxBytes: number,
+  ): number;
+  _tspice_nvp2pl(
+    normalPtr: number,
+    pointPtr: number,
+    outResultPtr: number,
+    errPtr: number,
+    errMaxBytes: number,
+  ): number;
+  _tspice_pl2nvp(
+    planePtr: number,
+    outNormalPtr: number,
+    outPointPtr: number,
+    errPtr: number,
+    errMaxBytes: number,
+  ): number;
+  _tspice_pl2psv(
+    planePtr: number,
+    outPointPtr: number,
+    outSpan1Ptr: number,
+    outSpan2Ptr: number,
+    errPtr: number,
+    errMaxBytes: number,
+  ): number;
+  _tspice_psv2pl(
+    pointPtr: number,
+    span1Ptr: number,
+    span2Ptr: number,
+    outResultPtr: number,
+    errPtr: number,
+    errMaxBytes: number,
+  ): number;
+  _tspice_inrypl(
+    vertexPtr: number,
+    dirPtr: number,
+    planePtr: number,
+    outNxptsPtr: number,
+    outXptPtr: number,
+    errPtr: number,
+    errMaxBytes: number,
+  ): number;
+  _tspice_vprjp(
+    vinPtr: number,
+    planePtr: number,
+    outVoutPtr: number,
+    errPtr: number,
+    errMaxBytes: number,
+  ): number;
+  _tspice_vprjpi(
+    vinPtr: number,
+    projplPtr: number,
+    invplPtr: number,
+    outVoutPtr: number,
+    outFoundPtr: number,
+    errPtr: number,
+    errMaxBytes: number,
+  ): number;
+  _tspice_nplnpt(
+    linptPtr: number,
+    lindirPtr: number,
+    pointPtr: number,
+    outPnearPtr: number,
+    outDistPtr: number,
+    errPtr: number,
+    errMaxBytes: number,
+  ): number;
   _tspice_nvc2pl(
     normal3Ptr: number,
     konst: number,
@@ -5226,6 +6106,79 @@ export type EmscriptenModule = {
     errMaxBytes: number,
   ): number;
 
+  _tspice_dnearp(
+    state: number,
+    a: number,
+    b: number,
+    c: number,
+    near: number,
+    alt: number,
+    found: number,
+    err: number,
+    cap: number,
+  ): number;
+  _tspice_surfpv(
+    vertex: number,
+    direction: number,
+    a: number,
+    b: number,
+    c: number,
+    intercept: number,
+    found: number,
+    err: number,
+    cap: number,
+  ): number;
+  _tspice_tangpt(
+    method: number,
+    target: number,
+    et: number,
+    fixref: number,
+    abcorr: number,
+    corloc: number,
+    observer: number,
+    dref: number,
+    dvec: number,
+    tanpt: number,
+    alt: number,
+    range: number,
+    srfpt: number,
+    trgepc: number,
+    srfvec: number,
+    err: number,
+    cap: number,
+  ): number;
+  _tspice_phaseq(
+    et: number,
+    targetPtr: number,
+    illmnPtr: number,
+    observerPtr: number,
+    abcorrPtr: number,
+    outPtr: number,
+    errPtr: number,
+    errMaxBytes: number,
+  ): number;
+  _tspice_lspcn(
+    bodyPtr: number,
+    et: number,
+    abcorrPtr: number,
+    outPtr: number,
+    errPtr: number,
+    errMaxBytes: number,
+  ): number;
+  _tspice_trgsep(
+    et: number,
+    targ1Ptr: number,
+    shape1Ptr: number,
+    frame1Ptr: number,
+    targ2Ptr: number,
+    shape2Ptr: number,
+    frame2Ptr: number,
+    observerPtr: number,
+    abcorrPtr: number,
+    outPtr: number,
+    errPtr: number,
+    errMaxBytes: number,
+  ): number;
   _tspice_subpnt(
     methodPtr: number,
     targetPtr: number,
@@ -7139,6 +8092,28 @@ const REQUIRED_FUNCTION_EXPORTS = [
   "_tspice_spkgps",
   "_tspice_illumg",
   "_tspice_illumf",
+  "_tspice_cgv2el",
+  "_tspice_el2cgv",
+  "_tspice_saelgv",
+  "_tspice_pjelpl",
+  "_tspice_inedpl",
+  "_tspice_inelpl",
+  "_tspice_npelpt",
+  "_tspice_nearpt",
+  "_tspice_npedln",
+  "_tspice_edlimb",
+  "_tspice_ednmpt",
+  "_tspice_edpnt",
+  "_tspice_surfnm",
+  "_tspice_surfpt",
+  "_tspice_nvp2pl",
+  "_tspice_pl2nvp",
+  "_tspice_pl2psv",
+  "_tspice_psv2pl",
+  "_tspice_inrypl",
+  "_tspice_vprjp",
+  "_tspice_vprjpi",
+  "_tspice_nplnpt",
   "_tspice_nvc2pl",
   "_tspice_pl2nvc",
   "_tspice_getelm",
@@ -7172,6 +8147,21 @@ const REQUIRED_FUNCTION_EXPORTS = [
   "_tspice_spkw08",
   "_tspice_spkw08_v2",
   "_tspice_spkcls",
+  "_tspice_getfov",
+  "_tspice_getfvn",
+  "_tspice_fovray",
+  "_tspice_fovtrg",
+  "_tspice_dnearp",
+  "_tspice_surfpv",
+  "_tspice_tangpt",
+  "_tspice_illum",
+  "_tspice_srfxpt",
+  "_tspice_subpt",
+  "_tspice_subsol",
+  "_tspice_edterm",
+  "_tspice_phaseq",
+  "_tspice_lspcn",
+  "_tspice_trgsep",
   "_tspice_subpnt",
   "_tspice_subslr",
   "_tspice_sincpt",
@@ -7414,7 +8404,36 @@ const REQUIRED_FUNCTION_EXPORTS = [
   "_tspice_dskw02",
   "_tspice_dskobj",
   "_tspice_dsksrf",
+  "_tspice_latsrf",
+  "_tspice_srfnrm",
+  "_tspice_limbpt",
+  "_tspice_termpt",
+  "_tspice_illum_pl02",
+  "_tspice_illum_plid_pl02",
+  "_tspice_limb_pl02",
+  "_tspice_llgrid_pl02",
+  "_tspice_subpt_pl02",
+  "_tspice_subsol_pl02",
+  "_tspice_term_pl02",
+  "_tspice_dskx02",
+  "_tspice_dskxsi",
+  "_tspice_dskxv",
+  "_tspice_dskgtl",
+  "_tspice_dskstl",
   "_tspice_dskgd",
+  "_tspice_pltar",
+  "_tspice_pltexp",
+  "_tspice_pltnp",
+  "_tspice_pltnrm",
+  "_tspice_pltvol",
+  "_tspice_dskrb2",
+  "_tspice_dskd02",
+  "_tspice_dski02",
+  "_tspice_dskn02",
+  "_tspice_dskp02",
+  "_tspice_dskv02",
+  "_tspice_dskz02",
+  "_tspice_dskcls",
   "_tspice_dskb02",
 
   // Cells + windows

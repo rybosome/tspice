@@ -1,8 +1,13 @@
-"""Observe complete name/fallback text and flag on the independent locked library."""
+"""Observe surface naming and geometry on the independent locked library."""
 from __future__ import annotations
 import ctypes
 import spiceypy as sp
 from spiceypy.utils.libspicehelper import libspice
+import numpy as np
+from spiceypy.utils import support_types as st
+
+from .models.geometry import StepGeometryLatsrf, StepGeometryLimbpt, StepGeometrySrfnrm, StepGeometryTermpt
+
 
 _library = ctypes.CDLL(libspice._name)
 _char_out = ctypes.POINTER(ctypes.c_char)
@@ -84,3 +89,56 @@ def exact_surface_text(code: int, body: int | str, capacity: int) -> tuple[str, 
     if named.value not in (0, 1):
         raise AssertionError("Noncanonical surface name flag")
     return interior[:end].decode("utf-8", "strict"), bool(named.value)
+
+
+def surface_grid(step: StepGeometryLatsrf | StepGeometrySrfnrm) -> list:
+    if isinstance(step, StepGeometryLatsrf):
+        rows, wrapper, native, width = step.lonlat, sp.latsrf, libspice.latsrf_c, 2
+    else:
+        rows, wrapper, native, width = step.srfpts, sp.srfnrm, libspice.srfnrm_c, 3
+    if rows:
+        return wrapper(step.method, step.target, step.et, step.fixref, rows).tolist()
+    # SpiceyPy cannot infer the column width of an empty input. The real C call
+    # still validates the strings, model, frames and applicable kernel state.
+    inputs = st.empty_double_matrix(width, 1)
+    output = st.empty_double_matrix(3, 1)
+    native(step.method.encode(), step.target.encode(), ctypes.c_double(step.et), step.fixref.encode(), ctypes.c_int(0), inputs, output)
+    sp.check_for_spice_error(wrapper)
+    return []
+
+
+def surface_cuts(step: StepGeometryLimbpt | StepGeometryTermpt) -> dict:
+    limb = isinstance(step, StepGeometryLimbpt)
+    wrapper = sp.limbpt if limb else sp.termpt
+    if not -(2**31) <= step.maxn <= 11184810 or not -(2**31) <= step.ncuts < 2**31:
+        raise ValueError("Reference surface array outside supported bounds")
+    valid = 0 < step.ncuts <= step.maxn
+    # Original LIMBPT checks local cut counts only. The 2000-word result
+    # cell bounds each cut. Reserve enough initialized physical memory for
+    # every write even when a requested logical capacity is too small.
+    slots = max(1, step.maxn)
+    if limb and valid:
+        slots = max(slots, step.ncuts * min(2000, step.maxn))
+    if slots > 11184810:
+        raise ValueError("Reference surface array exceeds sandbox storage budget")
+    counts = st.empty_int_vector(max(1, step.ncuts) if valid else 1)
+    points = st.empty_double_matrix(3, slots)
+    epochs = st.empty_double_vector(slots)
+    vectors = st.empty_double_matrix(3, slots)
+    common = [step.target.encode(), ctypes.c_double(step.et), step.fixref.encode(), step.abcorr.encode(),
+              step.corloc.encode(), step.observer.encode(), st.to_double_vector(step.refvec),
+              ctypes.c_double(step.rolstp), ctypes.c_int(step.ncuts), ctypes.c_double(step.schstp),
+              ctypes.c_double(step.soltol), ctypes.c_int(step.maxn), counts, points, epochs, vectors]
+    if limb:
+        libspice.limbpt_c(step.method.encode(), *common)
+    else:
+        libspice.termpt_c(step.method.encode(), step.ilusrc.encode(), *common)
+    sp.check_for_spice_error(wrapper)
+    npts = list(counts)[:step.ncuts]
+    total = sum(npts)
+    if not all(0 <= n <= 2000 for n in npts) or total > slots or total > step.maxn:
+        raise ValueError("Reference cut outputs exceed the declared capacity")
+    def doubles(matrix):
+        return np.ctypeslib.as_array(matrix)[:total].tolist()
+    return {"npts": npts, "points": doubles(points), "epochs": doubles(epochs),
+            ("tangts" if limb else "trmvcs"): doubles(vectors)}

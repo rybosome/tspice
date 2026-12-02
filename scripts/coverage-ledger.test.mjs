@@ -94,11 +94,11 @@ test("baseline derives breadth and preserves direct/non-direct evidence", (t) =>
   assert.deepEqual(ledger.summary, {
     total: 652,
     eligible: 649,
-    implemented: 561,
-    planned: 88,
+    implemented: 627,
+    planned: 22,
     excluded: 3,
-    caseFiles: 561,
-    scenarios: 4028,
+    caseFiles: 627,
+    scenarios: 4649,
     wasmRawUnsupported: 0,
   });
   for (const name of [
@@ -434,6 +434,61 @@ test("an existing but disconnected harness fallback does not count", (t) => {
   assert.throws(f.build, /Stale harness fallback dispatch for kplfrm/);
 });
 
+test("legacy routines require their external, unsuffixed inventory symbols", (t) => {
+  const f = fixture(t);
+  const ledger = f.build();
+  const names = [
+    "illum_pl02",
+    "illum_plid_pl02",
+    "limb_pl02",
+    "llgrid_pl02",
+    "subpt_pl02",
+    "subsol_pl02",
+    "term_pl02",
+  ];
+  for (const name of names) {
+    const entry = ledger.routines.find((row) => row.routine === name);
+    for (const backend of ["node", "wasm"]) {
+      assert.equal(
+        entry.mapping[backend].classification,
+        "same-named-cspice-entrypoint",
+      );
+      assert.ok(entry.mapping[backend].cspiceEntrypoints.includes(name));
+    }
+  }
+  f.edit(
+    "packages/backend-shim-c/src/domains/dsk.c",
+    "  llgrid_pl02(handle,",
+    "  unrelated_grid(handle,",
+  );
+  assert.throws(f.build, /Unexplained non-direct .* mapping for llgrid_pl02/);
+});
+
+test("DSKXSI requires the external SPICELIB operation and both outer trace calls", (t) => {
+  const f = fixture(t);
+  const routine = f.build().routines.find((row) => row.routine === "dskxsi_c");
+  for (const backend of ["node", "wasm"]) {
+    const mapping = routine.mapping[backend];
+    assert.equal(mapping.classification, "alias-or-composed");
+    for (const name of ["dskxsi_", "chkin_c", "chkout_c"])
+      assert.ok(mapping.cspiceEntrypoints.includes(name));
+    assert.ok(!mapping.cspiceEntrypoints.includes("dskxsi_c"));
+  }
+  const file = "packages/backend-shim-c/src/domains/dsk.c";
+  for (const [call, replacement] of [
+    ["else dskxsi_(&priority", "else undocumented_stub(&priority"],
+    ['chkin_c("dskxsi_c");', '/* chkin_c("dskxsi_c"); */'],
+    ['chkout_c("dskxsi_c");', '/* chkout_c("dskxsi_c"); */'],
+  ]) {
+    const mutation = fixture(t);
+    mutation.edit(file, call, replacement);
+    assert.throws(
+      mutation.build,
+      /Stale non-direct mapping policy for (node|wasm).dskxsi/,
+    );
+  }
+});
+
 test("non-direct mappings require an explicit evidence-backed policy", (t) => {
   const f = fixture(t);
   const file = path.join(f.root, "data/coverage-ledger-policy.json");
@@ -506,6 +561,46 @@ test("the SCE2T alias requires its linked SPICELIB call and outer trace", (t) =>
     f.edit(source, traceCall, comment);
     assert.throws(f.build, /Stale non-direct mapping policy for node.sce2t/);
     f.edit(source, comment, traceCall);
+  }
+});
+
+test("the ray mapping requires the real SURFPT symbol and scoped public trace", (t) => {
+  const f = fixture(t);
+  const file = "packages/backend-shim-c/src/domains/geometry.c";
+  for (const [before, after] of [
+    ["surfpt_((doublereal *)position", "unrelated_((doublereal *)position"],
+    ['chkin_c("surfpt_c");', 'unused_entry("surfpt_c");'],
+    ['chkout_c("surfpt_c");', 'unused_exit("surfpt_c");'],
+  ]) {
+    f.edit(file, before, after);
+    assert.throws(f.build, /Stale non-direct mapping policy for node.surfpt/);
+    f.edit(file, after, before);
+  }
+});
+
+test("LSPCN's empty-string entry cannot establish the scientific composition", (t) => {
+  const f = fixture(t);
+  const routine = f.build().routines.find((r) => r.routine === "lspcn_c");
+  for (const backend of ["node", "wasm"]) {
+    const mapping = routine.mapping[backend];
+    assert.equal(mapping.classification, "alias-or-composed");
+    assert.ok(mapping.cspiceEntrypoints.includes("lspcn_c"));
+    assert.ok(mapping.cspiceEntrypoints.includes("recrad_"));
+  }
+  const source = "packages/backend-shim-c/src/domains/geometry.c";
+  for (const call of [
+    'tipbod_("J2000", &id, &et, tip, 5);',
+    'spkgeo_(&id, &et, "J2000", &sun, state, &lt, 5);',
+    "ucrss_(state, state + 3, axis);",
+    "twovec_(axis, &z, pole, &y, frame);",
+    'spkezr_("SUN", &et, "J2000", (char *)abcorr, (char *)body, ss, &lt, 3, 5,',
+    "mxv_(frame, ss, pos);",
+    "recrad_(pos, &range, &angle, &lat);",
+  ]) {
+    const replaced = "unrelated_stage(" + call.slice(call.indexOf("(") + 1);
+    f.edit(source, call, replaced);
+    assert.throws(f.build, /Stale non-direct mapping policy for node.lspcn/);
+    f.edit(source, replaced, call);
   }
 });
 
@@ -642,7 +737,48 @@ test("maintained audit separates reviewed findings from verified backend executi
   const f = fixture(t);
   const ledger = f.build();
   assert.equal(ledger.audit.baselineRoutines, 162);
-  assert.equal(ledger.audit.expansionRoutines, 399);
+  assert.equal(ledger.audit.expansionRoutines, 465);
+  for (const name of [
+    "nearpt",
+    "npedln",
+    "edlimb",
+    "ednmpt",
+    "edpnt",
+    "surfnm",
+    "surfpt",
+  ]) {
+    const routine = ledger.routines.find((row) => row.routine === name + "_c");
+    for (const backend of ["node", "wasm"]) {
+      const mapping = routine.mapping[backend];
+      assert.ok(
+        mapping.cspiceEntrypoints.includes(
+          name === "surfpt" ? "surfpt_" : name + "_c",
+        ),
+      );
+      if (name === "surfpt")
+        assert.equal(mapping.classification, "alias-or-composed");
+    }
+  }
+  // Each ellipse route must retain its actual same-named canonical entrypoint,
+  // including INEDPL's guarded distorted-plane preflight.
+  for (const name of [
+    "cgv2el",
+    "el2cgv",
+    "saelgv",
+    "pjelpl",
+    "inedpl",
+    "inelpl",
+    "npelpt",
+  ]) {
+    const routine = ledger.routines.find(
+      (entry) => entry.routine === name + "_c",
+    );
+    for (const backend of ["node", "wasm"])
+      assert.ok(
+        routine.mapping[backend].cspiceEntrypoints.includes(name + "_c"),
+      );
+  }
+
   // Each success route reaches its public C entrypoint. The three guarded paths
   // must also retain the linked numerical routine used to reject invalid input.
   for (const name of [
@@ -720,6 +856,32 @@ test("baseline rejects duplicate, removed, and omitted routines", (t) => {
     editAudit(f, mutation, "baseline.json");
     assert.throws(f.build, /duplicate|unknown\/removed|missing from audit/);
   }
+});
+
+test("surface derivative evidence includes the checked build and all three typed routes", (t) => {
+  const ledger = fixture(t).build();
+  for (const name of ["dnearp", "surfpv", "tangpt"]) {
+    const row = ledger.routines.find((r) => r.routine === name + "_c");
+    for (const backend of ["node", "wasm"]) {
+      assert.ok(row.backends[backend].shimSymbols.includes("tspice_" + name));
+    }
+    assert.equal(
+      row.mapping.node.classification,
+      "same-named-cspice-entrypoint",
+    );
+  }
+  const audit = JSON.parse(
+    fs.readFileSync(
+      path.join(repoRoot, "data/parity-audits/e13-surface-derivatives.json"),
+      "utf8",
+    ),
+  );
+  assert.ok(audit.traceFiles.includes("scripts/checked-geometry-sources.mjs"));
+  assert.ok(
+    audit.traceFiles.includes(
+      "packages/backend-node/native/scripts/write-cspice-stamp.mjs",
+    ),
+  );
 });
 
 test("expansion assignments cannot omit routines, duplicate baseline, or plan absent APIs", (t) => {

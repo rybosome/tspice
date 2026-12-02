@@ -556,3 +556,39 @@ The fixed and moving point workflows distinguish rotating-frame epochs, point mo
 ## SPK segment evaluation and physical subset files
 
 E03 checks SPK registration priority, file identity, complete native states, type-specific boundaries and independent persisted subsets in both producer/reader directions. [Scientific review](step8-spk-lowlevel.md) · [Per-routine evidence](../data/parity-audits/e03-spk-lowlevel.json)
+
+## Plane and line geometry expansion
+
+The Step 7 baseline remains 162 routines. E10 adds eight in the additive expansion batch table. Both backend reviews cover 39 registered workflows and additional public IEEE, strict inverse-projection, round-trip and recovery observations. Historical executions retain their original fingerprints. Current verification requires source-matched local and canonical CI records for each backend. [E10 semantics and evidence](step8-plane-geometry.md) [Per-routine audit](../data/parity-audits/e10-plane-geometry.json)
+
+## Ellipse geometry
+
+E11 consumes E10's plane representation and adds seven direct raw methods with 39 independently registered workflows, 93 canonical calls and eight expected terminal errors. The audit tracks stored ellipse orientation, found and intersection counts, output ownership, the guarded plane distortion step and numerical conditioning in degenerate cases. [Ellipse geometry](step8-ellipse-geometry.md) [Per-routine audit](../data/parity-audits/e11-ellipse-geometry.json)
+
+## Triaxial ellipsoid geometry
+
+E12 builds on the E11 ellipse results and adds seven numerical routines with 49 registered workflows and 100 target invocations. Tests cover all components, ordinary misses, true toolkit errors, source-defined nested error paths and the numerical range of the transformations. [Ellipsoid geometry](step8-ellipsoid-geometry.md) [Routine audits](../data/parity-audits/e12-ellipsoid-geometry.json)
+
+## Type 2 DSK plate geometry
+
+Six direct routines have 45 registered workflows. Their audit compares triangle and mesh measures, nearest points, coordinate bounds, toolkit error traces and allocation ownership. [Plate geometry](step8-plate-math.md) [Routine evidence](../data/parity-audits/e17-plate-math.json)
+
+## Legacy surface geometry
+
+E14 independently compares the five canonical legacy operations, center and intercept epochs, default frame changes, misses and whole finite-source terminators. [Scientific checks and source staging](step8-legacy-surface-geometry.md) · [Per-routine judgments](../data/parity-audits/e14-legacy-surface-geometry.json)
+
+## Type 2 DSK data access
+
+Seven direct operations expose geometry data and physical closure. Each page comparison uses the count reported by the locked library. Scratch writers verify both close modes through independent readback. [DSK data and closure](step8-dsk-data.md) [Routine audits](../data/parity-audits/e18-dsk-data.json)
+
+## DSK ray intersections and tolerances
+
+E19 compares type 2 plate intercepts, loaded surface search and source metadata, and global tolerance changes through separate real N0067 runtimes. [Scientific checks and source adapter](step8-dsk-intersections.md) [Per-routine judgments](../data/parity-audits/e19-dsk-intersections.json)
+
+## Extended surface geometry
+
+E20 compares surface grids, normals and complete dense limb and terminator arrays on analytic and disconnected geometry. [Source checks and independent observations](step8-extended-surfaces.md) · [Per-routine judgments](../data/parity-audits/e20-extended-surfaces.json)
+
+## Legacy plate geometry
+
+E21 compares every defined field of the seven legacy, segment-specific plate operations through their literal N0067 ABI. [Methods and source checks](step8-legacy-plates.md) · [Per-routine evidence](../data/parity-audits/e21-legacy-plate-geometry.json)

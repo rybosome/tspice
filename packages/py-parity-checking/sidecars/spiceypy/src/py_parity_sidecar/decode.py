@@ -3,6 +3,8 @@ from __future__ import annotations
 import math
 from typing import Any, Mapping
 
+from .models.geometry import StoredEllipse
+
 from .models import (
     CaseRequest,
     StepCellsWindowsCard,
@@ -276,6 +278,32 @@ from .models import (
     StepDskDasopr,
     StepDskDlabfs,
     StepDskDskb02,
+    StepDskPltar,
+    StepDskPltexp,
+    StepDskPltnp,
+    StepDskPltnrm,
+    StepDskPltvol,
+    StepDskDskrb2,
+    StepDskDskd02,
+    StepDskDski02,
+    StepDskIllumPl02,
+    StepDskIllumPlidPl02,
+    StepDskLimbPl02,
+    StepDskLlgridPl02,
+    StepDskSubptPl02,
+    StepDskSubsolPl02,
+    StepDskTermPl02,
+    StepDskDskx02,
+    StepDskDskxsi,
+    StepDskDskxv,
+    StepDskDskgtl,
+    StepDskDskstl,
+    StepDskDskn02,
+    StepDskDskp02,
+    StepDskDskv02,
+    StepDskDskz02,
+    StepDskDskcls,
+    StepDskDlafns,
     StepDskDskgd,
     StepDskDskmi2,
     StepDskDskobj,
@@ -448,9 +476,50 @@ from .models import (
     StepGeometryIlumin,
     StepGeometryIllumf,
     StepGeometryIllumg,
+    StepGeometryNvp2pl,
+    StepGeometryPl2nvp,
+    StepGeometryPl2psv,
+    StepGeometryPsv2pl,
+    StepGeometryInrypl,
+    StepGeometryVprjp,
+    StepGeometryVprjpi,
+    StepGeometryNplnpt,
+    StepGeometryCgv2el,
+    StepGeometryEl2cgv,
+    StepGeometrySaelgv,
+    StepGeometryPjelpl,
+    StepGeometryInelpl,
+    StepGeometryInedpl,
+    StepGeometryNpelpt,
+    StepGeometryNearpt,
+    StepGeometryNpedln,
+    StepGeometryEdlimb,
+    StepGeometryEdnmpt,
+    StepGeometryEdpnt,
+    StepGeometrySurfnm,
+    StepGeometrySurfpt,
     StepGeometryNvc2pl,
+    StepGeometryGetfov,
+    StepGeometryGetfvn,
+    StepGeometryFovray,
+    StepGeometryFovtrg,
+    StepGeometryDnearp,
+    StepGeometrySurfpv,
+    StepGeometryTangpt,
+    StepGeometryPhaseq,
+    StepGeometryLspcn,
+    StepGeometryTrgsep,
+    StepGeometryIllum,
+    StepGeometrySrfxpt,
+    StepGeometrySubpt,
+    StepGeometrySubsol,
+    StepGeometryEdterm,
     StepGeometryOccult,
     StepGeometryPl2nvc,
+    StepGeometryLatsrf,
+    StepGeometrySrfnrm,
+    StepGeometryLimbpt,
+    StepGeometryTermpt,
     StepGeometrySincpt,
     StepGeometrySubpnt,
     StepGeometrySubslr,
@@ -743,6 +812,15 @@ def _expect_vec3(value: Any, *, label: str) -> tuple[float, float, float]:
     )
 
 
+def _expect_ellipse(value: Any, *, label: str) -> StoredEllipse:
+    ellipse = _expect_mapping(value, label=label)
+    return StoredEllipse(
+        center=_expect_vec3(ellipse.get("center"), label=f"{label}.center"),
+        semiMajor=_expect_vec3(ellipse.get("semiMajor"), label=f"{label}.semiMajor"),
+        semiMinor=_expect_vec3(ellipse.get("semiMinor"), label=f"{label}.semiMinor"),
+    )
+
+
 def _expect_vec4(value: Any, *, label: str) -> tuple[float, float, float, float]:
     if not isinstance(value, list) or len(value) != 4:
         raise TypeError(f"{label} must be a length-4 number array")
@@ -753,6 +831,16 @@ def _expect_vec4(value: Any, *, label: str) -> tuple[float, float, float, float]
         _expect_number(value[3], label=f"{label}[3]"),
     )
 
+
+def _expect_lonlat_rows(value: Any, *, label: str) -> list[tuple[float,float]]:
+    if not isinstance(value, list):
+        raise TypeError(f"{label} must be a list")
+    result = []
+    for row in value:
+        if not isinstance(row,list) or len(row) != 2:
+            raise TypeError(f"{label} rows must have two coordinates")
+        result.append((_expect_number(row[0],label=label), _expect_number(row[1],label=label)))
+    return result
 
 def _expect_vec3_rows(value: Any, *, label: str) -> list[tuple[float, float, float]]:
     if not isinstance(value, list):
@@ -807,6 +895,13 @@ def _decode_runtime_config(value: Any) -> RuntimeConfig | None:
         )
     )
 
+
+
+def _expect_surface_state(value: Any, *, label: str) -> tuple[float, float, float, float, float, float]:
+    values = _expect_number_list(value, label=label)
+    if len(values) != 6:
+        raise TypeError(f"{label} must have six state components")
+    return values[0], values[1], values[2], values[3], values[4], values[5]
 
 
 def _expect_spk_packed_descriptor(value: Any, *, label: str) -> tuple[float, float, float, float, float]:
@@ -4972,6 +5067,247 @@ def _decode_step(raw_step: Any) -> WorkflowStep:
                 dladscId=_expect_string(step.get("dladscId"), label="dsk.dlabfs.dladscId"),
             )
 
+        case "dsk.pltar":
+            return StepDskPltar(
+                op=op,
+                vertices=_expect_number_list(step.get("vertices"), label="dsk.pltar.vertices"),
+                plates=_expect_int_list(step.get("plates"), label="dsk.pltar.plates"),
+            )
+
+        case "dsk.pltexp":
+            return StepDskPltexp(
+                op=op,
+                iverts=_expect_number_list(step.get("iverts"), label="dsk.pltexp.iverts"),
+                delta=_expect_number(step.get("delta"), label="dsk.pltexp.delta"),
+            )
+
+        case "dsk.pltnp":
+            return StepDskPltnp(
+                op=op,
+                point=_expect_vec3(step.get("point"), label="dsk.pltnp.point"),
+                v1=_expect_vec3(step.get("v1"), label="dsk.pltnp.v1"),
+                v2=_expect_vec3(step.get("v2"), label="dsk.pltnp.v2"),
+                v3=_expect_vec3(step.get("v3"), label="dsk.pltnp.v3"),
+            )
+
+        case "dsk.pltnrm":
+            return StepDskPltnrm(
+                op=op,
+                v1=_expect_vec3(step.get("v1"), label="dsk.pltnrm.v1"),
+                v2=_expect_vec3(step.get("v2"), label="dsk.pltnrm.v2"),
+                v3=_expect_vec3(step.get("v3"), label="dsk.pltnrm.v3"),
+            )
+
+        case "dsk.pltvol":
+            return StepDskPltvol(
+                op=op,
+                vertices=_expect_number_list(step.get("vertices"), label="dsk.pltvol.vertices"),
+                plates=_expect_int_list(step.get("plates"), label="dsk.pltvol.plates"),
+            )
+
+        case "dsk.dskrb2":
+            return StepDskDskrb2(
+                op=op,
+                vertices=_expect_number_list(step.get("vertices"), label="dsk.dskrb2.vertices"),
+                plates=_expect_int_list(step.get("plates"), label="dsk.dskrb2.plates"),
+                corsys=_expect_int(step.get("corsys"), label="dsk.dskrb2.corsys"),
+                corpar=_expect_number_list(step.get("corpar"), label="dsk.dskrb2.corpar"),
+            )
+
+        case "dsk.dskd02":
+            return StepDskDskd02(
+                op=op,
+                handleId=_expect_string(step.get("handleId"), label="dsk.dskd02.handleId"),
+                dladscId=_expect_string(step.get("dladscId"), label="dsk.dskd02.dladscId"),
+                item=_expect_int(step.get("item"), label="dsk.dskd02.item"),
+                start=_expect_int(step.get("start"), label="dsk.dskd02.start"),
+                room=_expect_int(step.get("room"), label="dsk.dskd02.room"),
+            )
+
+        case "dsk.dski02":
+            return StepDskDski02(
+                op=op,
+                handleId=_expect_string(step.get("handleId"), label="dsk.dski02.handleId"),
+                dladscId=_expect_string(step.get("dladscId"), label="dsk.dski02.dladscId"),
+                item=_expect_int(step.get("item"), label="dsk.dski02.item"),
+                start=_expect_int(step.get("start"), label="dsk.dski02.start"),
+                room=_expect_int(step.get("room"), label="dsk.dski02.room"),
+            )
+
+        case "dsk.illum_pl02":
+            return StepDskIllumPl02(
+                op=op,
+                handleId=_expect_string(step.get("handleId"),label="dsk.illum_pl02.handleId"),
+                dladscId=_expect_string(step.get("dladscId"),label="dsk.illum_pl02.dladscId"),
+                target=_expect_string(step.get("target"),label="dsk.illum_pl02.target"),
+                et=_expect_number(step.get("et"),label="dsk.illum_pl02.et"),
+                abcorr=_expect_string(step.get("abcorr"),label="dsk.illum_pl02.abcorr"),
+                obsrvr=_expect_string(step.get("obsrvr"),label="dsk.illum_pl02.obsrvr"),
+                spoint=_expect_vec3(step.get("spoint"),label="dsk.illum_pl02.spoint"),
+            )
+        case "dsk.illum_plid_pl02":
+            return StepDskIllumPlidPl02(
+                op=op,
+                handleId=_expect_string(step.get("handleId"),label="dsk.illum_plid_pl02.handleId"),
+                dladscId=_expect_string(step.get("dladscId"),label="dsk.illum_plid_pl02.dladscId"),
+                target=_expect_string(step.get("target"),label="dsk.illum_plid_pl02.target"),
+                et=_expect_number(step.get("et"),label="dsk.illum_plid_pl02.et"),
+                abcorr=_expect_string(step.get("abcorr"),label="dsk.illum_plid_pl02.abcorr"),
+                obsrvr=_expect_string(step.get("obsrvr"),label="dsk.illum_plid_pl02.obsrvr"),
+                spoint=_expect_vec3(step.get("spoint"),label="dsk.illum_plid_pl02.spoint"),
+                plid=_expect_int(step.get("plid"),label="dsk.illum_plid_pl02.plid"),
+            )
+        case "dsk.limb_pl02":
+            return StepDskLimbPl02(
+                op=op,
+                handleId=_expect_string(step.get("handleId"),label="dsk.limb_pl02.handleId"),
+                dladscId=_expect_string(step.get("dladscId"),label="dsk.limb_pl02.dladscId"),
+                target=_expect_string(step.get("target"),label="dsk.limb_pl02.target"),
+                et=_expect_number(step.get("et"),label="dsk.limb_pl02.et"),
+                fixref=_expect_string(step.get("fixref"),label="dsk.limb_pl02.fixref"),
+                abcorr=_expect_string(step.get("abcorr"),label="dsk.limb_pl02.abcorr"),
+                obsrvr=_expect_string(step.get("obsrvr"),label="dsk.limb_pl02.obsrvr"),
+                npts=_expect_int(step.get("npts"),label="dsk.limb_pl02.npts"),
+            )
+        case "dsk.llgrid_pl02":
+            return StepDskLlgridPl02(
+                op=op,
+                handleId=_expect_string(step.get("handleId"),label="dsk.llgrid_pl02.handleId"),
+                dladscId=_expect_string(step.get("dladscId"),label="dsk.llgrid_pl02.dladscId"),
+                grid=_expect_lonlat_rows(step.get("grid"),label="dsk.llgrid_pl02.grid"),
+            )
+        case "dsk.subpt_pl02":
+            return StepDskSubptPl02(
+                op=op,
+                handleId=_expect_string(step.get("handleId"),label="dsk.subpt_pl02.handleId"),
+                dladscId=_expect_string(step.get("dladscId"),label="dsk.subpt_pl02.dladscId"),
+                method=_expect_string(step.get("method"),label="dsk.subpt_pl02.method"),
+                target=_expect_string(step.get("target"),label="dsk.subpt_pl02.target"),
+                et=_expect_number(step.get("et"),label="dsk.subpt_pl02.et"),
+                abcorr=_expect_string(step.get("abcorr"),label="dsk.subpt_pl02.abcorr"),
+                obsrvr=_expect_string(step.get("obsrvr"),label="dsk.subpt_pl02.obsrvr"),
+            )
+        case "dsk.subsol_pl02":
+            return StepDskSubsolPl02(
+                op=op,
+                handleId=_expect_string(step.get("handleId"),label="dsk.subsol_pl02.handleId"),
+                dladscId=_expect_string(step.get("dladscId"),label="dsk.subsol_pl02.dladscId"),
+                method=_expect_string(step.get("method"),label="dsk.subsol_pl02.method"),
+                target=_expect_string(step.get("target"),label="dsk.subsol_pl02.target"),
+                et=_expect_number(step.get("et"),label="dsk.subsol_pl02.et"),
+                abcorr=_expect_string(step.get("abcorr"),label="dsk.subsol_pl02.abcorr"),
+                obsrvr=_expect_string(step.get("obsrvr"),label="dsk.subsol_pl02.obsrvr"),
+            )
+        case "dsk.term_pl02":
+            return StepDskTermPl02(
+                op=op,
+                handleId=_expect_string(step.get("handleId"),label="dsk.term_pl02.handleId"),
+                dladscId=_expect_string(step.get("dladscId"),label="dsk.term_pl02.dladscId"),
+                trmtyp=_expect_string(step.get("trmtyp"),label="dsk.term_pl02.trmtyp"),
+                source=_expect_string(step.get("source"),label="dsk.term_pl02.source"),
+                target=_expect_string(step.get("target"),label="dsk.term_pl02.target"),
+                et=_expect_number(step.get("et"),label="dsk.term_pl02.et"),
+                fixref=_expect_string(step.get("fixref"),label="dsk.term_pl02.fixref"),
+                abcorr=_expect_string(step.get("abcorr"),label="dsk.term_pl02.abcorr"),
+                obsrvr=_expect_string(step.get("obsrvr"),label="dsk.term_pl02.obsrvr"),
+                npts=_expect_int(step.get("npts"),label="dsk.term_pl02.npts"),
+            )
+        case "dsk.dskx02":
+            return StepDskDskx02(
+                op=op,
+                handleId=_expect_string(step.get("handleId"),label="dsk.dskx02.handleId"),
+                dladscId=_expect_string(step.get("dladscId"),label="dsk.dskx02.dladscId"),
+                vertex=_expect_vec3(step.get("vertex"),label="dsk.dskx02.vertex"),
+                raydir=_expect_vec3(step.get("raydir"),label="dsk.dskx02.raydir"),
+            )
+
+        case "dsk.dskxsi":
+            return StepDskDskxsi(
+                op=op,
+                pri=_expect_bool(step.get("pri"),label="dsk.dskxsi.pri"),
+                target=_expect_string(step.get("target"),label="dsk.dskxsi.target"),
+                srflst=_expect_int_list(step.get("srflst"),label="dsk.dskxsi.srflst"),
+                et=_expect_number(step.get("et"),label="dsk.dskxsi.et"),
+                fixref=_expect_string(step.get("fixref"),label="dsk.dskxsi.fixref"),
+                vertex=_expect_vec3(step.get("vertex"),label="dsk.dskxsi.vertex"),
+                raydir=_expect_vec3(step.get("raydir"),label="dsk.dskxsi.raydir"),
+                maxd=_expect_int(step.get("maxd"),label="dsk.dskxsi.maxd"),
+                maxi=_expect_int(step.get("maxi"),label="dsk.dskxsi.maxi"),
+            )
+
+        case "dsk.dskxv":
+            return StepDskDskxv(
+                op=op,
+                pri=_expect_bool(step.get("pri"),label="dsk.dskxv.pri"),
+                target=_expect_string(step.get("target"),label="dsk.dskxv.target"),
+                srflst=_expect_int_list(step.get("srflst"),label="dsk.dskxv.srflst"),
+                et=_expect_number(step.get("et"),label="dsk.dskxv.et"),
+                fixref=_expect_string(step.get("fixref"),label="dsk.dskxv.fixref"),
+                vertices=_expect_vec3_rows(step.get("vertices"),label="dsk.dskxv.vertices"),
+                dirs=_expect_vec3_rows(step.get("dirs"),label="dsk.dskxv.dirs"),
+            )
+
+        case "dsk.dskgtl":
+            return StepDskDskgtl(
+                op=op,
+                key=_expect_int(step.get("key"),label="dsk.dskgtl.key"),
+            )
+
+        case "dsk.dskstl":
+            return StepDskDskstl(
+                op=op,
+                key=_expect_int(step.get("key"),label="dsk.dskstl.key"),
+                value=_expect_number(step.get("value"),label="dsk.dskstl.value"),
+            )
+
+        case "dsk.dskn02":
+            return StepDskDskn02(
+                op=op,
+                handleId=_expect_string(step.get("handleId"), label="dsk.dskn02.handleId"),
+                dladscId=_expect_string(step.get("dladscId"), label="dsk.dskn02.dladscId"),
+                plid=_expect_int(step.get("plid"), label="dsk.dskn02.plid"),
+            )
+
+        case "dsk.dskp02":
+            return StepDskDskp02(
+                op=op,
+                handleId=_expect_string(step.get("handleId"), label="dsk.dskp02.handleId"),
+                dladscId=_expect_string(step.get("dladscId"), label="dsk.dskp02.dladscId"),
+                start=_expect_int(step.get("start"), label="dsk.dskp02.start"),
+                room=_expect_int(step.get("room"), label="dsk.dskp02.room"),
+            )
+
+        case "dsk.dskv02":
+            return StepDskDskv02(
+                op=op,
+                handleId=_expect_string(step.get("handleId"), label="dsk.dskv02.handleId"),
+                dladscId=_expect_string(step.get("dladscId"), label="dsk.dskv02.dladscId"),
+                start=_expect_int(step.get("start"), label="dsk.dskv02.start"),
+                room=_expect_int(step.get("room"), label="dsk.dskv02.room"),
+            )
+
+        case "dsk.dskz02":
+            return StepDskDskz02(
+                op=op,
+                handleId=_expect_string(step.get("handleId"), label="dsk.dskz02.handleId"),
+                dladscId=_expect_string(step.get("dladscId"), label="dsk.dskz02.dladscId"),
+            )
+
+        case "dsk.dskcls":
+            return StepDskDskcls(
+                op=op,
+                handleId=_expect_string(step.get("handleId"), label="dsk.dskcls.handleId"),
+                optmiz=_expect_bool(step.get("optmiz"), label="dsk.dskcls.optmiz"),
+            )
+
+        case "dsk.dlafns":
+            return StepDskDlafns(
+                op=op,
+                handleId=_expect_string(step.get("handleId"), label="dsk.dlafns.handleId"),
+                dladscId=_expect_string(step.get("dladscId"), label="dsk.dlafns.dladscId"),
+                nextId=_expect_string(step.get("nextId"), label="dsk.dlafns.nextId"),
+            )
+
         case "dsk.dskgd":
             return StepDskDskgd(
                 op=op,
@@ -5008,6 +5344,59 @@ def _decode_step(raw_step: Any) -> WorkflowStep:
                 observer=_expect_string(step.get("observer"), label="geometry.subslr.observer"),
             )
 
+        case "geometry.latsrf":
+            return StepGeometryLatsrf(
+                op=op,
+                method=_expect_string(step.get("method"), label="geometry.latsrf.method"),
+                target=_expect_string(step.get("target"), label="geometry.latsrf.target"),
+                et=_expect_number(step.get("et"), label="geometry.latsrf.et"),
+                fixref=_expect_string(step.get("fixref"), label="geometry.latsrf.fixref"),
+                lonlat=_expect_lonlat_rows(step.get("lonlat"), label="geometry.latsrf.lonlat"),
+            )
+        case "geometry.srfnrm":
+            return StepGeometrySrfnrm(
+                op=op,
+                method=_expect_string(step.get("method"), label="geometry.srfnrm.method"),
+                target=_expect_string(step.get("target"), label="geometry.srfnrm.target"),
+                et=_expect_number(step.get("et"), label="geometry.srfnrm.et"),
+                fixref=_expect_string(step.get("fixref"), label="geometry.srfnrm.fixref"),
+                srfpts=_expect_vec3_rows(step.get("srfpts"), label="geometry.srfnrm.srfpts"),
+            )
+        case "geometry.limbpt":
+            return StepGeometryLimbpt(
+                op=op,
+                method=_expect_string(step.get("method"), label="geometry.limbpt.method"),
+                target=_expect_string(step.get("target"), label="geometry.limbpt.target"),
+                et=_expect_number(step.get("et"), label="geometry.limbpt.et"),
+                fixref=_expect_string(step.get("fixref"), label="geometry.limbpt.fixref"),
+                abcorr=_expect_string(step.get("abcorr"), label="geometry.limbpt.abcorr"),
+                corloc=_expect_string(step.get("corloc"), label="geometry.limbpt.corloc"),
+                observer=_expect_string(step.get("observer"), label="geometry.limbpt.observer"),
+                refvec=_expect_vec3(step.get("refvec"), label="geometry.limbpt.refvec"),
+                rolstp=_expect_number(step.get("rolstp"), label="geometry.limbpt.rolstp"),
+                ncuts=_expect_int(step.get("ncuts"), label="geometry.limbpt.ncuts"),
+                schstp=_expect_number(step.get("schstp"), label="geometry.limbpt.schstp"),
+                soltol=_expect_number(step.get("soltol"), label="geometry.limbpt.soltol"),
+                maxn=_expect_int(step.get("maxn"), label="geometry.limbpt.maxn"),
+            )
+        case "geometry.termpt":
+            return StepGeometryTermpt(
+                op=op,
+                method=_expect_string(step.get("method"), label="geometry.termpt.method"),
+                ilusrc=_expect_string(step.get("ilusrc"), label="geometry.termpt.ilusrc"),
+                target=_expect_string(step.get("target"), label="geometry.termpt.target"),
+                et=_expect_number(step.get("et"), label="geometry.termpt.et"),
+                fixref=_expect_string(step.get("fixref"), label="geometry.termpt.fixref"),
+                abcorr=_expect_string(step.get("abcorr"), label="geometry.termpt.abcorr"),
+                corloc=_expect_string(step.get("corloc"), label="geometry.termpt.corloc"),
+                observer=_expect_string(step.get("observer"), label="geometry.termpt.observer"),
+                refvec=_expect_vec3(step.get("refvec"), label="geometry.termpt.refvec"),
+                rolstp=_expect_number(step.get("rolstp"), label="geometry.termpt.rolstp"),
+                ncuts=_expect_int(step.get("ncuts"), label="geometry.termpt.ncuts"),
+                schstp=_expect_number(step.get("schstp"), label="geometry.termpt.schstp"),
+                soltol=_expect_number(step.get("soltol"), label="geometry.termpt.soltol"),
+                maxn=_expect_int(step.get("maxn"), label="geometry.termpt.maxn"),
+            )
         case "geometry.sincpt":
             return StepGeometrySincpt(
                 op=op,
@@ -5059,6 +5448,167 @@ def _decode_step(raw_step: Any) -> WorkflowStep:
                 spoint=_expect_vec3(step.get("spoint"), label="geometry.illumf.spoint"),
             )
 
+        case "geometry.getfov":
+            return StepGeometryGetfov(
+                op=op,
+                instid=_expect_int(step.get("instid"), label="geometry.getfov.instid"),
+                room=_expect_int(step.get("room"), label="geometry.getfov.room"),
+                shapelen=_expect_int(step.get("shapelen"), label="geometry.getfov.shapelen"),
+                framelen=_expect_int(step.get("framelen"), label="geometry.getfov.framelen"),
+            )
+
+        case "geometry.getfvn":
+            return StepGeometryGetfvn(
+                op=op,
+                inst=_expect_string(step.get("inst"), label="geometry.getfvn.inst"),
+                room=_expect_int(step.get("room"), label="geometry.getfvn.room"),
+                shapelen=_expect_int(step.get("shapelen"), label="geometry.getfvn.shapelen"),
+                framelen=_expect_int(step.get("framelen"), label="geometry.getfvn.framelen"),
+            )
+
+        case "geometry.fovray":
+            return StepGeometryFovray(
+                op=op,
+                inst=_expect_string(step.get("inst"), label="geometry.fovray.inst"),
+                raydir=_expect_vec3(step.get("raydir"), label="geometry.fovray.raydir"),
+                rframe=_expect_string(step.get("rframe"), label="geometry.fovray.rframe"),
+                abcorr=_expect_string(step.get("abcorr"), label="geometry.fovray.abcorr"),
+                observer=_expect_string(step.get("observer"), label="geometry.fovray.observer"),
+                et=_expect_number(step.get("et"), label="geometry.fovray.et"),
+            )
+
+        case "geometry.fovtrg":
+            return StepGeometryFovtrg(
+                op=op,
+                inst=_expect_string(step.get("inst"), label="geometry.fovtrg.inst"),
+                target=_expect_string(step.get("target"), label="geometry.fovtrg.target"),
+                tshape=_expect_string(step.get("tshape"), label="geometry.fovtrg.tshape"),
+                tframe=_expect_string(step.get("tframe"), label="geometry.fovtrg.tframe"),
+                abcorr=_expect_string(step.get("abcorr"), label="geometry.fovtrg.abcorr"),
+                observer=_expect_string(step.get("observer"), label="geometry.fovtrg.observer"),
+                et=_expect_number(step.get("et"), label="geometry.fovtrg.et"),
+            )
+
+        case "geometry.dnearp":
+            return StepGeometryDnearp(
+                op=op,
+                state=_expect_surface_state(step.get("state"), label="geometry.dnearp.state"),
+                a=_expect_number(step.get("a"), label="geometry.dnearp.a"),
+                b=_expect_number(step.get("b"), label="geometry.dnearp.b"),
+                c=_expect_number(step.get("c"), label="geometry.dnearp.c"),
+            )
+
+        case "geometry.surfpv":
+            return StepGeometrySurfpv(
+                op=op,
+                vertex=_expect_surface_state(step.get("vertex"), label="geometry.surfpv.vertex"),
+                direction=_expect_surface_state(step.get("direction"), label="geometry.surfpv.direction"),
+                a=_expect_number(step.get("a"), label="geometry.surfpv.a"),
+                b=_expect_number(step.get("b"), label="geometry.surfpv.b"),
+                c=_expect_number(step.get("c"), label="geometry.surfpv.c"),
+            )
+
+        case "geometry.tangpt":
+            return StepGeometryTangpt(
+                op=op,
+                method=_expect_string(step.get("method"), label="geometry.tangpt.method"),
+                target=_expect_string(step.get("target"), label="geometry.tangpt.target"),
+                et=_expect_number(step.get("et"), label="geometry.tangpt.et"),
+                fixref=_expect_string(step.get("fixref"), label="geometry.tangpt.fixref"),
+                abcorr=_expect_string(step.get("abcorr"), label="geometry.tangpt.abcorr"),
+                corloc=_expect_string(step.get("corloc"), label="geometry.tangpt.corloc"),
+                observer=_expect_string(step.get("observer"), label="geometry.tangpt.observer"),
+                dref=_expect_string(step.get("dref"), label="geometry.tangpt.dref"),
+                dvec=_expect_vec3(step.get("dvec"), label="geometry.tangpt.dvec"),
+            )
+
+        case "geometry.phaseq":
+            return StepGeometryPhaseq(
+                op=op,
+                et=_expect_number(step.get("et"), label="geometry.phaseq.et"),
+                target=_expect_string(step.get("target"), label="geometry.phaseq.target"),
+                illmn=_expect_string(step.get("illmn"), label="geometry.phaseq.illmn"),
+                observer=_expect_string(step.get("observer"), label="geometry.phaseq.observer"),
+                abcorr=_expect_string(step.get("abcorr"), label="geometry.phaseq.abcorr"),
+            )
+
+        case "geometry.lspcn":
+            return StepGeometryLspcn(
+                op=op,
+                body=_expect_string(step.get("body"), label="geometry.lspcn.body"),
+                et=_expect_number(step.get("et"), label="geometry.lspcn.et"),
+                abcorr=_expect_string(step.get("abcorr"), label="geometry.lspcn.abcorr"),
+            )
+
+        case "geometry.trgsep":
+            return StepGeometryTrgsep(
+                op=op,
+                et=_expect_number(step.get("et"), label="geometry.trgsep.et"),
+                targ1=_expect_string(step.get("targ1"), label="geometry.trgsep.targ1"),
+                shape1=_expect_string(step.get("shape1"), label="geometry.trgsep.shape1"),
+                frame1=_expect_string(step.get("frame1"), label="geometry.trgsep.frame1"),
+                targ2=_expect_string(step.get("targ2"), label="geometry.trgsep.targ2"),
+                shape2=_expect_string(step.get("shape2"), label="geometry.trgsep.shape2"),
+                frame2=_expect_string(step.get("frame2"), label="geometry.trgsep.frame2"),
+                observer=_expect_string(step.get("observer"), label="geometry.trgsep.observer"),
+                abcorr=_expect_string(step.get("abcorr"), label="geometry.trgsep.abcorr"),
+            )
+
+        case "geometry.illum":
+            return StepGeometryIllum(
+                op=op,
+                target=_expect_string(step.get("target"), label="geometry.illum.target"),
+                et=_expect_number(step.get("et"), label="geometry.illum.et"),
+                abcorr=_expect_string(step.get("abcorr"), label="geometry.illum.abcorr"),
+                observer=_expect_string(step.get("observer"), label="geometry.illum.observer"),
+                spoint=_expect_vec3(step.get("spoint"), label="geometry.illum.spoint"),
+            )
+
+        case "geometry.srfxpt":
+            return StepGeometrySrfxpt(
+                op=op,
+                method=_expect_string(step.get("method"), label="geometry.srfxpt.method"),
+                target=_expect_string(step.get("target"), label="geometry.srfxpt.target"),
+                et=_expect_number(step.get("et"), label="geometry.srfxpt.et"),
+                abcorr=_expect_string(step.get("abcorr"), label="geometry.srfxpt.abcorr"),
+                observer=_expect_string(step.get("observer"), label="geometry.srfxpt.observer"),
+                dref=_expect_string(step.get("dref"), label="geometry.srfxpt.dref"),
+                dvec=_expect_vec3(step.get("dvec"), label="geometry.srfxpt.dvec"),
+            )
+
+        case "geometry.subpt":
+            return StepGeometrySubpt(
+                op=op,
+                method=_expect_string(step.get("method"), label="geometry.subpt.method"),
+                target=_expect_string(step.get("target"), label="geometry.subpt.target"),
+                et=_expect_number(step.get("et"), label="geometry.subpt.et"),
+                abcorr=_expect_string(step.get("abcorr"), label="geometry.subpt.abcorr"),
+                observer=_expect_string(step.get("observer"), label="geometry.subpt.observer"),
+            )
+
+        case "geometry.subsol":
+            return StepGeometrySubsol(
+                op=op,
+                method=_expect_string(step.get("method"), label="geometry.subsol.method"),
+                target=_expect_string(step.get("target"), label="geometry.subsol.target"),
+                et=_expect_number(step.get("et"), label="geometry.subsol.et"),
+                abcorr=_expect_string(step.get("abcorr"), label="geometry.subsol.abcorr"),
+                observer=_expect_string(step.get("observer"), label="geometry.subsol.observer"),
+            )
+
+        case "geometry.edterm":
+            return StepGeometryEdterm(
+                op=op,
+                trmtyp=_expect_string(step.get("trmtyp"), label="geometry.edterm.trmtyp"),
+                source=_expect_string(step.get("source"), label="geometry.edterm.source"),
+                target=_expect_string(step.get("target"), label="geometry.edterm.target"),
+                et=_expect_number(step.get("et"), label="geometry.edterm.et"),
+                fixref=_expect_string(step.get("fixref"), label="geometry.edterm.fixref"),
+                abcorr=_expect_string(step.get("abcorr"), label="geometry.edterm.abcorr"),
+                observer=_expect_string(step.get("observer"), label="geometry.edterm.observer"),
+                npts=_expect_int(step.get("npts"), label="geometry.edterm.npts"),
+            )
+
         case "geometry.occult":
             return StepGeometryOccult(
                 op=op,
@@ -5071,6 +5621,180 @@ def _decode_step(raw_step: Any) -> WorkflowStep:
                 abcorr=_expect_string(step.get("abcorr"), label="geometry.occult.abcorr"),
                 observer=_expect_string(step.get("observer"), label="geometry.occult.observer"),
                 et=_expect_number(step.get("et"), label="geometry.occult.et"),
+            )
+
+        case "geometry.nvp2pl":
+            return StepGeometryNvp2pl(
+                op=op,
+                normal=_expect_vec3(step.get("normal"), label="geometry.nvp2pl.normal"),
+                point=_expect_vec3(step.get("point"), label="geometry.nvp2pl.point"),
+            )
+
+        case "geometry.pl2nvp":
+            return StepGeometryPl2nvp(
+                op=op,
+                plane=_expect_vec4(step.get("plane"), label="geometry.pl2nvp.plane"),
+            )
+
+        case "geometry.pl2psv":
+            return StepGeometryPl2psv(
+                op=op,
+                plane=_expect_vec4(step.get("plane"), label="geometry.pl2psv.plane"),
+            )
+
+        case "geometry.psv2pl":
+            return StepGeometryPsv2pl(
+                op=op,
+                point=_expect_vec3(step.get("point"), label="geometry.psv2pl.point"),
+                span1=_expect_vec3(step.get("span1"), label="geometry.psv2pl.span1"),
+                span2=_expect_vec3(step.get("span2"), label="geometry.psv2pl.span2"),
+            )
+
+        case "geometry.inrypl":
+            return StepGeometryInrypl(
+                op=op,
+                vertex=_expect_vec3(step.get("vertex"), label="geometry.inrypl.vertex"),
+                dir=_expect_vec3(step.get("dir"), label="geometry.inrypl.dir"),
+                plane=_expect_vec4(step.get("plane"), label="geometry.inrypl.plane"),
+            )
+
+        case "geometry.vprjp":
+            return StepGeometryVprjp(
+                op=op,
+                vin=_expect_vec3(step.get("vin"), label="geometry.vprjp.vin"),
+                plane=_expect_vec4(step.get("plane"), label="geometry.vprjp.plane"),
+            )
+
+        case "geometry.vprjpi":
+            return StepGeometryVprjpi(
+                op=op,
+                vin=_expect_vec3(step.get("vin"), label="geometry.vprjpi.vin"),
+                projpl=_expect_vec4(step.get("projpl"), label="geometry.vprjpi.projpl"),
+                invpl=_expect_vec4(step.get("invpl"), label="geometry.vprjpi.invpl"),
+            )
+
+        case "geometry.nplnpt":
+            return StepGeometryNplnpt(
+                op=op,
+                linpt=_expect_vec3(step.get("linpt"), label="geometry.nplnpt.linpt"),
+                lindir=_expect_vec3(step.get("lindir"), label="geometry.nplnpt.lindir"),
+                point=_expect_vec3(step.get("point"), label="geometry.nplnpt.point"),
+            )
+
+        case "geometry.cgv2el":
+            return StepGeometryCgv2el(
+                op=op,
+                center=_expect_vec3(step.get("center"), label="geometry.cgv2el.center"),
+                vec1=_expect_vec3(step.get("vec1"), label="geometry.cgv2el.vec1"),
+                vec2=_expect_vec3(step.get("vec2"), label="geometry.cgv2el.vec2"),
+            )
+
+        case "geometry.el2cgv":
+            return StepGeometryEl2cgv(
+                op=op,
+                ellipse=_expect_ellipse(step.get("ellipse"), label="geometry.el2cgv.ellipse"),
+            )
+
+        case "geometry.saelgv":
+            return StepGeometrySaelgv(
+                op=op,
+                vec1=_expect_vec3(step.get("vec1"), label="geometry.saelgv.vec1"),
+                vec2=_expect_vec3(step.get("vec2"), label="geometry.saelgv.vec2"),
+            )
+
+        case "geometry.pjelpl":
+            return StepGeometryPjelpl(
+                op=op,
+                ellipse=_expect_ellipse(step.get("ellipse"), label="geometry.pjelpl.ellipse"),
+                plane=_expect_vec4(step.get("plane"), label="geometry.pjelpl.plane"),
+            )
+
+        case "geometry.inelpl":
+            return StepGeometryInelpl(
+                op=op,
+                ellipse=_expect_ellipse(step.get("ellipse"), label="geometry.inelpl.ellipse"),
+                plane=_expect_vec4(step.get("plane"), label="geometry.inelpl.plane"),
+            )
+
+        case "geometry.inedpl":
+            return StepGeometryInedpl(
+                op=op,
+                a=_expect_number(step.get("a"), label="geometry.inedpl.a"),
+                b=_expect_number(step.get("b"), label="geometry.inedpl.b"),
+                c=_expect_number(step.get("c"), label="geometry.inedpl.c"),
+                plane=_expect_vec4(step.get("plane"), label="geometry.inedpl.plane"),
+            )
+
+        case "geometry.npelpt":
+            return StepGeometryNpelpt(
+                op=op,
+                point=_expect_vec3(step.get("point"), label="geometry.npelpt.point"),
+                ellipse=_expect_ellipse(step.get("ellipse"), label="geometry.npelpt.ellipse"),
+            )
+
+        case "geometry.nearpt":
+            return StepGeometryNearpt(
+                op=op,
+                position=_expect_vec3(step.get("position"), label="geometry.nearpt.position"),
+                a=_expect_number(step.get("a"), label="geometry.nearpt.a"),
+                b=_expect_number(step.get("b"), label="geometry.nearpt.b"),
+                c=_expect_number(step.get("c"), label="geometry.nearpt.c"),
+            )
+
+        case "geometry.npedln":
+            return StepGeometryNpedln(
+                op=op,
+                a=_expect_number(step.get("a"), label="geometry.npedln.a"),
+                b=_expect_number(step.get("b"), label="geometry.npedln.b"),
+                c=_expect_number(step.get("c"), label="geometry.npedln.c"),
+                linept=_expect_vec3(step.get("linept"), label="geometry.npedln.linept"),
+                linedr=_expect_vec3(step.get("linedr"), label="geometry.npedln.linedr"),
+            )
+
+        case "geometry.edlimb":
+            return StepGeometryEdlimb(
+                op=op,
+                a=_expect_number(step.get("a"), label="geometry.edlimb.a"),
+                b=_expect_number(step.get("b"), label="geometry.edlimb.b"),
+                c=_expect_number(step.get("c"), label="geometry.edlimb.c"),
+                viewpt=_expect_vec3(step.get("viewpt"), label="geometry.edlimb.viewpt"),
+            )
+
+        case "geometry.ednmpt":
+            return StepGeometryEdnmpt(
+                op=op,
+                a=_expect_number(step.get("a"), label="geometry.ednmpt.a"),
+                b=_expect_number(step.get("b"), label="geometry.ednmpt.b"),
+                c=_expect_number(step.get("c"), label="geometry.ednmpt.c"),
+                normal=_expect_vec3(step.get("normal"), label="geometry.ednmpt.normal"),
+            )
+
+        case "geometry.edpnt":
+            return StepGeometryEdpnt(
+                op=op,
+                point=_expect_vec3(step.get("point"), label="geometry.edpnt.point"),
+                a=_expect_number(step.get("a"), label="geometry.edpnt.a"),
+                b=_expect_number(step.get("b"), label="geometry.edpnt.b"),
+                c=_expect_number(step.get("c"), label="geometry.edpnt.c"),
+            )
+
+        case "geometry.surfnm":
+            return StepGeometrySurfnm(
+                op=op,
+                a=_expect_number(step.get("a"), label="geometry.surfnm.a"),
+                b=_expect_number(step.get("b"), label="geometry.surfnm.b"),
+                c=_expect_number(step.get("c"), label="geometry.surfnm.c"),
+                point=_expect_vec3(step.get("point"), label="geometry.surfnm.point"),
+            )
+
+        case "geometry.surfpt":
+            return StepGeometrySurfpt(
+                op=op,
+                position=_expect_vec3(step.get("position"), label="geometry.surfpt.position"),
+                direction=_expect_vec3(step.get("direction"), label="geometry.surfpt.direction"),
+                a=_expect_number(step.get("a"), label="geometry.surfpt.a"),
+                b=_expect_number(step.get("b"), label="geometry.surfpt.b"),
+                c=_expect_number(step.get("c"), label="geometry.surfpt.c"),
             )
 
         case "geometry.nvc2pl":

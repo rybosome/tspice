@@ -16,6 +16,7 @@ import {
   toPathRef,
   toVirtualKernelPath,
 } from "../../fixtures.js";
+import { normalizeReportedPath } from "../../runtime/path-ref.js";
 import type { RunTspiceContext } from "../context.js";
 
 type KernelsStep =
@@ -28,26 +29,22 @@ type KernelsStep =
   | StepKernelsKxtrct
   | StepKernelsUnload;
 
-function metadataPath(context: RunTspiceContext, value: string): string {
-  if (value === "") return "";
-  const normalized = value.replace(/\\/g, "/");
-  const fixtureRoot = context.paths.fixturesRoot.replace(/\\/g, "/") + "/";
-  const scratchRoot = context.paths.scratchRoot.replace(/\\/g, "/") + "/";
-  if (normalized.startsWith(fixtureRoot))
-    return normalized.slice(fixtureRoot.length);
-  if (normalized.startsWith(scratchRoot))
-    return "scratch/" + normalized.slice(scratchRoot.length);
-  return normalized.replace(/^\/?kernels\/py-parity\/|^py-parity\//, "");
-}
-
 const KPLFRM_MAX_IDS = 1_024;
 
-function resolveKernelPathForTspice(pathValue: string): string {
+function resolveKernelPathForTspice(
+  context: RunTspiceContext,
+  pathValue: string,
+): string {
   if (pathValue.trim().length === 0) {
     return pathValue;
   }
 
-  return toVirtualKernelPath(pathValue);
+  return toVirtualKernelPath(
+    pathValue.startsWith("scratch/")
+      ? { kind: "scratch", rel: pathValue.slice(8) }
+      : pathValue,
+    context.paths,
+  );
 }
 
 function runKplfrmStep(
@@ -79,7 +76,7 @@ export function runKernelsStep(
   switch (step.op) {
     case "kernels.furnsh": {
       const pathRef = toPathRef(step.file);
-      const virtualPath = toVirtualKernelPath(pathRef);
+      const virtualPath = toVirtualKernelPath(pathRef, context.paths);
 
       if (pathRef.kind === "scratch") {
         const resolvedScratchPath = resolvePathRef(context.paths, pathRef);
@@ -123,7 +120,7 @@ export function runKernelsStep(
 
     case "kernels.kinfo": {
       const out = context.spice.raw.kinfo(
-        resolveKernelPathForTspice(step.path),
+        resolveKernelPathForTspice(context, step.path),
       );
       if (!out.found) {
         return { op: step.op, value: { found: false } };
@@ -134,8 +131,11 @@ export function runKernelsStep(
         const entry = context.spice.raw.kdata(i, "ALL");
         if (
           entry.found &&
-          metadataPath(context, entry.file) ===
-            metadataPath(context, resolveKernelPathForTspice(step.path)) &&
+          normalizeReportedPath(context.paths, entry.file) ===
+            normalizeReportedPath(
+              context.paths,
+              resolveKernelPathForTspice(context, step.path),
+            ) &&
           entry.handle === out.handle
         ) {
           handleMatchesEntry = true;
@@ -146,7 +146,7 @@ export function runKernelsStep(
         value: {
           found: true,
           filtyp: out.filtyp,
-          source: metadataPath(context, out.source),
+          source: normalizeReportedPath(context.paths, out.source),
           handleIsZero: out.handle === 0,
           handleMatchesEntry,
         },
@@ -175,9 +175,9 @@ export function runKernelsStep(
         op: step.op,
         value: {
           found: true,
-          file: metadataPath(context, out.file),
+          file: normalizeReportedPath(context.paths, out.file),
           filtyp: out.filtyp,
-          source: metadataPath(context, out.source),
+          source: normalizeReportedPath(context.paths, out.source),
           handleIsZero: out.handle === 0,
         },
       };
@@ -200,7 +200,7 @@ export function runKernelsStep(
     }
 
     case "kernels.unload":
-      context.spice.raw.unload(resolveKernelPathForTspice(step.path));
+      context.spice.raw.unload(resolveKernelPathForTspice(context, step.path));
       return { op: step.op, value: null };
 
     default: {

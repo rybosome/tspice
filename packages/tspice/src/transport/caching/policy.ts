@@ -54,6 +54,12 @@ const DEFAULT_UNSAFE_NO_STORE_OPS = Object.freeze([
   "raw.spkgeo",
   "raw.spkgps",
   "raw.spkssb",
+  // Legacy geometry depends on live frame associations, radii and ephemerides.
+  "raw.illum",
+  "raw.srfxpt",
+  "raw.subpt",
+  "raw.subsol",
+  "raw.edterm",
   "raw.furnsh",
   "raw.unload",
   "raw.kclear",
@@ -73,6 +79,25 @@ const DEFAULT_UNSAFE_NO_STORE_OPS = Object.freeze([
   "raw.spkaps",
   "raw.spkltc",
   "raw.ltime",
+  // DSK intersections depend on the live DAS claim, loaded segments and DSK
+  // tolerances. Repeating a setter must apply it again after intervening writes.
+  "raw.illum_pl02",
+  "raw.illum_plid_pl02",
+  "raw.limb_pl02",
+  "raw.llgrid_pl02",
+  "raw.subpt_pl02",
+  "raw.subsol_pl02",
+  "raw.term_pl02",
+  "raw.dskx02",
+  "raw.dskxsi",
+  "raw.dskxv",
+  // Surface models and frames can change between identical geometry requests.
+  "raw.latsrf",
+  "raw.srfnrm",
+  "raw.limbpt",
+  "raw.termpt",
+  "raw.dskgtl",
+  "raw.dskstl",
 ]) satisfies readonly string[];
 
 const DEFAULT_UNSAFE_NO_STORE_OPS_LOOKUP: Readonly<Record<string, true>> =

@@ -3,6 +3,8 @@ import {
   type Spice,
   type SpiceAsync,
   type SpiceSync,
+  type SpiceEllipse,
+  type SpiceEllipseInput,
   type SpiceConicElements,
   type SpiceEquinoctialElements,
   type SpiceExtendedConicElements,
@@ -1607,3 +1609,377 @@ function copySegment(
   }
 }
 void copySegment;
+
+function planes(spice: SpiceSync) {
+  const origin = [0, 0, 0] as const,
+    z = [0, 0, 1] as const;
+  const plane = spice.raw.nvp2pl(z, origin);
+  const { point, span1, span2 } = spice.raw.pl2psv(plane);
+  const other = spice.raw.psv2pl(point, span1, span2);
+  const { normal } = spice.raw.pl2nvp(other);
+  const { xpt, nxpts } = spice.raw.inrypl(origin, normal, other);
+  const projected = spice.raw.vprjp(xpt, plane);
+  const inverse = spice.raw.vprjpi(projected, plane, other);
+  if (inverse.found) return spice.raw.nplnpt(origin, z, inverse.vout);
+  return nxpts;
+}
+void planes;
+
+async function ellipseGeometry(spice: SpiceSync, asyncSpice: SpiceAsync) {
+  const center = [1, 2, 3] as const,
+    v1 = [4, 0, 0] as const,
+    v2 = [0, 2, 0] as const;
+  const e: SpiceEllipseInput = { center, semiMajor: v1, semiMinor: v2 };
+  const plane = [0, 0, 1, 3] as const;
+  const owned: SpiceEllipse = spice.raw.cgv2el(center, v1, v2);
+  const axes = spice.raw.saelgv(v1, v2);
+  const projected = spice.raw.pjelpl(e, plane);
+  const parts = spice.raw.el2cgv(projected);
+  const section = await asyncSpice.raw.inedpl(4, 3, 2, plane);
+  if (section.found) return spice.raw.npelpt(parts.center, section.ellipse);
+  const hits = await asyncSpice.raw.inelpl(owned, plane);
+  if (hits.nxpts === 1 || hits.nxpts === 2) return [hits.xpt1, hits.xpt2, axes];
+  return hits.nxpts;
+}
+void ellipseGeometry;
+
+async function ellipsoidGeometry(sync: SpiceSync, asyncSpice: SpiceAsync) {
+  const p = [3, 2, 1] as const,
+    u = [-1, 0, 0] as const;
+  const { npoint, alt } = sync.raw.nearpt(p, 3, 2, 1);
+  const { pnear, dist } = sync.raw.npedln(3, 2, 1, p, u);
+  const limb: SpiceEllipse = sync.raw.edlimb(3, 2, 1, p);
+  const normal = sync.raw.surfnm(3, 2, 1, npoint);
+  const foot = sync.raw.edpnt(p, 3, 2, 1);
+  const onSurface = sync.raw.ednmpt(3, 2, 1, normal);
+  const hit = await asyncSpice.raw.surfpt(p, u, 3, 2, 1);
+  return [
+    alt,
+    dist,
+    pnear,
+    limb,
+    foot,
+    onSurface,
+    hit.found ? hit.point : null,
+  ];
+}
+void ellipsoidGeometry;
+
+async function plateGeometry(sync: SpiceSync, asyncSpice: SpiceAsync) {
+  const v = [0, 0, 0, 2, 0, 0, 0, 3, 0] as const,
+    p = [1, 2, 3] as const,
+    a = [0, 0, 0] as const,
+    b = [2, 0, 0] as const,
+    c = [0, 3, 0] as const;
+  const area: number = sync.raw.pltar(v, p);
+  const expanded = sync.raw.pltexp(v, 0.5);
+  const { pnear, dist } = sync.raw.pltnp(c, a, b, c);
+  const normal = sync.raw.pltnrm(a, b, c);
+  const bounds = await asyncSpice.raw.dskrb2(v, p, 3);
+  return [
+    area,
+    expanded[8],
+    pnear,
+    dist,
+    normal,
+    bounds,
+    asyncSpice.raw.pltvol,
+  ];
+}
+void plateGeometry;
+
+/** Type-check the three scalar geometry quantities on each normal public facade. */
+export async function geometryQuantitiesConsumer(
+  spice: Spice,
+  asyncSpice: SpiceAsync,
+): Promise<void> {
+  const spicephaseq: number = spice.raw.phaseq(
+    0,
+    "100101",
+    "SUN",
+    "100102",
+    "NONE",
+  );
+  const spicelspcn: number = spice.raw.lspcn("100101", 0, "NONE");
+  const spicetrgsep: number = spice.raw.trgsep(
+    0,
+    "100101",
+    "SPHERE",
+    "NULL",
+    "100103",
+    "POINT",
+    "NULL",
+    "100102",
+    "NONE",
+  );
+  const asyncSpicephaseq: number = await asyncSpice.raw.phaseq(
+    0,
+    "100101",
+    "SUN",
+    "100102",
+    "NONE",
+  );
+  const asyncSpicelspcn: number = await asyncSpice.raw.lspcn(
+    "100101",
+    0,
+    "NONE",
+  );
+  const asyncSpicetrgsep: number = await asyncSpice.raw.trgsep(
+    0,
+    "100101",
+    "SPHERE",
+    "NULL",
+    "100103",
+    "POINT",
+    "NULL",
+    "100102",
+    "NONE",
+  );
+  void [
+    spicephaseq,
+    spicelspcn,
+    spicetrgsep,
+    asyncSpicephaseq,
+    asyncSpicelspcn,
+    asyncSpicetrgsep,
+  ];
+}
+
+/** Check sync and asynchronous field-of-view types with the ES-only library. */
+export async function fieldOfViewConsumer(
+  spice: Spice,
+  asyncSpice: SpiceAsync,
+) {
+  const bore = spice.raw.getfov(-817101, 4).bsight;
+  const shape = (await asyncSpice.raw.getfvn("AUDIT_CIRCLE", 1)).shape;
+  const ray: boolean = spice.raw.fovray(
+    "AUDIT_CIRCLE",
+    bore,
+    "J2000",
+    "NONE",
+    "100103",
+    0,
+  );
+  const target: boolean = await asyncSpice.raw.fovtrg(
+    "AUDIT_CIRCLE",
+    "100101",
+    "POINT",
+    "",
+    "NONE",
+    "100103",
+    0,
+  );
+  return { shape, ray, target };
+}
+
+/** Check discriminated surface derivatives and tangent results on synchronous and asynchronous clients. */
+export async function surfaceDerivativeConsumer(
+  spice: Spice,
+  asyncSpice: SpiceAsync,
+): Promise<number[]> {
+  const state = [3, 4, 0, 1, 2, 3] as const,
+    ray = [-1, 0, 0, 0, 0, 0] as const;
+  const args = [
+    "ELLIPSOID",
+    "100101",
+    0,
+    "AUDIT_GEOMETRY_FIXED",
+    "NONE",
+    "TANGENT POINT",
+    "100102",
+    "J2000",
+    [-1, 0, 0],
+  ] as const;
+  const a = spice.raw.dnearp(state, 2, 2, 2),
+    b = await asyncSpice.raw.dnearp(state, 2, 2, 2);
+  const x = spice.raw.surfpv(state, ray, 2, 2, 2),
+    y = await asyncSpice.raw.surfpv(state, ray, 2, 2, 2);
+  const u = spice.raw.tangpt(...args),
+    v = await asyncSpice.raw.tangpt(...args);
+  return [
+    a.found ? a.altitudeRate : a.altitude,
+    b.found ? b.velocity[0] : b.position[0],
+    x.found ? x.state[0] : 0,
+    y.found ? y.state[3] : 0,
+    u.alt,
+    v.trgepc,
+  ];
+}
+
+/** Exercise owned legacy geometry results through the public synchronous and asynchronous surfaces. */
+export async function legacySurfaceConsumer(
+  spice: Spice,
+  asyncSpice: SpiceAsync,
+): Promise<void> {
+  const p = [1, 0, 0] as const;
+  const angles = spice.raw.illum("499", 0, "NONE", "EARTH", p);
+  const hit = spice.raw.srfxpt(
+    "ELLIPSOID",
+    "499",
+    0,
+    "NONE",
+    "EARTH",
+    "J2000",
+    p,
+  );
+  const sub = await asyncSpice.raw.subpt(
+    "Near point",
+    "499",
+    0,
+    "NONE",
+    "EARTH",
+  );
+  const sun = await asyncSpice.raw.subsol(
+    "Intercept",
+    "499",
+    0,
+    "NONE",
+    "EARTH",
+  );
+  const terminator = await asyncSpice.raw.edterm(
+    "UMBRAL",
+    "SUN",
+    "499",
+    0,
+    "IAU_MARS",
+    "NONE",
+    "EARTH",
+    4,
+  );
+  void [
+    angles.phase,
+    hit.found ? hit.obspos : undefined,
+    sub.alt,
+    sun[2],
+    terminator.trmpts,
+  ];
+}
+
+type DskReadArgs = Parameters<SpiceSync["raw"]["dskz02"]>;
+async function readDskPages(
+  sync: SpiceSync,
+  asyncSpice: SpiceAsync,
+  h: DskReadArgs[0],
+  d: DskReadArgs[1],
+) {
+  const { nv, np } = sync.raw.dskz02(h, d);
+  const points = await asyncSpice.raw.dskv02(h, d, 1, nv),
+    triangles = sync.raw.dskp02(h, d, 1, np);
+  const normal = sync.raw.dskn02(h, d, 1),
+    doubles = sync.raw.dskd02(h, d, 19, 0, 3),
+    ints = sync.raw.dski02(h, d, 9, 0, 3);
+  sync.raw.dskcls(h, false);
+  return [points, triangles, normal, doubles, ints];
+}
+void readDskPages;
+
+function readRay(spice: import("@rybosome/tspice").SpiceSync, path: string) {
+  const h = spice.raw.dasopr(path);
+  try {
+    const desc = spice.raw.dlabfs(h),
+      v = [10, 1, 0.25] as const,
+      d = [-1, 0, 0] as const;
+    if (desc.found) {
+      spice.raw.illum_pl02(h, desc.descr, "100101", 0, "NONE", "100102", v);
+      spice.raw.illum_plid_pl02(
+        h,
+        desc.descr,
+        "100101",
+        0,
+        "NONE",
+        "100102",
+        v,
+        1,
+      );
+      spice.raw.limb_pl02(
+        h,
+        desc.descr,
+        "100101",
+        0,
+        "AUDIT_GEOMETRY_FIXED",
+        "NONE",
+        "100102",
+        4,
+      );
+      spice.raw.llgrid_pl02(h, desc.descr, [[0, 0]]);
+      spice.raw.subpt_pl02(
+        h,
+        desc.descr,
+        "INTERCEPT",
+        "100101",
+        0,
+        "NONE",
+        "100102",
+      );
+      spice.raw.subsol_pl02(
+        h,
+        desc.descr,
+        "INTERCEPT",
+        "100101",
+        0,
+        "NONE",
+        "100102",
+      );
+      spice.raw.term_pl02(
+        h,
+        desc.descr,
+        "UMBRAL",
+        "SUN",
+        "100101",
+        0,
+        "AUDIT_GEOMETRY_FIXED",
+        "NONE",
+        "100102",
+        4,
+      );
+    }
+    if (desc.found) spice.raw.dskx02(h, desc.descr, v, d);
+    const src = spice.raw.dskxsi(
+      false,
+      "100101",
+      [],
+      0,
+      "AUDIT_GEOMETRY_FIXED",
+      v,
+      d,
+    );
+    spice.raw.dskxv(false, "100101", [], 0, "AUDIT_GEOMETRY_FIXED", [v], [d]);
+    const x = spice.raw.dskgtl(1);
+    spice.raw.dskstl(1, x);
+    return src.found ? src.dskdsc : undefined;
+  } finally {
+    spice.raw.dascls(h);
+  }
+}
+void readRay;
+
+/** Exercise all extended surface operations with immutable caller coordinates. */
+export function extendedSurfaceTypes(raw: SpiceSync["raw"]) {
+  const grid = [[0.3, 0.2]] as const;
+  const points = raw.latsrf(
+    "ELLIPSOID",
+    "100101",
+    0,
+    "AUDIT_GEOMETRY_FIXED",
+    grid,
+  );
+  const cut = [
+    "100101",
+    0,
+    "AUDIT_GEOMETRY_FIXED",
+    "NONE",
+    "CENTER",
+    "100102",
+    [0, 0, 1],
+    1,
+    2,
+    0.1,
+    0.001,
+    4,
+  ] as const;
+  return [
+    raw.srfnrm("ELLIPSOID", "100101", 0, "AUDIT_GEOMETRY_FIXED", points),
+    raw.limbpt("TANGENT/ELLIPSOID", ...cut).tangts,
+    raw.termpt("UMBRAL/TANGENT/ELLIPSOID", "100103", ...cut).trmvcs,
+  ];
+}

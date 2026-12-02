@@ -6,6 +6,10 @@ import { fileURLToPath } from "node:url";
 
 import type {
   Found,
+  FieldOfView,
+  SpiceVector3,
+  GeometryApi,
+  DlaDescriptor,
   SpiceIntCell,
   SpiceWindow,
 } from "@rybosome/tspice-backend-contract";
@@ -538,10 +542,174 @@ export type NativeAddon = {
 
   dskobj(dsk: string, bodidsCellHandle: number): void;
   dsksrf(dsk: string, bodyid: number, srfidsCellHandle: number): void;
+  illum_pl02(
+    handle: number,
+    descr: DlaDescriptor,
+    target: string,
+    et: number,
+    abcorr: string,
+    obsrvr: string,
+    spoint: Float64Array,
+    out: Float64Array,
+    ids: Int32Array,
+  ): void;
+  illum_plid_pl02(
+    handle: number,
+    descr: DlaDescriptor,
+    target: string,
+    et: number,
+    abcorr: string,
+    obsrvr: string,
+    spoint: Float64Array,
+    plid: number,
+    out: Float64Array,
+    ids: Int32Array,
+  ): void;
+  limb_pl02(
+    handle: number,
+    descr: DlaDescriptor,
+    target: string,
+    et: number,
+    fixref: string,
+    abcorr: string,
+    obsrvr: string,
+    npts: number,
+    out: Float64Array,
+    ids: Int32Array,
+  ): void;
+  llgrid_pl02(
+    handle: number,
+    descr: DlaDescriptor,
+    npts: number,
+    grid: Float64Array,
+    out: Float64Array,
+    ids: Int32Array,
+  ): void;
+  subpt_pl02(
+    handle: number,
+    descr: DlaDescriptor,
+    method: string,
+    target: string,
+    et: number,
+    abcorr: string,
+    obsrvr: string,
+    out: Float64Array,
+    ids: Int32Array,
+  ): void;
+  subsol_pl02(
+    handle: number,
+    descr: DlaDescriptor,
+    method: string,
+    target: string,
+    et: number,
+    abcorr: string,
+    obsrvr: string,
+    out: Float64Array,
+    ids: Int32Array,
+  ): void;
+  term_pl02(
+    handle: number,
+    descr: DlaDescriptor,
+    trmtyp: string,
+    source: string,
+    target: string,
+    et: number,
+    fixref: string,
+    abcorr: string,
+    obsrvr: string,
+    npts: number,
+    out: Float64Array,
+    ids: Int32Array,
+  ): void;
+  dskx02(
+    handle: number,
+    dladsc: DlaDescriptor,
+    vertex: Float64Array,
+    dir: Float64Array,
+  ): { found: false } | { found: true; plid: number; xpt: number[] };
+  dskxsi(
+    pri: boolean,
+    target: string,
+    srflst: Int32Array,
+    et: number,
+    fixref: string,
+    vertex: Float64Array,
+    dir: Float64Array,
+    maxd: number,
+    maxi: number,
+  ):
+    | { found: false }
+    | {
+        found: true;
+        handle: number;
+        plate: number;
+        dla: number[];
+        words: number[];
+      };
+  dskxv(
+    pri: boolean,
+    target: string,
+    srflst: Int32Array,
+    et: number,
+    fixref: string,
+    vertices: Float64Array,
+    dirs: Float64Array,
+  ): (number[] | null)[];
+  dskgtl(key: number): number;
+  dskstl(key: number, value: number): void;
   dskgd(
     handle: number,
     dladsc: Record<string, unknown>,
   ): Record<string, unknown>;
+  pltar(vertices: readonly number[], plates: readonly number[]): unknown;
+  pltexp(iverts: readonly number[], delta: number): unknown;
+  pltnp(
+    point: readonly number[],
+    v1: readonly number[],
+    v2: readonly number[],
+    v3: readonly number[],
+  ): unknown;
+  pltnrm(
+    v1: readonly number[],
+    v2: readonly number[],
+    v3: readonly number[],
+  ): unknown;
+  pltvol(vertices: readonly number[], plates: readonly number[]): unknown;
+  dskrb2(
+    vertices: readonly number[],
+    plates: readonly number[],
+    corsys: number,
+    corpar: readonly number[],
+  ): unknown;
+  dskd02(
+    handle: number,
+    dladsc: DlaDescriptor,
+    item: number,
+    start: number,
+    room: number,
+  ): unknown;
+  dski02(
+    handle: number,
+    dladsc: DlaDescriptor,
+    item: number,
+    start: number,
+    room: number,
+  ): unknown;
+  dskn02(handle: number, dladsc: DlaDescriptor, plid: number): unknown;
+  dskp02(
+    handle: number,
+    dladsc: DlaDescriptor,
+    start: number,
+    room: number,
+  ): unknown;
+  dskv02(
+    handle: number,
+    dladsc: DlaDescriptor,
+    start: number,
+    room: number,
+  ): unknown;
+  dskz02(handle: number, dladsc: DlaDescriptor): unknown;
+  dskcls(handle: number, optmiz: boolean): void;
   dskb02(
     handle: number,
     dladsc: Record<string, unknown>,
@@ -901,6 +1069,69 @@ export type NativeAddon = {
 
   spkcov(spk: string, idcode: number, cover: SpiceWindow): void;
 
+  cgv2el(center: number[], vec1: number[], vec2: number[]): unknown;
+  el2cgv(ellipse: number[]): {
+    center: unknown;
+    smajor: unknown;
+    sminor: unknown;
+  };
+  saelgv(vec1: number[], vec2: number[]): { smajor: unknown; sminor: unknown };
+  pjelpl(ellipse: number[], plane: number[]): unknown;
+  inedpl(
+    a: number,
+    b: number,
+    c: number,
+    plane: number[],
+  ): { ellipse?: unknown; found: unknown };
+  inelpl(
+    ellipse: number[],
+    plane: number[],
+  ): { nxpts: unknown; xpt1?: unknown; xpt2?: unknown };
+  npelpt(point: number[], ellipse: number[]): { pnear: unknown; dist: unknown };
+  nearpt(
+    position: number[],
+    a: number,
+    b: number,
+    c: number,
+  ): { npoint: unknown; alt: unknown };
+  npedln(
+    a: number,
+    b: number,
+    c: number,
+    linept: number[],
+    linedr: number[],
+  ): { pnear: unknown; dist: unknown };
+  edlimb(a: number, b: number, c: number, viewpt: number[]): unknown;
+  ednmpt(a: number, b: number, c: number, normal: number[]): unknown;
+  edpnt(point: number[], a: number, b: number, c: number): unknown;
+  surfnm(a: number, b: number, c: number, point: number[]): unknown;
+  surfpt(
+    position: number[],
+    direction: number[],
+    a: number,
+    b: number,
+    c: number,
+  ): { point?: unknown; found: unknown };
+  nvp2pl(normal: number[], point: number[]): unknown;
+  pl2nvp(plane: number[]): { normal: unknown; point: unknown };
+  pl2psv(plane: number[]): { point: unknown; span1: unknown; span2: unknown };
+  psv2pl(point: number[], span1: number[], span2: number[]): unknown;
+  inrypl(
+    vertex: number[],
+    dir: number[],
+    plane: number[],
+  ): { nxpts: unknown; xpt: unknown };
+  vprjp(vin: number[], plane: number[]): unknown;
+  vprjpi(
+    vin: number[],
+    projpl: number[],
+    invpl: number[],
+  ): { vout?: unknown; found: unknown };
+  nplnpt(
+    linpt: number[],
+    lindir: number[],
+    point: number[],
+  ): { pnear: unknown; dist: unknown };
   nvc2pl(normal: number[], konst: number): number[];
   pl2nvc(plane: number[]): { normal: number[]; konst: number };
   spkobj(spk: string, ids: SpiceIntCell): void;
@@ -1132,6 +1363,102 @@ export type NativeAddon = {
     step: number,
   ): void;
 
+  getfov(
+    instid: number,
+    room: number,
+    shapelen: number,
+    framelen: number,
+  ): FieldOfView;
+  getfvn(
+    inst: string,
+    room: number,
+    shapelen: number,
+    framelen: number,
+  ): FieldOfView;
+  fovray(
+    inst: string,
+    raydir: Readonly<SpiceVector3>,
+    rframe: string,
+    abcorr: string,
+    observer: string,
+    et: number,
+  ): boolean;
+  fovtrg(
+    inst: string,
+    target: string,
+    tshape: string,
+    tframe: string,
+    abcorr: string,
+    observer: string,
+    et: number,
+  ): boolean;
+  dnearp: GeometryApi["dnearp"];
+  surfpv: GeometryApi["surfpv"];
+  tangpt: GeometryApi["tangpt"];
+  illum(
+    target: string,
+    et: number,
+    abcorr: string,
+    observer: string,
+    spoint: Float64Array,
+    out: Float64Array,
+  ): void;
+  srfxpt(
+    method: string,
+    target: string,
+    et: number,
+    abcorr: string,
+    observer: string,
+    dref: string,
+    dvec: Float64Array,
+    out: Float64Array,
+  ): void;
+  subpt(
+    method: string,
+    target: string,
+    et: number,
+    abcorr: string,
+    observer: string,
+    out: Float64Array,
+  ): void;
+  subsol(
+    method: string,
+    target: string,
+    et: number,
+    abcorr: string,
+    observer: string,
+    out: Float64Array,
+  ): void;
+  edterm(
+    trmtyp: string,
+    source: string,
+    target: string,
+    et: number,
+    fixref: string,
+    abcorr: string,
+    observer: string,
+    npts: number,
+    out: Float64Array,
+  ): void;
+  phaseq(
+    et: number,
+    target: string,
+    illmn: string,
+    observer: string,
+    abcorr: string,
+  ): number;
+  lspcn(body: string, et: number, abcorr: string): number;
+  trgsep(
+    et: number,
+    targ1: string,
+    shape1: string,
+    frame1: string,
+    targ2: string,
+    shape2: string,
+    frame2: string,
+    observer: string,
+    abcorr: string,
+  ): number;
   subpnt(
     method: string,
     target: string,
@@ -1150,6 +1477,63 @@ export type NativeAddon = {
     observer: string,
   ): { spoint: number[]; trgepc: number; srfvec: number[] };
 
+  latsrf(
+    method: string,
+    target: string,
+    et: number,
+    fixref: string,
+    npts: number,
+    input: Float64Array,
+    out: Float64Array,
+  ): void;
+  srfnrm(
+    method: string,
+    target: string,
+    et: number,
+    fixref: string,
+    npts: number,
+    input: Float64Array,
+    out: Float64Array,
+  ): void;
+  limbpt(
+    method: string,
+    target: string,
+    et: number,
+    fixref: string,
+    abcorr: string,
+    corloc: string,
+    observer: string,
+    refvec: Float64Array,
+    rolstp: number,
+    ncuts: number,
+    schstp: number,
+    soltol: number,
+    maxn: number,
+    npts: Int32Array,
+    points: Float64Array,
+    epochs: Float64Array,
+    vectors: Float64Array,
+  ): void;
+  termpt(
+    method: string,
+    ilusrc: string,
+    target: string,
+    et: number,
+    fixref: string,
+    abcorr: string,
+    corloc: string,
+    observer: string,
+    refvec: Float64Array,
+    rolstp: number,
+    ncuts: number,
+    schstp: number,
+    soltol: number,
+    maxn: number,
+    npts: Int32Array,
+    points: Float64Array,
+    epochs: Float64Array,
+    vectors: Float64Array,
+  ): void;
   sincpt(
     method: string,
     target: string,

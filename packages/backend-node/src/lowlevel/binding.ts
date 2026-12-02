@@ -687,8 +687,108 @@ export function getNodeBinding(): NativeAddon {
     "Expected native addon to export dsksrf(dsk, bodyid, srfids)",
   );
   invariant(
+    typeof native.illum_pl02 === "function",
+    "Expected native addon to export illum_pl02",
+  );
+  invariant(
+    typeof native.illum_plid_pl02 === "function",
+    "Expected native addon to export illum_plid_pl02",
+  );
+  invariant(
+    typeof native.limb_pl02 === "function",
+    "Expected native addon to export limb_pl02",
+  );
+  invariant(
+    typeof native.llgrid_pl02 === "function",
+    "Expected native addon to export llgrid_pl02",
+  );
+  invariant(
+    typeof native.subpt_pl02 === "function",
+    "Expected native addon to export subpt_pl02",
+  );
+  invariant(
+    typeof native.subsol_pl02 === "function",
+    "Expected native addon to export subsol_pl02",
+  );
+  invariant(
+    typeof native.term_pl02 === "function",
+    "Expected native addon to export term_pl02",
+  );
+  invariant(
+    typeof native.dskx02 === "function",
+    "Expected native addon to export dskx02",
+  );
+  invariant(
+    typeof native.dskxsi === "function",
+    "Expected native addon to export dskxsi",
+  );
+  invariant(
+    typeof native.dskxv === "function",
+    "Expected native addon to export dskxv",
+  );
+  invariant(
+    typeof native.dskgtl === "function",
+    "Expected native addon to export dskgtl",
+  );
+  invariant(
+    typeof native.dskstl === "function",
+    "Expected native addon to export dskstl",
+  );
+  invariant(
     typeof native.dskgd === "function",
     "Expected native addon to export dskgd(handle, dladsc)",
+  );
+  invariant(
+    typeof native.pltar === "function",
+    "Expected native addon to export pltar",
+  );
+  invariant(
+    typeof native.pltexp === "function",
+    "Expected native addon to export pltexp",
+  );
+  invariant(
+    typeof native.pltnp === "function",
+    "Expected native addon to export pltnp",
+  );
+  invariant(
+    typeof native.pltnrm === "function",
+    "Expected native addon to export pltnrm",
+  );
+  invariant(
+    typeof native.pltvol === "function",
+    "Expected native addon to export pltvol",
+  );
+  invariant(
+    typeof native.dskrb2 === "function",
+    "Expected native addon to export dskrb2",
+  );
+  invariant(
+    typeof native.dskd02 === "function",
+    "Expected native addon to export dskd02",
+  );
+  invariant(
+    typeof native.dski02 === "function",
+    "Expected native addon to export dski02",
+  );
+  invariant(
+    typeof native.dskn02 === "function",
+    "Expected native addon to export dskn02",
+  );
+  invariant(
+    typeof native.dskp02 === "function",
+    "Expected native addon to export dskp02",
+  );
+  invariant(
+    typeof native.dskv02 === "function",
+    "Expected native addon to export dskv02",
+  );
+  invariant(
+    typeof native.dskz02 === "function",
+    "Expected native addon to export dskz02",
+  );
+  invariant(
+    typeof native.dskcls === "function",
+    "Expected native addon to export dskcls",
   );
   invariant(
     typeof native.dskb02 === "function",
@@ -1829,6 +1929,57 @@ export function getNodeBinding(): NativeAddon {
     typeof native.spkcls === "function",
     "Expected native addon to export spkcls(handle)",
   );
+  invariant(typeof native.illum === "function", "Native addon missing illum()");
+  invariant(
+    typeof native.srfxpt === "function",
+    "Native addon missing srfxpt()",
+  );
+  invariant(typeof native.subpt === "function", "Native addon missing subpt()");
+  invariant(
+    typeof native.subsol === "function",
+    "Native addon missing subsol()",
+  );
+  invariant(
+    typeof native.edterm === "function",
+    "Native addon missing edterm()",
+  );
+  invariant(
+    typeof native.getfov === "function",
+    "Expected native addon to export getfov()",
+  );
+  invariant(
+    typeof native.getfvn === "function",
+    "Expected native addon to export getfvn()",
+  );
+  invariant(
+    typeof native.fovray === "function",
+    "Expected native addon to export fovray()",
+  );
+  invariant(
+    typeof native.fovtrg === "function",
+    "Expected native addon to export fovtrg()",
+  );
+  invariant(
+    typeof native.dnearp === "function",
+    "Native addon missing dnearp()",
+  );
+  invariant(
+    typeof native.surfpv === "function",
+    "Native addon missing surfpv()",
+  );
+  invariant(
+    typeof native.tangpt === "function",
+    "Native addon missing tangpt()",
+  );
+  invariant(
+    typeof native.phaseq === "function",
+    "Native addon missing phaseq()",
+  );
+  invariant(typeof native.lspcn === "function", "Native addon missing lspcn()");
+  invariant(
+    typeof native.trgsep === "function",
+    "Native addon missing trgsep()",
+  );
   invariant(
     typeof native.subpnt === "function",
     "Expected native addon to export subpnt(method, target, et, fixref, abcorr, observer)",
@@ -1854,6 +2005,22 @@ export function getNodeBinding(): NativeAddon {
     "Expected native addon to export pl2nvc(plane)",
   );
 
+  invariant(
+    typeof native.latsrf === "function",
+    "Expected native addon to export latsrf",
+  );
+  invariant(
+    typeof native.srfnrm === "function",
+    "Expected native addon to export srfnrm",
+  );
+  invariant(
+    typeof native.limbpt === "function",
+    "Expected native addon to export limbpt",
+  );
+  invariant(
+    typeof native.termpt === "function",
+    "Expected native addon to export termpt",
+  );
   invariant(
     typeof native.sincpt === "function",
     "Expected native addon to export sincpt(method, target, et, fixref, abcorr, observer, dref, dvec)",
@@ -1976,6 +2143,91 @@ export function getNodeBinding(): NativeAddon {
   invariant(
     typeof native.srfscc === "function",
     "Expected native addon to export srfscc",
+  );
+  invariant(
+    typeof native.cgv2el === "function",
+    "Native addon missing cgv2el()",
+  );
+  invariant(
+    typeof native.el2cgv === "function",
+    "Native addon missing el2cgv()",
+  );
+  invariant(
+    typeof native.saelgv === "function",
+    "Native addon missing saelgv()",
+  );
+  invariant(
+    typeof native.pjelpl === "function",
+    "Native addon missing pjelpl()",
+  );
+  invariant(
+    typeof native.inedpl === "function",
+    "Native addon missing inedpl()",
+  );
+  invariant(
+    typeof native.inelpl === "function",
+    "Native addon missing inelpl()",
+  );
+  invariant(
+    typeof native.npelpt === "function",
+    "Native addon missing npelpt()",
+  );
+  invariant(
+    typeof native.nearpt === "function",
+    "Native addon missing nearpt()",
+  );
+  invariant(
+    typeof native.npedln === "function",
+    "Native addon missing npedln()",
+  );
+  invariant(
+    typeof native.edlimb === "function",
+    "Native addon missing edlimb()",
+  );
+  invariant(
+    typeof native.ednmpt === "function",
+    "Native addon missing ednmpt()",
+  );
+  invariant(typeof native.edpnt === "function", "Native addon missing edpnt()");
+  invariant(
+    typeof native.surfnm === "function",
+    "Native addon missing surfnm()",
+  );
+  invariant(
+    typeof native.surfpt === "function",
+    "Native addon missing surfpt()",
+  );
+  invariant(
+    typeof native.nvp2pl === "function",
+    "Expected native addon to export nvp2pl",
+  );
+  invariant(
+    typeof native.pl2nvp === "function",
+    "Expected native addon to export pl2nvp",
+  );
+  invariant(
+    typeof native.pl2psv === "function",
+    "Expected native addon to export pl2psv",
+  );
+  invariant(
+    typeof native.psv2pl === "function",
+    "Expected native addon to export psv2pl",
+  );
+  invariant(
+    typeof native.inrypl === "function",
+    "Expected native addon to export inrypl",
+  );
+  invariant(
+    typeof native.vprjp === "function",
+    "Expected native addon to export vprjp",
+  );
+  invariant(
+    typeof native.vprjpi === "function",
+    "Expected native addon to export vprjpi",
+  );
+  invariant(
+    typeof native.nplnpt === "function",
+    "Expected native addon to export nplnpt",
   );
   return native;
 }

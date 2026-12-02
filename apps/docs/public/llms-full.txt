@@ -114,6 +114,8 @@ Source: `packages/tspice/src/index.ts`
 - `SpiceClientsBuilder`
 - `SpiceClientsWebWorkerOptions`
 - `SpiceConicElements`
+- `SpiceEllipse`
+- `SpiceEllipseInput`
 - `SpiceEquinoctialElements`
 - `SpiceExtendedConicElements`
 - `SpiceKit`

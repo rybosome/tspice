@@ -8,6 +8,10 @@ import type {
   SpiceVector3,
   SpkezrResult,
   SpkposResult,
+  FieldOfView,
+  Found,
+  NearPointDerivative,
+  TangentPoint,
   FoundDlaDescriptor,
   KernelKindInput,
 } from "@rybosome/tspice-backend-contract";
@@ -1566,6 +1570,7 @@ export type StepCoordsVectorsMtxv = {
 };
 
 export type Vec3 = Vector3;
+export type Ellipse = { center: Vec3; semiMajor: Vec3; semiMinor: Vec3 };
 export type SpicePlane = [number, number, number, number];
 
 export type CellsWindowsTargetKind = "int" | "double" | "char" | "window";
@@ -3779,6 +3784,55 @@ export type StepGeometrySubslr = {
   observer: string;
 };
 
+export type StepGeometryLatsrf = {
+  op: "geometry.latsrf";
+  method: string;
+  target: string;
+  et: number;
+  fixref: string;
+  lonlat: [number, number][];
+};
+export type StepGeometrySrfnrm = {
+  op: "geometry.srfnrm";
+  method: string;
+  target: string;
+  et: number;
+  fixref: string;
+  srfpts: Vec3[];
+};
+export type StepGeometryLimbpt = {
+  op: "geometry.limbpt";
+  method: string;
+  target: string;
+  et: number;
+  fixref: string;
+  abcorr: string;
+  corloc: string;
+  observer: string;
+  refvec: Vec3;
+  rolstp: number;
+  ncuts: number;
+  schstp: number;
+  soltol: number;
+  maxn: number;
+};
+export type StepGeometryTermpt = {
+  op: "geometry.termpt";
+  method: string;
+  ilusrc: string;
+  target: string;
+  et: number;
+  fixref: string;
+  abcorr: string;
+  corloc: string;
+  observer: string;
+  refvec: Vec3;
+  rolstp: number;
+  ncuts: number;
+  schstp: number;
+  soltol: number;
+  maxn: number;
+};
 export type StepGeometrySincpt = {
   op: "geometry.sincpt";
   method: string;
@@ -3826,6 +3880,152 @@ export type StepGeometryIllumf = {
   spoint: Vec3;
 };
 
+export type StepGeometryGetfov = {
+  op: "geometry.getfov";
+  instid: number;
+  room: number;
+  shapelen: number;
+  framelen: number;
+};
+
+export type StepGeometryGetfvn = {
+  op: "geometry.getfvn";
+  inst: string;
+  room: number;
+  shapelen: number;
+  framelen: number;
+};
+
+export type StepGeometryFovray = {
+  op: "geometry.fovray";
+  inst: string;
+  raydir: Vec3;
+  rframe: string;
+  abcorr: string;
+  observer: string;
+  et: number;
+};
+
+export type StepGeometryFovtrg = {
+  op: "geometry.fovtrg";
+  inst: string;
+  target: string;
+  tshape: string;
+  tframe: string;
+  abcorr: string;
+  observer: string;
+  et: number;
+};
+
+export type StepGeometryDnearp = {
+  op: "geometry.dnearp";
+  state: SpiceStateVector;
+  a: number;
+  b: number;
+  c: number;
+};
+
+export type StepGeometrySurfpv = {
+  op: "geometry.surfpv";
+  vertex: SpiceStateVector;
+  direction: SpiceStateVector;
+  a: number;
+  b: number;
+  c: number;
+};
+
+export type StepGeometryTangpt = {
+  op: "geometry.tangpt";
+  method: string;
+  target: string;
+  et: number;
+  fixref: string;
+  abcorr: string;
+  corloc: string;
+  observer: string;
+  dref: string;
+  dvec: Vec3;
+};
+
+export type StepGeometryPhaseq = {
+  op: "geometry.phaseq";
+  et: number;
+  target: string;
+  illmn: string;
+  observer: string;
+  abcorr: string;
+};
+
+export type StepGeometryLspcn = {
+  op: "geometry.lspcn";
+  body: string;
+  et: number;
+  abcorr: string;
+};
+
+export type StepGeometryTrgsep = {
+  op: "geometry.trgsep";
+  et: number;
+  targ1: string;
+  shape1: string;
+  frame1: string;
+  targ2: string;
+  shape2: string;
+  frame2: string;
+  observer: string;
+  abcorr: string;
+};
+
+export type StepGeometryIllum = {
+  op: "geometry.illum";
+  target: string;
+  et: number;
+  abcorr: string;
+  observer: string;
+  spoint: Vec3;
+};
+
+export type StepGeometrySrfxpt = {
+  op: "geometry.srfxpt";
+  method: string;
+  target: string;
+  et: number;
+  abcorr: string;
+  observer: string;
+  dref: string;
+  dvec: Vec3;
+};
+
+export type StepGeometrySubpt = {
+  op: "geometry.subpt";
+  method: string;
+  target: string;
+  et: number;
+  abcorr: string;
+  observer: string;
+};
+
+export type StepGeometrySubsol = {
+  op: "geometry.subsol";
+  method: string;
+  target: string;
+  et: number;
+  abcorr: string;
+  observer: string;
+};
+
+export type StepGeometryEdterm = {
+  op: "geometry.edterm";
+  trmtyp: string;
+  source: string;
+  target: string;
+  et: number;
+  fixref: string;
+  abcorr: string;
+  observer: string;
+  npts: number;
+};
+
 export type StepGeometryOccult = {
   op: "geometry.occult";
   targ1: string;
@@ -3839,6 +4039,127 @@ export type StepGeometryOccult = {
   et: number;
 };
 
+export type StepGeometryNvp2pl = {
+  op: "geometry.nvp2pl";
+  normal: Vec3;
+  point: Vec3;
+};
+export type StepGeometryPl2nvp = { op: "geometry.pl2nvp"; plane: SpicePlane };
+export type StepGeometryPl2psv = { op: "geometry.pl2psv"; plane: SpicePlane };
+export type StepGeometryPsv2pl = {
+  op: "geometry.psv2pl";
+  point: Vec3;
+  span1: Vec3;
+  span2: Vec3;
+};
+export type StepGeometryInrypl = {
+  op: "geometry.inrypl";
+  vertex: Vec3;
+  dir: Vec3;
+  plane: SpicePlane;
+};
+export type StepGeometryVprjp = {
+  op: "geometry.vprjp";
+  vin: Vec3;
+  plane: SpicePlane;
+};
+export type StepGeometryVprjpi = {
+  op: "geometry.vprjpi";
+  vin: Vec3;
+  projpl: SpicePlane;
+  invpl: SpicePlane;
+};
+export type StepGeometryNplnpt = {
+  op: "geometry.nplnpt";
+  linpt: Vec3;
+  lindir: Vec3;
+  point: Vec3;
+};
+export type StepGeometryCgv2el = {
+  op: "geometry.cgv2el";
+  center: Vec3;
+  vec1: Vec3;
+  vec2: Vec3;
+};
+export type StepGeometryEl2cgv = { op: "geometry.el2cgv"; ellipse: Ellipse };
+export type StepGeometrySaelgv = {
+  op: "geometry.saelgv";
+  vec1: Vec3;
+  vec2: Vec3;
+};
+export type StepGeometryPjelpl = {
+  op: "geometry.pjelpl";
+  ellipse: Ellipse;
+  plane: SpicePlane;
+};
+export type StepGeometryInelpl = {
+  op: "geometry.inelpl";
+  ellipse: Ellipse;
+  plane: SpicePlane;
+};
+export type StepGeometryInedpl = {
+  op: "geometry.inedpl";
+  a: number;
+  b: number;
+  c: number;
+  plane: SpicePlane;
+};
+export type StepGeometryNpelpt = {
+  op: "geometry.npelpt";
+  point: Vec3;
+  ellipse: Ellipse;
+};
+export type StepGeometryNearpt = {
+  op: "geometry.nearpt";
+  position: Vec3;
+  a: number;
+  b: number;
+  c: number;
+};
+export type StepGeometryNpedln = {
+  op: "geometry.npedln";
+  a: number;
+  b: number;
+  c: number;
+  linept: Vec3;
+  linedr: Vec3;
+};
+export type StepGeometryEdlimb = {
+  op: "geometry.edlimb";
+  a: number;
+  b: number;
+  c: number;
+  viewpt: Vec3;
+};
+export type StepGeometryEdnmpt = {
+  op: "geometry.ednmpt";
+  a: number;
+  b: number;
+  c: number;
+  normal: Vec3;
+};
+export type StepGeometryEdpnt = {
+  op: "geometry.edpnt";
+  point: Vec3;
+  a: number;
+  b: number;
+  c: number;
+};
+export type StepGeometrySurfnm = {
+  op: "geometry.surfnm";
+  a: number;
+  b: number;
+  c: number;
+  point: Vec3;
+};
+export type StepGeometrySurfpt = {
+  op: "geometry.surfpt";
+  position: Vec3;
+  direction: Vec3;
+  a: number;
+  b: number;
+  c: number;
+};
 export type StepGeometryNvc2pl = {
   op: "geometry.nvc2pl";
   normal: Vec3;
@@ -3928,6 +4249,195 @@ export type StepDskDlabfs = {
   dladscId: string;
 };
 
+export type StepDskPltar = {
+  op: "dsk.pltar";
+  vertices: number[];
+  plates: number[];
+};
+export type StepDskPltexp = {
+  op: "dsk.pltexp";
+  iverts: number[];
+  delta: number;
+};
+export type StepDskPltnp = {
+  op: "dsk.pltnp";
+  point: Vec3;
+  v1: Vec3;
+  v2: Vec3;
+  v3: Vec3;
+};
+export type StepDskPltnrm = { op: "dsk.pltnrm"; v1: Vec3; v2: Vec3; v3: Vec3 };
+export type StepDskPltvol = {
+  op: "dsk.pltvol";
+  vertices: number[];
+  plates: number[];
+};
+export type StepDskDskrb2 = {
+  op: "dsk.dskrb2";
+  vertices: number[];
+  plates: number[];
+  corsys: number;
+  corpar: number[];
+};
+export type StepDskDskd02 = {
+  op: "dsk.dskd02";
+  handleId: string;
+  dladscId: string;
+  item: number;
+  start: number;
+  room: number;
+};
+export type StepDskDski02 = {
+  op: "dsk.dski02";
+  handleId: string;
+  dladscId: string;
+  item: number;
+  start: number;
+  room: number;
+};
+export type StepDskIllumPl02 = {
+  op: "dsk.illum_pl02";
+  handleId: string;
+  dladscId: string;
+  target: string;
+  et: number;
+  abcorr: string;
+  obsrvr: string;
+  spoint: Vec3;
+};
+export type StepDskIllumPlidPl02 = {
+  op: "dsk.illum_plid_pl02";
+  handleId: string;
+  dladscId: string;
+  target: string;
+  et: number;
+  abcorr: string;
+  obsrvr: string;
+  spoint: Vec3;
+  plid: number;
+};
+export type StepDskLimbPl02 = {
+  op: "dsk.limb_pl02";
+  handleId: string;
+  dladscId: string;
+  target: string;
+  et: number;
+  fixref: string;
+  abcorr: string;
+  obsrvr: string;
+  npts: number;
+};
+export type StepDskLlgridPl02 = {
+  op: "dsk.llgrid_pl02";
+  handleId: string;
+  dladscId: string;
+  grid: [number, number][];
+};
+export type StepDskSubptPl02 = {
+  op: "dsk.subpt_pl02";
+  handleId: string;
+  dladscId: string;
+  method: string;
+  target: string;
+  et: number;
+  abcorr: string;
+  obsrvr: string;
+};
+export type StepDskSubsolPl02 = {
+  op: "dsk.subsol_pl02";
+  handleId: string;
+  dladscId: string;
+  method: string;
+  target: string;
+  et: number;
+  abcorr: string;
+  obsrvr: string;
+};
+export type StepDskTermPl02 = {
+  op: "dsk.term_pl02";
+  handleId: string;
+  dladscId: string;
+  trmtyp: string;
+  source: string;
+  target: string;
+  et: number;
+  fixref: string;
+  abcorr: string;
+  obsrvr: string;
+  npts: number;
+};
+export type StepDskDskx02 = {
+  op: "dsk.dskx02";
+  handleId: string;
+  dladscId: string;
+  vertex: Vec3;
+  raydir: Vec3;
+};
+
+export type StepDskDskxsi = {
+  op: "dsk.dskxsi";
+  pri: boolean;
+  target: string;
+  srflst: number[];
+  et: number;
+  fixref: string;
+  vertex: Vec3;
+  raydir: Vec3;
+  maxd: number;
+  maxi: number;
+};
+
+export type StepDskDskxv = {
+  op: "dsk.dskxv";
+  pri: boolean;
+  target: string;
+  srflst: number[];
+  et: number;
+  fixref: string;
+  vertices: Vec3[];
+  dirs: Vec3[];
+};
+
+export type StepDskDskgtl = { op: "dsk.dskgtl"; key: number };
+
+export type StepDskDskstl = { op: "dsk.dskstl"; key: number; value: number };
+
+export type StepDskDskn02 = {
+  op: "dsk.dskn02";
+  handleId: string;
+  dladscId: string;
+  plid: number;
+};
+export type StepDskDskp02 = {
+  op: "dsk.dskp02";
+  handleId: string;
+  dladscId: string;
+  start: number;
+  room: number;
+};
+export type StepDskDskv02 = {
+  op: "dsk.dskv02";
+  handleId: string;
+  dladscId: string;
+  start: number;
+  room: number;
+};
+export type StepDskDskz02 = {
+  op: "dsk.dskz02";
+  handleId: string;
+  dladscId: string;
+};
+export type StepDskDskcls = {
+  op: "dsk.dskcls";
+  handleId: string;
+  optmiz: boolean;
+};
+export type StepDskDlafns = {
+  op: "dsk.dlafns";
+  handleId: string;
+  dladscId: string;
+  nextId: string;
+};
 export type StepDskDskgd = {
   op: "dsk.dskgd";
   handleId: string;
@@ -4481,11 +4991,52 @@ export type WorkflowStep =
   | StepEkEkffld
   | StepGeometrySubpnt
   | StepGeometrySubslr
+  | StepGeometryLatsrf
+  | StepGeometrySrfnrm
+  | StepGeometryLimbpt
+  | StepGeometryTermpt
   | StepGeometrySincpt
   | StepGeometryIlumin
   | StepGeometryIllumg
   | StepGeometryIllumf
+  | StepGeometryGetfov
+  | StepGeometryGetfvn
+  | StepGeometryFovray
+  | StepGeometryFovtrg
+  | StepGeometryDnearp
+  | StepGeometrySurfpv
+  | StepGeometryTangpt
+  | StepGeometryPhaseq
+  | StepGeometryLspcn
+  | StepGeometryTrgsep
+  | StepGeometryIllum
+  | StepGeometrySrfxpt
+  | StepGeometrySubpt
+  | StepGeometrySubsol
+  | StepGeometryEdterm
   | StepGeometryOccult
+  | StepGeometryNvp2pl
+  | StepGeometryPl2nvp
+  | StepGeometryPl2psv
+  | StepGeometryPsv2pl
+  | StepGeometryInrypl
+  | StepGeometryVprjp
+  | StepGeometryVprjpi
+  | StepGeometryNplnpt
+  | StepGeometryCgv2el
+  | StepGeometryEl2cgv
+  | StepGeometrySaelgv
+  | StepGeometryPjelpl
+  | StepGeometryInelpl
+  | StepGeometryInedpl
+  | StepGeometryNpelpt
+  | StepGeometryNearpt
+  | StepGeometryNpedln
+  | StepGeometryEdlimb
+  | StepGeometryEdnmpt
+  | StepGeometryEdpnt
+  | StepGeometrySurfnm
+  | StepGeometrySurfpt
   | StepGeometryNvc2pl
   | StepGeometryPl2nvc
   | StepGeometryGfGfsstp
@@ -4504,6 +5055,32 @@ export type WorkflowStep =
   | StepDskDasopr
   | StepDskDascls
   | StepDskDlabfs
+  | StepDskPltar
+  | StepDskPltexp
+  | StepDskPltnp
+  | StepDskPltnrm
+  | StepDskPltvol
+  | StepDskDskrb2
+  | StepDskDskd02
+  | StepDskDski02
+  | StepDskIllumPl02
+  | StepDskIllumPlidPl02
+  | StepDskLimbPl02
+  | StepDskLlgridPl02
+  | StepDskSubptPl02
+  | StepDskSubsolPl02
+  | StepDskTermPl02
+  | StepDskDskx02
+  | StepDskDskxsi
+  | StepDskDskxv
+  | StepDskDskgtl
+  | StepDskDskstl
+  | StepDskDskn02
+  | StepDskDskp02
+  | StepDskDskv02
+  | StepDskDskz02
+  | StepDskDskcls
+  | StepDskDlafns
   | StepDskDskgd
   | StepDskDskb02;
 
@@ -5421,6 +5998,26 @@ export type StepOutput =
       op: "geometry.subslr";
       value: { spoint: Vec3; trgepc: number; srfvec: Vec3 };
     }
+  | { op: "geometry.latsrf"; value: Vec3[] }
+  | { op: "geometry.srfnrm"; value: Vec3[] }
+  | {
+      op: "geometry.limbpt";
+      value: {
+        npts: number[];
+        points: Vec3[];
+        epochs: number[];
+        tangts: Vec3[];
+      };
+    }
+  | {
+      op: "geometry.termpt";
+      value: {
+        npts: number[];
+        points: Vec3[];
+        epochs: number[];
+        trmvcs: Vec3[];
+      };
+    }
   | {
       op: "geometry.sincpt";
       value:
@@ -5459,7 +6056,76 @@ export type StepOutput =
         lit: boolean;
       };
     }
+  | { op: "geometry.getfov"; value: FieldOfView }
+  | { op: "geometry.getfvn"; value: FieldOfView }
+  | { op: "geometry.fovray"; value: boolean }
+  | { op: "geometry.fovtrg"; value: boolean }
+  | { op: "geometry.dnearp"; value: NearPointDerivative }
+  | { op: "geometry.surfpv"; value: Found<{ state: SpiceStateVector }> }
+  | { op: "geometry.tangpt"; value: TangentPoint }
+  | { op: "geometry.phaseq"; value: number }
+  | { op: "geometry.lspcn"; value: number }
+  | { op: "geometry.trgsep"; value: number }
+  | {
+      op: "geometry.illum";
+      value: { phase: number; solar: number; emissn: number };
+    }
+  | {
+      op: "geometry.srfxpt";
+      value:
+        | { found: false }
+        | {
+            found: true;
+            spoint: Vec3;
+            dist: number;
+            trgepc: number;
+            obspos: Vec3;
+          };
+    }
+  | { op: "geometry.subpt"; value: { spoint: Vec3; alt: number } }
+  | { op: "geometry.subsol"; value: Vec3 }
+  | {
+      op: "geometry.edterm";
+      value: { trgepc: number; obspos: Vec3; trmpts: Vec3[] };
+    }
   | { op: "geometry.occult"; value: number }
+  | { op: "geometry.nvp2pl"; value: SpicePlane }
+  | { op: "geometry.pl2nvp"; value: { normal: Vec3; point: Vec3 } }
+  | { op: "geometry.pl2psv"; value: { point: Vec3; span1: Vec3; span2: Vec3 } }
+  | { op: "geometry.psv2pl"; value: SpicePlane }
+  | { op: "geometry.inrypl"; value: { nxpts: -1 | 0 | 1; xpt: Vec3 } }
+  | { op: "geometry.vprjp"; value: Vec3 }
+  | {
+      op: "geometry.vprjpi";
+      value: { found: false } | { found: true; vout: Vec3 };
+    }
+  | { op: "geometry.nplnpt"; value: { pnear: Vec3; dist: number } }
+  | { op: "geometry.cgv2el"; value: Ellipse }
+  | {
+      op: "geometry.el2cgv";
+      value: { center: Vec3; smajor: Vec3; sminor: Vec3 };
+    }
+  | { op: "geometry.saelgv"; value: { smajor: Vec3; sminor: Vec3 } }
+  | { op: "geometry.pjelpl"; value: Ellipse }
+  | {
+      op: "geometry.inelpl";
+      value: { nxpts: -1 | 0 } | { nxpts: 1 | 2; xpt1: Vec3; xpt2: Vec3 };
+    }
+  | {
+      op: "geometry.inedpl";
+      value: { found: false } | { found: true; ellipse: Ellipse };
+    }
+  | { op: "geometry.npelpt"; value: { pnear: Vec3; dist: number } }
+  | { op: "geometry.nearpt"; value: { npoint: Vec3; alt: number } }
+  | { op: "geometry.npedln"; value: { pnear: Vec3; dist: number } }
+  | { op: "geometry.edlimb"; value: Ellipse }
+  | { op: "geometry.ednmpt"; value: Vec3 }
+  | { op: "geometry.edpnt"; value: Vec3 }
+  | { op: "geometry.surfnm"; value: Vec3 }
+  | {
+      op: "geometry.surfpt";
+      value: { found: false } | { found: true; point: Vec3 };
+    }
   | { op: "geometry.nvc2pl"; value: SpicePlane }
   | {
       op: "geometry.pl2nvc";
@@ -5487,6 +6153,77 @@ export type StepOutput =
   | { op: "dsk.dasopr"; value: null }
   | { op: "dsk.dascls"; value: null }
   | { op: "dsk.dlabfs"; value: { found: boolean } }
+  | { op: "dsk.pltar"; value: number }
+  | { op: "dsk.pltexp"; value: number[] }
+  | { op: "dsk.pltnp"; value: { pnear: Vec3; dist: number } }
+  | { op: "dsk.pltnrm"; value: Vec3 }
+  | { op: "dsk.pltvol"; value: number }
+  | { op: "dsk.dskrb2"; value: { mncor3: number; mxcor3: number } }
+  | { op: "dsk.dskd02"; value: number[] }
+  | { op: "dsk.dski02"; value: number[] }
+  | {
+      op: "dsk.illum_pl02";
+      value: { phase: number; solar: number; emissn: number };
+    }
+  | {
+      op: "dsk.illum_plid_pl02";
+      value: {
+        trgepc: number;
+        srfvec: Vec3;
+        phase: number;
+        solar: number;
+        emissn: number;
+        visible: boolean;
+        lit: boolean;
+      };
+    }
+  | {
+      op: "dsk.limb_pl02";
+      value: { trgepc: number; obspos: Vec3; lmbpts: Vec3[]; pltids: number[] };
+    }
+  | { op: "dsk.llgrid_pl02"; value: { srfpts: Vec3[]; pltids: number[] } }
+  | {
+      op: "dsk.subpt_pl02";
+      value: { spoint: Vec3; alt: number; plateID: number };
+    }
+  | {
+      op: "dsk.subsol_pl02";
+      value: { spoint: Vec3; dist: number; plateID: number };
+    }
+  | {
+      op: "dsk.term_pl02";
+      value: { trgepc: number; obspos: Vec3; trmpts: Vec3[]; pltids: number[] };
+    }
+  | {
+      op: "dsk.dskx02";
+      value: { found: false } | { found: true; xpt: Vec3; plid: number };
+    }
+  | {
+      op: "dsk.dskxsi";
+      value:
+        | { found: false }
+        | {
+            found: true;
+            xpt: Vec3;
+            sourceFile: string;
+            dladsc: DlaDescriptorPayload;
+            dskdsc: DskDescriptorPayload;
+            dc: number[];
+            ic: number[];
+          };
+    }
+  | {
+      op: "dsk.dskxv";
+      value: ({ found: false } | { found: true; xpt: Vec3 })[];
+    }
+  | { op: "dsk.dskgtl"; value: number }
+  | { op: "dsk.dskstl"; value: null }
+  | { op: "dsk.dskn02"; value: Vec3 }
+  | { op: "dsk.dskp02"; value: Vec3[] }
+  | { op: "dsk.dskv02"; value: Vec3[] }
+  | { op: "dsk.dskz02"; value: { nv: number; np: number } }
+  | { op: "dsk.dskcls"; value: null }
+  | { op: "dsk.dlafns"; value: { found: boolean } }
   | { op: "dsk.dskgd"; value: DskDescriptorPayload }
   | { op: "dsk.dskb02"; value: DskType2BookkeepingPayload };
 

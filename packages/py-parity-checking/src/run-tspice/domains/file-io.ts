@@ -4,7 +4,6 @@ import type {
 } from "@rybosome/tspice-backend-contract";
 
 import type {
-  PathRefLike,
   StepFileIoDafbfs,
   StepFileIoDafcls,
   StepFileIoDaffna,
@@ -73,6 +72,7 @@ import {
   toVirtualKernelPath,
 } from "../../fixtures.js";
 
+import { normalizeReportedPath } from "../../runtime/path-ref.js";
 import type { RunTspiceContext } from "../context.js";
 
 type FileIoStep =
@@ -136,10 +136,6 @@ type FileIoStep =
   | StepFileIoDskopn
   | StepFileIoDskmi2
   | StepFileIoDskw02;
-
-function resolveFileIoPath(path: PathRefLike): string {
-  return toVirtualKernelPath(path);
-}
 
 function requireHandleState(context: RunTspiceContext, handleId: string) {
   const state = context.state.fileIo.handles.get(handleId);
@@ -220,13 +216,17 @@ export function runFileIoStep(
     case "file-io.exists":
       return {
         op: step.op,
-        value: context.spice.raw.exists(resolveFileIoPath(step.path)),
+        value: context.spice.raw.exists(
+          toVirtualKernelPath(step.path, context.paths),
+        ),
       };
 
     case "file-io.getfat":
       return {
         op: step.op,
-        value: context.spice.raw.getfat(resolveFileIoPath(step.path)),
+        value: context.spice.raw.getfat(
+          toVirtualKernelPath(step.path, context.paths),
+        ),
       };
 
     case "file-io.dafopr":
@@ -243,7 +243,7 @@ export function runFileIoStep(
       const path =
         ref.kind === "scratch" && context.spice.raw.kind === "node"
           ? resolvePathRef(context.paths, ref)
-          : toVirtualKernelPath(ref);
+          : toVirtualKernelPath(ref, context.paths);
       const handle =
         step.op === "file-io.dafopw"
           ? context.spice.raw.dafopw(path)
@@ -513,7 +513,7 @@ export function runFileIoStep(
       else {
         if (toPathRef(step.path).kind !== "scratch")
           throw new Error("DAS writer workflows require a scratch path");
-        const path = resolveFileIoPath(step.path);
+        const path = toVirtualKernelPath(step.path, context.paths);
         handle =
           step.op === "file-io.dasopw"
             ? raw.dasopw(path)
@@ -527,9 +527,8 @@ export function runFileIoStep(
       const raw = context.spice.raw;
       const value = raw.dashfn(handle, step.namlen);
       const full = raw.dashfn(handle);
-      // Remove the backend-generated staging root, retaining every logical
-      // directory. Capacity applies to the physical path before normalization.
-      const name = full.replace(/^.*?\/py-parity\//, "");
+      // Capacity applies to the physical path before normalization.
+      const name = normalizeReportedPath(context.paths, full);
       return {
         op: step.op,
         value: {
@@ -573,7 +572,9 @@ export function runFileIoStep(
       return { op: step.op, value: null };
     }
     case "file-io.dasopr": {
-      const handle = context.spice.raw.dasopr(resolveFileIoPath(step.path));
+      const handle = context.spice.raw.dasopr(
+        toVirtualKernelPath(step.path, context.paths),
+      );
       registerHandleState(context, step.handleId, handle, "dascls");
       return { op: step.op, value: null };
     }
@@ -587,7 +588,7 @@ export function runFileIoStep(
 
     case "file-io.dlaopn": {
       const handle = context.spice.raw.dlaopn(
-        resolveFileIoPath(step.path),
+        toVirtualKernelPath(step.path, context.paths),
         step.ftype,
         step.ifname,
         step.ncomch,
@@ -667,7 +668,7 @@ export function runFileIoStep(
 
     case "file-io.dskopn": {
       const handle = context.spice.raw.dskopn(
-        resolveFileIoPath(step.path),
+        toVirtualKernelPath(step.path, context.paths),
         step.ifname,
         step.ncomch,
       );

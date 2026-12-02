@@ -543,6 +543,32 @@ export function dispatchStep(
     case "dsk.dasopr":
     case "dsk.dascls":
     case "dsk.dlabfs":
+    case "dsk.pltar":
+    case "dsk.pltexp":
+    case "dsk.pltnp":
+    case "dsk.pltnrm":
+    case "dsk.pltvol":
+    case "dsk.dskrb2":
+    case "dsk.dskd02":
+    case "dsk.dski02":
+    case "dsk.illum_pl02":
+    case "dsk.illum_plid_pl02":
+    case "dsk.limb_pl02":
+    case "dsk.llgrid_pl02":
+    case "dsk.subpt_pl02":
+    case "dsk.subsol_pl02":
+    case "dsk.term_pl02":
+    case "dsk.dskx02":
+    case "dsk.dskxsi":
+    case "dsk.dskxv":
+    case "dsk.dskgtl":
+    case "dsk.dskstl":
+    case "dsk.dskn02":
+    case "dsk.dskp02":
+    case "dsk.dskv02":
+    case "dsk.dskz02":
+    case "dsk.dskcls":
+    case "dsk.dlafns":
     case "dsk.dskgd":
     case "dsk.dskb02":
       return runDskStep(context, step);
@@ -600,11 +626,52 @@ export function dispatchStep(
 
     case "geometry.subpnt":
     case "geometry.subslr":
+    case "geometry.latsrf":
+    case "geometry.srfnrm":
+    case "geometry.limbpt":
+    case "geometry.termpt":
     case "geometry.sincpt":
     case "geometry.ilumin":
     case "geometry.illumg":
     case "geometry.illumf":
+    case "geometry.getfov":
+    case "geometry.getfvn":
+    case "geometry.fovray":
+    case "geometry.fovtrg":
+    case "geometry.dnearp":
+    case "geometry.surfpv":
+    case "geometry.tangpt":
+    case "geometry.phaseq":
+    case "geometry.lspcn":
+    case "geometry.trgsep":
+    case "geometry.illum":
+    case "geometry.srfxpt":
+    case "geometry.subpt":
+    case "geometry.subsol":
+    case "geometry.edterm":
     case "geometry.occult":
+    case "geometry.nvp2pl":
+    case "geometry.pl2nvp":
+    case "geometry.pl2psv":
+    case "geometry.psv2pl":
+    case "geometry.inrypl":
+    case "geometry.vprjp":
+    case "geometry.vprjpi":
+    case "geometry.nplnpt":
+    case "geometry.cgv2el":
+    case "geometry.el2cgv":
+    case "geometry.saelgv":
+    case "geometry.pjelpl":
+    case "geometry.inelpl":
+    case "geometry.inedpl":
+    case "geometry.npelpt":
+    case "geometry.nearpt":
+    case "geometry.npedln":
+    case "geometry.edlimb":
+    case "geometry.ednmpt":
+    case "geometry.edpnt":
+    case "geometry.surfnm":
+    case "geometry.surfpt":
     case "geometry.nvc2pl":
     case "geometry.pl2nvc":
       return runGeometryStep(context, step);

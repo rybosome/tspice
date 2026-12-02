@@ -280,6 +280,32 @@ from .dsk import (
     StepDskDasopr,
     StepDskDlabfs,
     StepDskDskb02,
+    StepDskPltar,
+    StepDskPltexp,
+    StepDskPltnp,
+    StepDskPltnrm,
+    StepDskPltvol,
+    StepDskDskrb2,
+    StepDskDskd02,
+    StepDskDski02,
+    StepDskIllumPl02,
+    StepDskIllumPlidPl02,
+    StepDskLimbPl02,
+    StepDskLlgridPl02,
+    StepDskSubptPl02,
+    StepDskSubsolPl02,
+    StepDskTermPl02,
+    StepDskDskx02,
+    StepDskDskxsi,
+    StepDskDskxv,
+    StepDskDskgtl,
+    StepDskDskstl,
+    StepDskDskn02,
+    StepDskDskp02,
+    StepDskDskv02,
+    StepDskDskz02,
+    StepDskDskcls,
+    StepDskDlafns,
     StepDskDskgd,
     StepDskDskmi2,
     StepDskDskobj,
@@ -411,9 +437,50 @@ from .geometry import (
     StepGeometryIlumin,
     StepGeometryIllumf,
     StepGeometryIllumg,
+    StepGeometryNvp2pl,
+    StepGeometryPl2nvp,
+    StepGeometryPl2psv,
+    StepGeometryPsv2pl,
+    StepGeometryInrypl,
+    StepGeometryVprjp,
+    StepGeometryVprjpi,
+    StepGeometryNplnpt,
+    StepGeometryCgv2el,
+    StepGeometryEl2cgv,
+    StepGeometrySaelgv,
+    StepGeometryPjelpl,
+    StepGeometryInelpl,
+    StepGeometryInedpl,
+    StepGeometryNpelpt,
+    StepGeometryNearpt,
+    StepGeometryNpedln,
+    StepGeometryEdlimb,
+    StepGeometryEdnmpt,
+    StepGeometryEdpnt,
+    StepGeometrySurfnm,
+    StepGeometrySurfpt,
     StepGeometryNvc2pl,
+    StepGeometryGetfov,
+    StepGeometryGetfvn,
+    StepGeometryFovray,
+    StepGeometryFovtrg,
+    StepGeometryDnearp,
+    StepGeometrySurfpv,
+    StepGeometryTangpt,
+    StepGeometryPhaseq,
+    StepGeometryLspcn,
+    StepGeometryTrgsep,
+    StepGeometryIllum,
+    StepGeometrySrfxpt,
+    StepGeometrySubpt,
+    StepGeometrySubsol,
+    StepGeometryEdterm,
     StepGeometryOccult,
     StepGeometryPl2nvc,
+    StepGeometryLatsrf,
+    StepGeometrySrfnrm,
+    StepGeometryLimbpt,
+    StepGeometryTermpt,
     StepGeometrySincpt,
     StepGeometrySubpnt,
     StepGeometrySubslr,
@@ -1145,15 +1212,82 @@ WorkflowStep: TypeAlias = (
     | StepDskDasopr
     | StepDskDascls
     | StepDskDlabfs
+    | StepDskPltar
+    | StepDskPltexp
+    | StepDskPltnp
+    | StepDskPltnrm
+    | StepDskPltvol
+    | StepDskDskrb2
+    | StepDskDskd02
+    | StepDskDski02
+    | StepDskIllumPl02
+    | StepDskIllumPlidPl02
+    | StepDskLimbPl02
+    | StepDskLlgridPl02
+    | StepDskSubptPl02
+    | StepDskSubsolPl02
+    | StepDskTermPl02
+    | StepDskDskx02
+    | StepDskDskxsi
+    | StepDskDskxv
+    | StepDskDskgtl
+    | StepDskDskstl
+    | StepDskDskn02
+    | StepDskDskp02
+    | StepDskDskv02
+    | StepDskDskz02
+    | StepDskDskcls
+    | StepDskDlafns
     | StepDskDskgd
     | StepDskDskb02
     | StepGeometrySubpnt
     | StepGeometrySubslr
+    | StepGeometryLatsrf
+    | StepGeometrySrfnrm
+    | StepGeometryLimbpt
+    | StepGeometryTermpt
     | StepGeometrySincpt
     | StepGeometryIlumin
     | StepGeometryIllumg
     | StepGeometryIllumf
+    | StepGeometryGetfov
+    | StepGeometryGetfvn
+    | StepGeometryFovray
+    | StepGeometryFovtrg
+    | StepGeometryDnearp
+    | StepGeometrySurfpv
+    | StepGeometryTangpt
+    | StepGeometryPhaseq
+    | StepGeometryLspcn
+    | StepGeometryTrgsep
+    | StepGeometryIllum
+    | StepGeometrySrfxpt
+    | StepGeometrySubpt
+    | StepGeometrySubsol
+    | StepGeometryEdterm
     | StepGeometryOccult
+    | StepGeometryNvp2pl
+    | StepGeometryPl2nvp
+    | StepGeometryPl2psv
+    | StepGeometryPsv2pl
+    | StepGeometryInrypl
+    | StepGeometryVprjp
+    | StepGeometryVprjpi
+    | StepGeometryNplnpt
+    | StepGeometryCgv2el
+    | StepGeometryEl2cgv
+    | StepGeometrySaelgv
+    | StepGeometryPjelpl
+    | StepGeometryInelpl
+    | StepGeometryInedpl
+    | StepGeometryNpelpt
+    | StepGeometryNearpt
+    | StepGeometryNpedln
+    | StepGeometryEdlimb
+    | StepGeometryEdnmpt
+    | StepGeometryEdpnt
+    | StepGeometrySurfnm
+    | StepGeometrySurfpt
     | StepGeometryNvc2pl
     | StepGeometryPl2nvc
     | StepGeometryGfGfsstp

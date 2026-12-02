@@ -603,7 +603,8 @@
       ],
       "id": "local-cp04-3c3e3f368191-node",
       "kind": "local",
-      "observation": "The isolated Linux Node 22 validation runner exercised both complete lanes on 3c3e3f368191d553e84ecc599d449055df985b1c. The native-required lane completed 8056 comparisons without unexpected skips. https://github.com/rybosome/tspice/actions/runs/45336611602/job/138250075470"
+      "observation": "The isolated Linux Node 22 validation runner exercised both complete lanes on 3c3e3f368191d553e84ecc599d449055df985b1c. The native-required lane completed 8056 comparisons without unexpected skips. https://github.com/rybosome/tspice/actions/runs/45336611602/job/138250075470",
+      "historical": true
     },
     {
       "backend": "node",
@@ -666,7 +667,8 @@
       "kind": "ci",
       "commit": "5759b72e80d904295926aa968ee1c07006abdf51",
       "url": "https://github.com/rybosome/tspice/actions/runs/45348374307/job/138288412178",
-      "observation": "The canonical Linux Node 22 native-required job tested the source revision tree and exercised 8056 live comparisons without unexpected skips."
+      "observation": "The canonical Linux Node 22 native-required job tested the source revision tree and exercised 8056 live comparisons without unexpected skips.",
+      "historical": true
     },
     {
       "backend": "wasm",
@@ -727,7 +729,8 @@
       ],
       "id": "local-cp04-3c3e3f368191-wasm",
       "kind": "local",
-      "observation": "The isolated Linux Node 22 validation runner exercised both complete lanes on 3c3e3f368191d553e84ecc599d449055df985b1c. The native-required lane completed 8056 comparisons without unexpected skips. https://github.com/rybosome/tspice/actions/runs/45336611602/job/138250075470"
+      "observation": "The isolated Linux Node 22 validation runner exercised both complete lanes on 3c3e3f368191d553e84ecc599d449055df985b1c. The native-required lane completed 8056 comparisons without unexpected skips. https://github.com/rybosome/tspice/actions/runs/45336611602/job/138250075470",
+      "historical": true
     },
     {
       "backend": "wasm",
@@ -790,7 +793,256 @@
       "kind": "ci",
       "commit": "5759b72e80d904295926aa968ee1c07006abdf51",
       "url": "https://github.com/rybosome/tspice/actions/runs/45348374307/job/138288412178",
-      "observation": "The canonical Linux Node 22 native-required job tested the source revision tree and exercised 8056 live comparisons without unexpected skips."
+      "observation": "The canonical Linux Node 22 native-required job tested the source revision tree and exercised 8056 live comparisons without unexpected skips.",
+      "historical": true
+    },
+    {
+      "backend": "node",
+      "command": "TSPICE_EXPECT_NATIVE=true pnpm run check:native:required",
+      "result": "passed",
+      "nativeRequired": true,
+      "sourceDigest": "ec764d22ad6f1858989ea2ba89115946634d6a7a379ac404a5b0e94a85ed5b73",
+      "caseIds": [
+        "time-sce2t-after-clock",
+        "time-sce2t-before-clock",
+        "time-sce2t-first-half-tick",
+        "time-sce2t-integral-rounding",
+        "time-sce2t-invalid-rate",
+        "time-sce2t-lower-and-upper-clock-rates",
+        "time-sce2t-missing-clock",
+        "time-sce2t-non-tdb-clock-no-lsk",
+        "time-sce2t-non-tdb-clock-with-lsk",
+        "time-sce2t-piecewise-coefficients",
+        "time-sce2t-raw-partition-boundaries",
+        "time-sce2t-unknown-spacecraft",
+        "time-sce2t-unsupported-clock-type",
+        "time-scfmt-above-major-modulus",
+        "time-scfmt-all-output-delimiters",
+        "time-scfmt-exact-and-generous-capacities",
+        "time-scfmt-field-offsets",
+        "time-scfmt-fractional-and-half-ticks",
+        "time-scfmt-invalid-output-delimiter",
+        "time-scfmt-missing-clock",
+        "time-scfmt-negative-capacity",
+        "time-scfmt-negative-ticks",
+        "time-scfmt-nominal-truncation",
+        "time-scfmt-raw-partition-boundaries",
+        "time-scfmt-short-capacity",
+        "time-scfmt-single-field-clock",
+        "time-scfmt-unsupported-clock-type",
+        "time-scfmt-zero-capacity",
+        "time-scpart-clock-cleared",
+        "time-scpart-fractional-boundaries",
+        "time-scpart-missing-clock",
+        "time-scpart-overlapping-resets",
+        "time-scpart-reload-original",
+        "time-scpart-single-and-multiple-partitions",
+        "time-scpart-type-cache-followup",
+        "time-scpart-unequal-cardinalities",
+        "time-sctiks-absent-fields-and-carry",
+        "time-sctiks-below-field-offset",
+        "time-sctiks-blank-string",
+        "time-sctiks-empty-string",
+        "time-sctiks-extra-field",
+        "time-sctiks-invalid-character",
+        "time-sctiks-missing-clock",
+        "time-sctiks-nonzero-field-offsets",
+        "time-sctiks-outside-partition",
+        "time-sctiks-partition-prefix",
+        "time-sctiks-raw-field-separators",
+        "time-sctiks-single-field-clock",
+        "time-sctiks-unsupported-clock-type"
+      ],
+      "id": "local-cp05-ebe2b110db04-node",
+      "kind": "local",
+      "observation": "Required JS and native lanes passed locally on macOS arm64 with Node 22 and the locked SpiceyPy oracle at ebe2b110db04905133c17057425c55c6944291b2. The native-required lane executed 9298 live comparisons across both backends with zero unexpected skips. The local run logs and exit codes are retained with the checkpoint records."
+    },
+    {
+      "backend": "node",
+      "command": "TSPICE_EXPECT_NATIVE=true pnpm run check:native:required",
+      "result": "passed",
+      "nativeRequired": true,
+      "sourceDigest": "ec764d22ad6f1858989ea2ba89115946634d6a7a379ac404a5b0e94a85ed5b73",
+      "caseIds": [
+        "time-sce2t-after-clock",
+        "time-sce2t-before-clock",
+        "time-sce2t-first-half-tick",
+        "time-sce2t-integral-rounding",
+        "time-sce2t-invalid-rate",
+        "time-sce2t-lower-and-upper-clock-rates",
+        "time-sce2t-missing-clock",
+        "time-sce2t-non-tdb-clock-no-lsk",
+        "time-sce2t-non-tdb-clock-with-lsk",
+        "time-sce2t-piecewise-coefficients",
+        "time-sce2t-raw-partition-boundaries",
+        "time-sce2t-unknown-spacecraft",
+        "time-sce2t-unsupported-clock-type",
+        "time-scfmt-above-major-modulus",
+        "time-scfmt-all-output-delimiters",
+        "time-scfmt-exact-and-generous-capacities",
+        "time-scfmt-field-offsets",
+        "time-scfmt-fractional-and-half-ticks",
+        "time-scfmt-invalid-output-delimiter",
+        "time-scfmt-missing-clock",
+        "time-scfmt-negative-capacity",
+        "time-scfmt-negative-ticks",
+        "time-scfmt-nominal-truncation",
+        "time-scfmt-raw-partition-boundaries",
+        "time-scfmt-short-capacity",
+        "time-scfmt-single-field-clock",
+        "time-scfmt-unsupported-clock-type",
+        "time-scfmt-zero-capacity",
+        "time-scpart-clock-cleared",
+        "time-scpart-fractional-boundaries",
+        "time-scpart-missing-clock",
+        "time-scpart-overlapping-resets",
+        "time-scpart-reload-original",
+        "time-scpart-single-and-multiple-partitions",
+        "time-scpart-type-cache-followup",
+        "time-scpart-unequal-cardinalities",
+        "time-sctiks-absent-fields-and-carry",
+        "time-sctiks-below-field-offset",
+        "time-sctiks-blank-string",
+        "time-sctiks-empty-string",
+        "time-sctiks-extra-field",
+        "time-sctiks-invalid-character",
+        "time-sctiks-missing-clock",
+        "time-sctiks-nonzero-field-offsets",
+        "time-sctiks-outside-partition",
+        "time-sctiks-partition-prefix",
+        "time-sctiks-raw-field-separators",
+        "time-sctiks-single-field-clock",
+        "time-sctiks-unsupported-clock-type"
+      ],
+      "id": "ci-cp05-ebe2b110db04-node",
+      "kind": "ci",
+      "commit": "d9cf6197938def5e0747455ea82ccd09c3e18132",
+      "url": "https://github.com/rybosome/tspice/actions/runs/46953246169/job/143720229327",
+      "observation": "The canonical job check-native (ubuntu-latest, 20) / run tested the source revision tree and exercised 9298 live comparisons without unexpected skips."
+    },
+    {
+      "backend": "wasm",
+      "command": "TSPICE_EXPECT_NATIVE=true pnpm run check:native:required",
+      "result": "passed",
+      "nativeRequired": true,
+      "sourceDigest": "ec764d22ad6f1858989ea2ba89115946634d6a7a379ac404a5b0e94a85ed5b73",
+      "caseIds": [
+        "time-sce2t-after-clock",
+        "time-sce2t-before-clock",
+        "time-sce2t-first-half-tick",
+        "time-sce2t-integral-rounding",
+        "time-sce2t-invalid-rate",
+        "time-sce2t-lower-and-upper-clock-rates",
+        "time-sce2t-missing-clock",
+        "time-sce2t-non-tdb-clock-no-lsk",
+        "time-sce2t-non-tdb-clock-with-lsk",
+        "time-sce2t-piecewise-coefficients",
+        "time-sce2t-raw-partition-boundaries",
+        "time-sce2t-unknown-spacecraft",
+        "time-sce2t-unsupported-clock-type",
+        "time-scfmt-above-major-modulus",
+        "time-scfmt-all-output-delimiters",
+        "time-scfmt-exact-and-generous-capacities",
+        "time-scfmt-field-offsets",
+        "time-scfmt-fractional-and-half-ticks",
+        "time-scfmt-invalid-output-delimiter",
+        "time-scfmt-missing-clock",
+        "time-scfmt-negative-capacity",
+        "time-scfmt-negative-ticks",
+        "time-scfmt-nominal-truncation",
+        "time-scfmt-raw-partition-boundaries",
+        "time-scfmt-short-capacity",
+        "time-scfmt-single-field-clock",
+        "time-scfmt-unsupported-clock-type",
+        "time-scfmt-zero-capacity",
+        "time-scpart-clock-cleared",
+        "time-scpart-fractional-boundaries",
+        "time-scpart-missing-clock",
+        "time-scpart-overlapping-resets",
+        "time-scpart-reload-original",
+        "time-scpart-single-and-multiple-partitions",
+        "time-scpart-type-cache-followup",
+        "time-scpart-unequal-cardinalities",
+        "time-sctiks-absent-fields-and-carry",
+        "time-sctiks-below-field-offset",
+        "time-sctiks-blank-string",
+        "time-sctiks-empty-string",
+        "time-sctiks-extra-field",
+        "time-sctiks-invalid-character",
+        "time-sctiks-missing-clock",
+        "time-sctiks-nonzero-field-offsets",
+        "time-sctiks-outside-partition",
+        "time-sctiks-partition-prefix",
+        "time-sctiks-raw-field-separators",
+        "time-sctiks-single-field-clock",
+        "time-sctiks-unsupported-clock-type"
+      ],
+      "id": "local-cp05-ebe2b110db04-wasm",
+      "kind": "local",
+      "observation": "Required JS and native lanes passed locally on macOS arm64 with Node 22 and the locked SpiceyPy oracle at ebe2b110db04905133c17057425c55c6944291b2. The native-required lane executed 9298 live comparisons across both backends with zero unexpected skips. The local run logs and exit codes are retained with the checkpoint records."
+    },
+    {
+      "backend": "wasm",
+      "command": "TSPICE_EXPECT_NATIVE=true pnpm run check:native:required",
+      "result": "passed",
+      "nativeRequired": true,
+      "sourceDigest": "ec764d22ad6f1858989ea2ba89115946634d6a7a379ac404a5b0e94a85ed5b73",
+      "caseIds": [
+        "time-sce2t-after-clock",
+        "time-sce2t-before-clock",
+        "time-sce2t-first-half-tick",
+        "time-sce2t-integral-rounding",
+        "time-sce2t-invalid-rate",
+        "time-sce2t-lower-and-upper-clock-rates",
+        "time-sce2t-missing-clock",
+        "time-sce2t-non-tdb-clock-no-lsk",
+        "time-sce2t-non-tdb-clock-with-lsk",
+        "time-sce2t-piecewise-coefficients",
+        "time-sce2t-raw-partition-boundaries",
+        "time-sce2t-unknown-spacecraft",
+        "time-sce2t-unsupported-clock-type",
+        "time-scfmt-above-major-modulus",
+        "time-scfmt-all-output-delimiters",
+        "time-scfmt-exact-and-generous-capacities",
+        "time-scfmt-field-offsets",
+        "time-scfmt-fractional-and-half-ticks",
+        "time-scfmt-invalid-output-delimiter",
+        "time-scfmt-missing-clock",
+        "time-scfmt-negative-capacity",
+        "time-scfmt-negative-ticks",
+        "time-scfmt-nominal-truncation",
+        "time-scfmt-raw-partition-boundaries",
+        "time-scfmt-short-capacity",
+        "time-scfmt-single-field-clock",
+        "time-scfmt-unsupported-clock-type",
+        "time-scfmt-zero-capacity",
+        "time-scpart-clock-cleared",
+        "time-scpart-fractional-boundaries",
+        "time-scpart-missing-clock",
+        "time-scpart-overlapping-resets",
+        "time-scpart-reload-original",
+        "time-scpart-single-and-multiple-partitions",
+        "time-scpart-type-cache-followup",
+        "time-scpart-unequal-cardinalities",
+        "time-sctiks-absent-fields-and-carry",
+        "time-sctiks-below-field-offset",
+        "time-sctiks-blank-string",
+        "time-sctiks-empty-string",
+        "time-sctiks-extra-field",
+        "time-sctiks-invalid-character",
+        "time-sctiks-missing-clock",
+        "time-sctiks-nonzero-field-offsets",
+        "time-sctiks-outside-partition",
+        "time-sctiks-partition-prefix",
+        "time-sctiks-raw-field-separators",
+        "time-sctiks-single-field-clock",
+        "time-sctiks-unsupported-clock-type"
+      ],
+      "id": "ci-cp05-ebe2b110db04-wasm",
+      "kind": "ci",
+      "commit": "d9cf6197938def5e0747455ea82ccd09c3e18132",
+      "url": "https://github.com/rybosome/tspice/actions/runs/46953246169/job/143720229327",
+      "observation": "The canonical job check-native (ubuntu-latest, 20) / run tested the source revision tree and exercised 9298 live comparisons without unexpected skips."
     }
   ],
   "routines": [
@@ -919,13 +1171,15 @@
             "reviewed",
             "verified",
             "reviewed",
+            "verified",
+            "reviewed",
             "verified"
           ],
           "route": "alias",
           "trace": "raw.sce2t -> Node adapter -> native addon under the shared SPICE lock -> shared tspice_sce2t -> chkin_c -> exact linked sce2t_ from SpiceZfc.h -> chkout_c; independent locked ABI on defined output and public wrapper on success.",
           "executions": [
-            "local-cp04-3c3e3f368191-node",
-            "ci-cp04-3c3e3f368191-node"
+            "local-cp05-ebe2b110db04-node",
+            "ci-cp05-ebe2b110db04-node"
           ]
         },
         "wasm": {
@@ -937,13 +1191,15 @@
             "reviewed",
             "verified",
             "reviewed",
+            "verified",
+            "reviewed",
             "verified"
           ],
           "route": "alias",
           "trace": "raw.sce2t -> WASM adapter -> owned bounded linear-memory buffers and checked export -> shared tspice_sce2t -> chkin_c -> exact linked sce2t_ from SpiceZfc.h -> chkout_c; independent locked ABI on defined output and public wrapper on success.",
           "executions": [
-            "local-cp04-3c3e3f368191-wasm",
-            "ci-cp04-3c3e3f368191-wasm"
+            "local-cp05-ebe2b110db04-wasm",
+            "ci-cp05-ebe2b110db04-wasm"
           ]
         }
       }
@@ -1091,13 +1347,15 @@
             "reviewed",
             "verified",
             "reviewed",
+            "verified",
+            "reviewed",
             "verified"
           ],
           "route": "direct",
           "trace": "raw.scfmt -> Node adapter -> native addon under the shared SPICE lock -> shared tspice_scfmt -> scfmt_c; independent locked SpiceyPy wrapper with a typed canonical call and non-null sentinel at a nonpositive logical output length.",
           "executions": [
-            "local-cp04-3c3e3f368191-node",
-            "ci-cp04-3c3e3f368191-node"
+            "local-cp05-ebe2b110db04-node",
+            "ci-cp05-ebe2b110db04-node"
           ]
         },
         "wasm": {
@@ -1109,13 +1367,15 @@
             "reviewed",
             "verified",
             "reviewed",
+            "verified",
+            "reviewed",
             "verified"
           ],
           "route": "direct",
           "trace": "raw.scfmt -> WASM adapter -> owned bounded linear-memory buffers and checked export -> shared tspice_scfmt -> scfmt_c; independent locked SpiceyPy wrapper with a typed canonical call and non-null sentinel at a nonpositive logical output length.",
           "executions": [
-            "local-cp04-3c3e3f368191-wasm",
-            "ci-cp04-3c3e3f368191-wasm"
+            "local-cp05-ebe2b110db04-wasm",
+            "ci-cp05-ebe2b110db04-wasm"
           ]
         }
       }
@@ -1225,13 +1485,15 @@
             "reviewed",
             "verified",
             "reviewed",
+            "verified",
+            "reviewed",
             "verified"
           ],
           "route": "direct",
           "trace": "raw.scpart -> Node adapter -> native addon under the shared SPICE lock -> shared tspice_scpart -> scpart_c; independent matching locked SpiceyPy wrapper on supported inputs.",
           "executions": [
-            "local-cp04-3c3e3f368191-node",
-            "ci-cp04-3c3e3f368191-node"
+            "local-cp05-ebe2b110db04-node",
+            "ci-cp05-ebe2b110db04-node"
           ]
         },
         "wasm": {
@@ -1243,13 +1505,15 @@
             "reviewed",
             "verified",
             "reviewed",
+            "verified",
+            "reviewed",
             "verified"
           ],
           "route": "direct",
           "trace": "raw.scpart -> WASM adapter -> owned bounded linear-memory buffers and checked export -> shared tspice_scpart -> scpart_c; independent matching locked SpiceyPy wrapper on supported inputs.",
           "executions": [
-            "local-cp04-3c3e3f368191-wasm",
-            "ci-cp04-3c3e3f368191-wasm"
+            "local-cp05-ebe2b110db04-wasm",
+            "ci-cp05-ebe2b110db04-wasm"
           ]
         }
       }
@@ -1353,13 +1617,15 @@
             "reviewed",
             "verified",
             "reviewed",
+            "verified",
+            "reviewed",
             "verified"
           ],
           "route": "direct",
           "trace": "raw.sctiks -> Node adapter -> native addon under the shared SPICE lock -> shared tspice_sctiks -> sctiks_c; independent matching locked SpiceyPy wrapper on supported inputs.",
           "executions": [
-            "local-cp04-3c3e3f368191-node",
-            "ci-cp04-3c3e3f368191-node"
+            "local-cp05-ebe2b110db04-node",
+            "ci-cp05-ebe2b110db04-node"
           ]
         },
         "wasm": {
@@ -1370,13 +1636,15 @@
             "reviewed",
             "verified",
             "reviewed",
+            "verified",
+            "reviewed",
             "verified"
           ],
           "route": "direct",
           "trace": "raw.sctiks -> WASM adapter -> owned bounded linear-memory buffers and checked export -> shared tspice_sctiks -> sctiks_c; independent matching locked SpiceyPy wrapper on supported inputs.",
           "executions": [
-            "local-cp04-3c3e3f368191-wasm",
-            "ci-cp04-3c3e3f368191-wasm"
+            "local-cp05-ebe2b110db04-wasm",
+            "ci-cp05-ebe2b110db04-wasm"
           ]
         }
       }

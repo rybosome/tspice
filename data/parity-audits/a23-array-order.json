@@ -1038,7 +1038,8 @@
       ],
       "id": "local-cp04-3c3e3f368191-node",
       "kind": "local",
-      "observation": "The isolated Linux Node 22 validation runner exercised both complete lanes on 3c3e3f368191d553e84ecc599d449055df985b1c. The native-required lane completed 8056 comparisons without unexpected skips. https://github.com/rybosome/tspice/actions/runs/45336611602/job/138250075470"
+      "observation": "The isolated Linux Node 22 validation runner exercised both complete lanes on 3c3e3f368191d553e84ecc599d449055df985b1c. The native-required lane completed 8056 comparisons without unexpected skips. https://github.com/rybosome/tspice/actions/runs/45336611602/job/138250075470",
+      "historical": true
     },
     {
       "backend": "node",
@@ -1115,7 +1116,8 @@
       "kind": "ci",
       "commit": "5759b72e80d904295926aa968ee1c07006abdf51",
       "url": "https://github.com/rybosome/tspice/actions/runs/45348374307/job/138288412178",
-      "observation": "The canonical Linux Node 22 native-required job tested the source revision tree and exercised 8056 live comparisons without unexpected skips."
+      "observation": "The canonical Linux Node 22 native-required job tested the source revision tree and exercised 8056 live comparisons without unexpected skips.",
+      "historical": true
     },
     {
       "backend": "wasm",
@@ -1190,7 +1192,8 @@
       ],
       "id": "local-cp04-3c3e3f368191-wasm",
       "kind": "local",
-      "observation": "The isolated Linux Node 22 validation runner exercised both complete lanes on 3c3e3f368191d553e84ecc599d449055df985b1c. The native-required lane completed 8056 comparisons without unexpected skips. https://github.com/rybosome/tspice/actions/runs/45336611602/job/138250075470"
+      "observation": "The isolated Linux Node 22 validation runner exercised both complete lanes on 3c3e3f368191d553e84ecc599d449055df985b1c. The native-required lane completed 8056 comparisons without unexpected skips. https://github.com/rybosome/tspice/actions/runs/45336611602/job/138250075470",
+      "historical": true
     },
     {
       "backend": "wasm",
@@ -1267,7 +1270,312 @@
       "kind": "ci",
       "commit": "5759b72e80d904295926aa968ee1c07006abdf51",
       "url": "https://github.com/rybosome/tspice/actions/runs/45348374307/job/138288412178",
-      "observation": "The canonical Linux Node 22 native-required job tested the source revision tree and exercised 8056 live comparisons without unexpected skips."
+      "observation": "The canonical Linux Node 22 native-required job tested the source revision tree and exercised 8056 live comparisons without unexpected skips.",
+      "historical": true
+    },
+    {
+      "backend": "node",
+      "command": "TSPICE_EXPECT_NATIVE=true pnpm run check:native:required",
+      "result": "passed",
+      "nativeRequired": true,
+      "sourceDigest": "3d5483af37fc2d0d5a649b5cf2ebd2bf761e8baec218695c14f83843be244b6d",
+      "caseIds": [
+        "coords-vectors-isordv-cycles",
+        "coords-vectors-isordv-duplicate",
+        "coords-vectors-isordv-empty-singleton",
+        "coords-vectors-isordv-larger",
+        "coords-vectors-isordv-out-of-range",
+        "coords-vectors-orderc-blank-text",
+        "coords-vectors-orderc-empty-singleton",
+        "coords-vectors-orderc-ordered-reverse",
+        "coords-vectors-orderc-shell-ties",
+        "coords-vectors-orderc-utf8-controls",
+        "coords-vectors-orderd-empty-singleton",
+        "coords-vectors-orderd-extrema",
+        "coords-vectors-orderd-nontrivial-gaps",
+        "coords-vectors-orderd-ordered-reverse",
+        "coords-vectors-orderd-shell-ties",
+        "coords-vectors-orderi-empty-singleton",
+        "coords-vectors-orderi-extrema",
+        "coords-vectors-orderi-nontrivial-gaps",
+        "coords-vectors-orderi-ordered-reverse",
+        "coords-vectors-orderi-shell-ties",
+        "coords-vectors-reordc-cycles",
+        "coords-vectors-reordc-duplicate-order",
+        "coords-vectors-reordc-empty-singleton",
+        "coords-vectors-reordc-fixed-and-disjoint",
+        "coords-vectors-reordc-order-length",
+        "coords-vectors-reordc-order-out-of-range",
+        "coords-vectors-reordc-reverse-identity",
+        "coords-vectors-reordd-cycles",
+        "coords-vectors-reordd-duplicate-order",
+        "coords-vectors-reordd-empty-singleton",
+        "coords-vectors-reordd-fixed-and-disjoint",
+        "coords-vectors-reordd-order-length",
+        "coords-vectors-reordd-order-out-of-range",
+        "coords-vectors-reordd-reverse-identity",
+        "coords-vectors-reordi-cycles",
+        "coords-vectors-reordi-duplicate-order",
+        "coords-vectors-reordi-empty-singleton",
+        "coords-vectors-reordi-fixed-and-disjoint",
+        "coords-vectors-reordi-order-length",
+        "coords-vectors-reordi-order-out-of-range",
+        "coords-vectors-reordi-reverse-identity",
+        "coords-vectors-reordl-cycles",
+        "coords-vectors-reordl-duplicate-order",
+        "coords-vectors-reordl-empty-singleton",
+        "coords-vectors-reordl-fixed-and-disjoint",
+        "coords-vectors-reordl-order-length",
+        "coords-vectors-reordl-order-out-of-range",
+        "coords-vectors-reordl-reverse-identity",
+        "coords-vectors-shellc-blank-text",
+        "coords-vectors-shellc-empty-singleton",
+        "coords-vectors-shellc-ordered-reverse",
+        "coords-vectors-shellc-shell-ties",
+        "coords-vectors-shellc-utf8-controls",
+        "coords-vectors-shelld-empty-singleton",
+        "coords-vectors-shelld-extrema",
+        "coords-vectors-shelld-nontrivial-gaps",
+        "coords-vectors-shelld-ordered-reverse",
+        "coords-vectors-shelld-shell-ties",
+        "coords-vectors-shelli-empty-singleton",
+        "coords-vectors-shelli-extrema",
+        "coords-vectors-shelli-nontrivial-gaps",
+        "coords-vectors-shelli-ordered-reverse",
+        "coords-vectors-shelli-shell-ties"
+      ],
+      "id": "local-cp05-ebe2b110db04-node",
+      "kind": "local",
+      "observation": "Required JS and native lanes passed locally on macOS arm64 with Node 22 and the locked SpiceyPy oracle at ebe2b110db04905133c17057425c55c6944291b2. The native-required lane executed 9298 live comparisons across both backends with zero unexpected skips. The local run logs and exit codes are retained with the checkpoint records."
+    },
+    {
+      "backend": "node",
+      "command": "TSPICE_EXPECT_NATIVE=true pnpm run check:native:required",
+      "result": "passed",
+      "nativeRequired": true,
+      "sourceDigest": "3d5483af37fc2d0d5a649b5cf2ebd2bf761e8baec218695c14f83843be244b6d",
+      "caseIds": [
+        "coords-vectors-isordv-cycles",
+        "coords-vectors-isordv-duplicate",
+        "coords-vectors-isordv-empty-singleton",
+        "coords-vectors-isordv-larger",
+        "coords-vectors-isordv-out-of-range",
+        "coords-vectors-orderc-blank-text",
+        "coords-vectors-orderc-empty-singleton",
+        "coords-vectors-orderc-ordered-reverse",
+        "coords-vectors-orderc-shell-ties",
+        "coords-vectors-orderc-utf8-controls",
+        "coords-vectors-orderd-empty-singleton",
+        "coords-vectors-orderd-extrema",
+        "coords-vectors-orderd-nontrivial-gaps",
+        "coords-vectors-orderd-ordered-reverse",
+        "coords-vectors-orderd-shell-ties",
+        "coords-vectors-orderi-empty-singleton",
+        "coords-vectors-orderi-extrema",
+        "coords-vectors-orderi-nontrivial-gaps",
+        "coords-vectors-orderi-ordered-reverse",
+        "coords-vectors-orderi-shell-ties",
+        "coords-vectors-reordc-cycles",
+        "coords-vectors-reordc-duplicate-order",
+        "coords-vectors-reordc-empty-singleton",
+        "coords-vectors-reordc-fixed-and-disjoint",
+        "coords-vectors-reordc-order-length",
+        "coords-vectors-reordc-order-out-of-range",
+        "coords-vectors-reordc-reverse-identity",
+        "coords-vectors-reordd-cycles",
+        "coords-vectors-reordd-duplicate-order",
+        "coords-vectors-reordd-empty-singleton",
+        "coords-vectors-reordd-fixed-and-disjoint",
+        "coords-vectors-reordd-order-length",
+        "coords-vectors-reordd-order-out-of-range",
+        "coords-vectors-reordd-reverse-identity",
+        "coords-vectors-reordi-cycles",
+        "coords-vectors-reordi-duplicate-order",
+        "coords-vectors-reordi-empty-singleton",
+        "coords-vectors-reordi-fixed-and-disjoint",
+        "coords-vectors-reordi-order-length",
+        "coords-vectors-reordi-order-out-of-range",
+        "coords-vectors-reordi-reverse-identity",
+        "coords-vectors-reordl-cycles",
+        "coords-vectors-reordl-duplicate-order",
+        "coords-vectors-reordl-empty-singleton",
+        "coords-vectors-reordl-fixed-and-disjoint",
+        "coords-vectors-reordl-order-length",
+        "coords-vectors-reordl-order-out-of-range",
+        "coords-vectors-reordl-reverse-identity",
+        "coords-vectors-shellc-blank-text",
+        "coords-vectors-shellc-empty-singleton",
+        "coords-vectors-shellc-ordered-reverse",
+        "coords-vectors-shellc-shell-ties",
+        "coords-vectors-shellc-utf8-controls",
+        "coords-vectors-shelld-empty-singleton",
+        "coords-vectors-shelld-extrema",
+        "coords-vectors-shelld-nontrivial-gaps",
+        "coords-vectors-shelld-ordered-reverse",
+        "coords-vectors-shelld-shell-ties",
+        "coords-vectors-shelli-empty-singleton",
+        "coords-vectors-shelli-extrema",
+        "coords-vectors-shelli-nontrivial-gaps",
+        "coords-vectors-shelli-ordered-reverse",
+        "coords-vectors-shelli-shell-ties"
+      ],
+      "id": "ci-cp05-ebe2b110db04-node",
+      "kind": "ci",
+      "commit": "d9cf6197938def5e0747455ea82ccd09c3e18132",
+      "url": "https://github.com/rybosome/tspice/actions/runs/46953246169/job/143720229327",
+      "observation": "The canonical job check-native (ubuntu-latest, 20) / run tested the source revision tree and exercised 9298 live comparisons without unexpected skips."
+    },
+    {
+      "backend": "wasm",
+      "command": "TSPICE_EXPECT_NATIVE=true pnpm run check:native:required",
+      "result": "passed",
+      "nativeRequired": true,
+      "sourceDigest": "3d5483af37fc2d0d5a649b5cf2ebd2bf761e8baec218695c14f83843be244b6d",
+      "caseIds": [
+        "coords-vectors-isordv-cycles",
+        "coords-vectors-isordv-duplicate",
+        "coords-vectors-isordv-empty-singleton",
+        "coords-vectors-isordv-larger",
+        "coords-vectors-isordv-out-of-range",
+        "coords-vectors-orderc-blank-text",
+        "coords-vectors-orderc-empty-singleton",
+        "coords-vectors-orderc-ordered-reverse",
+        "coords-vectors-orderc-shell-ties",
+        "coords-vectors-orderc-utf8-controls",
+        "coords-vectors-orderd-empty-singleton",
+        "coords-vectors-orderd-extrema",
+        "coords-vectors-orderd-nontrivial-gaps",
+        "coords-vectors-orderd-ordered-reverse",
+        "coords-vectors-orderd-shell-ties",
+        "coords-vectors-orderi-empty-singleton",
+        "coords-vectors-orderi-extrema",
+        "coords-vectors-orderi-nontrivial-gaps",
+        "coords-vectors-orderi-ordered-reverse",
+        "coords-vectors-orderi-shell-ties",
+        "coords-vectors-reordc-cycles",
+        "coords-vectors-reordc-duplicate-order",
+        "coords-vectors-reordc-empty-singleton",
+        "coords-vectors-reordc-fixed-and-disjoint",
+        "coords-vectors-reordc-order-length",
+        "coords-vectors-reordc-order-out-of-range",
+        "coords-vectors-reordc-reverse-identity",
+        "coords-vectors-reordd-cycles",
+        "coords-vectors-reordd-duplicate-order",
+        "coords-vectors-reordd-empty-singleton",
+        "coords-vectors-reordd-fixed-and-disjoint",
+        "coords-vectors-reordd-order-length",
+        "coords-vectors-reordd-order-out-of-range",
+        "coords-vectors-reordd-reverse-identity",
+        "coords-vectors-reordi-cycles",
+        "coords-vectors-reordi-duplicate-order",
+        "coords-vectors-reordi-empty-singleton",
+        "coords-vectors-reordi-fixed-and-disjoint",
+        "coords-vectors-reordi-order-length",
+        "coords-vectors-reordi-order-out-of-range",
+        "coords-vectors-reordi-reverse-identity",
+        "coords-vectors-reordl-cycles",
+        "coords-vectors-reordl-duplicate-order",
+        "coords-vectors-reordl-empty-singleton",
+        "coords-vectors-reordl-fixed-and-disjoint",
+        "coords-vectors-reordl-order-length",
+        "coords-vectors-reordl-order-out-of-range",
+        "coords-vectors-reordl-reverse-identity",
+        "coords-vectors-shellc-blank-text",
+        "coords-vectors-shellc-empty-singleton",
+        "coords-vectors-shellc-ordered-reverse",
+        "coords-vectors-shellc-shell-ties",
+        "coords-vectors-shellc-utf8-controls",
+        "coords-vectors-shelld-empty-singleton",
+        "coords-vectors-shelld-extrema",
+        "coords-vectors-shelld-nontrivial-gaps",
+        "coords-vectors-shelld-ordered-reverse",
+        "coords-vectors-shelld-shell-ties",
+        "coords-vectors-shelli-empty-singleton",
+        "coords-vectors-shelli-extrema",
+        "coords-vectors-shelli-nontrivial-gaps",
+        "coords-vectors-shelli-ordered-reverse",
+        "coords-vectors-shelli-shell-ties"
+      ],
+      "id": "local-cp05-ebe2b110db04-wasm",
+      "kind": "local",
+      "observation": "Required JS and native lanes passed locally on macOS arm64 with Node 22 and the locked SpiceyPy oracle at ebe2b110db04905133c17057425c55c6944291b2. The native-required lane executed 9298 live comparisons across both backends with zero unexpected skips. The local run logs and exit codes are retained with the checkpoint records."
+    },
+    {
+      "backend": "wasm",
+      "command": "TSPICE_EXPECT_NATIVE=true pnpm run check:native:required",
+      "result": "passed",
+      "nativeRequired": true,
+      "sourceDigest": "3d5483af37fc2d0d5a649b5cf2ebd2bf761e8baec218695c14f83843be244b6d",
+      "caseIds": [
+        "coords-vectors-isordv-cycles",
+        "coords-vectors-isordv-duplicate",
+        "coords-vectors-isordv-empty-singleton",
+        "coords-vectors-isordv-larger",
+        "coords-vectors-isordv-out-of-range",
+        "coords-vectors-orderc-blank-text",
+        "coords-vectors-orderc-empty-singleton",
+        "coords-vectors-orderc-ordered-reverse",
+        "coords-vectors-orderc-shell-ties",
+        "coords-vectors-orderc-utf8-controls",
+        "coords-vectors-orderd-empty-singleton",
+        "coords-vectors-orderd-extrema",
+        "coords-vectors-orderd-nontrivial-gaps",
+        "coords-vectors-orderd-ordered-reverse",
+        "coords-vectors-orderd-shell-ties",
+        "coords-vectors-orderi-empty-singleton",
+        "coords-vectors-orderi-extrema",
+        "coords-vectors-orderi-nontrivial-gaps",
+        "coords-vectors-orderi-ordered-reverse",
+        "coords-vectors-orderi-shell-ties",
+        "coords-vectors-reordc-cycles",
+        "coords-vectors-reordc-duplicate-order",
+        "coords-vectors-reordc-empty-singleton",
+        "coords-vectors-reordc-fixed-and-disjoint",
+        "coords-vectors-reordc-order-length",
+        "coords-vectors-reordc-order-out-of-range",
+        "coords-vectors-reordc-reverse-identity",
+        "coords-vectors-reordd-cycles",
+        "coords-vectors-reordd-duplicate-order",
+        "coords-vectors-reordd-empty-singleton",
+        "coords-vectors-reordd-fixed-and-disjoint",
+        "coords-vectors-reordd-order-length",
+        "coords-vectors-reordd-order-out-of-range",
+        "coords-vectors-reordd-reverse-identity",
+        "coords-vectors-reordi-cycles",
+        "coords-vectors-reordi-duplicate-order",
+        "coords-vectors-reordi-empty-singleton",
+        "coords-vectors-reordi-fixed-and-disjoint",
+        "coords-vectors-reordi-order-length",
+        "coords-vectors-reordi-order-out-of-range",
+        "coords-vectors-reordi-reverse-identity",
+        "coords-vectors-reordl-cycles",
+        "coords-vectors-reordl-duplicate-order",
+        "coords-vectors-reordl-empty-singleton",
+        "coords-vectors-reordl-fixed-and-disjoint",
+        "coords-vectors-reordl-order-length",
+        "coords-vectors-reordl-order-out-of-range",
+        "coords-vectors-reordl-reverse-identity",
+        "coords-vectors-shellc-blank-text",
+        "coords-vectors-shellc-empty-singleton",
+        "coords-vectors-shellc-ordered-reverse",
+        "coords-vectors-shellc-shell-ties",
+        "coords-vectors-shellc-utf8-controls",
+        "coords-vectors-shelld-empty-singleton",
+        "coords-vectors-shelld-extrema",
+        "coords-vectors-shelld-nontrivial-gaps",
+        "coords-vectors-shelld-ordered-reverse",
+        "coords-vectors-shelld-shell-ties",
+        "coords-vectors-shelli-empty-singleton",
+        "coords-vectors-shelli-extrema",
+        "coords-vectors-shelli-nontrivial-gaps",
+        "coords-vectors-shelli-ordered-reverse",
+        "coords-vectors-shelli-shell-ties"
+      ],
+      "id": "ci-cp05-ebe2b110db04-wasm",
+      "kind": "ci",
+      "commit": "d9cf6197938def5e0747455ea82ccd09c3e18132",
+      "url": "https://github.com/rybosome/tspice/actions/runs/46953246169/job/143720229327",
+      "observation": "The canonical job check-native (ubuntu-latest, 20) / run tested the source revision tree and exercised 9298 live comparisons without unexpected skips."
     }
   ],
   "routines": [
@@ -1336,13 +1644,15 @@
             "reviewed",
             "verified",
             "reviewed",
+            "verified",
+            "reviewed",
             "verified"
           ],
           "route": "direct",
           "trace": "raw.isordv -> Node adapter with owned typed arrays -> native binding and shared mutex -> tspice_isordv -> isordv_c. Independent locked SpiceyPy library exposes the same canonical C entry. Typed ctypes calls use private buffers and check toolkit status. An ordinary SpiceyPy wrapper control cross-checks this routine on compatible nonempty inputs.",
           "executions": [
-            "local-cp04-3c3e3f368191-node",
-            "ci-cp04-3c3e3f368191-node"
+            "local-cp05-ebe2b110db04-node",
+            "ci-cp05-ebe2b110db04-node"
           ]
         },
         "wasm": {
@@ -1356,13 +1666,15 @@
             "reviewed",
             "verified",
             "reviewed",
+            "verified",
+            "reviewed",
             "verified"
           ],
           "route": "direct",
           "trace": "raw.isordv -> WASM adapter -> owned bounded allocations, typed heap views and registered export -> tspice_isordv -> isordv_c. Independent locked SpiceyPy library exposes the same canonical C entry. Typed ctypes calls use private buffers and check toolkit status. An ordinary SpiceyPy wrapper control cross-checks this routine on compatible nonempty inputs.",
           "executions": [
-            "local-cp04-3c3e3f368191-wasm",
-            "ci-cp04-3c3e3f368191-wasm"
+            "local-cp05-ebe2b110db04-wasm",
+            "ci-cp05-ebe2b110db04-wasm"
           ]
         }
       }
@@ -1431,13 +1743,15 @@
             "reviewed",
             "verified",
             "reviewed",
+            "verified",
+            "reviewed",
             "verified"
           ],
           "route": "direct",
           "trace": "raw.orderc -> Node adapter with owned typed arrays -> native binding and shared mutex -> tspice_orderc -> orderc_c. Independent locked SpiceyPy library exposes the same canonical C entry. Typed ctypes calls use private buffers and check toolkit status. An ordinary SpiceyPy wrapper control cross-checks this routine on compatible nonempty inputs.",
           "executions": [
-            "local-cp04-3c3e3f368191-node",
-            "ci-cp04-3c3e3f368191-node"
+            "local-cp05-ebe2b110db04-node",
+            "ci-cp05-ebe2b110db04-node"
           ]
         },
         "wasm": {
@@ -1451,13 +1765,15 @@
             "reviewed",
             "verified",
             "reviewed",
+            "verified",
+            "reviewed",
             "verified"
           ],
           "route": "direct",
           "trace": "raw.orderc -> WASM adapter -> owned bounded allocations, typed heap views and registered export -> tspice_orderc -> orderc_c. Independent locked SpiceyPy library exposes the same canonical C entry. Typed ctypes calls use private buffers and check toolkit status. An ordinary SpiceyPy wrapper control cross-checks this routine on compatible nonempty inputs.",
           "executions": [
-            "local-cp04-3c3e3f368191-wasm",
-            "ci-cp04-3c3e3f368191-wasm"
+            "local-cp05-ebe2b110db04-wasm",
+            "ci-cp05-ebe2b110db04-wasm"
           ]
         }
       }
@@ -1512,13 +1828,15 @@
             "reviewed",
             "verified",
             "reviewed",
+            "verified",
+            "reviewed",
             "verified"
           ],
           "route": "direct",
           "trace": "raw.orderd -> Node adapter with owned typed arrays -> native binding and shared mutex -> tspice_orderd -> orderd_c. Independent locked SpiceyPy library exposes the same canonical C entry. Typed ctypes calls use private buffers and check toolkit status. An ordinary SpiceyPy wrapper control cross-checks this routine on compatible nonempty inputs.",
           "executions": [
-            "local-cp04-3c3e3f368191-node",
-            "ci-cp04-3c3e3f368191-node"
+            "local-cp05-ebe2b110db04-node",
+            "ci-cp05-ebe2b110db04-node"
           ]
         },
         "wasm": {
@@ -1531,13 +1849,15 @@
             "reviewed",
             "verified",
             "reviewed",
+            "verified",
+            "reviewed",
             "verified"
           ],
           "route": "direct",
           "trace": "raw.orderd -> WASM adapter -> owned bounded allocations, typed heap views and registered export -> tspice_orderd -> orderd_c. Independent locked SpiceyPy library exposes the same canonical C entry. Typed ctypes calls use private buffers and check toolkit status. An ordinary SpiceyPy wrapper control cross-checks this routine on compatible nonempty inputs.",
           "executions": [
-            "local-cp04-3c3e3f368191-wasm",
-            "ci-cp04-3c3e3f368191-wasm"
+            "local-cp05-ebe2b110db04-wasm",
+            "ci-cp05-ebe2b110db04-wasm"
           ]
         }
       }
@@ -1592,13 +1912,15 @@
             "reviewed",
             "verified",
             "reviewed",
+            "verified",
+            "reviewed",
             "verified"
           ],
           "route": "direct",
           "trace": "raw.orderi -> Node adapter with owned typed arrays -> native binding and shared mutex -> tspice_orderi -> orderi_c. Independent locked SpiceyPy library exposes the same canonical C entry. Typed ctypes calls use private buffers and check toolkit status. An ordinary SpiceyPy wrapper control cross-checks this routine on compatible nonempty inputs.",
           "executions": [
-            "local-cp04-3c3e3f368191-node",
-            "ci-cp04-3c3e3f368191-node"
+            "local-cp05-ebe2b110db04-node",
+            "ci-cp05-ebe2b110db04-node"
           ]
         },
         "wasm": {
@@ -1611,13 +1933,15 @@
             "reviewed",
             "verified",
             "reviewed",
+            "verified",
+            "reviewed",
             "verified"
           ],
           "route": "direct",
           "trace": "raw.orderi -> WASM adapter -> owned bounded allocations, typed heap views and registered export -> tspice_orderi -> orderi_c. Independent locked SpiceyPy library exposes the same canonical C entry. Typed ctypes calls use private buffers and check toolkit status. An ordinary SpiceyPy wrapper control cross-checks this routine on compatible nonempty inputs.",
           "executions": [
-            "local-cp04-3c3e3f368191-wasm",
-            "ci-cp04-3c3e3f368191-wasm"
+            "local-cp05-ebe2b110db04-wasm",
+            "ci-cp05-ebe2b110db04-wasm"
           ]
         }
       }
@@ -1696,13 +2020,15 @@
             "reviewed",
             "verified",
             "reviewed",
+            "verified",
+            "reviewed",
             "verified"
           ],
           "route": "direct",
           "trace": "raw.reordc -> Node adapter with owned typed arrays -> native binding and shared mutex -> tspice_reordc -> reordc_c. Independent locked SpiceyPy library exposes the same canonical C entry. Typed ctypes calls use private buffers and check toolkit status. An ordinary SpiceyPy wrapper control cross-checks this routine on compatible nonempty inputs.",
           "executions": [
-            "local-cp04-3c3e3f368191-node",
-            "ci-cp04-3c3e3f368191-node"
+            "local-cp05-ebe2b110db04-node",
+            "ci-cp05-ebe2b110db04-node"
           ]
         },
         "wasm": {
@@ -1716,13 +2042,15 @@
             "reviewed",
             "verified",
             "reviewed",
+            "verified",
+            "reviewed",
             "verified"
           ],
           "route": "direct",
           "trace": "raw.reordc -> WASM adapter -> owned bounded allocations, typed heap views and registered export -> tspice_reordc -> reordc_c. Independent locked SpiceyPy library exposes the same canonical C entry. Typed ctypes calls use private buffers and check toolkit status. An ordinary SpiceyPy wrapper control cross-checks this routine on compatible nonempty inputs.",
           "executions": [
-            "local-cp04-3c3e3f368191-wasm",
-            "ci-cp04-3c3e3f368191-wasm"
+            "local-cp05-ebe2b110db04-wasm",
+            "ci-cp05-ebe2b110db04-wasm"
           ]
         }
       }
@@ -1787,13 +2115,15 @@
             "reviewed",
             "verified",
             "reviewed",
+            "verified",
+            "reviewed",
             "verified"
           ],
           "route": "direct",
           "trace": "raw.reordd -> Node adapter with owned typed arrays -> native binding and shared mutex -> tspice_reordd -> reordd_c. Independent locked SpiceyPy library exposes the same canonical C entry. Typed ctypes calls use private buffers and check toolkit status. An ordinary SpiceyPy wrapper control cross-checks this routine on compatible nonempty inputs.",
           "executions": [
-            "local-cp04-3c3e3f368191-node",
-            "ci-cp04-3c3e3f368191-node"
+            "local-cp05-ebe2b110db04-node",
+            "ci-cp05-ebe2b110db04-node"
           ]
         },
         "wasm": {
@@ -1806,13 +2136,15 @@
             "reviewed",
             "verified",
             "reviewed",
+            "verified",
+            "reviewed",
             "verified"
           ],
           "route": "direct",
           "trace": "raw.reordd -> WASM adapter -> owned bounded allocations, typed heap views and registered export -> tspice_reordd -> reordd_c. Independent locked SpiceyPy library exposes the same canonical C entry. Typed ctypes calls use private buffers and check toolkit status. An ordinary SpiceyPy wrapper control cross-checks this routine on compatible nonempty inputs.",
           "executions": [
-            "local-cp04-3c3e3f368191-wasm",
-            "ci-cp04-3c3e3f368191-wasm"
+            "local-cp05-ebe2b110db04-wasm",
+            "ci-cp05-ebe2b110db04-wasm"
           ]
         }
       }
@@ -1877,13 +2209,15 @@
             "reviewed",
             "verified",
             "reviewed",
+            "verified",
+            "reviewed",
             "verified"
           ],
           "route": "direct",
           "trace": "raw.reordi -> Node adapter with owned typed arrays -> native binding and shared mutex -> tspice_reordi -> reordi_c. Independent locked SpiceyPy library exposes the same canonical C entry. Typed ctypes calls use private buffers and check toolkit status. An ordinary SpiceyPy wrapper control cross-checks this routine on compatible nonempty inputs.",
           "executions": [
-            "local-cp04-3c3e3f368191-node",
-            "ci-cp04-3c3e3f368191-node"
+            "local-cp05-ebe2b110db04-node",
+            "ci-cp05-ebe2b110db04-node"
           ]
         },
         "wasm": {
@@ -1896,13 +2230,15 @@
             "reviewed",
             "verified",
             "reviewed",
+            "verified",
+            "reviewed",
             "verified"
           ],
           "route": "direct",
           "trace": "raw.reordi -> WASM adapter -> owned bounded allocations, typed heap views and registered export -> tspice_reordi -> reordi_c. Independent locked SpiceyPy library exposes the same canonical C entry. Typed ctypes calls use private buffers and check toolkit status. An ordinary SpiceyPy wrapper control cross-checks this routine on compatible nonempty inputs.",
           "executions": [
-            "local-cp04-3c3e3f368191-wasm",
-            "ci-cp04-3c3e3f368191-wasm"
+            "local-cp05-ebe2b110db04-wasm",
+            "ci-cp05-ebe2b110db04-wasm"
           ]
         }
       }
@@ -1967,13 +2303,15 @@
             "reviewed",
             "verified",
             "reviewed",
+            "verified",
+            "reviewed",
             "verified"
           ],
           "route": "direct",
           "trace": "raw.reordl -> Node adapter with owned typed arrays -> native binding and shared mutex -> tspice_reordl -> reordl_c. Independent locked SpiceyPy library exposes the same canonical C entry. Typed ctypes calls use private buffers and check toolkit status. An ordinary SpiceyPy wrapper control cross-checks this routine on compatible nonempty inputs.",
           "executions": [
-            "local-cp04-3c3e3f368191-node",
-            "ci-cp04-3c3e3f368191-node"
+            "local-cp05-ebe2b110db04-node",
+            "ci-cp05-ebe2b110db04-node"
           ]
         },
         "wasm": {
@@ -1986,13 +2324,15 @@
             "reviewed",
             "verified",
             "reviewed",
+            "verified",
+            "reviewed",
             "verified"
           ],
           "route": "direct",
           "trace": "raw.reordl -> WASM adapter -> owned bounded allocations, typed heap views and registered export -> tspice_reordl -> reordl_c. Independent locked SpiceyPy library exposes the same canonical C entry. Typed ctypes calls use private buffers and check toolkit status. An ordinary SpiceyPy wrapper control cross-checks this routine on compatible nonempty inputs.",
           "executions": [
-            "local-cp04-3c3e3f368191-wasm",
-            "ci-cp04-3c3e3f368191-wasm"
+            "local-cp05-ebe2b110db04-wasm",
+            "ci-cp05-ebe2b110db04-wasm"
           ]
         }
       }
@@ -2047,13 +2387,15 @@
             "reviewed",
             "verified",
             "reviewed",
+            "verified",
+            "reviewed",
             "verified"
           ],
           "route": "direct",
           "trace": "raw.shellc -> Node adapter with owned typed arrays -> native binding and shared mutex -> tspice_shellc -> shellc_c. Independent locked SpiceyPy library exposes the same canonical C entry. Typed ctypes calls use private buffers and check toolkit status. An ordinary SpiceyPy wrapper control cross-checks this routine on compatible nonempty inputs.",
           "executions": [
-            "local-cp04-3c3e3f368191-node",
-            "ci-cp04-3c3e3f368191-node"
+            "local-cp05-ebe2b110db04-node",
+            "ci-cp05-ebe2b110db04-node"
           ]
         },
         "wasm": {
@@ -2066,13 +2408,15 @@
             "reviewed",
             "verified",
             "reviewed",
+            "verified",
+            "reviewed",
             "verified"
           ],
           "route": "direct",
           "trace": "raw.shellc -> WASM adapter -> owned bounded allocations, typed heap views and registered export -> tspice_shellc -> shellc_c. Independent locked SpiceyPy library exposes the same canonical C entry. Typed ctypes calls use private buffers and check toolkit status. An ordinary SpiceyPy wrapper control cross-checks this routine on compatible nonempty inputs.",
           "executions": [
-            "local-cp04-3c3e3f368191-wasm",
-            "ci-cp04-3c3e3f368191-wasm"
+            "local-cp05-ebe2b110db04-wasm",
+            "ci-cp05-ebe2b110db04-wasm"
           ]
         }
       }
@@ -2127,13 +2471,15 @@
             "reviewed",
             "verified",
             "reviewed",
+            "verified",
+            "reviewed",
             "verified"
           ],
           "route": "direct",
           "trace": "raw.shelld -> Node adapter with owned typed arrays -> native binding and shared mutex -> tspice_shelld -> shelld_c. Independent locked SpiceyPy library exposes the same canonical C entry. Typed ctypes calls use private buffers and check toolkit status. An ordinary SpiceyPy wrapper control cross-checks this routine on compatible nonempty inputs.",
           "executions": [
-            "local-cp04-3c3e3f368191-node",
-            "ci-cp04-3c3e3f368191-node"
+            "local-cp05-ebe2b110db04-node",
+            "ci-cp05-ebe2b110db04-node"
           ]
         },
         "wasm": {
@@ -2146,13 +2492,15 @@
             "reviewed",
             "verified",
             "reviewed",
+            "verified",
+            "reviewed",
             "verified"
           ],
           "route": "direct",
           "trace": "raw.shelld -> WASM adapter -> owned bounded allocations, typed heap views and registered export -> tspice_shelld -> shelld_c. Independent locked SpiceyPy library exposes the same canonical C entry. Typed ctypes calls use private buffers and check toolkit status. An ordinary SpiceyPy wrapper control cross-checks this routine on compatible nonempty inputs.",
           "executions": [
-            "local-cp04-3c3e3f368191-wasm",
-            "ci-cp04-3c3e3f368191-wasm"
+            "local-cp05-ebe2b110db04-wasm",
+            "ci-cp05-ebe2b110db04-wasm"
           ]
         }
       }
@@ -2207,13 +2555,15 @@
             "reviewed",
             "verified",
             "reviewed",
+            "verified",
+            "reviewed",
             "verified"
           ],
           "route": "direct",
           "trace": "raw.shelli -> Node adapter with owned typed arrays -> native binding and shared mutex -> tspice_shelli -> shelli_c. Independent locked SpiceyPy library exposes the same canonical C entry. Typed ctypes calls use private buffers and check toolkit status. An ordinary SpiceyPy wrapper control cross-checks this routine on compatible nonempty inputs.",
           "executions": [
-            "local-cp04-3c3e3f368191-node",
-            "ci-cp04-3c3e3f368191-node"
+            "local-cp05-ebe2b110db04-node",
+            "ci-cp05-ebe2b110db04-node"
           ]
         },
         "wasm": {
@@ -2226,13 +2576,15 @@
             "reviewed",
             "verified",
             "reviewed",
+            "verified",
+            "reviewed",
             "verified"
           ],
           "route": "direct",
           "trace": "raw.shelli -> WASM adapter -> owned bounded allocations, typed heap views and registered export -> tspice_shelli -> shelli_c. Independent locked SpiceyPy library exposes the same canonical C entry. Typed ctypes calls use private buffers and check toolkit status. An ordinary SpiceyPy wrapper control cross-checks this routine on compatible nonempty inputs.",
           "executions": [
-            "local-cp04-3c3e3f368191-wasm",
-            "ci-cp04-3c3e3f368191-wasm"
+            "local-cp05-ebe2b110db04-wasm",
+            "ci-cp05-ebe2b110db04-wasm"
           ]
         }
       }

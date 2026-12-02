@@ -1065,7 +1065,8 @@
       ],
       "id": "local-cp04-3c3e3f368191-node",
       "kind": "local",
-      "observation": "The isolated Linux Node 22 validation runner exercised both complete lanes on 3c3e3f368191d553e84ecc599d449055df985b1c. The native-required lane completed 8056 comparisons without unexpected skips. https://github.com/rybosome/tspice/actions/runs/45336611602/job/138250075470"
+      "observation": "The isolated Linux Node 22 validation runner exercised both complete lanes on 3c3e3f368191d553e84ecc599d449055df985b1c. The native-required lane completed 8056 comparisons without unexpected skips. https://github.com/rybosome/tspice/actions/runs/45336611602/job/138250075470",
+      "historical": true
     },
     {
       "backend": "node",
@@ -1126,7 +1127,8 @@
       "kind": "ci",
       "commit": "5759b72e80d904295926aa968ee1c07006abdf51",
       "url": "https://github.com/rybosome/tspice/actions/runs/45348374307/job/138288412178",
-      "observation": "The canonical Linux Node 22 native-required job tested the source revision tree and exercised 8056 live comparisons without unexpected skips."
+      "observation": "The canonical Linux Node 22 native-required job tested the source revision tree and exercised 8056 live comparisons without unexpected skips.",
+      "historical": true
     },
     {
       "backend": "wasm",
@@ -1185,7 +1187,8 @@
       ],
       "id": "local-cp04-3c3e3f368191-wasm",
       "kind": "local",
-      "observation": "The isolated Linux Node 22 validation runner exercised both complete lanes on 3c3e3f368191d553e84ecc599d449055df985b1c. The native-required lane completed 8056 comparisons without unexpected skips. https://github.com/rybosome/tspice/actions/runs/45336611602/job/138250075470"
+      "observation": "The isolated Linux Node 22 validation runner exercised both complete lanes on 3c3e3f368191d553e84ecc599d449055df985b1c. The native-required lane completed 8056 comparisons without unexpected skips. https://github.com/rybosome/tspice/actions/runs/45336611602/job/138250075470",
+      "historical": true
     },
     {
       "backend": "wasm",
@@ -1246,7 +1249,248 @@
       "kind": "ci",
       "commit": "5759b72e80d904295926aa968ee1c07006abdf51",
       "url": "https://github.com/rybosome/tspice/actions/runs/45348374307/job/138288412178",
-      "observation": "The canonical Linux Node 22 native-required job tested the source revision tree and exercised 8056 live comparisons without unexpected skips."
+      "observation": "The canonical Linux Node 22 native-required job tested the source revision tree and exercised 8056 live comparisons without unexpected skips.",
+      "historical": true
+    },
+    {
+      "backend": "node",
+      "command": "TSPICE_EXPECT_NATIVE=true pnpm run check:native:required",
+      "result": "passed",
+      "nativeRequired": true,
+      "sourceDigest": "ebad1b1aba8c72824bd50bed70e57aeaea2afd4008e0d070ffb1f3f5acb002e6",
+      "caseIds": [
+        "frames-eul2xf-bad-last",
+        "frames-eul2xf-bad-middle",
+        "frames-eul2xf-equal-axes",
+        "frames-eul2xf-first-adjacent",
+        "frames-eul2xf-gimbal",
+        "frames-eul2xf-last-adjacent",
+        "frames-eul2xf-products",
+        "frames-eul2xf-rates",
+        "frames-frame-basis",
+        "frames-frame-scaled",
+        "frames-frame-skew",
+        "frames-frame-zero",
+        "frames-invstm-all-blocks",
+        "frames-invstm-copy-range",
+        "frames-invstm-state-blocks",
+        "frames-rav2xf-basis-rates",
+        "frames-rav2xf-orientations",
+        "frames-rav2xf-scale",
+        "frames-twovec-axis-order",
+        "frames-twovec-equal",
+        "frames-twovec-large-index",
+        "frames-twovec-near-parallel",
+        "frames-twovec-parallel",
+        "frames-twovec-swapped",
+        "frames-twovec-zero-axis",
+        "frames-twovec-zero-index",
+        "frames-twovxf-axis-order",
+        "frames-twovxf-equal",
+        "frames-twovxf-large-index",
+        "frames-twovxf-parallel",
+        "frames-twovxf-swapped",
+        "frames-twovxf-velocities",
+        "frames-twovxf-zero-axis",
+        "frames-twovxf-zero-index",
+        "frames-xf2eul-axis-range",
+        "frames-xf2eul-equal-middle",
+        "frames-xf2eul-ignored-blocks",
+        "frames-xf2eul-moving",
+        "frames-xf2eul-nonrotation",
+        "frames-xf2eul-sequences",
+        "frames-xf2eul-singular",
+        "frames-xf2rav-basis",
+        "frames-xf2rav-right-blocks",
+        "frames-xf2rav-scale",
+        "frames-xpose6-all-coordinates",
+        "frames-xpose6-copy-range",
+        "frames-xpose6-state-and-zero"
+      ],
+      "id": "local-cp05-ebe2b110db04-node",
+      "kind": "local",
+      "observation": "Required JS and native lanes passed locally on macOS arm64 with Node 22 and the locked SpiceyPy oracle at ebe2b110db04905133c17057425c55c6944291b2. The native-required lane executed 9298 live comparisons across both backends with zero unexpected skips. The local run logs and exit codes are retained with the checkpoint records."
+    },
+    {
+      "backend": "node",
+      "command": "TSPICE_EXPECT_NATIVE=true pnpm run check:native:required",
+      "result": "passed",
+      "nativeRequired": true,
+      "sourceDigest": "ebad1b1aba8c72824bd50bed70e57aeaea2afd4008e0d070ffb1f3f5acb002e6",
+      "caseIds": [
+        "frames-eul2xf-bad-last",
+        "frames-eul2xf-bad-middle",
+        "frames-eul2xf-equal-axes",
+        "frames-eul2xf-first-adjacent",
+        "frames-eul2xf-gimbal",
+        "frames-eul2xf-last-adjacent",
+        "frames-eul2xf-products",
+        "frames-eul2xf-rates",
+        "frames-frame-basis",
+        "frames-frame-scaled",
+        "frames-frame-skew",
+        "frames-frame-zero",
+        "frames-invstm-all-blocks",
+        "frames-invstm-copy-range",
+        "frames-invstm-state-blocks",
+        "frames-rav2xf-basis-rates",
+        "frames-rav2xf-orientations",
+        "frames-rav2xf-scale",
+        "frames-twovec-axis-order",
+        "frames-twovec-equal",
+        "frames-twovec-large-index",
+        "frames-twovec-near-parallel",
+        "frames-twovec-parallel",
+        "frames-twovec-swapped",
+        "frames-twovec-zero-axis",
+        "frames-twovec-zero-index",
+        "frames-twovxf-axis-order",
+        "frames-twovxf-equal",
+        "frames-twovxf-large-index",
+        "frames-twovxf-parallel",
+        "frames-twovxf-swapped",
+        "frames-twovxf-velocities",
+        "frames-twovxf-zero-axis",
+        "frames-twovxf-zero-index",
+        "frames-xf2eul-axis-range",
+        "frames-xf2eul-equal-middle",
+        "frames-xf2eul-ignored-blocks",
+        "frames-xf2eul-moving",
+        "frames-xf2eul-nonrotation",
+        "frames-xf2eul-sequences",
+        "frames-xf2eul-singular",
+        "frames-xf2rav-basis",
+        "frames-xf2rav-right-blocks",
+        "frames-xf2rav-scale",
+        "frames-xpose6-all-coordinates",
+        "frames-xpose6-copy-range",
+        "frames-xpose6-state-and-zero"
+      ],
+      "id": "ci-cp05-ebe2b110db04-node",
+      "kind": "ci",
+      "commit": "d9cf6197938def5e0747455ea82ccd09c3e18132",
+      "url": "https://github.com/rybosome/tspice/actions/runs/46953246169/job/143720229327",
+      "observation": "The canonical job check-native (ubuntu-latest, 20) / run tested the source revision tree and exercised 9298 live comparisons without unexpected skips."
+    },
+    {
+      "backend": "wasm",
+      "command": "TSPICE_EXPECT_NATIVE=true pnpm run check:native:required",
+      "result": "passed",
+      "nativeRequired": true,
+      "sourceDigest": "ebad1b1aba8c72824bd50bed70e57aeaea2afd4008e0d070ffb1f3f5acb002e6",
+      "caseIds": [
+        "frames-eul2xf-bad-last",
+        "frames-eul2xf-bad-middle",
+        "frames-eul2xf-equal-axes",
+        "frames-eul2xf-first-adjacent",
+        "frames-eul2xf-gimbal",
+        "frames-eul2xf-last-adjacent",
+        "frames-eul2xf-products",
+        "frames-eul2xf-rates",
+        "frames-frame-basis",
+        "frames-frame-scaled",
+        "frames-frame-skew",
+        "frames-frame-zero",
+        "frames-invstm-all-blocks",
+        "frames-invstm-copy-range",
+        "frames-invstm-state-blocks",
+        "frames-rav2xf-basis-rates",
+        "frames-rav2xf-orientations",
+        "frames-rav2xf-scale",
+        "frames-twovec-axis-order",
+        "frames-twovec-equal",
+        "frames-twovec-large-index",
+        "frames-twovec-near-parallel",
+        "frames-twovec-parallel",
+        "frames-twovec-swapped",
+        "frames-twovec-zero-axis",
+        "frames-twovec-zero-index",
+        "frames-twovxf-axis-order",
+        "frames-twovxf-equal",
+        "frames-twovxf-large-index",
+        "frames-twovxf-parallel",
+        "frames-twovxf-swapped",
+        "frames-twovxf-velocities",
+        "frames-twovxf-zero-axis",
+        "frames-twovxf-zero-index",
+        "frames-xf2eul-axis-range",
+        "frames-xf2eul-equal-middle",
+        "frames-xf2eul-ignored-blocks",
+        "frames-xf2eul-moving",
+        "frames-xf2eul-nonrotation",
+        "frames-xf2eul-sequences",
+        "frames-xf2eul-singular",
+        "frames-xf2rav-basis",
+        "frames-xf2rav-right-blocks",
+        "frames-xf2rav-scale",
+        "frames-xpose6-all-coordinates",
+        "frames-xpose6-copy-range",
+        "frames-xpose6-state-and-zero"
+      ],
+      "id": "local-cp05-ebe2b110db04-wasm",
+      "kind": "local",
+      "observation": "Required JS and native lanes passed locally on macOS arm64 with Node 22 and the locked SpiceyPy oracle at ebe2b110db04905133c17057425c55c6944291b2. The native-required lane executed 9298 live comparisons across both backends with zero unexpected skips. The local run logs and exit codes are retained with the checkpoint records."
+    },
+    {
+      "backend": "wasm",
+      "command": "TSPICE_EXPECT_NATIVE=true pnpm run check:native:required",
+      "result": "passed",
+      "nativeRequired": true,
+      "sourceDigest": "ebad1b1aba8c72824bd50bed70e57aeaea2afd4008e0d070ffb1f3f5acb002e6",
+      "caseIds": [
+        "frames-eul2xf-bad-last",
+        "frames-eul2xf-bad-middle",
+        "frames-eul2xf-equal-axes",
+        "frames-eul2xf-first-adjacent",
+        "frames-eul2xf-gimbal",
+        "frames-eul2xf-last-adjacent",
+        "frames-eul2xf-products",
+        "frames-eul2xf-rates",
+        "frames-frame-basis",
+        "frames-frame-scaled",
+        "frames-frame-skew",
+        "frames-frame-zero",
+        "frames-invstm-all-blocks",
+        "frames-invstm-copy-range",
+        "frames-invstm-state-blocks",
+        "frames-rav2xf-basis-rates",
+        "frames-rav2xf-orientations",
+        "frames-rav2xf-scale",
+        "frames-twovec-axis-order",
+        "frames-twovec-equal",
+        "frames-twovec-large-index",
+        "frames-twovec-near-parallel",
+        "frames-twovec-parallel",
+        "frames-twovec-swapped",
+        "frames-twovec-zero-axis",
+        "frames-twovec-zero-index",
+        "frames-twovxf-axis-order",
+        "frames-twovxf-equal",
+        "frames-twovxf-large-index",
+        "frames-twovxf-parallel",
+        "frames-twovxf-swapped",
+        "frames-twovxf-velocities",
+        "frames-twovxf-zero-axis",
+        "frames-twovxf-zero-index",
+        "frames-xf2eul-axis-range",
+        "frames-xf2eul-equal-middle",
+        "frames-xf2eul-ignored-blocks",
+        "frames-xf2eul-moving",
+        "frames-xf2eul-nonrotation",
+        "frames-xf2eul-sequences",
+        "frames-xf2eul-singular",
+        "frames-xf2rav-basis",
+        "frames-xf2rav-right-blocks",
+        "frames-xf2rav-scale",
+        "frames-xpose6-all-coordinates",
+        "frames-xpose6-copy-range",
+        "frames-xpose6-state-and-zero"
+      ],
+      "id": "ci-cp05-ebe2b110db04-wasm",
+      "kind": "ci",
+      "commit": "d9cf6197938def5e0747455ea82ccd09c3e18132",
+      "url": "https://github.com/rybosome/tspice/actions/runs/46953246169/job/143720229327",
+      "observation": "The canonical job check-native (ubuntu-latest, 20) / run tested the source revision tree and exercised 9298 live comparisons without unexpected skips."
     }
   ],
   "routines": [
@@ -1297,13 +1541,15 @@
             "reviewed",
             "verified",
             "reviewed",
+            "verified",
+            "reviewed",
             "verified"
           ],
           "route": "direct",
           "trace": "raw.frame uses the WASM adapter, fixed-size allocations and compiled export and reaches tspice_frame then frame_c on success. Independent live handler calls SpiceyPy frame on the same input.",
           "executions": [
-            "local-cp04-3c3e3f368191-wasm",
-            "ci-cp04-3c3e3f368191-wasm"
+            "local-cp05-ebe2b110db04-wasm",
+            "ci-cp05-ebe2b110db04-wasm"
           ]
         },
         "node": {
@@ -1318,13 +1564,15 @@
             "reviewed",
             "verified",
             "reviewed",
+            "verified",
+            "reviewed",
             "verified"
           ],
           "route": "direct",
           "trace": "raw.frame uses the Node adapter, registered native method and CSPICE mutex and reaches tspice_frame then frame_c on success. Independent live handler calls SpiceyPy frame on the same input.",
           "executions": [
-            "local-cp04-3c3e3f368191-node",
-            "ci-cp04-3c3e3f368191-node"
+            "local-cp05-ebe2b110db04-node",
+            "ci-cp05-ebe2b110db04-node"
           ]
         }
       }
@@ -1410,13 +1658,15 @@
             "reviewed",
             "verified",
             "reviewed",
+            "verified",
+            "reviewed",
             "verified"
           ],
           "route": "direct",
           "trace": "raw.twovec uses the WASM adapter, fixed-size allocations and compiled export and reaches tspice_twovec then twovec_c on success. Independent live handler calls SpiceyPy twovec on the same input.",
           "executions": [
-            "local-cp04-3c3e3f368191-wasm",
-            "ci-cp04-3c3e3f368191-wasm"
+            "local-cp05-ebe2b110db04-wasm",
+            "ci-cp05-ebe2b110db04-wasm"
           ]
         },
         "node": {
@@ -1432,13 +1682,15 @@
             "reviewed",
             "verified",
             "reviewed",
+            "verified",
+            "reviewed",
             "verified"
           ],
           "route": "direct",
           "trace": "raw.twovec uses the Node adapter, registered native method and CSPICE mutex and reaches tspice_twovec then twovec_c on success. Independent live handler calls SpiceyPy twovec on the same input.",
           "executions": [
-            "local-cp04-3c3e3f368191-node",
-            "ci-cp04-3c3e3f368191-node"
+            "local-cp05-ebe2b110db04-node",
+            "ci-cp05-ebe2b110db04-node"
           ]
         }
       }
@@ -1538,13 +1790,15 @@
             "reviewed",
             "verified",
             "reviewed",
+            "verified",
+            "reviewed",
             "verified"
           ],
           "route": "direct",
           "trace": "raw.twovxf uses the WASM adapter, fixed-size allocations and compiled export and reaches tspice_twovxf then twovxf_c on success. The independent sidecar checks locked zztwovxf_ and then obtains the successful public result from sp.twovxf.",
           "executions": [
-            "local-cp04-3c3e3f368191-wasm",
-            "ci-cp04-3c3e3f368191-wasm"
+            "local-cp05-ebe2b110db04-wasm",
+            "ci-cp05-ebe2b110db04-wasm"
           ]
         },
         "node": {
@@ -1560,13 +1814,15 @@
             "reviewed",
             "verified",
             "reviewed",
+            "verified",
+            "reviewed",
             "verified"
           ],
           "route": "direct",
           "trace": "raw.twovxf uses the Node adapter, registered native method and CSPICE mutex and reaches tspice_twovxf then twovxf_c on success. The independent sidecar checks locked zztwovxf_ and then obtains the successful public result from sp.twovxf.",
           "executions": [
-            "local-cp04-3c3e3f368191-node",
-            "ci-cp04-3c3e3f368191-node"
+            "local-cp05-ebe2b110db04-node",
+            "ci-cp05-ebe2b110db04-node"
           ]
         }
       }
@@ -1657,13 +1913,15 @@
             "reviewed",
             "verified",
             "reviewed",
+            "verified",
+            "reviewed",
             "verified"
           ],
           "route": "direct",
           "trace": "raw.eul2xf uses the WASM adapter, fixed-size allocations and compiled export and reaches tspice_eul2xf then eul2xf_c on success. The independent sidecar calls sp.eul2xf on the ordinary domain and traced, initialized locked eul2m_ on the invalid leading-axis lookup domain.",
           "executions": [
-            "local-cp04-3c3e3f368191-wasm",
-            "ci-cp04-3c3e3f368191-wasm"
+            "local-cp05-ebe2b110db04-wasm",
+            "ci-cp05-ebe2b110db04-wasm"
           ]
         },
         "node": {
@@ -1679,13 +1937,15 @@
             "reviewed",
             "verified",
             "reviewed",
+            "verified",
+            "reviewed",
             "verified"
           ],
           "route": "direct",
           "trace": "raw.eul2xf uses the Node adapter, registered native method and CSPICE mutex and reaches tspice_eul2xf then eul2xf_c on success. The independent sidecar calls sp.eul2xf on the ordinary domain and traced, initialized locked eul2m_ on the invalid leading-axis lookup domain.",
           "executions": [
-            "local-cp04-3c3e3f368191-node",
-            "ci-cp04-3c3e3f368191-node"
+            "local-cp05-ebe2b110db04-node",
+            "ci-cp05-ebe2b110db04-node"
           ]
         }
       }
@@ -1771,13 +2031,15 @@
             "reviewed",
             "verified",
             "reviewed",
+            "verified",
+            "reviewed",
             "verified"
           ],
           "route": "direct",
           "trace": "raw.xf2eul uses the WASM adapter, fixed-size allocations and compiled export and reaches tspice_xf2eul then xf2eul_c on success. The independent sidecar checks the typed locked xf2eul_ ABI in column-major order before returning a successful sp.xf2eul result.",
           "executions": [
-            "local-cp04-3c3e3f368191-wasm",
-            "ci-cp04-3c3e3f368191-wasm"
+            "local-cp05-ebe2b110db04-wasm",
+            "ci-cp05-ebe2b110db04-wasm"
           ]
         },
         "node": {
@@ -1793,13 +2055,15 @@
             "reviewed",
             "verified",
             "reviewed",
+            "verified",
+            "reviewed",
             "verified"
           ],
           "route": "direct",
           "trace": "raw.xf2eul uses the Node adapter, registered native method and CSPICE mutex and reaches tspice_xf2eul then xf2eul_c on success. The independent sidecar checks the typed locked xf2eul_ ABI in column-major order before returning a successful sp.xf2eul result.",
           "executions": [
-            "local-cp04-3c3e3f368191-node",
-            "ci-cp04-3c3e3f368191-node"
+            "local-cp05-ebe2b110db04-node",
+            "ci-cp05-ebe2b110db04-node"
           ]
         }
       }
@@ -1846,13 +2110,15 @@
             "reviewed",
             "verified",
             "reviewed",
+            "verified",
+            "reviewed",
             "verified"
           ],
           "route": "direct",
           "trace": "raw.xf2rav uses the WASM adapter, fixed-size allocations and compiled export and reaches tspice_xf2rav then xf2rav_c on success. Independent live handler calls SpiceyPy xf2rav on the same input.",
           "executions": [
-            "local-cp04-3c3e3f368191-wasm",
-            "ci-cp04-3c3e3f368191-wasm"
+            "local-cp05-ebe2b110db04-wasm",
+            "ci-cp05-ebe2b110db04-wasm"
           ]
         },
         "node": {
@@ -1867,13 +2133,15 @@
             "reviewed",
             "verified",
             "reviewed",
+            "verified",
+            "reviewed",
             "verified"
           ],
           "route": "direct",
           "trace": "raw.xf2rav uses the Node adapter, registered native method and CSPICE mutex and reaches tspice_xf2rav then xf2rav_c on success. Independent live handler calls SpiceyPy xf2rav on the same input.",
           "executions": [
-            "local-cp04-3c3e3f368191-node",
-            "ci-cp04-3c3e3f368191-node"
+            "local-cp05-ebe2b110db04-node",
+            "ci-cp05-ebe2b110db04-node"
           ]
         }
       }
@@ -1920,13 +2188,15 @@
             "reviewed",
             "verified",
             "reviewed",
+            "verified",
+            "reviewed",
             "verified"
           ],
           "route": "direct",
           "trace": "raw.rav2xf uses the WASM adapter, fixed-size allocations and compiled export and reaches tspice_rav2xf then rav2xf_c on success. Independent live handler calls SpiceyPy rav2xf on the same input.",
           "executions": [
-            "local-cp04-3c3e3f368191-wasm",
-            "ci-cp04-3c3e3f368191-wasm"
+            "local-cp05-ebe2b110db04-wasm",
+            "ci-cp05-ebe2b110db04-wasm"
           ]
         },
         "node": {
@@ -1941,13 +2211,15 @@
             "reviewed",
             "verified",
             "reviewed",
+            "verified",
+            "reviewed",
             "verified"
           ],
           "route": "direct",
           "trace": "raw.rav2xf uses the Node adapter, registered native method and CSPICE mutex and reaches tspice_rav2xf then rav2xf_c on success. Independent live handler calls SpiceyPy rav2xf on the same input.",
           "executions": [
-            "local-cp04-3c3e3f368191-node",
-            "ci-cp04-3c3e3f368191-node"
+            "local-cp05-ebe2b110db04-node",
+            "ci-cp05-ebe2b110db04-node"
           ]
         }
       }
@@ -1994,13 +2266,15 @@
             "reviewed",
             "verified",
             "reviewed",
+            "verified",
+            "reviewed",
             "verified"
           ],
           "route": "direct",
           "trace": "raw.invstm uses the WASM adapter, fixed-size allocations and compiled export and reaches tspice_invstm then invstm_c on success. Independent live handler calls SpiceyPy invstm on the same input.",
           "executions": [
-            "local-cp04-3c3e3f368191-wasm",
-            "ci-cp04-3c3e3f368191-wasm"
+            "local-cp05-ebe2b110db04-wasm",
+            "ci-cp05-ebe2b110db04-wasm"
           ]
         },
         "node": {
@@ -2015,13 +2289,15 @@
             "reviewed",
             "verified",
             "reviewed",
+            "verified",
+            "reviewed",
             "verified"
           ],
           "route": "direct",
           "trace": "raw.invstm uses the Node adapter, registered native method and CSPICE mutex and reaches tspice_invstm then invstm_c on success. Independent live handler calls SpiceyPy invstm on the same input.",
           "executions": [
-            "local-cp04-3c3e3f368191-node",
-            "ci-cp04-3c3e3f368191-node"
+            "local-cp05-ebe2b110db04-node",
+            "ci-cp05-ebe2b110db04-node"
           ]
         }
       }
@@ -2068,13 +2344,15 @@
             "reviewed",
             "verified",
             "reviewed",
+            "verified",
+            "reviewed",
             "verified"
           ],
           "route": "direct",
           "trace": "raw.xpose6 uses the WASM adapter, fixed-size allocations and compiled export and reaches tspice_xpose6 then xpose6_c on success. Independent live handler calls SpiceyPy xpose6 on the same input.",
           "executions": [
-            "local-cp04-3c3e3f368191-wasm",
-            "ci-cp04-3c3e3f368191-wasm"
+            "local-cp05-ebe2b110db04-wasm",
+            "ci-cp05-ebe2b110db04-wasm"
           ]
         },
         "node": {
@@ -2089,13 +2367,15 @@
             "reviewed",
             "verified",
             "reviewed",
+            "verified",
+            "reviewed",
             "verified"
           ],
           "route": "direct",
           "trace": "raw.xpose6 uses the Node adapter, registered native method and CSPICE mutex and reaches tspice_xpose6 then xpose6_c on success. Independent live handler calls SpiceyPy xpose6 on the same input.",
           "executions": [
-            "local-cp04-3c3e3f368191-node",
-            "ci-cp04-3c3e3f368191-node"
+            "local-cp05-ebe2b110db04-node",
+            "ci-cp05-ebe2b110db04-node"
           ]
         }
       }

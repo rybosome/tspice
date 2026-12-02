@@ -2252,6 +2252,72 @@ export function createFakeBackend(
       throw new Error("Fake backend: spkuds() is not implemented");
     },
 
+    cgv2el: () => {
+      throw new Error("Fake backend does not model cgv2el()");
+    },
+    el2cgv: () => {
+      throw new Error("Fake backend does not model el2cgv()");
+    },
+    saelgv: () => {
+      throw new Error("Fake backend does not model saelgv()");
+    },
+    pjelpl: () => {
+      throw new Error("Fake backend does not model pjelpl()");
+    },
+    inedpl: () => {
+      throw new Error("Fake backend does not model inedpl()");
+    },
+    inelpl: () => {
+      throw new Error("Fake backend does not model inelpl()");
+    },
+    npelpt: () => {
+      throw new Error("Fake backend does not model npelpt()");
+    },
+    nearpt: () => {
+      throw new Error("Fake backend does not model nearpt()");
+    },
+    npedln: () => {
+      throw new Error("Fake backend does not model npedln()");
+    },
+    edlimb: () => {
+      throw new Error("Fake backend does not model edlimb()");
+    },
+    ednmpt: () => {
+      throw new Error("Fake backend does not model ednmpt()");
+    },
+    edpnt: () => {
+      throw new Error("Fake backend does not model edpnt()");
+    },
+    surfnm: () => {
+      throw new Error("Fake backend does not model surfnm()");
+    },
+    surfpt: () => {
+      throw new Error("Fake backend does not model surfpt()");
+    },
+    nvp2pl: () => {
+      throw new Error("Fake backend: nvp2pl() is not implemented");
+    },
+    pl2nvp: () => {
+      throw new Error("Fake backend: pl2nvp() is not implemented");
+    },
+    pl2psv: () => {
+      throw new Error("Fake backend: pl2psv() is not implemented");
+    },
+    psv2pl: () => {
+      throw new Error("Fake backend: psv2pl() is not implemented");
+    },
+    inrypl: () => {
+      throw new Error("Fake backend: inrypl() is not implemented");
+    },
+    vprjp: () => {
+      throw new Error("Fake backend: vprjp() is not implemented");
+    },
+    vprjpi: () => {
+      throw new Error("Fake backend: vprjpi() is not implemented");
+    },
+    nplnpt: () => {
+      throw new Error("Fake backend: nplnpt() is not implemented");
+    },
     nvc2pl: (normal, konst) => {
       if (!Array.isArray(normal) || normal.length !== 3) {
         throw new TypeError(
@@ -2383,6 +2449,51 @@ export function createFakeBackend(
     ) => {
       throw new Error("Fake backend: spkw08() is not implemented");
     },
+    getfov: () => {
+      throw new Error("Fake backend: getfov is not implemented");
+    },
+    getfvn: () => {
+      throw new Error("Fake backend: getfvn is not implemented");
+    },
+    fovray: () => {
+      throw new Error("Fake backend: fovray is not implemented");
+    },
+    fovtrg: () => {
+      throw new Error("Fake backend: fovtrg is not implemented");
+    },
+    dnearp: () => {
+      throw new Error("dnearp requires a CSPICE geometry backend");
+    },
+    surfpv: () => {
+      throw new Error("surfpv requires a CSPICE geometry backend");
+    },
+    tangpt: () => {
+      throw new Error("tangpt requires a CSPICE geometry backend");
+    },
+    illum: () => {
+      throw new Error("illum requires a CSPICE geometry backend");
+    },
+    srfxpt: () => {
+      throw new Error("srfxpt requires a CSPICE geometry backend");
+    },
+    subpt: () => {
+      throw new Error("subpt requires a CSPICE geometry backend");
+    },
+    subsol: () => {
+      throw new Error("subsol requires a CSPICE geometry backend");
+    },
+    edterm: () => {
+      throw new Error("edterm requires a CSPICE geometry backend");
+    },
+    phaseq: () => {
+      throw new Error("phaseq requires a CSPICE geometry backend");
+    },
+    lspcn: () => {
+      throw new Error("lspcn requires a CSPICE geometry backend");
+    },
+    trgsep: () => {
+      throw new Error("trgsep requires a CSPICE geometry backend");
+    },
     subpnt: (_method, target, et, fixref, abcorr, observer) => {
       void (abcorr satisfies AbCorr | string);
 
@@ -2435,6 +2546,18 @@ export function createFakeBackend(
       return { spoint, trgepc: et, srfvec } satisfies SubPointResult;
     },
 
+    latsrf: () => {
+      throw new Error("Fake backend: latsrf is not implemented");
+    },
+    srfnrm: () => {
+      throw new Error("Fake backend: srfnrm is not implemented");
+    },
+    limbpt: () => {
+      throw new Error("Fake backend: limbpt is not implemented");
+    },
+    termpt: () => {
+      throw new Error("Fake backend: termpt is not implemented");
+    },
     sincpt: (
       _method,
       _target,
@@ -2939,6 +3062,42 @@ export function createFakeBackend(
 
     // -- DSK ----------------------------------------------------------------
 
+    illum_pl02: () => {
+      throw new Error("Fake backend: illum_pl02 is not implemented");
+    },
+    illum_plid_pl02: () => {
+      throw new Error("Fake backend: illum_plid_pl02 is not implemented");
+    },
+    limb_pl02: () => {
+      throw new Error("Fake backend: limb_pl02 is not implemented");
+    },
+    llgrid_pl02: () => {
+      throw new Error("Fake backend: llgrid_pl02 is not implemented");
+    },
+    subpt_pl02: () => {
+      throw new Error("Fake backend: subpt_pl02 is not implemented");
+    },
+    subsol_pl02: () => {
+      throw new Error("Fake backend: subsol_pl02 is not implemented");
+    },
+    term_pl02: () => {
+      throw new Error("Fake backend: term_pl02 is not implemented");
+    },
+    dskx02: () => {
+      throw new Error("Fake backend: dskx02 is not implemented");
+    },
+    dskxsi: () => {
+      throw new Error("Fake backend: dskxsi is not implemented");
+    },
+    dskxv: () => {
+      throw new Error("Fake backend: dskxv is not implemented");
+    },
+    dskgtl: () => {
+      throw new Error("Fake backend: dskgtl is not implemented");
+    },
+    dskstl: () => {
+      throw new Error("Fake backend: dskstl is not implemented");
+    },
     dskobj: (_dsk: string, _bodids: SpiceIntCell) => {
       throw new Error("Fake backend: dskobj() is not implemented");
     },
@@ -2947,6 +3106,45 @@ export function createFakeBackend(
     },
     dskgd: (_handle: SpiceHandle, _dladsc: DlaDescriptor) => {
       throw new Error("Fake backend: dskgd() is not implemented");
+    },
+    pltar: () => {
+      throw new Error("Fake backend: pltar() is not implemented");
+    },
+    pltexp: () => {
+      throw new Error("Fake backend: pltexp() is not implemented");
+    },
+    pltnp: () => {
+      throw new Error("Fake backend: pltnp() is not implemented");
+    },
+    pltnrm: () => {
+      throw new Error("Fake backend: pltnrm() is not implemented");
+    },
+    pltvol: () => {
+      throw new Error("Fake backend: pltvol() is not implemented");
+    },
+    dskrb2: () => {
+      throw new Error("Fake backend: dskrb2() is not implemented");
+    },
+    dskd02: () => {
+      throw new Error("Fake backend: dskd02() is not implemented");
+    },
+    dski02: () => {
+      throw new Error("Fake backend: dski02() is not implemented");
+    },
+    dskn02: () => {
+      throw new Error("Fake backend: dskn02() is not implemented");
+    },
+    dskp02: () => {
+      throw new Error("Fake backend: dskp02() is not implemented");
+    },
+    dskv02: () => {
+      throw new Error("Fake backend: dskv02() is not implemented");
+    },
+    dskz02: () => {
+      throw new Error("Fake backend: dskz02() is not implemented");
+    },
+    dskcls: () => {
+      throw new Error("Fake backend: dskcls() is not implemented");
     },
     dskb02: (_handle: SpiceHandle, _dladsc: DlaDescriptor) => {
       throw new Error("Fake backend: dskb02() is not implemented");

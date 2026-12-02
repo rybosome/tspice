@@ -445,7 +445,8 @@
       ],
       "id": "local-cp04-3c3e3f368191-node",
       "kind": "local",
-      "observation": "The isolated Linux Node 22 validation runner exercised both complete lanes on 3c3e3f368191d553e84ecc599d449055df985b1c. The native-required lane completed 8056 comparisons without unexpected skips. https://github.com/rybosome/tspice/actions/runs/45336611602/job/138250075470"
+      "observation": "The isolated Linux Node 22 validation runner exercised both complete lanes on 3c3e3f368191d553e84ecc599d449055df985b1c. The native-required lane completed 8056 comparisons without unexpected skips. https://github.com/rybosome/tspice/actions/runs/45336611602/job/138250075470",
+      "historical": true
     },
     {
       "backend": "node",
@@ -477,7 +478,8 @@
       "kind": "ci",
       "commit": "5759b72e80d904295926aa968ee1c07006abdf51",
       "url": "https://github.com/rybosome/tspice/actions/runs/45348374307/job/138288412178",
-      "observation": "The canonical Linux Node 22 native-required job tested the source revision tree and exercised 8056 live comparisons without unexpected skips."
+      "observation": "The canonical Linux Node 22 native-required job tested the source revision tree and exercised 8056 live comparisons without unexpected skips.",
+      "historical": true
     },
     {
       "backend": "wasm",
@@ -507,7 +509,8 @@
       ],
       "id": "local-cp04-3c3e3f368191-wasm",
       "kind": "local",
-      "observation": "The isolated Linux Node 22 validation runner exercised both complete lanes on 3c3e3f368191d553e84ecc599d449055df985b1c. The native-required lane completed 8056 comparisons without unexpected skips. https://github.com/rybosome/tspice/actions/runs/45336611602/job/138250075470"
+      "observation": "The isolated Linux Node 22 validation runner exercised both complete lanes on 3c3e3f368191d553e84ecc599d449055df985b1c. The native-required lane completed 8056 comparisons without unexpected skips. https://github.com/rybosome/tspice/actions/runs/45336611602/job/138250075470",
+      "historical": true
     },
     {
       "backend": "wasm",
@@ -539,7 +542,132 @@
       "kind": "ci",
       "commit": "5759b72e80d904295926aa968ee1c07006abdf51",
       "url": "https://github.com/rybosome/tspice/actions/runs/45348374307/job/138288412178",
-      "observation": "The canonical Linux Node 22 native-required job tested the source revision tree and exercised 8056 live comparisons without unexpected skips."
+      "observation": "The canonical Linux Node 22 native-required job tested the source revision tree and exercised 8056 live comparisons without unexpected skips.",
+      "historical": true
+    },
+    {
+      "backend": "node",
+      "command": "TSPICE_EXPECT_NATIVE=true pnpm run check:native:required",
+      "result": "passed",
+      "nativeRequired": true,
+      "sourceDigest": "01af6f72d5801e86809b9c1fd460f6c8f4b97d266d01a35b729e6f6056aa9675",
+      "caseIds": [
+        "cells-windows-lparss-blank-delims-required",
+        "cells-windows-lparss-capacity-after-dedup",
+        "cells-windows-lparss-control-length",
+        "cells-windows-lparss-empty-and-blank",
+        "cells-windows-lparss-empty-full",
+        "cells-windows-lparss-late-excess",
+        "cells-windows-lparss-mixed",
+        "cells-windows-lparss-mixed-delimiter-order",
+        "cells-windows-lparss-narrow-empty-bypass",
+        "cells-windows-lparss-no-delimiter",
+        "cells-windows-lparss-nonblank-whitespace",
+        "cells-windows-lparss-nonempty-delims-required",
+        "cells-windows-lparss-replace",
+        "cells-windows-lparss-separator-rules",
+        "cells-windows-lparss-split-full",
+        "cells-windows-lparss-utf8",
+        "cells-windows-lparss-width-collision",
+        "cells-windows-lparss-zero-capacity"
+      ],
+      "id": "local-cp05-ebe2b110db04-node",
+      "kind": "local",
+      "observation": "Required JS and native lanes passed locally on macOS arm64 with Node 22 and the locked SpiceyPy oracle at ebe2b110db04905133c17057425c55c6944291b2. The native-required lane executed 9298 live comparisons across both backends with zero unexpected skips. The local run logs and exit codes are retained with the checkpoint records."
+    },
+    {
+      "backend": "node",
+      "command": "TSPICE_EXPECT_NATIVE=true pnpm run check:native:required",
+      "result": "passed",
+      "nativeRequired": true,
+      "sourceDigest": "01af6f72d5801e86809b9c1fd460f6c8f4b97d266d01a35b729e6f6056aa9675",
+      "caseIds": [
+        "cells-windows-lparss-blank-delims-required",
+        "cells-windows-lparss-capacity-after-dedup",
+        "cells-windows-lparss-control-length",
+        "cells-windows-lparss-empty-and-blank",
+        "cells-windows-lparss-empty-full",
+        "cells-windows-lparss-late-excess",
+        "cells-windows-lparss-mixed",
+        "cells-windows-lparss-mixed-delimiter-order",
+        "cells-windows-lparss-narrow-empty-bypass",
+        "cells-windows-lparss-no-delimiter",
+        "cells-windows-lparss-nonblank-whitespace",
+        "cells-windows-lparss-nonempty-delims-required",
+        "cells-windows-lparss-replace",
+        "cells-windows-lparss-separator-rules",
+        "cells-windows-lparss-split-full",
+        "cells-windows-lparss-utf8",
+        "cells-windows-lparss-width-collision",
+        "cells-windows-lparss-zero-capacity"
+      ],
+      "id": "ci-cp05-ebe2b110db04-node",
+      "kind": "ci",
+      "commit": "d9cf6197938def5e0747455ea82ccd09c3e18132",
+      "url": "https://github.com/rybosome/tspice/actions/runs/46953246169/job/143720229327",
+      "observation": "The canonical job check-native (ubuntu-latest, 20) / run tested the source revision tree and exercised 9298 live comparisons without unexpected skips."
+    },
+    {
+      "backend": "wasm",
+      "command": "TSPICE_EXPECT_NATIVE=true pnpm run check:native:required",
+      "result": "passed",
+      "nativeRequired": true,
+      "sourceDigest": "01af6f72d5801e86809b9c1fd460f6c8f4b97d266d01a35b729e6f6056aa9675",
+      "caseIds": [
+        "cells-windows-lparss-blank-delims-required",
+        "cells-windows-lparss-capacity-after-dedup",
+        "cells-windows-lparss-control-length",
+        "cells-windows-lparss-empty-and-blank",
+        "cells-windows-lparss-empty-full",
+        "cells-windows-lparss-late-excess",
+        "cells-windows-lparss-mixed",
+        "cells-windows-lparss-mixed-delimiter-order",
+        "cells-windows-lparss-narrow-empty-bypass",
+        "cells-windows-lparss-no-delimiter",
+        "cells-windows-lparss-nonblank-whitespace",
+        "cells-windows-lparss-nonempty-delims-required",
+        "cells-windows-lparss-replace",
+        "cells-windows-lparss-separator-rules",
+        "cells-windows-lparss-split-full",
+        "cells-windows-lparss-utf8",
+        "cells-windows-lparss-width-collision",
+        "cells-windows-lparss-zero-capacity"
+      ],
+      "id": "local-cp05-ebe2b110db04-wasm",
+      "kind": "local",
+      "observation": "Required JS and native lanes passed locally on macOS arm64 with Node 22 and the locked SpiceyPy oracle at ebe2b110db04905133c17057425c55c6944291b2. The native-required lane executed 9298 live comparisons across both backends with zero unexpected skips. The local run logs and exit codes are retained with the checkpoint records."
+    },
+    {
+      "backend": "wasm",
+      "command": "TSPICE_EXPECT_NATIVE=true pnpm run check:native:required",
+      "result": "passed",
+      "nativeRequired": true,
+      "sourceDigest": "01af6f72d5801e86809b9c1fd460f6c8f4b97d266d01a35b729e6f6056aa9675",
+      "caseIds": [
+        "cells-windows-lparss-blank-delims-required",
+        "cells-windows-lparss-capacity-after-dedup",
+        "cells-windows-lparss-control-length",
+        "cells-windows-lparss-empty-and-blank",
+        "cells-windows-lparss-empty-full",
+        "cells-windows-lparss-late-excess",
+        "cells-windows-lparss-mixed",
+        "cells-windows-lparss-mixed-delimiter-order",
+        "cells-windows-lparss-narrow-empty-bypass",
+        "cells-windows-lparss-no-delimiter",
+        "cells-windows-lparss-nonblank-whitespace",
+        "cells-windows-lparss-nonempty-delims-required",
+        "cells-windows-lparss-replace",
+        "cells-windows-lparss-separator-rules",
+        "cells-windows-lparss-split-full",
+        "cells-windows-lparss-utf8",
+        "cells-windows-lparss-width-collision",
+        "cells-windows-lparss-zero-capacity"
+      ],
+      "id": "ci-cp05-ebe2b110db04-wasm",
+      "kind": "ci",
+      "commit": "d9cf6197938def5e0747455ea82ccd09c3e18132",
+      "url": "https://github.com/rybosome/tspice/actions/runs/46953246169/job/143720229327",
+      "observation": "The canonical job check-native (ubuntu-latest, 20) / run tested the source revision tree and exercised 9298 live comparisons without unexpected skips."
     }
   ],
   "routines": [
@@ -675,13 +803,15 @@
             "reviewed",
             "verified",
             "reviewed",
+            "verified",
+            "reviewed",
             "verified"
           ],
           "route": "direct",
           "trace": "CellsWindowsApi.lparss -> owned native token and serialized addon -> tspice_lparss -> lparss_c, independently compared with the locked SpiceyPy C symbol.",
           "executions": [
-            "local-cp04-3c3e3f368191-node",
-            "ci-cp04-3c3e3f368191-node"
+            "local-cp05-ebe2b110db04-node",
+            "ci-cp05-ebe2b110db04-node"
           ]
         },
         "wasm": {
@@ -695,13 +825,15 @@
             "reviewed",
             "verified",
             "reviewed",
+            "verified",
+            "reviewed",
             "verified"
           ],
           "route": "direct",
           "trace": "CellsWindowsApi.lparss -> owned WASM token and scoped UTF-8 buffers -> tspice_lparss -> lparss_c, independently compared with the locked SpiceyPy C symbol.",
           "executions": [
-            "local-cp04-3c3e3f368191-wasm",
-            "ci-cp04-3c3e3f368191-wasm"
+            "local-cp05-ebe2b110db04-wasm",
+            "ci-cp05-ebe2b110db04-wasm"
           ]
         }
       }

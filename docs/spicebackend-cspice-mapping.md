@@ -391,6 +391,52 @@ The raw adapters retain complete numeric outputs and toolkit errors. The shared 
 
 ## Domain: `geometry` (`GeometryApi`)
 
+The following ellipsoid operations accept finite readonly vectors and scalar semiaxes. All point and ellipse fields are owned. [Geometry, error semantics and independent evidence](step8-ellipsoid-geometry.md)
+
+| Raw method                         | Toolkit route                                                    | Returned result               |
+| ---------------------------------- | ---------------------------------------------------------------- | ----------------------------- |
+| `nearpt(position,a,b,c)`           | `nearpt_c`                                                       | `{npoint,alt}`                |
+| `npedln(a,b,c,linept,linedr)`      | `npedln_c`                                                       | `{pnear,dist}`                |
+| `edlimb(a,b,c,viewpt)`             | `edlimb_c`                                                       | `SpiceEllipse`                |
+| `ednmpt(a,b,c,normal)`             | `ednmpt_c`                                                       | `SpiceVector3`                |
+| `edpnt(point,a,b,c)`               | `edpnt_c`                                                        | `SpiceVector3`                |
+| `surfnm(a,b,c,point)`              | `surfnm_c`                                                       | `SpiceVector3`                |
+| `surfpt(position,direction,a,b,c)` | `surfpt_` with initialized output and preserved `surfpt_c` trace | `Found<{point:SpiceVector3}>` |
+
+Seven direct raw routines accept an owned three-vector ellipse representation. Inputs also accept readonly tuples. No kernels are required. [Ellipse fields and conditional outputs](step8-ellipse-geometry.md)
+
+| Method                     | Native entrypoint | Return shape                                         |
+| -------------------------- | ----------------- | ---------------------------------------------------- |
+| `cgv2el(center,vec1,vec2)` | `cgv2el_c`        | `SpiceEllipse`                                       |
+| `el2cgv(ellipse)`          | `el2cgv_c`        | `{center,smajor,sminor}`                             |
+| `saelgv(vec1,vec2)`        | `saelgv_c`        | `{smajor,sminor}`                                    |
+| `pjelpl(ellipse,plane)`    | `pjelpl_c`        | `SpiceEllipse`                                       |
+| `inedpl(a,b,c,plane)`      | `inedpl_c`        | `Found<{ellipse}>`                                   |
+| `inelpl(ellipse,plane)`    | `inelpl_c`        | `{nxpts}` with `xpt1` and `xpt2` for positive counts |
+| `npelpt(point,ellipse)`    | `npelpt_c`        | `{pnear,dist}`                                       |
+
+E10 adds eight direct canonical mappings on Node and WASM. All use the existing four-word plane representation and kernel-independent vectors. [Plane and line geometry semantics, component comparisons and primary references](step8-plane-geometry.md)
+
+| Raw method | CSPICE     | Result                                                |
+| ---------- | ---------- | ----------------------------------------------------- |
+| `nvp2pl`   | `nvp2pl_c` | Normalized plane through a point                      |
+| `pl2nvp`   | `pl2nvp_c` | Normal and closest plane point                        |
+| `pl2psv`   | `pl2psv_c` | Plane point and two ordered spanning vectors          |
+| `psv2pl`   | `psv2pl_c` | Plane from a point and independent spans              |
+| `inrypl`   | `inrypl_c` | Intersection count and all three returned coordinates |
+| `vprjp`    | `vprjp_c`  | Orthogonal projection onto an offset plane            |
+| `vprjpi`   | `vprjpi_c` | Found flag and three inverse coordinates on a hit     |
+| `nplnpt`   | `nplnpt_c` | Closest point on an infinite line and distance        |
+
+[Surface grid and cut semantics, corrected capacity and independent checks](step8-extended-surfaces.md)
+
+| Raw method | CSPICE entry | Result                                                                                                                         |
+| ---------- | ------------ | ------------------------------------------------------------------------------------------------------------------------------ |
+| `latsrf`   | `latsrf_c`   | Convert planetocentric longitude/latitude to outermost shaped surface points in the requested target frame.                    |
+| `srfnrm`   | `srfnrm_c`   | Compute outward unit normals on the selected target surface at ordered target-frame coordinates.                               |
+| `limbpt`   | `limbpt_c`   | Return per-half-plane limb counts and dense target-frame surface points, surface epochs and observer-to-point tangent vectors. |
+| `termpt`   | `termpt_c`   | Return per-half-plane umbral or penumbral terminator counts and dense surface points, epochs and observer-to-point vectors.    |
+
 | domain.method                                                                         | CSPICE entrypoint(s) | Args (TS shape)                                                                                                                                                     | Returns (TS shape)                                                                        | Comparison notes (tolerance/normalization)       | Statefulness / required kernels                                                                                                                                            |
 | ------------------------------------------------------------------------------------- | -------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------- | ------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `geometry.subpnt(method, target, et, fixref, abcorr, observer)`                       | `subpnt_c`           | `(method: string, target: string, et: number, fixref: string, abcorr: AbCorr \| string, observer: string): SubPointResult`                                          | `{ spoint: SpiceVector3; trgepc: number; srfvec: SpiceVector3 }`                          | float tolerance on vectors + `trgepc`            | **stateful**: requires SPK (observer/target positions) and body shape/frames (often PCK + FK); method choice may require additional kernels (e.g. DSK for high-res shapes) |
@@ -398,6 +444,22 @@ The raw adapters retain complete numeric outputs and toolkit errors. The shared 
 | `geometry.sincpt(method, target, et, fixref, abcorr, observer, dref, dvec)`           | `sincpt_c`           | `(method: string, target: string, et: number, fixref: string, abcorr: AbCorr \| string, observer: string, dref: string, dvec: SpiceVector3): Found<SubPointResult>` | `Found<SubPointResult>`                                                                   | float tolerance on vectors + `trgepc` when found | **stateful**: requires SPK + shape kernels (PCK/DSK) + frame kernels; “not found” uses `found` output flag (ray misses target)                                             |
 | `geometry.ilumin(method, target, et, fixref, abcorr, observer, spoint)`               | `ilumin_c`           | `(method: string, target: string, et: number, fixref: string, abcorr: AbCorr \| string, observer: string, spoint: SpiceVector3): IluminResult`                      | `{ trgepc: number; srfvec: SpiceVector3; phase: number; incdnc: number; emissn: number }` | float tolerance on all fields                    | **stateful**: requires SPK + shape kernels (PCK/DSK) + frame kernels; angles are in radians                                                                                |
 | `geometry.occult(targ1, shape1, frame1, targ2, shape2, frame2, abcorr, observer, et)` | `occult_c`           | `(targ1: string, shape1: string, frame1: string, targ2: string, shape2: string, frame2: string, abcorr: AbCorr \| string, observer: string, et: number): number`    | `number`                                                                                  | exact integer match (occultation code)           | **stateful**: requires SPK (all bodies) + shape kernels (PCK/DSK) + any referenced frames; output is an integer condition code defined by CSPICE `occult_c`                |
+
+| domain.method                                                                         | CSPICE entrypoint(s)            | Args (TS shape)             | Returns (TS shape)                        | Comparison notes (tolerance/normalization) | Statefulness / required kernels                                                                                                                                                                                                |
+| ------------------------------------------------------------------------------------- | ------------------------------- | --------------------------- | ----------------------------------------- | ------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `geometry.phaseq(et, target, illmn, observer, abcorr)`                                | `phaseq_c`                      | Finite ET and four strings  | Angle in radians, 0 through π             | Scalar comparison                          | Two legs meet at the target. Use reception corrections and ephemerides covering both emission and observation epochs. Unknown names are resolved in initialized storage before entering the N0067 cache.                       |
+| `geometry.lspcn(body, et, abcorr)`                                                    | Checked N0067 LSPCN composition | Body, finite ET, correction | Planetocentric solar longitude in radians | Scalar comparison                          | The text or binary PCK supplies the north pole. The geometric heliocentric state defines the orbital plane. Every linked stage checks status before its output is read. [Composition and oracle](step8-geometry-quantities.md) |
+| `geometry.trgsep(et, targ1, shape1, frame1, targ2, shape2, frame2, observer, abcorr)` | `trgsep_c`                      | Finite ET and eight strings | Signed angular gap in radians             | Scalar comparison                          | POINT has zero radius. SPHERE uses the greatest semi-axis. Negative values indicate apparent overlap. Both frame strings must be nonempty. [Fixture and oracle](step8-geometry-quantities.md)                                  |
+
+[Default frames, center versus intercept epochs and legacy error handling](step8-legacy-surface-geometry.md)
+
+| Raw method | Canonical entry | Defined result                                                                                                                                               |
+| ---------- | --------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `illum`    | `illum_c`       | Compute solar phase, incidence and emission at a point on the target ellipsoid in its default body-fixed frame.                                              |
+| `srfxpt`   | `srfxpt_c`      | Find the nearest forward ellipsoid intercept in the default target frame, with distance, intercept epoch, target-to-observer position and actual found flag. |
+| `subpt`    | `subpt_c`       | Find the nearest or radial sub-observer point and the corresponding signed or radial altitude in km.                                                         |
+| `subsol`   | `subsol_c`      | Find the nearest or radial sub-solar point in the default target frame at the legacy observer-corrected epoch.                                               |
+| `edterm`   | `edterm_c`      | Compute an ordered finite-source umbral or penumbral ring, target-center epoch and target-to-observer position in the supplied frame.                        |
 
 ---
 
@@ -1067,6 +1129,28 @@ explicit contract preconditions, not claims of executing CSPICE error paths.
 
 ## Domain: `dsk` queries (`DskApi`)
 
+[Legacy plate methods, checked source paths and independent reference](step8-legacy-plates.md)
+
+| Raw method        | CSPICE entry      | Result                                                                                                                                                                            |
+| ----------------- | ----------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `illum_pl02`      | `illum_pl02`      | Use the radially selected facet normal and supplied surface point to compute phase, solar incidence and emission angles.                                                          |
+| `illum_plid_pl02` | `illum_plid_pl02` | Use the supplied one-based plate and surface point on a latitudinal segment. Return target epoch, surface vector, three angles and independent illumination and visibility flags. |
+| `limb_pl02`       | `limb_pl02`       | Project the reference-ellipsoid limb samples onto the selected plate mesh and return epoch, observer position, points and IDs in calculation order.                               |
+| `llgrid_pl02`     | `llgrid_pl02`     | Use each ordered longitude and latitude to locate a radial plate intercept, retaining every point/plate-ID pair.                                                                  |
+| `subpt_pl02`      | `subpt_pl02`      | Choose an intercept or ellipsoid-near-point ray and return its sub-observer point, signed altitude and plate ID.                                                                  |
+| `subsol_pl02`     | `subsol_pl02`     | Choose a solar intercept or ellipsoid-near-point ray and return the subsolar surface point, distance to the observer and plate ID.                                                |
+| `term_pl02`       | `term_pl02`       | Project the penumbral or umbral extended-source terminator onto the selected mesh and return epoch, observer position and all point/plate-ID pairs.                               |
+
+[Ray intersections, source metadata and tolerance lifecycle](step8-dsk-intersections.md)
+
+| Raw method | CSPICE operation                                | Contract effect                                                                                                    |
+| ---------- | ----------------------------------------------- | ------------------------------------------------------------------------------------------------------------------ |
+| `dskx02`   | `dskx02_c`                                      | Find the nearest intercept and one-based plate ID in an owned type 2 DSK segment.                                  |
+| `dskxsi`   | `dskxsi_` (linked implementation of `dskxsi_c`) | Find the nearest loaded surface at ET and return the complete source descriptor, identity and type-dependent data. |
+| `dskxv`    | `dskxv_c`                                       | Return an ordered hit or miss for every paired vertex and direction in the loaded target frame.                    |
+| `dskgtl`   | `dskgtl_c`                                      | Read all six N0067 DSK margin and tolerance keys.                                                                  |
+| `dskstl`   | `dskstl_c`                                      | Change mutable runtime-wide tolerance keys and report immutable or invalid keys.                                   |
+
 | Raw method | Actual CSPICE route | Observations                                                                                                                |
 | ---------- | ------------------- | --------------------------------------------------------------------------------------------------------------------------- |
 | `dskobj`   | `dskobj_c`          | Full body-ID union, retained initial IDs, repeated segment IDs, repeated calls and all intermediate snapshots.              |
@@ -1099,6 +1183,33 @@ fractional/overflow coercion (the old adapter accepted 399.5 as body399). DSK
 oracle traversal now distinguishes a genuine empty miss from a toolkit failure,
 and pending actual DSK claims close before scratch deletion. No C shim or checked-in
 WASM artifacts change in this batch; its writer/bounds prerequisite is #694.
+
+### Kernel-free DSK plate calculations
+
+Vertices and one-based plate IDs use flat triples. The adapters infer counts from array length. All six methods are synchronous or transported through the normal raw clients. [Geometric semantics and N0067 diagnostics](step8-plate-math.md)
+
+| Raw signature                               | Canonical route | Return                        |
+| ------------------------------------------- | --------------- | ----------------------------- |
+| `pltar(vertices, plates)`                   | `pltar_c`       | number                        |
+| `pltexp(iverts, delta)`                     | `pltexp_c`      | nine owned vertex coordinates |
+| `pltnp(point, v1, v2, v3)`                  | `pltnp_c`       | `{pnear, dist}`               |
+| `pltnrm(v1, v2, v3)`                        | `pltnrm_c`      | owned xyz vector              |
+| `pltvol(vertices, plates)`                  | `pltvol_c`      | number                        |
+| `dskrb2(vertices, plates, corsys, corpar?)` | `dskrb2_c`      | `{mncor3, mxcor3}`            |
+
+### DSK component pages, geometry and physical closure
+
+Item offsets are zero-based. Plate/vertex numbers, including IDs inside plate triples, are one-based. Partial pages return the reported values or rows. [Detailed DSK behavior and independent evidence](step8-dsk-data.md)
+
+| Raw signature                               | Canonical route | Return                  |
+| ------------------------------------------- | --------------- | ----------------------- |
+| `dskd02(handle, dladsc, item, start, room)` | `dskd02_c`      | `number[]`              |
+| `dski02(handle, dladsc, item, start, room)` | `dski02_c`      | `number[]`              |
+| `dskn02(handle, dladsc, plid)`              | `dskn02_c`      | `SpiceVector3`          |
+| `dskp02(handle, dladsc, start, room)`       | `dskp02_c`      | `SpiceVector3[]`        |
+| `dskv02(handle, dladsc, start, room)`       | `dskv02_c`      | `SpiceVector3[]`        |
+| `dskz02(handle, dladsc)`                    | `dskz02_c`      | `{nv:number;np:number}` |
+| `dskcls(handle, optmiz)`                    | `dskcls_c`      | `void`                  |
 
 ## Domain: `ek` file and segment lifecycle (`EkApi`)
 
@@ -1406,3 +1517,11 @@ Caller buffer bounds, direct typed oracle signatures and binary64 saturation are
 
 Typed ordinary cell handles remain caller-owned. Capacity failures can write
 a prefix while leaving the descriptor cardinality unchanged. [Cardinality, width and byte-level evidence](step8-set-algebra.md)
+
+### Instrument geometry
+
+`getfov`, `getfvn`, `fovray` and `fovtrg` use their same-named public C routines on the serialized native and compiled WASM paths. Both lookup methods preserve complete ordered vectors and the caller's string capacities. A missing instrument name takes the initialized translation path with the original GETFVN diagnostic. The two visibility predicates compare the actual toolkit booleans. [Field-of-view semantics and evidence](step8-field-of-view.md)
+
+### Surface derivatives and tangent geometry
+
+The raw geometry methods `dnearp`, `surfpv` and `tangpt` use their matching CSPICE entry points in the shared shim. DNEARP retains position and altitude when the derivative is undefined. SURFPV returns a state only for a defined moving intercept. TANGPT returns all six target-fixed geometric quantities. The locked-library oracle, initialized name and intercept checks, and checked native/WASM geometry subroutines are documented with the public semantics. [Surface derivatives and tangent geometry](step8-surface-derivatives.md)
