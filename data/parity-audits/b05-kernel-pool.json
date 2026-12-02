@@ -1121,7 +1121,8 @@
       ],
       "id": "local-cp04-3c3e3f368191-node",
       "kind": "local",
-      "observation": "The isolated Linux Node 22 validation runner exercised both complete lanes on 3c3e3f368191d553e84ecc599d449055df985b1c. The native-required lane completed 8056 comparisons without unexpected skips. https://github.com/rybosome/tspice/actions/runs/45336611602/job/138250075470"
+      "observation": "The isolated Linux Node 22 validation runner exercised both complete lanes on 3c3e3f368191d553e84ecc599d449055df985b1c. The native-required lane completed 8056 comparisons without unexpected skips. https://github.com/rybosome/tspice/actions/runs/45336611602/job/138250075470",
+      "historical": true
     },
     {
       "backend": "node",
@@ -1204,7 +1205,8 @@
       "kind": "ci",
       "commit": "5759b72e80d904295926aa968ee1c07006abdf51",
       "url": "https://github.com/rybosome/tspice/actions/runs/45348374307/job/138288412178",
-      "observation": "The canonical Linux Node 22 native-required job tested the source revision tree and exercised 8056 live comparisons without unexpected skips."
+      "observation": "The canonical Linux Node 22 native-required job tested the source revision tree and exercised 8056 live comparisons without unexpected skips.",
+      "historical": true
     },
     {
       "backend": "wasm",
@@ -1285,7 +1287,8 @@
       ],
       "id": "local-cp04-3c3e3f368191-wasm",
       "kind": "local",
-      "observation": "The isolated Linux Node 22 validation runner exercised both complete lanes on 3c3e3f368191d553e84ecc599d449055df985b1c. The native-required lane completed 8056 comparisons without unexpected skips. https://github.com/rybosome/tspice/actions/runs/45336611602/job/138250075470"
+      "observation": "The isolated Linux Node 22 validation runner exercised both complete lanes on 3c3e3f368191d553e84ecc599d449055df985b1c. The native-required lane completed 8056 comparisons without unexpected skips. https://github.com/rybosome/tspice/actions/runs/45336611602/job/138250075470",
+      "historical": true
     },
     {
       "backend": "wasm",
@@ -1368,7 +1371,8 @@
       "kind": "ci",
       "commit": "5759b72e80d904295926aa968ee1c07006abdf51",
       "url": "https://github.com/rybosome/tspice/actions/runs/45348374307/job/138288412178",
-      "observation": "The canonical Linux Node 22 native-required job tested the source revision tree and exercised 8056 live comparisons without unexpected skips."
+      "observation": "The canonical Linux Node 22 native-required job tested the source revision tree and exercised 8056 live comparisons without unexpected skips.",
+      "historical": true
     }
   ],
   "routines": [
@@ -1447,14 +1451,12 @@
             "reviewed",
             "verified",
             "reviewed",
-            "verified"
+            "verified",
+            "reviewed"
           ],
           "route": "direct",
           "trace": "raw.badkpv → KernelPoolApi process-mutex-serialized native addon handler → shared tspice_badkpv → matching badkpv_c. Independent locked library calls and complete observable results are specified in the batch note.",
-          "executions": [
-            "local-cp04-3c3e3f368191-node",
-            "ci-cp04-3c3e3f368191-node"
-          ]
+          "executions": []
         },
         "wasm": {
           "history": [
@@ -1466,14 +1468,12 @@
             "reviewed",
             "verified",
             "reviewed",
-            "verified"
+            "verified",
+            "reviewed"
           ],
           "route": "direct",
           "trace": "raw.badkpv → KernelPoolApi WASM adapter with call-scoped buffers → shared tspice_badkpv → matching badkpv_c. Independent locked library calls and complete observable results are specified in the batch note.",
-          "executions": [
-            "local-cp04-3c3e3f368191-wasm",
-            "ci-cp04-3c3e3f368191-wasm"
-          ]
+          "executions": []
         }
       }
     },
@@ -1558,14 +1558,12 @@
             "reviewed",
             "verified",
             "reviewed",
-            "verified"
+            "verified",
+            "reviewed"
           ],
           "route": "direct",
           "trace": "raw.bodvcd → KernelPoolApi process-mutex-serialized native addon handler → shared tspice_bodvcd → matching bodvcd_c. Independent locked library calls and complete observable results are specified in the batch note.",
-          "executions": [
-            "local-cp04-3c3e3f368191-node",
-            "ci-cp04-3c3e3f368191-node"
-          ]
+          "executions": []
         },
         "wasm": {
           "history": [
@@ -1577,14 +1575,12 @@
             "reviewed",
             "verified",
             "reviewed",
-            "verified"
+            "verified",
+            "reviewed"
           ],
           "route": "direct",
           "trace": "raw.bodvcd → KernelPoolApi WASM adapter with call-scoped buffers → shared tspice_bodvcd → matching bodvcd_c. Independent locked library calls and complete observable results are specified in the batch note.",
-          "executions": [
-            "local-cp04-3c3e3f368191-wasm",
-            "ci-cp04-3c3e3f368191-wasm"
-          ]
+          "executions": []
         }
       }
     },
@@ -1692,14 +1688,12 @@
             "reviewed",
             "verified",
             "reviewed",
-            "verified"
+            "verified",
+            "reviewed"
           ],
           "route": "direct",
           "trace": "raw.bodvrd → KernelPoolApi process-mutex-serialized native addon handler → shared tspice_bodvrd → matching bodvrd_c. Independent locked library calls and complete observable results are specified in the batch note.",
-          "executions": [
-            "local-cp04-3c3e3f368191-node",
-            "ci-cp04-3c3e3f368191-node"
-          ]
+          "executions": []
         },
         "wasm": {
           "history": [
@@ -1712,14 +1706,12 @@
             "reviewed",
             "verified",
             "reviewed",
-            "verified"
+            "verified",
+            "reviewed"
           ],
           "route": "direct",
           "trace": "raw.bodvrd → KernelPoolApi WASM adapter with call-scoped buffers → shared tspice_bodvrd → matching bodvrd_c. Independent locked library calls and complete observable results are specified in the batch note.",
-          "executions": [
-            "local-cp04-3c3e3f368191-wasm",
-            "ci-cp04-3c3e3f368191-wasm"
-          ]
+          "executions": []
         }
       }
     },
@@ -1774,14 +1766,12 @@
             "reviewed",
             "verified",
             "reviewed",
-            "verified"
+            "verified",
+            "reviewed"
           ],
           "route": "direct",
           "trace": "raw.clpool → KernelPoolApi process-mutex-serialized native addon handler → shared tspice_clpool → matching clpool_c. Independent locked library calls and complete observable results are specified in the batch note.",
-          "executions": [
-            "local-cp04-3c3e3f368191-node",
-            "ci-cp04-3c3e3f368191-node"
-          ]
+          "executions": []
         },
         "wasm": {
           "history": [
@@ -1793,14 +1783,12 @@
             "reviewed",
             "verified",
             "reviewed",
-            "verified"
+            "verified",
+            "reviewed"
           ],
           "route": "direct",
           "trace": "raw.clpool → KernelPoolApi WASM adapter with call-scoped buffers → shared tspice_clpool → matching clpool_c. Independent locked library calls and complete observable results are specified in the batch note.",
-          "executions": [
-            "local-cp04-3c3e3f368191-wasm",
-            "ci-cp04-3c3e3f368191-wasm"
-          ]
+          "executions": []
         }
       }
     },
@@ -1860,14 +1848,12 @@
             "reviewed",
             "verified",
             "reviewed",
-            "verified"
+            "verified",
+            "reviewed"
           ],
           "route": "direct",
           "trace": "raw.dvpool → KernelPoolApi process-mutex-serialized native addon handler → shared tspice_dvpool → matching dvpool_c. Independent locked library calls and complete observable results are specified in the batch note.",
-          "executions": [
-            "local-cp04-3c3e3f368191-node",
-            "ci-cp04-3c3e3f368191-node"
-          ]
+          "executions": []
         },
         "wasm": {
           "history": [
@@ -1879,14 +1865,12 @@
             "reviewed",
             "verified",
             "reviewed",
-            "verified"
+            "verified",
+            "reviewed"
           ],
           "route": "direct",
           "trace": "raw.dvpool → KernelPoolApi WASM adapter with call-scoped buffers → shared tspice_dvpool → matching dvpool_c. Independent locked library calls and complete observable results are specified in the batch note.",
-          "executions": [
-            "local-cp04-3c3e3f368191-wasm",
-            "ci-cp04-3c3e3f368191-wasm"
-          ]
+          "executions": []
         }
       }
     },
@@ -1956,14 +1940,12 @@
             "reviewed",
             "verified",
             "reviewed",
-            "verified"
+            "verified",
+            "reviewed"
           ],
           "route": "direct",
           "trace": "raw.ldpool → KernelPoolApi process-mutex-serialized native addon handler → shared tspice_ldpool → matching ldpool_c. Independent locked library calls and complete observable results are specified in the batch note.",
-          "executions": [
-            "local-cp04-3c3e3f368191-node",
-            "ci-cp04-3c3e3f368191-node"
-          ]
+          "executions": []
         },
         "wasm": {
           "history": [
@@ -1975,14 +1957,12 @@
             "reviewed",
             "verified",
             "reviewed",
-            "verified"
+            "verified",
+            "reviewed"
           ],
           "route": "direct",
           "trace": "raw.ldpool → KernelPoolApi WASM adapter with call-scoped buffers → shared tspice_ldpool → matching ldpool_c. Independent locked library calls and complete observable results are specified in the batch note.",
-          "executions": [
-            "local-cp04-3c3e3f368191-wasm",
-            "ci-cp04-3c3e3f368191-wasm"
-          ]
+          "executions": []
         }
       }
     },
@@ -2051,14 +2031,12 @@
             "reviewed",
             "verified",
             "reviewed",
-            "verified"
+            "verified",
+            "reviewed"
           ],
           "route": "direct",
           "trace": "raw.lmpool → KernelPoolApi process-mutex-serialized native addon handler → shared tspice_lmpool → matching lmpool_c. Independent locked library calls and complete observable results are specified in the batch note.",
-          "executions": [
-            "local-cp04-3c3e3f368191-node",
-            "ci-cp04-3c3e3f368191-node"
-          ]
+          "executions": []
         },
         "wasm": {
           "history": [
@@ -2070,14 +2048,12 @@
             "reviewed",
             "verified",
             "reviewed",
-            "verified"
+            "verified",
+            "reviewed"
           ],
           "route": "direct",
           "trace": "raw.lmpool → KernelPoolApi WASM adapter with call-scoped buffers → shared tspice_lmpool → matching lmpool_c. Independent locked library calls and complete observable results are specified in the batch note.",
-          "executions": [
-            "local-cp04-3c3e3f368191-wasm",
-            "ci-cp04-3c3e3f368191-wasm"
-          ]
+          "executions": []
         }
       }
     },
@@ -2185,14 +2161,12 @@
             "reviewed",
             "verified",
             "reviewed",
-            "verified"
+            "verified",
+            "reviewed"
           ],
           "route": "direct",
           "trace": "raw.stpool → KernelPoolApi process-mutex-serialized native addon handler → shared tspice_stpool → matching stpool_c. Independent locked library calls and complete observable results are specified in the batch note.",
-          "executions": [
-            "local-cp04-3c3e3f368191-node",
-            "ci-cp04-3c3e3f368191-node"
-          ]
+          "executions": []
         },
         "wasm": {
           "history": [
@@ -2205,14 +2179,12 @@
             "reviewed",
             "verified",
             "reviewed",
-            "verified"
+            "verified",
+            "reviewed"
           ],
           "route": "direct",
           "trace": "raw.stpool → KernelPoolApi WASM adapter with call-scoped buffers → shared tspice_stpool → matching stpool_c. Independent locked library calls and complete observable results are specified in the batch note.",
-          "executions": [
-            "local-cp04-3c3e3f368191-wasm",
-            "ci-cp04-3c3e3f368191-wasm"
-          ]
+          "executions": []
         }
       }
     },
@@ -2261,14 +2233,12 @@
             "reviewed",
             "verified",
             "reviewed",
-            "verified"
+            "verified",
+            "reviewed"
           ],
           "route": "direct",
           "trace": "raw.szpool → KernelPoolApi process-mutex-serialized native addon handler → shared tspice_szpool → matching szpool_c. Independent locked library calls and complete observable results are specified in the batch note.",
-          "executions": [
-            "local-cp04-3c3e3f368191-node",
-            "ci-cp04-3c3e3f368191-node"
-          ]
+          "executions": []
         },
         "wasm": {
           "history": [
@@ -2280,14 +2250,12 @@
             "reviewed",
             "verified",
             "reviewed",
-            "verified"
+            "verified",
+            "reviewed"
           ],
           "route": "direct",
           "trace": "raw.szpool → KernelPoolApi WASM adapter with call-scoped buffers → shared tspice_szpool → matching szpool_c. Independent locked library calls and complete observable results are specified in the batch note.",
-          "executions": [
-            "local-cp04-3c3e3f368191-wasm",
-            "ci-cp04-3c3e3f368191-wasm"
-          ]
+          "executions": []
         }
       }
     }

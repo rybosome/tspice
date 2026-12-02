@@ -132,7 +132,8 @@
         "geometry-subsol-same-body",
         "geometry-subsol-unknown-body"
       ],
-      "observation": "Both complete required lanes passed locally on e1931437c65bc247f8a90694ce8e609df7452439. JavaScript: 2,704 parity tests and one expected guard skip. Native-required: 2,474 registered Node/WASM live comparisons; 2,705 parity-package tests with no skips, including the native-required guard; 75 native wrapper, 660 WASM, 28 core and 150 facade tests passed."
+      "observation": "Both complete required lanes passed locally on e1931437c65bc247f8a90694ce8e609df7452439. JavaScript: 2,704 parity tests and one expected guard skip. Native-required: 2,474 registered Node/WASM live comparisons; 2,705 parity-package tests with no skips, including the native-required guard; 75 native wrapper, 660 WASM, 28 core and 150 facade tests passed.",
+      "historical": true
     },
     {
       "id": "local-e14-e1931437-wasm",
@@ -218,7 +219,8 @@
         "geometry-subsol-same-body",
         "geometry-subsol-unknown-body"
       ],
-      "observation": "Both complete required lanes passed locally on e1931437c65bc247f8a90694ce8e609df7452439. JavaScript: 2,704 parity tests and one expected guard skip. Native-required: 2,474 registered Node/WASM live comparisons; 2,705 parity-package tests with no skips, including the native-required guard; 75 native wrapper, 660 WASM, 28 core and 150 facade tests passed."
+      "observation": "Both complete required lanes passed locally on e1931437c65bc247f8a90694ce8e609df7452439. JavaScript: 2,704 parity tests and one expected guard skip. Native-required: 2,474 registered Node/WASM live comparisons; 2,705 parity-package tests with no skips, including the native-required guard; 75 native wrapper, 660 WASM, 28 core and 150 facade tests passed.",
+      "historical": true
     },
     {
       "id": "ci-e14-e1931437-node",
@@ -306,7 +308,8 @@
       ],
       "commit": "e1931437c65bc247f8a90694ce8e609df7452439",
       "url": "https://github.com/rybosome/tspice/actions/runs/43589431229/job/132430818511",
-      "observation": "Inspected successful Linux Node 22 native-required job 132430818511 on e1931437c65bc247f8a90694ce8e609df7452439: 2,474 registered Node/WASM live comparisons; 2,705 parity-package tests with no skips, including the native-required guard; 75 native wrapper, 660 WASM, 28 core and 150 facade tests passed."
+      "observation": "Inspected successful Linux Node 22 native-required job 132430818511 on e1931437c65bc247f8a90694ce8e609df7452439: 2,474 registered Node/WASM live comparisons; 2,705 parity-package tests with no skips, including the native-required guard; 75 native wrapper, 660 WASM, 28 core and 150 facade tests passed.",
+      "historical": true
     },
     {
       "id": "ci-e14-e1931437-wasm",
@@ -394,7 +397,8 @@
       ],
       "commit": "e1931437c65bc247f8a90694ce8e609df7452439",
       "url": "https://github.com/rybosome/tspice/actions/runs/43589431229/job/132430818511",
-      "observation": "Inspected successful Linux Node 22 native-required job 132430818511 on e1931437c65bc247f8a90694ce8e609df7452439: 2,474 registered Node/WASM live comparisons; 2,705 parity-package tests with no skips, including the native-required guard; 75 native wrapper, 660 WASM, 28 core and 150 facade tests passed."
+      "observation": "Inspected successful Linux Node 22 native-required job 132430818511 on e1931437c65bc247f8a90694ce8e609df7452439: 2,474 registered Node/WASM live comparisons; 2,705 parity-package tests with no skips, including the native-required guard; 75 native wrapper, 660 WASM, 28 core and 150 facade tests passed.",
+      "historical": true
     }
   ],
   "routines": [
@@ -516,16 +520,28 @@
       ],
       "backends": {
         "node": {
-          "history": ["unreviewed", "needs-repair", "reviewed", "verified"],
+          "history": [
+            "unreviewed",
+            "needs-repair",
+            "reviewed",
+            "verified",
+            "reviewed"
+          ],
           "route": "direct",
           "trace": "GeometryApi.illum -> validated native adapter and mutex-protected N-API handler -> tspice_illum -> illum_c; original public C routine linked with the staged N0067 error checks in its internal translation.",
-          "executions": ["local-e14-e1931437-node", "ci-e14-e1931437-node"]
+          "executions": []
         },
         "wasm": {
-          "history": ["unreviewed", "needs-repair", "reviewed", "verified"],
+          "history": [
+            "unreviewed",
+            "needs-repair",
+            "reviewed",
+            "verified",
+            "reviewed"
+          ],
           "route": "direct",
           "trace": "GeometryApi.illum -> typed heap adapter and mandatory WASM export -> tspice_illum -> illum_c; original public C routine linked with the staged N0067 error checks in its internal translation.",
-          "executions": ["local-e14-e1931437-wasm", "ci-e14-e1931437-wasm"]
+          "executions": []
         }
       }
     },
@@ -667,16 +683,28 @@
       ],
       "backends": {
         "node": {
-          "history": ["unreviewed", "needs-repair", "reviewed", "verified"],
+          "history": [
+            "unreviewed",
+            "needs-repair",
+            "reviewed",
+            "verified",
+            "reviewed"
+          ],
           "route": "direct",
           "trace": "GeometryApi.srfxpt -> validated native adapter and mutex-protected N-API handler -> tspice_srfxpt -> srfxpt_c; original public C routine linked with the staged N0067 error checks in its internal translation.",
-          "executions": ["local-e14-e1931437-node", "ci-e14-e1931437-node"]
+          "executions": []
         },
         "wasm": {
-          "history": ["unreviewed", "needs-repair", "reviewed", "verified"],
+          "history": [
+            "unreviewed",
+            "needs-repair",
+            "reviewed",
+            "verified",
+            "reviewed"
+          ],
           "route": "direct",
           "trace": "GeometryApi.srfxpt -> typed heap adapter and mandatory WASM export -> tspice_srfxpt -> srfxpt_c; original public C routine linked with the staged N0067 error checks in its internal translation.",
-          "executions": ["local-e14-e1931437-wasm", "ci-e14-e1931437-wasm"]
+          "executions": []
         }
       }
     },
@@ -803,16 +831,28 @@
       ],
       "backends": {
         "node": {
-          "history": ["unreviewed", "needs-repair", "reviewed", "verified"],
+          "history": [
+            "unreviewed",
+            "needs-repair",
+            "reviewed",
+            "verified",
+            "reviewed"
+          ],
           "route": "direct",
           "trace": "GeometryApi.subpt -> validated native adapter and mutex-protected N-API handler -> tspice_subpt -> subpt_c; original public C routine linked with the staged N0067 error checks in its internal translation.",
-          "executions": ["local-e14-e1931437-node", "ci-e14-e1931437-node"]
+          "executions": []
         },
         "wasm": {
-          "history": ["unreviewed", "needs-repair", "reviewed", "verified"],
+          "history": [
+            "unreviewed",
+            "needs-repair",
+            "reviewed",
+            "verified",
+            "reviewed"
+          ],
           "route": "direct",
           "trace": "GeometryApi.subpt -> typed heap adapter and mandatory WASM export -> tspice_subpt -> subpt_c; original public C routine linked with the staged N0067 error checks in its internal translation.",
-          "executions": ["local-e14-e1931437-wasm", "ci-e14-e1931437-wasm"]
+          "executions": []
         }
       }
     },
@@ -934,16 +974,28 @@
       ],
       "backends": {
         "node": {
-          "history": ["unreviewed", "needs-repair", "reviewed", "verified"],
+          "history": [
+            "unreviewed",
+            "needs-repair",
+            "reviewed",
+            "verified",
+            "reviewed"
+          ],
           "route": "direct",
           "trace": "GeometryApi.subsol -> validated native adapter and mutex-protected N-API handler -> tspice_subsol -> subsol_c; original public C routine linked with the staged N0067 error checks in its internal translation.",
-          "executions": ["local-e14-e1931437-node", "ci-e14-e1931437-node"]
+          "executions": []
         },
         "wasm": {
-          "history": ["unreviewed", "needs-repair", "reviewed", "verified"],
+          "history": [
+            "unreviewed",
+            "needs-repair",
+            "reviewed",
+            "verified",
+            "reviewed"
+          ],
           "route": "direct",
           "trace": "GeometryApi.subsol -> typed heap adapter and mandatory WASM export -> tspice_subsol -> subsol_c; original public C routine linked with the staged N0067 error checks in its internal translation.",
-          "executions": ["local-e14-e1931437-wasm", "ci-e14-e1931437-wasm"]
+          "executions": []
         }
       }
     },
@@ -1075,16 +1127,28 @@
       ],
       "backends": {
         "node": {
-          "history": ["unreviewed", "needs-repair", "reviewed", "verified"],
+          "history": [
+            "unreviewed",
+            "needs-repair",
+            "reviewed",
+            "verified",
+            "reviewed"
+          ],
           "route": "direct",
           "trace": "GeometryApi.edterm -> validated native adapter and mutex-protected N-API handler -> tspice_edterm -> edterm_c; original unmodified toolkit with full output points.",
-          "executions": ["local-e14-e1931437-node", "ci-e14-e1931437-node"]
+          "executions": []
         },
         "wasm": {
-          "history": ["unreviewed", "needs-repair", "reviewed", "verified"],
+          "history": [
+            "unreviewed",
+            "needs-repair",
+            "reviewed",
+            "verified",
+            "reviewed"
+          ],
           "route": "direct",
           "trace": "GeometryApi.edterm -> typed heap adapter and mandatory WASM export -> tspice_edterm -> edterm_c; original unmodified toolkit with full output points.",
-          "executions": ["local-e14-e1931437-wasm", "ci-e14-e1931437-wasm"]
+          "executions": []
         }
       }
     }

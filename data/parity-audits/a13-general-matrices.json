@@ -1292,7 +1292,8 @@
       ],
       "id": "local-cp04-3c3e3f368191-node",
       "kind": "local",
-      "observation": "The isolated Linux Node 22 validation runner exercised both complete lanes on 3c3e3f368191d553e84ecc599d449055df985b1c. The native-required lane completed 8056 comparisons without unexpected skips. https://github.com/rybosome/tspice/actions/runs/45336611602/job/138250075470"
+      "observation": "The isolated Linux Node 22 validation runner exercised both complete lanes on 3c3e3f368191d553e84ecc599d449055df985b1c. The native-required lane completed 8056 comparisons without unexpected skips. https://github.com/rybosome/tspice/actions/runs/45336611602/job/138250075470",
+      "historical": true
     },
     {
       "backend": "node",
@@ -1366,7 +1367,8 @@
       "kind": "ci",
       "commit": "5759b72e80d904295926aa968ee1c07006abdf51",
       "url": "https://github.com/rybosome/tspice/actions/runs/45348374307/job/138288412178",
-      "observation": "The canonical Linux Node 22 native-required job tested the source revision tree and exercised 8056 live comparisons without unexpected skips."
+      "observation": "The canonical Linux Node 22 native-required job tested the source revision tree and exercised 8056 live comparisons without unexpected skips.",
+      "historical": true
     },
     {
       "backend": "wasm",
@@ -1438,7 +1440,8 @@
       ],
       "id": "local-cp04-3c3e3f368191-wasm",
       "kind": "local",
-      "observation": "The isolated Linux Node 22 validation runner exercised both complete lanes on 3c3e3f368191d553e84ecc599d449055df985b1c. The native-required lane completed 8056 comparisons without unexpected skips. https://github.com/rybosome/tspice/actions/runs/45336611602/job/138250075470"
+      "observation": "The isolated Linux Node 22 validation runner exercised both complete lanes on 3c3e3f368191d553e84ecc599d449055df985b1c. The native-required lane completed 8056 comparisons without unexpected skips. https://github.com/rybosome/tspice/actions/runs/45336611602/job/138250075470",
+      "historical": true
     },
     {
       "backend": "wasm",
@@ -1512,7 +1515,8 @@
       "kind": "ci",
       "commit": "5759b72e80d904295926aa968ee1c07006abdf51",
       "url": "https://github.com/rybosome/tspice/actions/runs/45348374307/job/138288412178",
-      "observation": "The canonical Linux Node 22 native-required job tested the source revision tree and exercised 8056 live comparisons without unexpected skips."
+      "observation": "The canonical Linux Node 22 native-required job tested the source revision tree and exercised 8056 live comparisons without unexpected skips.",
+      "historical": true
     }
   ],
   "routines": [
@@ -1587,14 +1591,12 @@
             "reviewed",
             "verified",
             "reviewed",
-            "verified"
+            "verified",
+            "reviewed"
           ],
           "route": "direct",
           "trace": "raw.mequg -> finite shape-checked, owned Node snapshots and mutex-serialized native addon -> tspice_mequg -> mequg_c. Independent oracle: exact locked C copy ABI.",
-          "executions": [
-            "local-cp04-3c3e3f368191-node",
-            "ci-cp04-3c3e3f368191-node"
-          ]
+          "executions": []
         },
         "wasm": {
           "history": [
@@ -1609,14 +1611,12 @@
             "reviewed",
             "verified",
             "reviewed",
-            "verified"
+            "verified",
+            "reviewed"
           ],
           "route": "direct",
           "trace": "raw.mequg -> module-local shape-checked snapshots, transactional allocation and typed WASM export -> tspice_mequg -> mequg_c. Independent oracle: exact locked C copy ABI.",
-          "executions": [
-            "local-cp04-3c3e3f368191-wasm",
-            "ci-cp04-3c3e3f368191-wasm"
-          ]
+          "executions": []
         }
       }
     },
@@ -1710,14 +1710,12 @@
             "reviewed",
             "verified",
             "reviewed",
-            "verified"
+            "verified",
+            "reviewed"
           ],
           "route": "direct",
           "trace": "raw.mtxmg -> finite shape-checked, owned Node snapshots and mutex-serialized native addon -> tspice_mtxmg -> mtxmg_c. Independent oracle: locked SpiceyPy wrapper on positive shapes, exact locked C ABI on degenerate shapes.",
-          "executions": [
-            "local-cp04-3c3e3f368191-node",
-            "ci-cp04-3c3e3f368191-node"
-          ]
+          "executions": []
         },
         "wasm": {
           "history": [
@@ -1732,14 +1730,12 @@
             "reviewed",
             "verified",
             "reviewed",
-            "verified"
+            "verified",
+            "reviewed"
           ],
           "route": "direct",
           "trace": "raw.mtxmg -> module-local shape-checked snapshots, transactional allocation and typed WASM export -> tspice_mtxmg -> mtxmg_c. Independent oracle: locked SpiceyPy wrapper on positive shapes, exact locked C ABI on degenerate shapes.",
-          "executions": [
-            "local-cp04-3c3e3f368191-wasm",
-            "ci-cp04-3c3e3f368191-wasm"
-          ]
+          "executions": []
         }
       }
     },
@@ -1822,14 +1818,12 @@
             "reviewed",
             "verified",
             "reviewed",
-            "verified"
+            "verified",
+            "reviewed"
           ],
           "route": "direct",
           "trace": "raw.mtxvg -> finite shape-checked, owned Node snapshots and mutex-serialized native addon -> tspice_mtxvg -> mtxvg_c. Independent oracle: locked SpiceyPy wrapper on positive shapes, exact locked C ABI on degenerate shapes.",
-          "executions": [
-            "local-cp04-3c3e3f368191-node",
-            "ci-cp04-3c3e3f368191-node"
-          ]
+          "executions": []
         },
         "wasm": {
           "history": [
@@ -1844,14 +1838,12 @@
             "reviewed",
             "verified",
             "reviewed",
-            "verified"
+            "verified",
+            "reviewed"
           ],
           "route": "direct",
           "trace": "raw.mtxvg -> module-local shape-checked snapshots, transactional allocation and typed WASM export -> tspice_mtxvg -> mtxvg_c. Independent oracle: locked SpiceyPy wrapper on positive shapes, exact locked C ABI on degenerate shapes.",
-          "executions": [
-            "local-cp04-3c3e3f368191-wasm",
-            "ci-cp04-3c3e3f368191-wasm"
-          ]
+          "executions": []
         }
       }
     },
@@ -1945,14 +1937,12 @@
             "reviewed",
             "verified",
             "reviewed",
-            "verified"
+            "verified",
+            "reviewed"
           ],
           "route": "direct",
           "trace": "raw.mxmg -> finite shape-checked, owned Node snapshots and mutex-serialized native addon -> tspice_mxmg -> mxmg_c. Independent oracle: locked SpiceyPy wrapper on positive shapes, exact locked C ABI on degenerate shapes.",
-          "executions": [
-            "local-cp04-3c3e3f368191-node",
-            "ci-cp04-3c3e3f368191-node"
-          ]
+          "executions": []
         },
         "wasm": {
           "history": [
@@ -1967,14 +1957,12 @@
             "reviewed",
             "verified",
             "reviewed",
-            "verified"
+            "verified",
+            "reviewed"
           ],
           "route": "direct",
           "trace": "raw.mxmg -> module-local shape-checked snapshots, transactional allocation and typed WASM export -> tspice_mxmg -> mxmg_c. Independent oracle: locked SpiceyPy wrapper on positive shapes, exact locked C ABI on degenerate shapes.",
-          "executions": [
-            "local-cp04-3c3e3f368191-wasm",
-            "ci-cp04-3c3e3f368191-wasm"
-          ]
+          "executions": []
         }
       }
     },
@@ -2062,14 +2050,12 @@
             "reviewed",
             "verified",
             "reviewed",
-            "verified"
+            "verified",
+            "reviewed"
           ],
           "route": "direct",
           "trace": "raw.mxmtg -> finite shape-checked, owned Node snapshots and mutex-serialized native addon -> tspice_mxmtg -> mxmtg_c. Independent oracle: locked SpiceyPy wrapper on positive shapes, exact locked C ABI on degenerate shapes.",
-          "executions": [
-            "local-cp04-3c3e3f368191-node",
-            "ci-cp04-3c3e3f368191-node"
-          ]
+          "executions": []
         },
         "wasm": {
           "history": [
@@ -2084,14 +2070,12 @@
             "reviewed",
             "verified",
             "reviewed",
-            "verified"
+            "verified",
+            "reviewed"
           ],
           "route": "direct",
           "trace": "raw.mxmtg -> module-local shape-checked snapshots, transactional allocation and typed WASM export -> tspice_mxmtg -> mxmtg_c. Independent oracle: locked SpiceyPy wrapper on positive shapes, exact locked C ABI on degenerate shapes.",
-          "executions": [
-            "local-cp04-3c3e3f368191-wasm",
-            "ci-cp04-3c3e3f368191-wasm"
-          ]
+          "executions": []
         }
       }
     },
@@ -2174,14 +2158,12 @@
             "reviewed",
             "verified",
             "reviewed",
-            "verified"
+            "verified",
+            "reviewed"
           ],
           "route": "direct",
           "trace": "raw.mxvg -> finite shape-checked, owned Node snapshots and mutex-serialized native addon -> tspice_mxvg -> mxvg_c. Independent oracle: locked SpiceyPy wrapper on positive shapes, exact locked C ABI on degenerate shapes.",
-          "executions": [
-            "local-cp04-3c3e3f368191-node",
-            "ci-cp04-3c3e3f368191-node"
-          ]
+          "executions": []
         },
         "wasm": {
           "history": [
@@ -2196,14 +2178,12 @@
             "reviewed",
             "verified",
             "reviewed",
-            "verified"
+            "verified",
+            "reviewed"
           ],
           "route": "direct",
           "trace": "raw.mxvg -> module-local shape-checked snapshots, transactional allocation and typed WASM export -> tspice_mxvg -> mxvg_c. Independent oracle: locked SpiceyPy wrapper on positive shapes, exact locked C ABI on degenerate shapes.",
-          "executions": [
-            "local-cp04-3c3e3f368191-wasm",
-            "ci-cp04-3c3e3f368191-wasm"
-          ]
+          "executions": []
         }
       }
     },
@@ -2286,14 +2266,12 @@
             "reviewed",
             "verified",
             "reviewed",
-            "verified"
+            "verified",
+            "reviewed"
           ],
           "route": "direct",
           "trace": "raw.vtmvg -> finite shape-checked, owned Node snapshots and mutex-serialized native addon -> tspice_vtmvg -> vtmvg_c. Independent oracle: locked SpiceyPy wrapper on positive shapes, exact locked C ABI on degenerate shapes.",
-          "executions": [
-            "local-cp04-3c3e3f368191-node",
-            "ci-cp04-3c3e3f368191-node"
-          ]
+          "executions": []
         },
         "wasm": {
           "history": [
@@ -2308,14 +2286,12 @@
             "reviewed",
             "verified",
             "reviewed",
-            "verified"
+            "verified",
+            "reviewed"
           ],
           "route": "direct",
           "trace": "raw.vtmvg -> module-local shape-checked snapshots, transactional allocation and typed WASM export -> tspice_vtmvg -> vtmvg_c. Independent oracle: locked SpiceyPy wrapper on positive shapes, exact locked C ABI on degenerate shapes.",
-          "executions": [
-            "local-cp04-3c3e3f368191-wasm",
-            "ci-cp04-3c3e3f368191-wasm"
-          ]
+          "executions": []
         }
       }
     },
@@ -2398,14 +2374,12 @@
             "reviewed",
             "verified",
             "reviewed",
-            "verified"
+            "verified",
+            "reviewed"
           ],
           "route": "direct",
           "trace": "raw.xposeg -> finite shape-checked, owned Node snapshots and mutex-serialized native addon -> tspice_xposeg -> xposeg_c. Independent oracle: locked SpiceyPy wrapper on positive shapes, exact locked C ABI on degenerate shapes.",
-          "executions": [
-            "local-cp04-3c3e3f368191-node",
-            "ci-cp04-3c3e3f368191-node"
-          ]
+          "executions": []
         },
         "wasm": {
           "history": [
@@ -2420,14 +2394,12 @@
             "reviewed",
             "verified",
             "reviewed",
-            "verified"
+            "verified",
+            "reviewed"
           ],
           "route": "direct",
           "trace": "raw.xposeg -> module-local shape-checked snapshots, transactional allocation and typed WASM export -> tspice_xposeg -> xposeg_c. Independent oracle: locked SpiceyPy wrapper on positive shapes, exact locked C ABI on degenerate shapes.",
-          "executions": [
-            "local-cp04-3c3e3f368191-wasm",
-            "ci-cp04-3c3e3f368191-wasm"
-          ]
+          "executions": []
         }
       }
     }

@@ -515,7 +515,8 @@
         "geometry-vprjpi-parallel",
         "geometry-vprjpi-perpendicular"
       ],
-      "observation": "Both complete required lanes passed locally on 337203c82401736275757e244afe315f86d9cca5. JavaScript: 2,704 parity tests and one expected guard skip. Native-required: 2,472 registered Node/WASM live comparisons; 2,705 parity-package tests with no skips, including the native-required guard; 121 native wrapper, 727 WASM, 28 core and 150 facade tests passed."
+      "observation": "Both complete required lanes passed locally on 337203c82401736275757e244afe315f86d9cca5. JavaScript: 2,704 parity tests and one expected guard skip. Native-required: 2,472 registered Node/WASM live comparisons; 2,705 parity-package tests with no skips, including the native-required guard; 121 native wrapper, 727 WASM, 28 core and 150 facade tests passed.",
+      "historical": true
     },
     {
       "id": "local-e12-337203c8-wasm",
@@ -566,7 +567,8 @@
         "geometry-vprjpi-parallel",
         "geometry-vprjpi-perpendicular"
       ],
-      "observation": "Both complete required lanes passed locally on 337203c82401736275757e244afe315f86d9cca5. JavaScript: 2,704 parity tests and one expected guard skip. Native-required: 2,472 registered Node/WASM live comparisons; 2,705 parity-package tests with no skips, including the native-required guard; 121 native wrapper, 727 WASM, 28 core and 150 facade tests passed."
+      "observation": "Both complete required lanes passed locally on 337203c82401736275757e244afe315f86d9cca5. JavaScript: 2,704 parity tests and one expected guard skip. Native-required: 2,472 registered Node/WASM live comparisons; 2,705 parity-package tests with no skips, including the native-required guard; 121 native wrapper, 727 WASM, 28 core and 150 facade tests passed.",
+      "historical": true
     },
     {
       "id": "ci-e12-337203c8-node",
@@ -619,7 +621,8 @@
       ],
       "commit": "337203c82401736275757e244afe315f86d9cca5",
       "url": "https://github.com/rybosome/tspice/actions/runs/43573364855/job/132382270722",
-      "observation": "Inspected successful Linux Node 22 native-required job 132382270722 on 337203c82401736275757e244afe315f86d9cca5: 2,472 registered Node/WASM live comparisons; 2,705 parity-package tests with no skips, including the native-required guard; 121 native wrapper, 727 WASM, 28 core and 150 facade tests passed."
+      "observation": "Inspected successful Linux Node 22 native-required job 132382270722 on 337203c82401736275757e244afe315f86d9cca5: 2,472 registered Node/WASM live comparisons; 2,705 parity-package tests with no skips, including the native-required guard; 121 native wrapper, 727 WASM, 28 core and 150 facade tests passed.",
+      "historical": true
     },
     {
       "id": "ci-e12-337203c8-wasm",
@@ -672,7 +675,8 @@
       ],
       "commit": "337203c82401736275757e244afe315f86d9cca5",
       "url": "https://github.com/rybosome/tspice/actions/runs/43573364855/job/132382270722",
-      "observation": "Inspected successful Linux Node 22 native-required job 132382270722 on 337203c82401736275757e244afe315f86d9cca5: 2,472 registered Node/WASM live comparisons; 2,705 parity-package tests with no skips, including the native-required guard; 121 native wrapper, 727 WASM, 28 core and 150 facade tests passed."
+      "observation": "Inspected successful Linux Node 22 native-required job 132382270722 on 337203c82401736275757e244afe315f86d9cca5: 2,472 registered Node/WASM live comparisons; 2,705 parity-package tests with no skips, including the native-required guard; 121 native wrapper, 727 WASM, 28 core and 150 facade tests passed.",
+      "historical": true
     }
   ],
   "routines": [
@@ -724,11 +728,12 @@
             "reviewed",
             "verified",
             "reviewed",
-            "verified"
+            "verified",
+            "reviewed"
           ],
           "route": "direct",
           "trace": "raw.nvp2pl -> geometry adapter -> process-serialized native addon -> tspice_nvp2pl -> nvp2pl_c. The locked oracle calls sp.nvp2pl.",
-          "executions": ["local-e12-337203c8-node", "ci-e12-337203c8-node"]
+          "executions": []
         },
         "wasm": {
           "history": [
@@ -738,11 +743,12 @@
             "reviewed",
             "verified",
             "reviewed",
-            "verified"
+            "verified",
+            "reviewed"
           ],
           "route": "direct",
           "trace": "raw.nvp2pl -> geometry adapter -> module-owned scoped WASM buffers -> tspice_nvp2pl -> nvp2pl_c. The locked oracle calls sp.nvp2pl.",
-          "executions": ["local-e12-337203c8-wasm", "ci-e12-337203c8-wasm"]
+          "executions": []
         }
       }
     },
@@ -789,11 +795,12 @@
             "reviewed",
             "verified",
             "reviewed",
-            "verified"
+            "verified",
+            "reviewed"
           ],
           "route": "direct",
           "trace": "raw.pl2nvp -> geometry adapter -> process-serialized native addon -> tspice_pl2nvp -> pl2nvp_c. The locked oracle calls sp.pl2nvp.",
-          "executions": ["local-e12-337203c8-node", "ci-e12-337203c8-node"]
+          "executions": []
         },
         "wasm": {
           "history": [
@@ -803,11 +810,12 @@
             "reviewed",
             "verified",
             "reviewed",
-            "verified"
+            "verified",
+            "reviewed"
           ],
           "route": "direct",
           "trace": "raw.pl2nvp -> geometry adapter -> module-owned scoped WASM buffers -> tspice_pl2nvp -> pl2nvp_c. The locked oracle calls sp.pl2nvp.",
-          "executions": ["local-e12-337203c8-wasm", "ci-e12-337203c8-wasm"]
+          "executions": []
         }
       }
     },
@@ -854,11 +862,12 @@
             "reviewed",
             "verified",
             "reviewed",
-            "verified"
+            "verified",
+            "reviewed"
           ],
           "route": "direct",
           "trace": "raw.pl2psv -> geometry adapter -> process-serialized native addon -> tspice_pl2psv -> pl2psv_c. The locked oracle calls sp.pl2psv.",
-          "executions": ["local-e12-337203c8-node", "ci-e12-337203c8-node"]
+          "executions": []
         },
         "wasm": {
           "history": [
@@ -868,11 +877,12 @@
             "reviewed",
             "verified",
             "reviewed",
-            "verified"
+            "verified",
+            "reviewed"
           ],
           "route": "direct",
           "trace": "raw.pl2psv -> geometry adapter -> module-owned scoped WASM buffers -> tspice_pl2psv -> pl2psv_c. The locked oracle calls sp.pl2psv.",
-          "executions": ["local-e12-337203c8-wasm", "ci-e12-337203c8-wasm"]
+          "executions": []
         }
       }
     },
@@ -929,11 +939,12 @@
             "reviewed",
             "verified",
             "reviewed",
-            "verified"
+            "verified",
+            "reviewed"
           ],
           "route": "direct",
           "trace": "raw.psv2pl -> geometry adapter -> process-serialized native addon -> tspice_psv2pl -> psv2pl_c. The locked oracle calls sp.psv2pl.",
-          "executions": ["local-e12-337203c8-node", "ci-e12-337203c8-node"]
+          "executions": []
         },
         "wasm": {
           "history": [
@@ -943,11 +954,12 @@
             "reviewed",
             "verified",
             "reviewed",
-            "verified"
+            "verified",
+            "reviewed"
           ],
           "route": "direct",
           "trace": "raw.psv2pl -> geometry adapter -> module-owned scoped WASM buffers -> tspice_psv2pl -> psv2pl_c. The locked oracle calls sp.psv2pl.",
-          "executions": ["local-e12-337203c8-wasm", "ci-e12-337203c8-wasm"]
+          "executions": []
         }
       }
     },
@@ -1009,11 +1021,12 @@
             "reviewed",
             "verified",
             "reviewed",
-            "verified"
+            "verified",
+            "reviewed"
           ],
           "route": "direct",
           "trace": "raw.inrypl -> geometry adapter -> process-serialized native addon -> tspice_inrypl -> inrypl_c. The locked oracle calls sp.inrypl.",
-          "executions": ["local-e12-337203c8-node", "ci-e12-337203c8-node"]
+          "executions": []
         },
         "wasm": {
           "history": [
@@ -1023,11 +1036,12 @@
             "reviewed",
             "verified",
             "reviewed",
-            "verified"
+            "verified",
+            "reviewed"
           ],
           "route": "direct",
           "trace": "raw.inrypl -> geometry adapter -> module-owned scoped WASM buffers -> tspice_inrypl -> inrypl_c. The locked oracle calls sp.inrypl.",
-          "executions": ["local-e12-337203c8-wasm", "ci-e12-337203c8-wasm"]
+          "executions": []
         }
       }
     },
@@ -1074,11 +1088,12 @@
             "reviewed",
             "verified",
             "reviewed",
-            "verified"
+            "verified",
+            "reviewed"
           ],
           "route": "direct",
           "trace": "raw.vprjp -> geometry adapter -> process-serialized native addon -> tspice_vprjp -> vprjp_c. The locked oracle calls sp.vprjp.",
-          "executions": ["local-e12-337203c8-node", "ci-e12-337203c8-node"]
+          "executions": []
         },
         "wasm": {
           "history": [
@@ -1088,11 +1103,12 @@
             "reviewed",
             "verified",
             "reviewed",
-            "verified"
+            "verified",
+            "reviewed"
           ],
           "route": "direct",
           "trace": "raw.vprjp -> geometry adapter -> module-owned scoped WASM buffers -> tspice_vprjp -> vprjp_c. The locked oracle calls sp.vprjp.",
-          "executions": ["local-e12-337203c8-wasm", "ci-e12-337203c8-wasm"]
+          "executions": []
         }
       }
     },
@@ -1139,11 +1155,12 @@
             "reviewed",
             "verified",
             "reviewed",
-            "verified"
+            "verified",
+            "reviewed"
           ],
           "route": "direct",
           "trace": "raw.vprjpi -> geometry adapter -> process-serialized native addon -> tspice_vprjpi -> vprjpi_c. The locked oracle calls sp.vprjpi.",
-          "executions": ["local-e12-337203c8-node", "ci-e12-337203c8-node"]
+          "executions": []
         },
         "wasm": {
           "history": [
@@ -1153,11 +1170,12 @@
             "reviewed",
             "verified",
             "reviewed",
-            "verified"
+            "verified",
+            "reviewed"
           ],
           "route": "direct",
           "trace": "raw.vprjpi -> geometry adapter -> module-owned scoped WASM buffers -> tspice_vprjpi -> vprjpi_c. The locked oracle calls sp.vprjpi.",
-          "executions": ["local-e12-337203c8-wasm", "ci-e12-337203c8-wasm"]
+          "executions": []
         }
       }
     },
@@ -1209,11 +1227,12 @@
             "reviewed",
             "verified",
             "reviewed",
-            "verified"
+            "verified",
+            "reviewed"
           ],
           "route": "direct",
           "trace": "raw.nplnpt -> geometry adapter -> process-serialized native addon -> tspice_nplnpt -> nplnpt_c. The locked oracle calls sp.nplnpt.",
-          "executions": ["local-e12-337203c8-node", "ci-e12-337203c8-node"]
+          "executions": []
         },
         "wasm": {
           "history": [
@@ -1223,11 +1242,12 @@
             "reviewed",
             "verified",
             "reviewed",
-            "verified"
+            "verified",
+            "reviewed"
           ],
           "route": "direct",
           "trace": "raw.nplnpt -> geometry adapter -> module-owned scoped WASM buffers -> tspice_nplnpt -> nplnpt_c. The locked oracle calls sp.nplnpt.",
-          "executions": ["local-e12-337203c8-wasm", "ci-e12-337203c8-wasm"]
+          "executions": []
         }
       }
     }

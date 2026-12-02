@@ -1540,7 +1540,8 @@
       ],
       "id": "local-cp04-3c3e3f368191-node",
       "kind": "local",
-      "observation": "The isolated Linux Node 22 validation runner exercised both complete lanes on 3c3e3f368191d553e84ecc599d449055df985b1c. The native-required lane completed 8056 comparisons without unexpected skips. https://github.com/rybosome/tspice/actions/runs/45336611602/job/138250075470"
+      "observation": "The isolated Linux Node 22 validation runner exercised both complete lanes on 3c3e3f368191d553e84ecc599d449055df985b1c. The native-required lane completed 8056 comparisons without unexpected skips. https://github.com/rybosome/tspice/actions/runs/45336611602/job/138250075470",
+      "historical": true
     },
     {
       "backend": "node",
@@ -1599,7 +1600,8 @@
       "kind": "ci",
       "commit": "5759b72e80d904295926aa968ee1c07006abdf51",
       "url": "https://github.com/rybosome/tspice/actions/runs/45348374307/job/138288412178",
-      "observation": "The canonical Linux Node 22 native-required job tested the source revision tree and exercised 8056 live comparisons without unexpected skips."
+      "observation": "The canonical Linux Node 22 native-required job tested the source revision tree and exercised 8056 live comparisons without unexpected skips.",
+      "historical": true
     },
     {
       "backend": "wasm",
@@ -1656,7 +1658,8 @@
       ],
       "id": "local-cp04-3c3e3f368191-wasm",
       "kind": "local",
-      "observation": "The isolated Linux Node 22 validation runner exercised both complete lanes on 3c3e3f368191d553e84ecc599d449055df985b1c. The native-required lane completed 8056 comparisons without unexpected skips. https://github.com/rybosome/tspice/actions/runs/45336611602/job/138250075470"
+      "observation": "The isolated Linux Node 22 validation runner exercised both complete lanes on 3c3e3f368191d553e84ecc599d449055df985b1c. The native-required lane completed 8056 comparisons without unexpected skips. https://github.com/rybosome/tspice/actions/runs/45336611602/job/138250075470",
+      "historical": true
     },
     {
       "backend": "wasm",
@@ -1715,7 +1718,8 @@
       "kind": "ci",
       "commit": "5759b72e80d904295926aa968ee1c07006abdf51",
       "url": "https://github.com/rybosome/tspice/actions/runs/45348374307/job/138288412178",
-      "observation": "The canonical Linux Node 22 native-required job tested the source revision tree and exercised 8056 live comparisons without unexpected skips."
+      "observation": "The canonical Linux Node 22 native-required job tested the source revision tree and exercised 8056 live comparisons without unexpected skips.",
+      "historical": true
     }
   ],
   "routines": [
@@ -1787,14 +1791,12 @@
             "reviewed",
             "verified",
             "reviewed",
-            "verified"
+            "verified",
+            "reviewed"
           ],
           "route": "direct",
           "trace": "raw.dafbbs -> Node owner registry and mutex-protected native addon -> shared tspice_dafbbs -> dafbbs_c.",
-          "executions": [
-            "local-cp04-3c3e3f368191-node",
-            "ci-cp04-3c3e3f368191-node"
-          ]
+          "executions": []
         },
         "wasm": {
           "history": [
@@ -1808,14 +1810,12 @@
             "reviewed",
             "verified",
             "reviewed",
-            "verified"
+            "verified",
+            "reviewed"
           ],
           "route": "direct",
           "trace": "raw.dafbbs -> WASM owner registry and scoped linear-memory buffers -> shared tspice_dafbbs -> dafbbs_c.",
-          "executions": [
-            "local-cp04-3c3e3f368191-wasm",
-            "ci-cp04-3c3e3f368191-wasm"
-          ]
+          "executions": []
         }
       }
     },
@@ -1887,14 +1887,12 @@
             "reviewed",
             "verified",
             "reviewed",
-            "verified"
+            "verified",
+            "reviewed"
           ],
           "route": "direct",
           "trace": "raw.dafcs -> Node owner registry and mutex-protected native addon -> shared tspice_dafcs -> dafcs_c.",
-          "executions": [
-            "local-cp04-3c3e3f368191-node",
-            "ci-cp04-3c3e3f368191-node"
-          ]
+          "executions": []
         },
         "wasm": {
           "history": [
@@ -1908,14 +1906,12 @@
             "reviewed",
             "verified",
             "reviewed",
-            "verified"
+            "verified",
+            "reviewed"
           ],
           "route": "direct",
           "trace": "raw.dafcs -> WASM owner registry and scoped linear-memory buffers -> shared tspice_dafcs -> dafcs_c.",
-          "executions": [
-            "local-cp04-3c3e3f368191-wasm",
-            "ci-cp04-3c3e3f368191-wasm"
-          ]
+          "executions": []
         }
       }
     },
@@ -2005,14 +2001,12 @@
             "reviewed",
             "verified",
             "reviewed",
-            "verified"
+            "verified",
+            "reviewed"
           ],
           "route": "alias",
           "trace": "raw.daffpa -> Node owner registry and mutex-protected native addon -> shared tspice_daffpa -> dafcs_c -> chkin_c -> linked daffpa_ -> chkout_c.",
-          "executions": [
-            "local-cp04-3c3e3f368191-node",
-            "ci-cp04-3c3e3f368191-node"
-          ]
+          "executions": []
         },
         "wasm": {
           "history": [
@@ -2027,14 +2021,12 @@
             "reviewed",
             "verified",
             "reviewed",
-            "verified"
+            "verified",
+            "reviewed"
           ],
           "route": "alias",
           "trace": "raw.daffpa -> WASM owner registry and scoped linear-memory buffers -> shared tspice_daffpa -> dafcs_c -> chkin_c -> linked daffpa_ -> chkout_c.",
-          "executions": [
-            "local-cp04-3c3e3f368191-wasm",
-            "ci-cp04-3c3e3f368191-wasm"
-          ]
+          "executions": []
         }
       }
     },
@@ -2123,14 +2115,12 @@
             "reviewed",
             "verified",
             "reviewed",
-            "verified"
+            "verified",
+            "reviewed"
           ],
           "route": "direct",
           "trace": "raw.dafgh -> Node owner registry and mutex-protected native addon -> shared tspice_dafgh -> dafgh_c -> existing owner-local reference.",
-          "executions": [
-            "local-cp04-3c3e3f368191-node",
-            "ci-cp04-3c3e3f368191-node"
-          ]
+          "executions": []
         },
         "wasm": {
           "history": [
@@ -2145,14 +2135,12 @@
             "reviewed",
             "verified",
             "reviewed",
-            "verified"
+            "verified",
+            "reviewed"
           ],
           "route": "direct",
           "trace": "raw.dafgh -> WASM owner registry and scoped linear-memory buffers -> shared tspice_dafgh -> dafgh_c -> existing owner-local reference.",
-          "executions": [
-            "local-cp04-3c3e3f368191-wasm",
-            "ci-cp04-3c3e3f368191-wasm"
-          ]
+          "executions": []
         }
       }
     },
@@ -2251,14 +2239,12 @@
             "reviewed",
             "verified",
             "reviewed",
-            "verified"
+            "verified",
+            "reviewed"
           ],
           "route": "direct",
           "trace": "raw.dafgn -> Node owner registry and mutex-protected native addon -> shared tspice_dafgn -> dafcs_c -> dafgn_c -> strict UTF-8 decode.",
-          "executions": [
-            "local-cp04-3c3e3f368191-node",
-            "ci-cp04-3c3e3f368191-node"
-          ]
+          "executions": []
         },
         "wasm": {
           "history": [
@@ -2273,14 +2259,12 @@
             "reviewed",
             "verified",
             "reviewed",
-            "verified"
+            "verified",
+            "reviewed"
           ],
           "route": "direct",
           "trace": "raw.dafgn -> WASM owner registry and scoped linear-memory buffers -> shared tspice_dafgn -> dafcs_c -> dafgn_c -> strict UTF-8 decode.",
-          "executions": [
-            "local-cp04-3c3e3f368191-wasm",
-            "ci-cp04-3c3e3f368191-wasm"
-          ]
+          "executions": []
         }
       }
     },
@@ -2375,14 +2359,12 @@
             "reviewed",
             "verified",
             "reviewed",
-            "verified"
+            "verified",
+            "reviewed"
           ],
           "route": "direct",
           "trace": "raw.dafgs -> Node owner registry and mutex-protected native addon -> shared tspice_dafgs -> dafcs_c -> dafhsf_c -> dafgs_c -> owned Uint8Array.",
-          "executions": [
-            "local-cp04-3c3e3f368191-node",
-            "ci-cp04-3c3e3f368191-node"
-          ]
+          "executions": []
         },
         "wasm": {
           "history": [
@@ -2397,14 +2379,12 @@
             "reviewed",
             "verified",
             "reviewed",
-            "verified"
+            "verified",
+            "reviewed"
           ],
           "route": "direct",
           "trace": "raw.dafgs -> WASM owner registry and scoped linear-memory buffers -> shared tspice_dafgs -> dafcs_c -> dafhsf_c -> dafgs_c -> owned Uint8Array.",
-          "executions": [
-            "local-cp04-3c3e3f368191-wasm",
-            "ci-cp04-3c3e3f368191-wasm"
-          ]
+          "executions": []
         }
       }
     },
@@ -2471,14 +2451,12 @@
             "reviewed",
             "verified",
             "reviewed",
-            "verified"
+            "verified",
+            "reviewed"
           ],
           "route": "direct",
           "trace": "raw.dafhsf -> Node owner registry and mutex-protected native addon -> shared tspice_dafhsf -> dafhsf_c.",
-          "executions": [
-            "local-cp04-3c3e3f368191-node",
-            "ci-cp04-3c3e3f368191-node"
-          ]
+          "executions": []
         },
         "wasm": {
           "history": [
@@ -2492,14 +2470,12 @@
             "reviewed",
             "verified",
             "reviewed",
-            "verified"
+            "verified",
+            "reviewed"
           ],
           "route": "direct",
           "trace": "raw.dafhsf -> WASM owner registry and scoped linear-memory buffers -> shared tspice_dafhsf -> dafhsf_c.",
-          "executions": [
-            "local-cp04-3c3e3f368191-wasm",
-            "ci-cp04-3c3e3f368191-wasm"
-          ]
+          "executions": []
         }
       }
     },
@@ -2597,14 +2573,12 @@
             "reviewed",
             "verified",
             "reviewed",
-            "verified"
+            "verified",
+            "reviewed"
           ],
           "route": "direct",
           "trace": "raw.dafopw -> Node owner registry and mutex-protected native addon -> shared tspice_dafopw -> dafopw_c.",
-          "executions": [
-            "local-cp04-3c3e3f368191-node",
-            "ci-cp04-3c3e3f368191-node"
-          ]
+          "executions": []
         },
         "wasm": {
           "history": [
@@ -2619,14 +2593,12 @@
             "reviewed",
             "verified",
             "reviewed",
-            "verified"
+            "verified",
+            "reviewed"
           ],
           "route": "direct",
           "trace": "raw.dafopw -> WASM owner registry and scoped linear-memory buffers -> shared tspice_dafopw -> dafopw_c.",
-          "executions": [
-            "local-cp04-3c3e3f368191-wasm",
-            "ci-cp04-3c3e3f368191-wasm"
-          ]
+          "executions": []
         }
       }
     }

@@ -927,7 +927,8 @@
       ],
       "id": "local-cp04-3c3e3f368191-node",
       "kind": "local",
-      "observation": "The isolated Linux Node 22 validation runner exercised both complete lanes on 3c3e3f368191d553e84ecc599d449055df985b1c. The native-required lane completed 8056 comparisons without unexpected skips. https://github.com/rybosome/tspice/actions/runs/45336611602/job/138250075470"
+      "observation": "The isolated Linux Node 22 validation runner exercised both complete lanes on 3c3e3f368191d553e84ecc599d449055df985b1c. The native-required lane completed 8056 comparisons without unexpected skips. https://github.com/rybosome/tspice/actions/runs/45336611602/job/138250075470",
+      "historical": true
     },
     {
       "backend": "node",
@@ -1023,7 +1024,8 @@
       "kind": "ci",
       "commit": "5759b72e80d904295926aa968ee1c07006abdf51",
       "url": "https://github.com/rybosome/tspice/actions/runs/45348374307/job/138288412178",
-      "observation": "The canonical Linux Node 22 native-required job tested the source revision tree and exercised 8056 live comparisons without unexpected skips."
+      "observation": "The canonical Linux Node 22 native-required job tested the source revision tree and exercised 8056 live comparisons without unexpected skips.",
+      "historical": true
     },
     {
       "backend": "wasm",
@@ -1117,7 +1119,8 @@
       ],
       "id": "local-cp04-3c3e3f368191-wasm",
       "kind": "local",
-      "observation": "The isolated Linux Node 22 validation runner exercised both complete lanes on 3c3e3f368191d553e84ecc599d449055df985b1c. The native-required lane completed 8056 comparisons without unexpected skips. https://github.com/rybosome/tspice/actions/runs/45336611602/job/138250075470"
+      "observation": "The isolated Linux Node 22 validation runner exercised both complete lanes on 3c3e3f368191d553e84ecc599d449055df985b1c. The native-required lane completed 8056 comparisons without unexpected skips. https://github.com/rybosome/tspice/actions/runs/45336611602/job/138250075470",
+      "historical": true
     },
     {
       "backend": "wasm",
@@ -1213,7 +1216,8 @@
       "kind": "ci",
       "commit": "5759b72e80d904295926aa968ee1c07006abdf51",
       "url": "https://github.com/rybosome/tspice/actions/runs/45348374307/job/138288412178",
-      "observation": "The canonical Linux Node 22 native-required job tested the source revision tree and exercised 8056 live comparisons without unexpected skips."
+      "observation": "The canonical Linux Node 22 native-required job tested the source revision tree and exercised 8056 live comparisons without unexpected skips.",
+      "historical": true
     }
   ],
   "routines": [
@@ -1285,14 +1289,12 @@
             "reviewed",
             "verified",
             "reviewed",
-            "verified"
+            "verified",
+            "reviewed"
           ],
           "route": "direct",
           "trace": "EkApi.ekacec -> serialized native addon -> tspice_ekacec -> ekacec_c on canonical writes; length, class and ownership guards. Recover from real type and ordinal errors, validate the physical input storage, and persist the actual mutation before an independent reader opens the file.",
-          "executions": [
-            "local-cp04-3c3e3f368191-node",
-            "ci-cp04-3c3e3f368191-node"
-          ]
+          "executions": []
         },
         "wasm": {
           "history": [
@@ -1302,14 +1304,12 @@
             "reviewed",
             "verified",
             "reviewed",
-            "verified"
+            "verified",
+            "reviewed"
           ],
           "route": "direct",
           "trace": "EkApi.ekacec -> required WASM export and scoped buffers -> tspice_ekacec -> ekacec_c on canonical writes; length, class and ownership guards. Recover from real type and ordinal errors, validate the physical input storage, and persist the actual mutation before an independent reader opens the file.",
-          "executions": [
-            "local-cp04-3c3e3f368191-wasm",
-            "ci-cp04-3c3e3f368191-wasm"
-          ]
+          "executions": []
         }
       }
     },
@@ -1386,14 +1386,12 @@
             "reviewed",
             "verified",
             "reviewed",
-            "verified"
+            "verified",
+            "reviewed"
           ],
           "route": "direct",
           "trace": "EkApi.ekaced -> serialized native addon -> tspice_ekaced -> ekaced_c on canonical writes; length, class and ownership guards. Recover from real type and ordinal errors, validate the physical input storage, and persist the actual mutation before an independent reader opens the file.",
-          "executions": [
-            "local-cp04-3c3e3f368191-node",
-            "ci-cp04-3c3e3f368191-node"
-          ]
+          "executions": []
         },
         "wasm": {
           "history": [
@@ -1403,14 +1401,12 @@
             "reviewed",
             "verified",
             "reviewed",
-            "verified"
+            "verified",
+            "reviewed"
           ],
           "route": "direct",
           "trace": "EkApi.ekaced -> required WASM export and scoped buffers -> tspice_ekaced -> ekaced_c on canonical writes; length, class and ownership guards. Recover from real type and ordinal errors, validate the physical input storage, and persist the actual mutation before an independent reader opens the file.",
-          "executions": [
-            "local-cp04-3c3e3f368191-wasm",
-            "ci-cp04-3c3e3f368191-wasm"
-          ]
+          "executions": []
         }
       }
     },
@@ -1487,14 +1483,12 @@
             "reviewed",
             "verified",
             "reviewed",
-            "verified"
+            "verified",
+            "reviewed"
           ],
           "route": "direct",
           "trace": "EkApi.ekacei -> serialized native addon -> tspice_ekacei -> ekacei_c on canonical writes; length, class and ownership guards. Recover from real type and ordinal errors, validate the physical input storage, and persist the actual mutation before an independent reader opens the file.",
-          "executions": [
-            "local-cp04-3c3e3f368191-node",
-            "ci-cp04-3c3e3f368191-node"
-          ]
+          "executions": []
         },
         "wasm": {
           "history": [
@@ -1504,14 +1498,12 @@
             "reviewed",
             "verified",
             "reviewed",
-            "verified"
+            "verified",
+            "reviewed"
           ],
           "route": "direct",
           "trace": "EkApi.ekacei -> required WASM export and scoped buffers -> tspice_ekacei -> ekacei_c on canonical writes; length, class and ownership guards. Recover from real type and ordinal errors, validate the physical input storage, and persist the actual mutation before an independent reader opens the file.",
-          "executions": [
-            "local-cp04-3c3e3f368191-wasm",
-            "ci-cp04-3c3e3f368191-wasm"
-          ]
+          "executions": []
         }
       }
     },
@@ -1612,14 +1604,12 @@
             "reviewed",
             "verified",
             "reviewed",
-            "verified"
+            "verified",
+            "reviewed"
           ],
           "route": "composed",
           "trace": "EkApi.ekrcec -> serialized native addon -> tspice_ekrcec -> ekrcec_ initialized SPICELIB reader; canonical C string checks and original physical file.Pinned C readers copy a private logical even after an inner error. Measure actual buffer capacity before invoking initialized, traced SPICELIB; preserve the early C-level checks.",
-          "executions": [
-            "local-cp04-3c3e3f368191-node",
-            "ci-cp04-3c3e3f368191-node"
-          ]
+          "executions": []
         },
         "wasm": {
           "history": [
@@ -1629,14 +1619,12 @@
             "reviewed",
             "verified",
             "reviewed",
-            "verified"
+            "verified",
+            "reviewed"
           ],
           "route": "composed",
           "trace": "EkApi.ekrcec -> required WASM export and scoped buffers -> tspice_ekrcec -> ekrcec_ initialized SPICELIB reader; canonical C string checks and original physical file.Pinned C readers copy a private logical even after an inner error. Measure actual buffer capacity before invoking initialized, traced SPICELIB; preserve the early C-level checks.",
-          "executions": [
-            "local-cp04-3c3e3f368191-wasm",
-            "ci-cp04-3c3e3f368191-wasm"
-          ]
+          "executions": []
         }
       }
     },
@@ -1722,14 +1710,12 @@
             "reviewed",
             "verified",
             "reviewed",
-            "verified"
+            "verified",
+            "reviewed"
           ],
           "route": "composed",
           "trace": "EkApi.ekrced -> serialized native addon -> tspice_ekrced -> ekrced_ initialized SPICELIB reader; canonical C string checks and original physical file.Pinned C readers copy a private logical even after an inner error. Measure actual buffer capacity before invoking initialized, traced SPICELIB; preserve the early C-level checks.",
-          "executions": [
-            "local-cp04-3c3e3f368191-node",
-            "ci-cp04-3c3e3f368191-node"
-          ]
+          "executions": []
         },
         "wasm": {
           "history": [
@@ -1739,14 +1725,12 @@
             "reviewed",
             "verified",
             "reviewed",
-            "verified"
+            "verified",
+            "reviewed"
           ],
           "route": "composed",
           "trace": "EkApi.ekrced -> required WASM export and scoped buffers -> tspice_ekrced -> ekrced_ initialized SPICELIB reader; canonical C string checks and original physical file.Pinned C readers copy a private logical even after an inner error. Measure actual buffer capacity before invoking initialized, traced SPICELIB; preserve the early C-level checks.",
-          "executions": [
-            "local-cp04-3c3e3f368191-wasm",
-            "ci-cp04-3c3e3f368191-wasm"
-          ]
+          "executions": []
         }
       }
     },
@@ -1827,14 +1811,12 @@
             "reviewed",
             "verified",
             "reviewed",
-            "verified"
+            "verified",
+            "reviewed"
           ],
           "route": "composed",
           "trace": "EkApi.ekrcei -> serialized native addon -> tspice_ekrcei -> ekrcei_ initialized SPICELIB reader; canonical C string checks and original physical file.Pinned C readers copy a private logical even after an inner error. Measure actual buffer capacity before invoking initialized, traced SPICELIB; preserve the early C-level checks.",
-          "executions": [
-            "local-cp04-3c3e3f368191-node",
-            "ci-cp04-3c3e3f368191-node"
-          ]
+          "executions": []
         },
         "wasm": {
           "history": [
@@ -1844,14 +1826,12 @@
             "reviewed",
             "verified",
             "reviewed",
-            "verified"
+            "verified",
+            "reviewed"
           ],
           "route": "composed",
           "trace": "EkApi.ekrcei -> required WASM export and scoped buffers -> tspice_ekrcei -> ekrcei_ initialized SPICELIB reader; canonical C string checks and original physical file.Pinned C readers copy a private logical even after an inner error. Measure actual buffer capacity before invoking initialized, traced SPICELIB; preserve the early C-level checks.",
-          "executions": [
-            "local-cp04-3c3e3f368191-wasm",
-            "ci-cp04-3c3e3f368191-wasm"
-          ]
+          "executions": []
         }
       }
     },
@@ -1918,14 +1898,12 @@
             "reviewed",
             "verified",
             "reviewed",
-            "verified"
+            "verified",
+            "reviewed"
           ],
           "route": "direct",
           "trace": "EkApi.ekucec -> serialized native addon -> tspice_ekucec -> ekucec_c on canonical writes; length, class and ownership guards. Recover from real type and ordinal errors, validate the physical input storage, and persist the actual mutation before an independent reader opens the file.",
-          "executions": [
-            "local-cp04-3c3e3f368191-node",
-            "ci-cp04-3c3e3f368191-node"
-          ]
+          "executions": []
         },
         "wasm": {
           "history": [
@@ -1935,14 +1913,12 @@
             "reviewed",
             "verified",
             "reviewed",
-            "verified"
+            "verified",
+            "reviewed"
           ],
           "route": "direct",
           "trace": "EkApi.ekucec -> required WASM export and scoped buffers -> tspice_ekucec -> ekucec_c on canonical writes; length, class and ownership guards. Recover from real type and ordinal errors, validate the physical input storage, and persist the actual mutation before an independent reader opens the file.",
-          "executions": [
-            "local-cp04-3c3e3f368191-wasm",
-            "ci-cp04-3c3e3f368191-wasm"
-          ]
+          "executions": []
         }
       }
     },
@@ -2036,14 +2012,12 @@
             "reviewed",
             "verified",
             "reviewed",
-            "verified"
+            "verified",
+            "reviewed"
           ],
           "route": "direct",
           "trace": "EkApi.ekuced -> serialized native addon -> tspice_ekuced -> ekuced_c on canonical writes; length, class and ownership guards. Recover from real type and ordinal errors, validate the physical input storage, and persist the actual mutation before an independent reader opens the file.",
-          "executions": [
-            "local-cp04-3c3e3f368191-node",
-            "ci-cp04-3c3e3f368191-node"
-          ]
+          "executions": []
         },
         "wasm": {
           "history": [
@@ -2053,14 +2027,12 @@
             "reviewed",
             "verified",
             "reviewed",
-            "verified"
+            "verified",
+            "reviewed"
           ],
           "route": "direct",
           "trace": "EkApi.ekuced -> required WASM export and scoped buffers -> tspice_ekuced -> ekuced_c on canonical writes; length, class and ownership guards. Recover from real type and ordinal errors, validate the physical input storage, and persist the actual mutation before an independent reader opens the file.",
-          "executions": [
-            "local-cp04-3c3e3f368191-wasm",
-            "ci-cp04-3c3e3f368191-wasm"
-          ]
+          "executions": []
         }
       }
     },
@@ -2141,14 +2113,12 @@
             "reviewed",
             "verified",
             "reviewed",
-            "verified"
+            "verified",
+            "reviewed"
           ],
           "route": "direct",
           "trace": "EkApi.ekucei -> serialized native addon -> tspice_ekucei -> ekucei_c on canonical writes; length, class and ownership guards. Recover from real type and ordinal errors, validate the physical input storage, and persist the actual mutation before an independent reader opens the file.",
-          "executions": [
-            "local-cp04-3c3e3f368191-node",
-            "ci-cp04-3c3e3f368191-node"
-          ]
+          "executions": []
         },
         "wasm": {
           "history": [
@@ -2158,14 +2128,12 @@
             "reviewed",
             "verified",
             "reviewed",
-            "verified"
+            "verified",
+            "reviewed"
           ],
           "route": "direct",
           "trace": "EkApi.ekucei -> required WASM export and scoped buffers -> tspice_ekucei -> ekucei_c on canonical writes; length, class and ownership guards. Recover from real type and ordinal errors, validate the physical input storage, and persist the actual mutation before an independent reader opens the file.",
-          "executions": [
-            "local-cp04-3c3e3f368191-wasm",
-            "ci-cp04-3c3e3f368191-wasm"
-          ]
+          "executions": []
         }
       }
     }

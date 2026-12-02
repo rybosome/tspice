@@ -13,8 +13,8 @@ SpiceRawBackend is composed from: `TimeApi`, `StringsApi`, `KernelsApi`, `Kernel
 ## Summary
 
 - Total routines (NAIF index): 652
-- Implemented now (SpiceRawBackend): 561
-- Planned (not yet implemented): 88
+- Implemented now (SpiceRawBackend): 627
+- Planned (not yet implemented): 22
 - Excluded: 3
 
 ## Implemented now
@@ -49,6 +49,7 @@ SpiceRawBackend is composed from: `TimeApi`, `StringsApi`, `KernelsApi`, `Kernel
 | `bsrchi_c` | Binary search for an integer value |
 | `card_c` | Cardinality of a cell |
 | `ccifrm_c` | Class and class ID to associated frame |
+| `cgv2el_c` | Center and generating vectors to ellipse |
 | `chbder_c` | Derivatives of a Chebyshev expansion |
 | `chbigr_c` | Chebyshev expansion integral |
 | `chbint_c` | Interpolate a Chebyshev expansion |
@@ -152,6 +153,7 @@ SpiceRawBackend is composed from: `TimeApi`, `StringsApi`, `KernelsApi`, `Kernel
 | `dlafps_c` | DLA, find previous segment |
 | `dlaopn_c` | DLA, open new file |
 | `dlatdr_c` | Derivative of latitudinal w.r.t. rectangular |
+| `dnearp_c` | Derivative of near point |
 | `dp2hx_c` | D.p. number to hexadecimal string |
 | `dpgrdr_c` | Derivative of planetographic w.r.t. rectangular |
 | `dpmax_c` | Largest DP number |
@@ -164,12 +166,25 @@ SpiceRawBackend is composed from: `TimeApi`, `StringsApi`, `KernelsApi`, `Kernel
 | `drdpgr_c` | Derivative of rectangular w.r.t. planetographic |
 | `drdsph_c` | Derivative of rectangular w.r.t. spherical |
 | `dskb02_c` | DSK, fetch type 2 bookkeeping data |
+| `dskcls_c` | DSK, close file |
+| `dskd02_c` | DSK, fetch d.p. type 2 data |
 | `dskgd_c` | DSK, return DSK segment descriptor |
+| `dskgtl_c` | DSK, get tolerance |
+| `dski02_c` | DSK, fetch integer type 2 data |
 | `dskmi2_c` | DSK, make spatial index for type 2 segment |
+| `dskn02_c` | DSK, type 2, compute normal vector for plate |
 | `dskobj_c` | DSK, get object IDs |
 | `dskopn_c` | DSK, open new file |
+| `dskp02_c` | DSK, fetch type 2 plate data |
+| `dskrb2_c` | DSK, determine range bounds for plate set |
 | `dsksrf_c` | DSK, get surface IDs for body |
+| `dskstl_c` | DSK, set tolerance |
+| `dskv02_c` | DSK, fetch type 2 vertex data |
 | `dskw02_c` | DSK, write type 2 segment |
+| `dskx02_c` | DSK, ray-surface intercept, type 2 |
+| `dskxsi_c` | DSK, ray-surface intercept with source information |
+| `dskxv_c` | DSK, ray-surface intercept, vectorized |
+| `dskz02_c` | DSK, fetch type 2 model size parameters |
 | `dsphdr_c` | Derivative of spherical w.r.t. rectangular |
 | `dtpool_c` | Data for a kernel pool variable |
 | `ducrss_c` | Unit Normalized Cross Product and Derivative |
@@ -179,6 +194,10 @@ SpiceRawBackend is composed from: `TimeApi`, `StringsApi`, `KernelsApi`, `Kernel
 | `dvnorm_c` | Derivative of vector norm |
 | `dvpool_c` | Delete a variable from the kernel pool |
 | `dvsep_c` | Time derivative of separation angle |
+| `edlimb_c` | Ellipsoid Limb |
+| `ednmpt_c` | Ellipsoid normal vector to surface point |
+| `edpnt_c` | Ellipsoid point |
+| `edterm_c` | Ellipsoid terminator |
 | `ekacec_c` | EK, add character data to column |
 | `ekaced_c` | EK, add d.p. data to column |
 | `ekacei_c` | EK, add integer data to column |
@@ -216,6 +235,7 @@ SpiceRawBackend is composed from: `TimeApi`, `StringsApi`, `KernelsApi`, `Kernel
 | `ekuced_c` | EK, update d.p. column entry |
 | `ekucei_c` | EK, update integer column entry |
 | `ekuef_c` | EK, unload event file |
+| `el2cgv_c` | Ellipse to center and generating vectors |
 | `elemc_c` | Element of a character set |
 | `elemd_c` | Element of a double precision set |
 | `elemi_c` | Element of an integer set |
@@ -238,6 +258,8 @@ SpiceRawBackend is composed from: `TimeApi`, `StringsApi`, `KernelsApi`, `Kernel
 | `failed_c` | Error Status Indicator |
 | `filld_c` | Fill a double precision array |
 | `filli_c` | Fill an integer array |
+| `fovray_c` | Is ray in FOV at time? |
+| `fovtrg_c` | Is target in FOV at time? |
 | `frame_c` | Build a right handed coordinate frame |
 | `frinfo_c` | Frame Information |
 | `frmnam_c` | Frame to Name |
@@ -247,6 +269,8 @@ SpiceRawBackend is composed from: `TimeApi`, `StringsApi`, `KernelsApi`, `Kernel
 | `georec_c` | Geodetic to rectangular coordinates |
 | `getelm_c` | Get the components from two-line elements |
 | `getfat_c` | Get file architecture and type |
+| `getfov_c` | Get instrument FOV parameters |
+| `getfvn_c` | Get instrument FOV parameters, by instrument name |
 | `getmsg_c` | Get Error Message |
 | `gfdist_c` | GF, distance search |
 | `gfrefn_c` | GF, default refinement estimator |
@@ -263,9 +287,15 @@ SpiceRawBackend is composed from: `TimeApi`, `StringsApi`, `KernelsApi`, `Kernel
 | `hrmint_c` | Hermite polynomial interpolation |
 | `hx2dp_c` | Hexadecimal string to d.p. number |
 | `ident_c` | Return the 3x3 identity matrix |
+| `illum_c` | Illumination angles |
+| `illum_pl02` | illumination angles using DSK type 2 plate model |
+| `illum_plid_pl02` | illumination angles using type 2 DSK |
 | `illumf_c` | Illumination angles, general source, return flags |
 | `illumg_c` | Illumination angles, general source |
 | `ilumin_c` | Illumination angles |
+| `inedpl_c` | Intersection of ellipsoid and plane |
+| `inelpl_c` | Intersection of ellipse and plane |
+| `inrypl_c` | Intersection of ray and plane |
 | `insrtc_c` | Insert an item into a character set |
 | `insrtd_c` | Insert an item into a double precision set |
 | `insrti_c` | Insert an item into an integer set |
@@ -296,15 +326,20 @@ SpiceRawBackend is composed from: `TimeApi`, `StringsApi`, `KernelsApi`, `Kernel
 | `latcyl_c` | Latitudinal to cylindrical coordinates |
 | `latrec_c` | Latitudinal to rectangular coordinates |
 | `latsph_c` | Latitudinal to spherical coordinates |
+| `latsrf_c` | Latitudinal grid to surface points |
 | `lcase_c` | Convert to lowercase |
 | `ldpool_c` | Load variables from a kernel file into the pool |
 | `lgresp_c` | Lagrange interpolation on equally spaced points |
 | `lgrind_c` | Lagrange polynomial interpolation with derivative |
 | `lgrint_c` | Lagrange polynomial interpolation |
+| `limb_pl02` | Limb using DSK type 2 plate model |
+| `limbpt_c` | Limb points on an extended object |
+| `llgrid_pl02` | Lon/lat grid using DSK type 2 plate model |
 | `lmpool_c` | Load variables from memory into the pool |
 | `lparse_c` | Parse items from a list |
 | `lparsm_c` | Parse a list of items having multiple delimiters |
 | `lparss_c` | Parse a list of items; return a set |
+| `lspcn_c` | Longitude of the sun, planetocentric |
 | `lstlec_c` | Last character element less than or equal to. |
 | `lstled_c` | Last double precision element less than or equal |
 | `lstlei_c` | Last integer element less than or equal to |
@@ -341,9 +376,14 @@ SpiceRawBackend is composed from: `TimeApi`, `StringsApi`, `KernelsApi`, `Kernel
 | `namfrm_c` | Name to frame |
 | `ncpos_c` | NOT Character position |
 | `ncposr_c` | Character position, reverse |
+| `nearpt_c` | Nearest point on an ellipsoid |
 | `nextwd_c` | Next word in a character string |
+| `npedln_c` | Nearest point on ellipsoid to line |
+| `npelpt_c` | Nearest point on ellipse to point |
+| `nplnpt_c` | Nearest point on line to point |
 | `nthwd_c` | n'th word in a character string |
 | `nvc2pl_c` | Normal vector and constant to plane |
+| `nvp2pl_c` | Normal vector and point to plane |
 | `occult_c` | find occultation type at time |
 | `ordc_c` | The ordinal position of an element in a set |
 | `ordd_c` | The ordinal position of an element in a set |
@@ -363,15 +403,25 @@ SpiceRawBackend is composed from: `TimeApi`, `StringsApi`, `KernelsApi`, `Kernel
 | `pcpool_c` | Put character strings into the kernel pool |
 | `pdpool_c` | Put d.p.'s into the kernel pool |
 | `pgrrec_c` | Planetographic to rectangular |
+| `phaseq_c` | Phase angle quantity between bodies centers |
 | `pi_c` | Value of pi |
 | `pipool_c` | Put integers into the kernel pool |
+| `pjelpl_c` | Project ellipse onto plane |
 | `pl2nvc_c` | Plane to normal vector and constant |
+| `pl2nvp_c` | Plane to normal vector and point |
+| `pl2psv_c` | Plane to point and spanning vectors |
+| `pltar_c` | Compute area of plate set |
+| `pltexp_c` | Plate expander |
+| `pltnp_c` | Nearest point on triangular plate |
+| `pltnrm_c` | DSK, compute outward normal of plate |
+| `pltvol_c` | Compute volume of plate model |
 | `polyds_c` | Compute a Polynomial and its Derivatives |
 | `pos_c` | Position of substring |
 | `posr_c` | Position of substring, reverse search |
 | `prop2b_c` | Propagate a two-body solution |
 | `prsdp_c` | Parse d.p. number with error checking |
 | `prsint_c` | Parse integer with error checking |
+| `psv2pl_c` | Point and spanning vectors to plane |
 | `putcml_c` | Get the command line |
 | `pxform_c` | Position Transformation Matrix |
 | `pxfrm2_c` | Position Transform Matrix, Different Epochs |
@@ -412,6 +462,7 @@ SpiceRawBackend is composed from: `TimeApi`, `StringsApi`, `KernelsApi`, `Kernel
 | `rotvec_c` | Transform a vector via a rotation |
 | `rpd_c` | Radians per degree |
 | `rquad_c` | Roots of a quadratic equation |
+| `saelgv_c` | Semi-axes of ellipse from generating vectors |
 | `scard_c` | Set the cardinality of a cell |
 | `scdecd_c` | Decode spacecraft clock |
 | `sce2c_c` | ET to continuous SCLK ticks |
@@ -481,21 +532,33 @@ SpiceRawBackend is composed from: `TimeApi`, `StringsApi`, `KernelsApi`, `Kernel
 | `spkw20_c` | Write SPK segment, type 20 |
 | `srfc2s_c` | Surface and body ID codes to surface string |
 | `srfcss_c` | Surface ID and body string to surface string |
+| `srfnrm_c` | Map surface points to outward normal vectors |
 | `srfrec_c` | Surface to rectangular coordinates |
 | `srfs2c_c` | Surface and body strings to surface ID code |
 | `srfscc_c` | Surface string and body ID code to surface ID code |
+| `srfxpt_c` | Surface intercept point |
 | `ssize_c` | Set the size of a cell |
 | `stelab_c` | Stellar Aberration |
 | `stlabx_c` | Stellar aberration, transmission case |
 | `stpool_c` | String from pool |
 | `str2et_c` | String to ET |
 | `subpnt_c` | Sub-observer point |
+| `subpt_c` | Sub-observer point |
+| `subpt_pl02` | Sub-observer point using DSK type 2 plate model |
 | `subslr_c` | Sub-solar point |
+| `subsol_c` | Sub-solar point |
+| `subsol_pl02` | Sub-solar point using DSK type 2 plate model |
 | `sumad_c` | Sum of a double precision array |
 | `sumai_c` | Sum of an integer array |
+| `surfnm_c` | Surface normal vector on an ellipsoid |
+| `surfpt_c` | Surface point on an ellipsoid |
+| `surfpv_c` | Surface point and velocity |
 | `swpool_c` | Set watch on a pool variable |
 | `sxform_c` | State Transformation Matrix |
 | `szpool_c` | Get size limitations of the kernel pool |
+| `tangpt_c` | Ray-ellipsoid tangent point |
+| `term_pl02` | Terminator using DSK type 2 plate model |
+| `termpt_c` | Terminator points on an extended object |
 | `timdef_c` | Time Software Defaults |
 | `timout_c` | Time Output |
 | `tipbod_c` | Transformation, inertial position to bodyfixed |
@@ -509,6 +572,7 @@ SpiceRawBackend is composed from: `TimeApi`, `StringsApi`, `KernelsApi`, `Kernel
 | `trcdep_c` | Traceback depth |
 | `trcnam_c` | Get module name from traceback |
 | `trcoff_c` | Turn tracing off |
+| `trgsep_c` | Separation quantity from observer |
 | `tsetyr_c` | Time --- set year expansion boundaries |
 | `twopi_c` | Twice the value of pi |
 | `twovec_c` | Two vectors defining an orthonormal frame |
@@ -543,6 +607,8 @@ SpiceRawBackend is composed from: `TimeApi`, `StringsApi`, `KernelsApi`, `Kernel
 | `vnormg_c` | Vector norm, general dimension |
 | `vpack_c` | Pack three scalar components into a vector |
 | `vperp_c` | Perpendicular component of a 3-vector |
+| `vprjp_c` | Vector projection onto plane |
+| `vprjpi_c` | Vector projection onto plane, inverted |
 | `vproj_c` | Vector projection, 3 dimensions |
 | `vprojg_c` | Vector projection, general dimension |
 | `vrel_c` | Vector relative difference, 3 dimensions |
@@ -587,31 +653,7 @@ SpiceRawBackend is composed from: `TimeApi`, `StringsApi`, `KernelsApi`, `Kernel
 
 | Routine | Purpose (1 line) |
 | --- | --- |
-| `cgv2el_c` | Center and generating vectors to ellipse |
-| `dnearp_c` | Derivative of near point |
-| `dskcls_c` | DSK, close file |
-| `dskd02_c` | DSK, fetch d.p. type 2 data |
-| `dskgtl_c` | DSK, get tolerance |
-| `dski02_c` | DSK, fetch integer type 2 data |
-| `dskn02_c` | DSK, type 2, compute normal vector for plate |
-| `dskp02_c` | DSK, fetch type 2 plate data |
-| `dskrb2_c` | DSK, determine range bounds for plate set |
-| `dskstl_c` | DSK, set tolerance |
-| `dskv02_c` | DSK, fetch type 2 vertex data |
-| `dskx02_c` | DSK, ray-surface intercept, type 2 |
-| `dskxsi_c` | DSK, ray-surface intercept with source information |
-| `dskxv_c` | DSK, ray-surface intercept, vectorized |
-| `dskz02_c` | DSK, fetch type 2 model size parameters |
-| `edlimb_c` | Ellipsoid Limb |
-| `ednmpt_c` | Ellipsoid normal vector to surface point |
-| `edpnt_c` | Ellipsoid point |
-| `edterm_c` | Ellipsoid terminator |
-| `el2cgv_c` | Ellipse to center and generating vectors |
 | `erract_c` | Get/Set Default Error Action |
-| `fovray_c` | Is ray in FOV at time? |
-| `fovtrg_c` | Is target in FOV at time? |
-| `getfov_c` | Get instrument FOV parameters |
-| `getfvn_c` | Get instrument FOV parameters, by instrument name |
 | `gfbail_c` | GF, interrupt signal indicator |
 | `gfclrh_c` | GF, clear interrupt signal handler status |
 | `gfevnt_c` | GF, geometric event finder |
@@ -630,51 +672,9 @@ SpiceRawBackend is composed from: `TimeApi`, `StringsApi`, `KernelsApi`, `Kernel
 | `gftfov_c` | GF, is target in FOV? |
 | `gfudb_c` | GF, user defined boolean |
 | `gfuds_c` | GF, user defined scalar |
-| `illum_c` | Illumination angles |
-| `illum_pl02` | illumination angles using DSK type 2 plate model |
-| `illum_plid_pl02` | illumination angles using type 2 DSK |
-| `inedpl_c` | Intersection of ellipsoid and plane |
-| `inelpl_c` | Intersection of ellipse and plane |
-| `inrypl_c` | Intersection of ray and plane |
-| `latsrf_c` | Latitudinal grid to surface points |
-| `limb_pl02` | Limb using DSK type 2 plate model |
-| `limbpt_c` | Limb points on an extended object |
-| `llgrid_pl02` | Lon/lat grid using DSK type 2 plate model |
-| `lspcn_c` | Longitude of the sun, planetocentric |
-| `nearpt_c` | Nearest point on an ellipsoid |
-| `npedln_c` | Nearest point on ellipsoid to line |
-| `npelpt_c` | Nearest point on ellipse to point |
-| `nplnpt_c` | Nearest point on line to point |
-| `nvp2pl_c` | Normal vector and point to plane |
-| `phaseq_c` | Phase angle quantity between bodies centers |
-| `pjelpl_c` | Project ellipse onto plane |
-| `pl2nvp_c` | Plane to normal vector and point |
-| `pl2psv_c` | Plane to point and spanning vectors |
-| `pltar_c` | Compute area of plate set |
-| `pltexp_c` | Plate expander |
-| `pltnp_c` | Nearest point on triangular plate |
-| `pltnrm_c` | DSK, compute outward normal of plate |
-| `pltvol_c` | Compute volume of plate model |
-| `psv2pl_c` | Point and spanning vectors to plane |
-| `saelgv_c` | Semi-axes of ellipse from generating vectors |
-| `srfnrm_c` | Map surface points to outward normal vectors |
-| `srfxpt_c` | Surface intercept point |
-| `subpt_c` | Sub-observer point |
-| `subpt_pl02` | Sub-observer point using DSK type 2 plate model |
-| `subsol_c` | Sub-solar point |
-| `subsol_pl02` | Sub-solar point using DSK type 2 plate model |
-| `surfnm_c` | Surface normal vector on an ellipsoid |
-| `surfpt_c` | Surface point on an ellipsoid |
-| `surfpv_c` | Surface point and velocity |
-| `tangpt_c` | Ray-ellipsoid tangent point |
-| `term_pl02` | Terminator using DSK type 2 plate model |
-| `termpt_c` | Terminator points on an extended object |
-| `trgsep_c` | Separation quantity from observer |
 | `uddc_c` | Derivative of function less than zero, df(x)/dx < 0 |
 | `uddf_c` | First derivative of a function, df(x)/dx |
 | `udf_c` | GF, dummy function |
-| `vprjp_c` | Vector projection onto plane |
-| `vprjpi_c` | Vector projection onto plane, inverted |
 
 ## Excluded
 

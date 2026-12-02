@@ -94,11 +94,12 @@
             "reviewed",
             "verified",
             "reviewed",
-            "verified"
+            "verified",
+            "reviewed"
           ],
           "route": "direct",
           "trace": "raw.cgv2el -> typed Node adapter, checked flat buffers, registered native method and mutex-serialized call -> tspice_cgv2el -> cgv2el_c. Independent sidecar calls installed SpiceyPy sp.cgv2el on original finite vectors or exact stored components.",
-          "executions": ["local-e12-337203c8-node", "ci-e12-337203c8-node"]
+          "executions": []
         },
         "wasm": {
           "history": [
@@ -106,11 +107,12 @@
             "reviewed",
             "verified",
             "reviewed",
-            "verified"
+            "verified",
+            "reviewed"
           ],
           "route": "direct",
           "trace": "raw.cgv2el -> typed WASM adapter, transactional fixed-size allocations and compiled module export -> tspice_cgv2el -> cgv2el_c. Independent sidecar calls installed SpiceyPy sp.cgv2el on original finite vectors or exact stored components.",
-          "executions": ["local-e12-337203c8-wasm", "ci-e12-337203c8-wasm"]
+          "executions": []
         }
       }
     },
@@ -150,11 +152,12 @@
             "reviewed",
             "verified",
             "reviewed",
-            "verified"
+            "verified",
+            "reviewed"
           ],
           "route": "direct",
           "trace": "raw.el2cgv -> typed Node adapter, checked flat buffers, registered native method and mutex-serialized call -> tspice_el2cgv -> el2cgv_c. Independent sidecar calls installed SpiceyPy sp.el2cgv on original finite vectors or exact stored components.",
-          "executions": ["local-e12-337203c8-node", "ci-e12-337203c8-node"]
+          "executions": []
         },
         "wasm": {
           "history": [
@@ -162,11 +165,12 @@
             "reviewed",
             "verified",
             "reviewed",
-            "verified"
+            "verified",
+            "reviewed"
           ],
           "route": "direct",
           "trace": "raw.el2cgv -> typed WASM adapter, transactional fixed-size allocations and compiled module export -> tspice_el2cgv -> el2cgv_c. Independent sidecar calls installed SpiceyPy sp.el2cgv on original finite vectors or exact stored components.",
-          "executions": ["local-e12-337203c8-wasm", "ci-e12-337203c8-wasm"]
+          "executions": []
         }
       }
     },
@@ -216,11 +220,12 @@
             "reviewed",
             "verified",
             "reviewed",
-            "verified"
+            "verified",
+            "reviewed"
           ],
           "route": "direct",
           "trace": "raw.saelgv -> typed Node adapter, checked flat buffers, registered native method and mutex-serialized call -> tspice_saelgv -> saelgv_c. Independent sidecar calls installed SpiceyPy sp.saelgv on original finite vectors or exact stored components.",
-          "executions": ["local-e12-337203c8-node", "ci-e12-337203c8-node"]
+          "executions": []
         },
         "wasm": {
           "history": [
@@ -228,11 +233,12 @@
             "reviewed",
             "verified",
             "reviewed",
-            "verified"
+            "verified",
+            "reviewed"
           ],
           "route": "direct",
           "trace": "raw.saelgv -> typed WASM adapter, transactional fixed-size allocations and compiled module export -> tspice_saelgv -> saelgv_c. Independent sidecar calls installed SpiceyPy sp.saelgv on original finite vectors or exact stored components.",
-          "executions": ["local-e12-337203c8-wasm", "ci-e12-337203c8-wasm"]
+          "executions": []
         }
       }
     },
@@ -277,11 +283,12 @@
             "reviewed",
             "verified",
             "reviewed",
-            "verified"
+            "verified",
+            "reviewed"
           ],
           "route": "direct",
           "trace": "raw.pjelpl -> typed Node adapter, checked flat buffers, registered native method and mutex-serialized call -> tspice_pjelpl -> pjelpl_c. Independent sidecar calls installed SpiceyPy sp.pjelpl on original finite vectors or exact stored components.",
-          "executions": ["local-e12-337203c8-node", "ci-e12-337203c8-node"]
+          "executions": []
         },
         "wasm": {
           "history": [
@@ -289,11 +296,12 @@
             "reviewed",
             "verified",
             "reviewed",
-            "verified"
+            "verified",
+            "reviewed"
           ],
           "route": "direct",
           "trace": "raw.pjelpl -> typed WASM adapter, transactional fixed-size allocations and compiled module export -> tspice_pjelpl -> pjelpl_c. Independent sidecar calls installed SpiceyPy sp.pjelpl on original finite vectors or exact stored components.",
-          "executions": ["local-e12-337203c8-wasm", "ci-e12-337203c8-wasm"]
+          "executions": []
         }
       }
     },
@@ -377,11 +385,12 @@
             "reviewed",
             "verified",
             "reviewed",
-            "verified"
+            "verified",
+            "reviewed"
           ],
           "route": "direct",
           "trace": "raw.inedpl -> typed Node adapter, checked flat buffers, registered native method and mutex-serialized call -> tspice_inedpl -> inedpl_c. Independent sidecar calls installed SpiceyPy sp.inedpl on original finite vectors or exact stored components.",
-          "executions": ["local-e12-337203c8-node", "ci-e12-337203c8-node"]
+          "executions": []
         },
         "wasm": {
           "history": [
@@ -390,11 +399,12 @@
             "reviewed",
             "verified",
             "reviewed",
-            "verified"
+            "verified",
+            "reviewed"
           ],
           "route": "direct",
           "trace": "raw.inedpl -> typed WASM adapter, transactional fixed-size allocations and compiled module export -> tspice_inedpl -> inedpl_c. Independent sidecar calls installed SpiceyPy sp.inedpl on original finite vectors or exact stored components.",
-          "executions": ["local-e12-337203c8-wasm", "ci-e12-337203c8-wasm"]
+          "executions": []
         }
       }
     },
@@ -464,11 +474,12 @@
             "reviewed",
             "verified",
             "reviewed",
-            "verified"
+            "verified",
+            "reviewed"
           ],
           "route": "direct",
           "trace": "raw.inelpl -> typed Node adapter, checked flat buffers, registered native method and mutex-serialized call -> tspice_inelpl -> inelpl_c. Independent sidecar calls installed SpiceyPy sp.inelpl on original finite vectors or exact stored components.",
-          "executions": ["local-e12-337203c8-node", "ci-e12-337203c8-node"]
+          "executions": []
         },
         "wasm": {
           "history": [
@@ -476,11 +487,12 @@
             "reviewed",
             "verified",
             "reviewed",
-            "verified"
+            "verified",
+            "reviewed"
           ],
           "route": "direct",
           "trace": "raw.inelpl -> typed WASM adapter, transactional fixed-size allocations and compiled module export -> tspice_inelpl -> inelpl_c. Independent sidecar calls installed SpiceyPy sp.inelpl on original finite vectors or exact stored components.",
-          "executions": ["local-e12-337203c8-wasm", "ci-e12-337203c8-wasm"]
+          "executions": []
         }
       }
     },
@@ -530,11 +542,12 @@
             "reviewed",
             "verified",
             "reviewed",
-            "verified"
+            "verified",
+            "reviewed"
           ],
           "route": "direct",
           "trace": "raw.npelpt -> typed Node adapter, checked flat buffers, registered native method and mutex-serialized call -> tspice_npelpt -> npelpt_c. Independent sidecar calls installed SpiceyPy sp.npelpt on original finite vectors or exact stored components.",
-          "executions": ["local-e12-337203c8-node", "ci-e12-337203c8-node"]
+          "executions": []
         },
         "wasm": {
           "history": [
@@ -542,11 +555,12 @@
             "reviewed",
             "verified",
             "reviewed",
-            "verified"
+            "verified",
+            "reviewed"
           ],
           "route": "direct",
           "trace": "raw.npelpt -> typed WASM adapter, transactional fixed-size allocations and compiled module export -> tspice_npelpt -> npelpt_c. Independent sidecar calls installed SpiceyPy sp.npelpt on original finite vectors or exact stored components.",
-          "executions": ["local-e12-337203c8-wasm", "ci-e12-337203c8-wasm"]
+          "executions": []
         }
       }
     }
@@ -813,7 +827,8 @@
         "geometry-saelgv-principal-axes",
         "geometry-saelgv-scaling"
       ],
-      "observation": "Both complete required lanes passed locally on 337203c82401736275757e244afe315f86d9cca5. JavaScript: 2,704 parity tests and one expected guard skip. Native-required: 2,472 registered Node/WASM live comparisons; 2,705 parity-package tests with no skips, including the native-required guard; 121 native wrapper, 727 WASM, 28 core and 150 facade tests passed."
+      "observation": "Both complete required lanes passed locally on 337203c82401736275757e244afe315f86d9cca5. JavaScript: 2,704 parity tests and one expected guard skip. Native-required: 2,472 registered Node/WASM live comparisons; 2,705 parity-package tests with no skips, including the native-required guard; 121 native wrapper, 727 WASM, 28 core and 150 facade tests passed.",
+      "historical": true
     },
     {
       "id": "local-e12-337203c8-wasm",
@@ -864,7 +879,8 @@
         "geometry-saelgv-principal-axes",
         "geometry-saelgv-scaling"
       ],
-      "observation": "Both complete required lanes passed locally on 337203c82401736275757e244afe315f86d9cca5. JavaScript: 2,704 parity tests and one expected guard skip. Native-required: 2,472 registered Node/WASM live comparisons; 2,705 parity-package tests with no skips, including the native-required guard; 121 native wrapper, 727 WASM, 28 core and 150 facade tests passed."
+      "observation": "Both complete required lanes passed locally on 337203c82401736275757e244afe315f86d9cca5. JavaScript: 2,704 parity tests and one expected guard skip. Native-required: 2,472 registered Node/WASM live comparisons; 2,705 parity-package tests with no skips, including the native-required guard; 121 native wrapper, 727 WASM, 28 core and 150 facade tests passed.",
+      "historical": true
     },
     {
       "id": "ci-e12-337203c8-node",
@@ -917,7 +933,8 @@
       ],
       "commit": "337203c82401736275757e244afe315f86d9cca5",
       "url": "https://github.com/rybosome/tspice/actions/runs/43573364855/job/132382270722",
-      "observation": "Inspected successful Linux Node 22 native-required job 132382270722 on 337203c82401736275757e244afe315f86d9cca5: 2,472 registered Node/WASM live comparisons; 2,705 parity-package tests with no skips, including the native-required guard; 121 native wrapper, 727 WASM, 28 core and 150 facade tests passed."
+      "observation": "Inspected successful Linux Node 22 native-required job 132382270722 on 337203c82401736275757e244afe315f86d9cca5: 2,472 registered Node/WASM live comparisons; 2,705 parity-package tests with no skips, including the native-required guard; 121 native wrapper, 727 WASM, 28 core and 150 facade tests passed.",
+      "historical": true
     },
     {
       "id": "ci-e12-337203c8-wasm",
@@ -970,7 +987,8 @@
       ],
       "commit": "337203c82401736275757e244afe315f86d9cca5",
       "url": "https://github.com/rybosome/tspice/actions/runs/43573364855/job/132382270722",
-      "observation": "Inspected successful Linux Node 22 native-required job 132382270722 on 337203c82401736275757e244afe315f86d9cca5: 2,472 registered Node/WASM live comparisons; 2,705 parity-package tests with no skips, including the native-required guard; 121 native wrapper, 727 WASM, 28 core and 150 facade tests passed."
+      "observation": "Inspected successful Linux Node 22 native-required job 132382270722 on 337203c82401736275757e244afe315f86d9cca5: 2,472 registered Node/WASM live comparisons; 2,705 parity-package tests with no skips, including the native-required guard; 121 native wrapper, 727 WASM, 28 core and 150 facade tests passed.",
+      "historical": true
     }
   ],
   "verificationNote": "Current source fingerprint has both complete required local lanes and inspected successful canonical Linux Node 22 native-required execution, covering every reviewed scenario on actual Node and WASM. Full PR matrix/readiness is recorded separately; prior source/job observations remain historical."

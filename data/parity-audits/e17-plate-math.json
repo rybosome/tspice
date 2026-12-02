@@ -91,7 +91,8 @@
         "dsk-pltvol-unreferenced-and-reordered",
         "dsk-pltvol-vertex-count"
       ],
-      "observation": "Both complete required lanes passed locally on 19fb8dac5dc784bdaaad83e6681d847dc3ceb806. JavaScript: 2,528 parity tests and one expected guard skip. Native-required: 2,308 registered Node/WASM live comparisons; 2,529 parity-package tests with no skips, including the native-required guard; 80 native wrapper, 635 WASM, 28 core and 150 facade tests passed."
+      "observation": "Both complete required lanes passed locally on 19fb8dac5dc784bdaaad83e6681d847dc3ceb806. JavaScript: 2,528 parity tests and one expected guard skip. Native-required: 2,308 registered Node/WASM live comparisons; 2,529 parity-package tests with no skips, including the native-required guard; 80 native wrapper, 635 WASM, 28 core and 150 facade tests passed.",
+      "historical": true
     },
     {
       "id": "local-e17-19fb8dac-wasm",
@@ -148,7 +149,8 @@
         "dsk-pltvol-unreferenced-and-reordered",
         "dsk-pltvol-vertex-count"
       ],
-      "observation": "Both complete required lanes passed locally on 19fb8dac5dc784bdaaad83e6681d847dc3ceb806. JavaScript: 2,528 parity tests and one expected guard skip. Native-required: 2,308 registered Node/WASM live comparisons; 2,529 parity-package tests with no skips, including the native-required guard; 80 native wrapper, 635 WASM, 28 core and 150 facade tests passed."
+      "observation": "Both complete required lanes passed locally on 19fb8dac5dc784bdaaad83e6681d847dc3ceb806. JavaScript: 2,528 parity tests and one expected guard skip. Native-required: 2,308 registered Node/WASM live comparisons; 2,529 parity-package tests with no skips, including the native-required guard; 80 native wrapper, 635 WASM, 28 core and 150 facade tests passed.",
+      "historical": true
     },
     {
       "id": "ci-e17-19fb8dac-node",
@@ -207,7 +209,8 @@
       ],
       "commit": "19fb8dac5dc784bdaaad83e6681d847dc3ceb806",
       "url": "https://github.com/rybosome/tspice/actions/runs/43575242344/job/132387941020",
-      "observation": "Inspected successful Linux Node 22 native-required job 132387941020 on 19fb8dac5dc784bdaaad83e6681d847dc3ceb806: 2,308 registered Node/WASM live comparisons; 2,529 parity-package tests with no skips, including the native-required guard; 80 native wrapper, 635 WASM, 28 core and 150 facade tests passed."
+      "observation": "Inspected successful Linux Node 22 native-required job 132387941020 on 19fb8dac5dc784bdaaad83e6681d847dc3ceb806: 2,308 registered Node/WASM live comparisons; 2,529 parity-package tests with no skips, including the native-required guard; 80 native wrapper, 635 WASM, 28 core and 150 facade tests passed.",
+      "historical": true
     },
     {
       "id": "ci-e17-19fb8dac-wasm",
@@ -266,7 +269,8 @@
       ],
       "commit": "19fb8dac5dc784bdaaad83e6681d847dc3ceb806",
       "url": "https://github.com/rybosome/tspice/actions/runs/43575242344/job/132387941020",
-      "observation": "Inspected successful Linux Node 22 native-required job 132387941020 on 19fb8dac5dc784bdaaad83e6681d847dc3ceb806: 2,308 registered Node/WASM live comparisons; 2,529 parity-package tests with no skips, including the native-required guard; 80 native wrapper, 635 WASM, 28 core and 150 facade tests passed."
+      "observation": "Inspected successful Linux Node 22 native-required job 132387941020 on 19fb8dac5dc784bdaaad83e6681d847dc3ceb806: 2,308 registered Node/WASM live comparisons; 2,529 parity-package tests with no skips, including the native-required guard; 80 native wrapper, 635 WASM, 28 core and 150 facade tests passed.",
+      "historical": true
     }
   ],
   "routines": [
@@ -326,16 +330,16 @@
       "findings": [],
       "backends": {
         "node": {
-          "history": ["unreviewed", "reviewed", "verified"],
+          "history": ["unreviewed", "reviewed", "verified", "reviewed"],
           "route": "direct",
           "trace": "raw.pltar -> native domain and C++ addon under the process mutex -> tspice_pltar -> pltar_c. Full observable results and applicable errors compared with independent SpiceyPy plus a typed canonical binding for zero logical mesh dimensions.",
-          "executions": ["local-e17-19fb8dac-node", "ci-e17-19fb8dac-node"]
+          "executions": []
         },
         "wasm": {
-          "history": ["unreviewed", "reviewed", "verified"],
+          "history": ["unreviewed", "reviewed", "verified", "reviewed"],
           "route": "direct",
           "trace": "raw.pltar -> WASM domain, checked allocations and compiled Emscripten export -> tspice_pltar -> pltar_c. Full observable results and applicable errors compared with independent SpiceyPy plus a typed canonical binding for zero logical mesh dimensions.",
-          "executions": ["local-e17-19fb8dac-wasm", "ci-e17-19fb8dac-wasm"]
+          "executions": []
         }
       }
     },
@@ -385,16 +389,16 @@
       "findings": [],
       "backends": {
         "node": {
-          "history": ["unreviewed", "reviewed", "verified"],
+          "history": ["unreviewed", "reviewed", "verified", "reviewed"],
           "route": "direct",
           "trace": "raw.pltexp -> native domain and C++ addon under the process mutex -> tspice_pltexp -> pltexp_c. Full observable results and applicable errors compared with independent locked SpiceyPy wrapper.",
-          "executions": ["local-e17-19fb8dac-node", "ci-e17-19fb8dac-node"]
+          "executions": []
         },
         "wasm": {
-          "history": ["unreviewed", "reviewed", "verified"],
+          "history": ["unreviewed", "reviewed", "verified", "reviewed"],
           "route": "direct",
           "trace": "raw.pltexp -> WASM domain, checked allocations and compiled Emscripten export -> tspice_pltexp -> pltexp_c. Full observable results and applicable errors compared with independent locked SpiceyPy wrapper.",
-          "executions": ["local-e17-19fb8dac-wasm", "ci-e17-19fb8dac-wasm"]
+          "executions": []
         }
       }
     },
@@ -449,16 +453,16 @@
       "findings": [],
       "backends": {
         "node": {
-          "history": ["unreviewed", "reviewed", "verified"],
+          "history": ["unreviewed", "reviewed", "verified", "reviewed"],
           "route": "direct",
           "trace": "raw.pltnp -> native domain and C++ addon under the process mutex -> tspice_pltnp -> pltnp_c. Full observable results and applicable errors compared with independent locked SpiceyPy wrapper.",
-          "executions": ["local-e17-19fb8dac-node", "ci-e17-19fb8dac-node"]
+          "executions": []
         },
         "wasm": {
-          "history": ["unreviewed", "reviewed", "verified"],
+          "history": ["unreviewed", "reviewed", "verified", "reviewed"],
           "route": "direct",
           "trace": "raw.pltnp -> WASM domain, checked allocations and compiled Emscripten export -> tspice_pltnp -> pltnp_c. Full observable results and applicable errors compared with independent locked SpiceyPy wrapper.",
-          "executions": ["local-e17-19fb8dac-wasm", "ci-e17-19fb8dac-wasm"]
+          "executions": []
         }
       }
     },
@@ -515,16 +519,28 @@
       ],
       "backends": {
         "node": {
-          "history": ["unreviewed", "needs-repair", "reviewed", "verified"],
+          "history": [
+            "unreviewed",
+            "needs-repair",
+            "reviewed",
+            "verified",
+            "reviewed"
+          ],
           "route": "direct",
           "trace": "raw.pltnrm -> native domain and C++ addon under the process mutex -> tspice_pltnrm -> pltnrm_c. Full observable results and applicable errors compared with independent locked SpiceyPy wrapper.",
-          "executions": ["local-e17-19fb8dac-node", "ci-e17-19fb8dac-node"]
+          "executions": []
         },
         "wasm": {
-          "history": ["unreviewed", "needs-repair", "reviewed", "verified"],
+          "history": [
+            "unreviewed",
+            "needs-repair",
+            "reviewed",
+            "verified",
+            "reviewed"
+          ],
           "route": "direct",
           "trace": "raw.pltnrm -> WASM domain, checked allocations and compiled Emscripten export -> tspice_pltnrm -> pltnrm_c. Full observable results and applicable errors compared with independent locked SpiceyPy wrapper.",
-          "executions": ["local-e17-19fb8dac-wasm", "ci-e17-19fb8dac-wasm"]
+          "executions": []
         }
       }
     },
@@ -584,16 +600,16 @@
       "findings": [],
       "backends": {
         "node": {
-          "history": ["unreviewed", "reviewed", "verified"],
+          "history": ["unreviewed", "reviewed", "verified", "reviewed"],
           "route": "direct",
           "trace": "raw.pltvol -> native domain and C++ addon under the process mutex -> tspice_pltvol -> pltvol_c. Full observable results and applicable errors compared with independent SpiceyPy plus a typed canonical binding for zero logical mesh dimensions.",
-          "executions": ["local-e17-19fb8dac-node", "ci-e17-19fb8dac-node"]
+          "executions": []
         },
         "wasm": {
-          "history": ["unreviewed", "reviewed", "verified"],
+          "history": ["unreviewed", "reviewed", "verified", "reviewed"],
           "route": "direct",
           "trace": "raw.pltvol -> WASM domain, checked allocations and compiled Emscripten export -> tspice_pltvol -> pltvol_c. Full observable results and applicable errors compared with independent SpiceyPy plus a typed canonical binding for zero logical mesh dimensions.",
-          "executions": ["local-e17-19fb8dac-wasm", "ci-e17-19fb8dac-wasm"]
+          "executions": []
         }
       }
     },
@@ -687,16 +703,28 @@
       ],
       "backends": {
         "node": {
-          "history": ["unreviewed", "needs-repair", "reviewed", "verified"],
+          "history": [
+            "unreviewed",
+            "needs-repair",
+            "reviewed",
+            "verified",
+            "reviewed"
+          ],
           "route": "direct",
           "trace": "raw.dskrb2 -> native domain and C++ addon under the process mutex -> tspice_dskrb2 -> dskrb2_c. Full observable results and applicable errors compared with independent SpiceyPy plus a typed canonical binding for zero logical mesh dimensions.",
-          "executions": ["local-e17-19fb8dac-node", "ci-e17-19fb8dac-node"]
+          "executions": []
         },
         "wasm": {
-          "history": ["unreviewed", "needs-repair", "reviewed", "verified"],
+          "history": [
+            "unreviewed",
+            "needs-repair",
+            "reviewed",
+            "verified",
+            "reviewed"
+          ],
           "route": "direct",
           "trace": "raw.dskrb2 -> WASM domain, checked allocations and compiled Emscripten export -> tspice_dskrb2 -> dskrb2_c. Full observable results and applicable errors compared with independent SpiceyPy plus a typed canonical binding for zero logical mesh dimensions.",
-          "executions": ["local-e17-19fb8dac-wasm", "ci-e17-19fb8dac-wasm"]
+          "executions": []
         }
       }
     }

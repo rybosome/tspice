@@ -128,7 +128,8 @@
         "dsk-term_pl02-unknown-target",
         "dsk-term_pl02-zero-count"
       ],
-      "observation": "Both complete required lanes passed locally on fd1e2a3b029d254b0af6164b5f28e0fa862a729c. JavaScript: 2,893 parity tests and one expected guard skip. Native-required: 2,640 registered Node/WASM live comparisons; 2,894 parity-package tests with no skips, including the native-required guard; 84 native wrapper, 750 WASM, 28 core and 150 facade tests passed."
+      "observation": "Both complete required lanes passed locally on fd1e2a3b029d254b0af6164b5f28e0fa862a729c. JavaScript: 2,893 parity tests and one expected guard skip. Native-required: 2,640 registered Node/WASM live comparisons; 2,894 parity-package tests with no skips, including the native-required guard; 84 native wrapper, 750 WASM, 28 core and 150 facade tests passed.",
+      "historical": true
     },
     {
       "id": "local-e21-fd1e2a3b-wasm",
@@ -197,7 +198,8 @@
         "dsk-term_pl02-unknown-target",
         "dsk-term_pl02-zero-count"
       ],
-      "observation": "Both complete required lanes passed locally on fd1e2a3b029d254b0af6164b5f28e0fa862a729c. JavaScript: 2,893 parity tests and one expected guard skip. Native-required: 2,640 registered Node/WASM live comparisons; 2,894 parity-package tests with no skips, including the native-required guard; 84 native wrapper, 750 WASM, 28 core and 150 facade tests passed."
+      "observation": "Both complete required lanes passed locally on fd1e2a3b029d254b0af6164b5f28e0fa862a729c. JavaScript: 2,893 parity tests and one expected guard skip. Native-required: 2,640 registered Node/WASM live comparisons; 2,894 parity-package tests with no skips, including the native-required guard; 84 native wrapper, 750 WASM, 28 core and 150 facade tests passed.",
+      "historical": true
     },
     {
       "id": "ci-e21-fd1e2a3b-node",
@@ -268,7 +270,8 @@
       ],
       "commit": "fd1e2a3b029d254b0af6164b5f28e0fa862a729c",
       "url": "https://github.com/rybosome/tspice/actions/runs/43591172251/job/132436008369",
-      "observation": "Inspected successful Linux Node 22 native-required job 132436008369 on fd1e2a3b029d254b0af6164b5f28e0fa862a729c: 2,640 registered Node/WASM live comparisons; 2,894 parity-package tests with no skips, including the native-required guard; 84 native wrapper, 750 WASM, 28 core and 150 facade tests passed."
+      "observation": "Inspected successful Linux Node 22 native-required job 132436008369 on fd1e2a3b029d254b0af6164b5f28e0fa862a729c: 2,640 registered Node/WASM live comparisons; 2,894 parity-package tests with no skips, including the native-required guard; 84 native wrapper, 750 WASM, 28 core and 150 facade tests passed.",
+      "historical": true
     },
     {
       "id": "ci-e21-fd1e2a3b-wasm",
@@ -339,7 +342,8 @@
       ],
       "commit": "fd1e2a3b029d254b0af6164b5f28e0fa862a729c",
       "url": "https://github.com/rybosome/tspice/actions/runs/43591172251/job/132436008369",
-      "observation": "Inspected successful Linux Node 22 native-required job 132436008369 on fd1e2a3b029d254b0af6164b5f28e0fa862a729c: 2,640 registered Node/WASM live comparisons; 2,894 parity-package tests with no skips, including the native-required guard; 84 native wrapper, 750 WASM, 28 core and 150 facade tests passed."
+      "observation": "Inspected successful Linux Node 22 native-required job 132436008369 on fd1e2a3b029d254b0af6164b5f28e0fa862a729c: 2,640 registered Node/WASM live comparisons; 2,894 parity-package tests with no skips, including the native-required guard; 84 native wrapper, 750 WASM, 28 core and 150 facade tests passed.",
+      "historical": true
     }
   ],
   "routines": [
@@ -420,16 +424,16 @@
       "findings": [],
       "backends": {
         "node": {
-          "history": ["unreviewed", "reviewed", "verified"],
+          "history": ["unreviewed", "reviewed", "verified", "reviewed"],
           "route": "direct",
           "trace": "DskApi.illum_pl02 -> checked Node N-API callback with owned typed arrays -> tspice_illum_pl02 -> external unsuffixed illum_pl02. Compare independently typed locked SpiceyPy library outputs.",
-          "executions": ["local-e21-fd1e2a3b-node", "ci-e21-fd1e2a3b-node"]
+          "executions": []
         },
         "wasm": {
-          "history": ["unreviewed", "reviewed", "verified"],
+          "history": ["unreviewed", "reviewed", "verified", "reviewed"],
           "route": "direct",
           "trace": "DskApi.illum_pl02 -> checked WASM adapter with bounded allocations and 2 MiB traversal stack -> tspice_illum_pl02 -> external unsuffixed illum_pl02. Compare independently typed locked SpiceyPy library outputs.",
-          "executions": ["local-e21-fd1e2a3b-wasm", "ci-e21-fd1e2a3b-wasm"]
+          "executions": []
         }
       }
     },
@@ -520,16 +524,16 @@
       "findings": [],
       "backends": {
         "node": {
-          "history": ["unreviewed", "reviewed", "verified"],
+          "history": ["unreviewed", "reviewed", "verified", "reviewed"],
           "route": "direct",
           "trace": "DskApi.illum_plid_pl02 -> checked Node N-API callback with owned typed arrays -> tspice_illum_plid_pl02 -> external unsuffixed illum_plid_pl02. Compare independently typed locked SpiceyPy library outputs.",
-          "executions": ["local-e21-fd1e2a3b-node", "ci-e21-fd1e2a3b-node"]
+          "executions": []
         },
         "wasm": {
-          "history": ["unreviewed", "reviewed", "verified"],
+          "history": ["unreviewed", "reviewed", "verified", "reviewed"],
           "route": "direct",
           "trace": "DskApi.illum_plid_pl02 -> checked WASM adapter with bounded allocations and 2 MiB traversal stack -> tspice_illum_plid_pl02 -> external unsuffixed illum_plid_pl02. Compare independently typed locked SpiceyPy library outputs.",
-          "executions": ["local-e21-fd1e2a3b-wasm", "ci-e21-fd1e2a3b-wasm"]
+          "executions": []
         }
       }
     },
@@ -628,16 +632,28 @@
       ],
       "backends": {
         "node": {
-          "history": ["unreviewed", "needs-repair", "reviewed", "verified"],
+          "history": [
+            "unreviewed",
+            "needs-repair",
+            "reviewed",
+            "verified",
+            "reviewed"
+          ],
           "route": "direct",
           "trace": "DskApi.limb_pl02 -> checked Node N-API callback with owned typed arrays -> tspice_limb_pl02 -> external unsuffixed limb_pl02. Compare independently typed locked SpiceyPy library outputs.",
-          "executions": ["local-e21-fd1e2a3b-node", "ci-e21-fd1e2a3b-node"]
+          "executions": []
         },
         "wasm": {
-          "history": ["unreviewed", "needs-repair", "reviewed", "verified"],
+          "history": [
+            "unreviewed",
+            "needs-repair",
+            "reviewed",
+            "verified",
+            "reviewed"
+          ],
           "route": "direct",
           "trace": "DskApi.limb_pl02 -> checked WASM adapter with bounded allocations and 2 MiB traversal stack -> tspice_limb_pl02 -> external unsuffixed limb_pl02. Compare independently typed locked SpiceyPy library outputs.",
-          "executions": ["local-e21-fd1e2a3b-wasm", "ci-e21-fd1e2a3b-wasm"]
+          "executions": []
         }
       }
     },
@@ -703,16 +719,16 @@
       "findings": [],
       "backends": {
         "node": {
-          "history": ["unreviewed", "reviewed", "verified"],
+          "history": ["unreviewed", "reviewed", "verified", "reviewed"],
           "route": "direct",
           "trace": "DskApi.llgrid_pl02 -> checked Node N-API callback with owned typed arrays -> tspice_llgrid_pl02 -> external unsuffixed llgrid_pl02. Compare independently typed locked SpiceyPy library outputs.",
-          "executions": ["local-e21-fd1e2a3b-node", "ci-e21-fd1e2a3b-node"]
+          "executions": []
         },
         "wasm": {
-          "history": ["unreviewed", "reviewed", "verified"],
+          "history": ["unreviewed", "reviewed", "verified", "reviewed"],
           "route": "direct",
           "trace": "DskApi.llgrid_pl02 -> checked WASM adapter with bounded allocations and 2 MiB traversal stack -> tspice_llgrid_pl02 -> external unsuffixed llgrid_pl02. Compare independently typed locked SpiceyPy library outputs.",
-          "executions": ["local-e21-fd1e2a3b-wasm", "ci-e21-fd1e2a3b-wasm"]
+          "executions": []
         }
       }
     },
@@ -793,16 +809,16 @@
       "findings": [],
       "backends": {
         "node": {
-          "history": ["unreviewed", "reviewed", "verified"],
+          "history": ["unreviewed", "reviewed", "verified", "reviewed"],
           "route": "direct",
           "trace": "DskApi.subpt_pl02 -> checked Node N-API callback with owned typed arrays -> tspice_subpt_pl02 -> external unsuffixed subpt_pl02. Compare independently typed locked SpiceyPy library outputs.",
-          "executions": ["local-e21-fd1e2a3b-node", "ci-e21-fd1e2a3b-node"]
+          "executions": []
         },
         "wasm": {
-          "history": ["unreviewed", "reviewed", "verified"],
+          "history": ["unreviewed", "reviewed", "verified", "reviewed"],
           "route": "direct",
           "trace": "DskApi.subpt_pl02 -> checked WASM adapter with bounded allocations and 2 MiB traversal stack -> tspice_subpt_pl02 -> external unsuffixed subpt_pl02. Compare independently typed locked SpiceyPy library outputs.",
-          "executions": ["local-e21-fd1e2a3b-wasm", "ci-e21-fd1e2a3b-wasm"]
+          "executions": []
         }
       }
     },
@@ -896,16 +912,28 @@
       ],
       "backends": {
         "node": {
-          "history": ["unreviewed", "needs-repair", "reviewed", "verified"],
+          "history": [
+            "unreviewed",
+            "needs-repair",
+            "reviewed",
+            "verified",
+            "reviewed"
+          ],
           "route": "direct",
           "trace": "DskApi.subsol_pl02 -> checked Node N-API callback with owned typed arrays -> tspice_subsol_pl02 -> external unsuffixed subsol_pl02. Compare independently typed locked SpiceyPy library outputs.",
-          "executions": ["local-e21-fd1e2a3b-node", "ci-e21-fd1e2a3b-node"]
+          "executions": []
         },
         "wasm": {
-          "history": ["unreviewed", "needs-repair", "reviewed", "verified"],
+          "history": [
+            "unreviewed",
+            "needs-repair",
+            "reviewed",
+            "verified",
+            "reviewed"
+          ],
           "route": "direct",
           "trace": "DskApi.subsol_pl02 -> checked WASM adapter with bounded allocations and 2 MiB traversal stack -> tspice_subsol_pl02 -> external unsuffixed subsol_pl02. Compare independently typed locked SpiceyPy library outputs.",
-          "executions": ["local-e21-fd1e2a3b-wasm", "ci-e21-fd1e2a3b-wasm"]
+          "executions": []
         }
       }
     },
@@ -1004,16 +1032,28 @@
       ],
       "backends": {
         "node": {
-          "history": ["unreviewed", "needs-repair", "reviewed", "verified"],
+          "history": [
+            "unreviewed",
+            "needs-repair",
+            "reviewed",
+            "verified",
+            "reviewed"
+          ],
           "route": "direct",
           "trace": "DskApi.term_pl02 -> checked Node N-API callback with owned typed arrays -> tspice_term_pl02 -> external unsuffixed term_pl02. Compare independently typed locked SpiceyPy library outputs.",
-          "executions": ["local-e21-fd1e2a3b-node", "ci-e21-fd1e2a3b-node"]
+          "executions": []
         },
         "wasm": {
-          "history": ["unreviewed", "needs-repair", "reviewed", "verified"],
+          "history": [
+            "unreviewed",
+            "needs-repair",
+            "reviewed",
+            "verified",
+            "reviewed"
+          ],
           "route": "direct",
           "trace": "DskApi.term_pl02 -> checked WASM adapter with bounded allocations and 2 MiB traversal stack -> tspice_term_pl02 -> external unsuffixed term_pl02. Compare independently typed locked SpiceyPy library outputs.",
-          "executions": ["local-e21-fd1e2a3b-wasm", "ci-e21-fd1e2a3b-wasm"]
+          "executions": []
         }
       }
     }

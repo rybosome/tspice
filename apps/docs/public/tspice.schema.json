@@ -157,6 +157,14 @@
         "description": "Public export from @rybosome/tspice."
       },
       {
+        "name": "SpiceEllipse",
+        "description": "Public export from @rybosome/tspice."
+      },
+      {
+        "name": "SpiceEllipseInput",
+        "description": "Public export from @rybosome/tspice."
+      },
+      {
         "name": "SpiceEquinoctialElements",
         "description": "Public export from @rybosome/tspice."
       },

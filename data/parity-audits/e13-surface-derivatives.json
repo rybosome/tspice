@@ -102,7 +102,8 @@
         "geometry-tangpt-wrong-center",
         "geometry-tangpt-zero-ray"
       ],
-      "observation": "Both complete required lanes passed locally on 0466c9bdef81bea12b0cceea443a8a053f5ec7d6. JavaScript: 2,638 parity tests and one expected guard skip. Native-required: 2,410 registered Node/WASM live comparisons; 2,639 parity-package tests with no skips, including the native-required guard; 74 native wrapper, 629 WASM, 28 core and 150 facade tests passed."
+      "observation": "Both complete required lanes passed locally on 0466c9bdef81bea12b0cceea443a8a053f5ec7d6. JavaScript: 2,638 parity tests and one expected guard skip. Native-required: 2,410 registered Node/WASM live comparisons; 2,639 parity-package tests with no skips, including the native-required guard; 74 native wrapper, 629 WASM, 28 core and 150 facade tests passed.",
+      "historical": true
     },
     {
       "id": "local-e13-0466c9bd-wasm",
@@ -156,7 +157,8 @@
         "geometry-tangpt-wrong-center",
         "geometry-tangpt-zero-ray"
       ],
-      "observation": "Both complete required lanes passed locally on 0466c9bdef81bea12b0cceea443a8a053f5ec7d6. JavaScript: 2,638 parity tests and one expected guard skip. Native-required: 2,410 registered Node/WASM live comparisons; 2,639 parity-package tests with no skips, including the native-required guard; 74 native wrapper, 629 WASM, 28 core and 150 facade tests passed."
+      "observation": "Both complete required lanes passed locally on 0466c9bdef81bea12b0cceea443a8a053f5ec7d6. JavaScript: 2,638 parity tests and one expected guard skip. Native-required: 2,410 registered Node/WASM live comparisons; 2,639 parity-package tests with no skips, including the native-required guard; 74 native wrapper, 629 WASM, 28 core and 150 facade tests passed.",
+      "historical": true
     },
     {
       "id": "ci-e13-0466c9bd-node",
@@ -212,7 +214,8 @@
       ],
       "commit": "0466c9bdef81bea12b0cceea443a8a053f5ec7d6",
       "url": "https://github.com/rybosome/tspice/actions/runs/43581579340/job/132407254220",
-      "observation": "Inspected successful Linux Node 22 native-required job 132407254220 on 0466c9bdef81bea12b0cceea443a8a053f5ec7d6: 2,410 registered Node/WASM live comparisons; 2,639 parity-package tests with no skips, including the native-required guard; 74 native wrapper, 629 WASM, 28 core and 150 facade tests passed."
+      "observation": "Inspected successful Linux Node 22 native-required job 132407254220 on 0466c9bdef81bea12b0cceea443a8a053f5ec7d6: 2,410 registered Node/WASM live comparisons; 2,639 parity-package tests with no skips, including the native-required guard; 74 native wrapper, 629 WASM, 28 core and 150 facade tests passed.",
+      "historical": true
     },
     {
       "id": "ci-e13-0466c9bd-wasm",
@@ -268,7 +271,8 @@
       ],
       "commit": "0466c9bdef81bea12b0cceea443a8a053f5ec7d6",
       "url": "https://github.com/rybosome/tspice/actions/runs/43581579340/job/132407254220",
-      "observation": "Inspected successful Linux Node 22 native-required job 132407254220 on 0466c9bdef81bea12b0cceea443a8a053f5ec7d6: 2,410 registered Node/WASM live comparisons; 2,639 parity-package tests with no skips, including the native-required guard; 74 native wrapper, 629 WASM, 28 core and 150 facade tests passed."
+      "observation": "Inspected successful Linux Node 22 native-required job 132407254220 on 0466c9bdef81bea12b0cceea443a8a053f5ec7d6: 2,410 registered Node/WASM live comparisons; 2,639 parity-package tests with no skips, including the native-required guard; 74 native wrapper, 629 WASM, 28 core and 150 facade tests passed.",
+      "historical": true
     }
   ],
   "routines": [
@@ -332,16 +336,28 @@
       "tolerance": "The standard 1e-12 absolute or relative component-wise scientific comparison applies. Separate finite-difference checks use 1e-5 time steps with absolute derivative bounds of 8e-10 for the sphere and 6e-9 for the quadratic ray root.",
       "backends": {
         "node": {
-          "history": ["unreviewed", "needs-repair", "reviewed", "verified"],
+          "history": [
+            "unreviewed",
+            "needs-repair",
+            "reviewed",
+            "verified",
+            "reviewed"
+          ],
           "route": "direct",
           "trace": "raw.dnearp -> serialized N-API geometry handler -> tspice_dnearp -> dnearp_c",
-          "executions": ["local-e13-0466c9bd-node", "ci-e13-0466c9bd-node"]
+          "executions": []
         },
         "wasm": {
-          "history": ["unreviewed", "needs-repair", "reviewed", "verified"],
+          "history": [
+            "unreviewed",
+            "needs-repair",
+            "reviewed",
+            "verified",
+            "reviewed"
+          ],
           "route": "direct",
           "trace": "raw.dnearp -> scoped WASM adapter and compiled export -> tspice_dnearp -> dnearp_c",
-          "executions": ["local-e13-0466c9bd-wasm", "ci-e13-0466c9bd-wasm"]
+          "executions": []
         }
       },
       "findings": [
@@ -426,16 +442,28 @@
       "tolerance": "The standard 1e-12 absolute or relative component-wise scientific comparison applies. Separate finite-difference checks use 1e-5 time steps with absolute derivative bounds of 8e-10 for the sphere and 6e-9 for the quadratic ray root.",
       "backends": {
         "node": {
-          "history": ["unreviewed", "needs-repair", "reviewed", "verified"],
+          "history": [
+            "unreviewed",
+            "needs-repair",
+            "reviewed",
+            "verified",
+            "reviewed"
+          ],
           "route": "direct",
           "trace": "raw.surfpv -> serialized N-API geometry handler -> tspice_surfpv -> surfpv_c",
-          "executions": ["local-e13-0466c9bd-node", "ci-e13-0466c9bd-node"]
+          "executions": []
         },
         "wasm": {
-          "history": ["unreviewed", "needs-repair", "reviewed", "verified"],
+          "history": [
+            "unreviewed",
+            "needs-repair",
+            "reviewed",
+            "verified",
+            "reviewed"
+          ],
           "route": "direct",
           "trace": "raw.surfpv -> scoped WASM adapter and compiled export -> tspice_surfpv -> surfpv_c",
-          "executions": ["local-e13-0466c9bd-wasm", "ci-e13-0466c9bd-wasm"]
+          "executions": []
         }
       },
       "findings": [
@@ -596,16 +624,28 @@
       "tolerance": "The standard 1e-12 absolute or relative component-wise scientific comparison applies. Separate finite-difference checks use 1e-5 time steps with absolute derivative bounds of 8e-10 for the sphere and 6e-9 for the quadratic ray root.",
       "backends": {
         "node": {
-          "history": ["unreviewed", "needs-repair", "reviewed", "verified"],
+          "history": [
+            "unreviewed",
+            "needs-repair",
+            "reviewed",
+            "verified",
+            "reviewed"
+          ],
           "route": "direct",
           "trace": "raw.tangpt -> serialized N-API geometry handler -> tspice_tangpt -> tangpt_c",
-          "executions": ["local-e13-0466c9bd-node", "ci-e13-0466c9bd-node"]
+          "executions": []
         },
         "wasm": {
-          "history": ["unreviewed", "needs-repair", "reviewed", "verified"],
+          "history": [
+            "unreviewed",
+            "needs-repair",
+            "reviewed",
+            "verified",
+            "reviewed"
+          ],
           "route": "direct",
           "trace": "raw.tangpt -> scoped WASM adapter and compiled export -> tspice_tangpt -> tangpt_c",
-          "executions": ["local-e13-0466c9bd-wasm", "ci-e13-0466c9bd-wasm"]
+          "executions": []
         }
       },
       "findings": [

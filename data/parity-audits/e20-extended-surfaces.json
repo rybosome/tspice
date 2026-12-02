@@ -417,7 +417,8 @@
         "geometry-termpt-zero-reference",
         "geometry-termpt-zero-roll"
       ],
-      "observation": "Both complete required lanes passed locally on fd1e2a3b029d254b0af6164b5f28e0fa862a729c. JavaScript: 2,893 parity tests and one expected guard skip. Native-required: 2,640 registered Node/WASM live comparisons; 2,894 parity-package tests with no skips, including the native-required guard; 84 native wrapper, 750 WASM, 28 core and 150 facade tests passed."
+      "observation": "Both complete required lanes passed locally on fd1e2a3b029d254b0af6164b5f28e0fa862a729c. JavaScript: 2,893 parity tests and one expected guard skip. Native-required: 2,640 registered Node/WASM live comparisons; 2,894 parity-package tests with no skips, including the native-required guard; 84 native wrapper, 750 WASM, 28 core and 150 facade tests passed.",
+      "historical": true
     },
     {
       "id": "local-e21-fd1e2a3b-wasm",
@@ -489,7 +490,8 @@
         "geometry-termpt-zero-reference",
         "geometry-termpt-zero-roll"
       ],
-      "observation": "Both complete required lanes passed locally on fd1e2a3b029d254b0af6164b5f28e0fa862a729c. JavaScript: 2,893 parity tests and one expected guard skip. Native-required: 2,640 registered Node/WASM live comparisons; 2,894 parity-package tests with no skips, including the native-required guard; 84 native wrapper, 750 WASM, 28 core and 150 facade tests passed."
+      "observation": "Both complete required lanes passed locally on fd1e2a3b029d254b0af6164b5f28e0fa862a729c. JavaScript: 2,893 parity tests and one expected guard skip. Native-required: 2,640 registered Node/WASM live comparisons; 2,894 parity-package tests with no skips, including the native-required guard; 84 native wrapper, 750 WASM, 28 core and 150 facade tests passed.",
+      "historical": true
     },
     {
       "id": "ci-e21-fd1e2a3b-node",
@@ -563,7 +565,8 @@
       ],
       "commit": "fd1e2a3b029d254b0af6164b5f28e0fa862a729c",
       "url": "https://github.com/rybosome/tspice/actions/runs/43591172251/job/132436008369",
-      "observation": "Inspected successful Linux Node 22 native-required job 132436008369 on fd1e2a3b029d254b0af6164b5f28e0fa862a729c: 2,640 registered Node/WASM live comparisons; 2,894 parity-package tests with no skips, including the native-required guard; 84 native wrapper, 750 WASM, 28 core and 150 facade tests passed."
+      "observation": "Inspected successful Linux Node 22 native-required job 132436008369 on fd1e2a3b029d254b0af6164b5f28e0fa862a729c: 2,640 registered Node/WASM live comparisons; 2,894 parity-package tests with no skips, including the native-required guard; 84 native wrapper, 750 WASM, 28 core and 150 facade tests passed.",
+      "historical": true
     },
     {
       "id": "ci-e21-fd1e2a3b-wasm",
@@ -637,7 +640,8 @@
       ],
       "commit": "fd1e2a3b029d254b0af6164b5f28e0fa862a729c",
       "url": "https://github.com/rybosome/tspice/actions/runs/43591172251/job/132436008369",
-      "observation": "Inspected successful Linux Node 22 native-required job 132436008369 on fd1e2a3b029d254b0af6164b5f28e0fa862a729c: 2,640 registered Node/WASM live comparisons; 2,894 parity-package tests with no skips, including the native-required guard; 84 native wrapper, 750 WASM, 28 core and 150 facade tests passed."
+      "observation": "Inspected successful Linux Node 22 native-required job 132436008369 on fd1e2a3b029d254b0af6164b5f28e0fa862a729c: 2,640 registered Node/WASM live comparisons; 2,894 parity-package tests with no skips, including the native-required guard; 84 native wrapper, 750 WASM, 28 core and 150 facade tests passed.",
+      "historical": true
     }
   ],
   "routines": [
@@ -743,11 +747,12 @@
             "reviewed",
             "verified",
             "reviewed",
-            "verified"
+            "verified",
+            "reviewed"
           ],
           "route": "direct",
           "trace": "GeometryApi.latsrf -> bounded Node adapter and serialized N-API handler -> tspice_latsrf -> latsrf_c; independent locked N0067 scientific comparison.",
-          "executions": ["local-e21-fd1e2a3b-node", "ci-e21-fd1e2a3b-node"]
+          "executions": []
         },
         "wasm": {
           "history": [
@@ -755,11 +760,12 @@
             "reviewed",
             "verified",
             "reviewed",
-            "verified"
+            "verified",
+            "reviewed"
           ],
           "route": "direct",
           "trace": "GeometryApi.latsrf -> owned heap arrays, checked 2 MiB stack and mandatory WASM export -> tspice_latsrf -> latsrf_c; independent locked N0067 scientific comparison.",
-          "executions": ["local-e21-fd1e2a3b-wasm", "ci-e21-fd1e2a3b-wasm"]
+          "executions": []
         }
       }
     },
@@ -855,11 +861,12 @@
             "reviewed",
             "verified",
             "reviewed",
-            "verified"
+            "verified",
+            "reviewed"
           ],
           "route": "direct",
           "trace": "GeometryApi.srfnrm -> bounded Node adapter and serialized N-API handler -> tspice_srfnrm -> srfnrm_c; independent locked N0067 scientific comparison.",
-          "executions": ["local-e21-fd1e2a3b-node", "ci-e21-fd1e2a3b-node"]
+          "executions": []
         },
         "wasm": {
           "history": [
@@ -867,11 +874,12 @@
             "reviewed",
             "verified",
             "reviewed",
-            "verified"
+            "verified",
+            "reviewed"
           ],
           "route": "direct",
           "trace": "GeometryApi.srfnrm -> owned heap arrays, checked 2 MiB stack and mandatory WASM export -> tspice_srfnrm -> srfnrm_c; independent locked N0067 scientific comparison.",
-          "executions": ["local-e21-fd1e2a3b-wasm", "ci-e21-fd1e2a3b-wasm"]
+          "executions": []
         }
       }
     },
@@ -1043,11 +1051,12 @@
             "reviewed",
             "verified",
             "reviewed",
-            "verified"
+            "verified",
+            "reviewed"
           ],
           "route": "direct",
           "trace": "GeometryApi.limbpt -> bounded Node adapter and serialized N-API handler -> tspice_limbpt -> limbpt_c; both builds link the pinned toolkit with the remaining-capacity check at both LIMBPT correction loci.",
-          "executions": ["local-e21-fd1e2a3b-node", "ci-e21-fd1e2a3b-node"]
+          "executions": []
         },
         "wasm": {
           "history": [
@@ -1056,11 +1065,12 @@
             "reviewed",
             "verified",
             "reviewed",
-            "verified"
+            "verified",
+            "reviewed"
           ],
           "route": "direct",
           "trace": "GeometryApi.limbpt -> owned heap arrays, checked 2 MiB stack and mandatory WASM export -> tspice_limbpt -> limbpt_c; both builds link the pinned toolkit with the remaining-capacity check at both LIMBPT correction loci.",
-          "executions": ["local-e21-fd1e2a3b-wasm", "ci-e21-fd1e2a3b-wasm"]
+          "executions": []
         }
       }
     },
@@ -1239,11 +1249,12 @@
             "reviewed",
             "verified",
             "reviewed",
-            "verified"
+            "verified",
+            "reviewed"
           ],
           "route": "direct",
           "trace": "GeometryApi.termpt -> bounded Node adapter and serialized N-API handler -> tspice_termpt -> termpt_c; independent locked N0067 scientific comparison.",
-          "executions": ["local-e21-fd1e2a3b-node", "ci-e21-fd1e2a3b-node"]
+          "executions": []
         },
         "wasm": {
           "history": [
@@ -1252,11 +1263,12 @@
             "reviewed",
             "verified",
             "reviewed",
-            "verified"
+            "verified",
+            "reviewed"
           ],
           "route": "direct",
           "trace": "GeometryApi.termpt -> owned heap arrays, checked 2 MiB stack and mandatory WASM export -> tspice_termpt -> termpt_c; independent locked N0067 scientific comparison.",
-          "executions": ["local-e21-fd1e2a3b-wasm", "ci-e21-fd1e2a3b-wasm"]
+          "executions": []
         }
       }
     }

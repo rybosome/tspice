@@ -57705,7 +57705,8 @@
       ],
       "id": "local-cp04-3c3e3f368191-node",
       "kind": "local",
-      "observation": "The isolated Linux Node 22 validation runner exercised both complete lanes on 3c3e3f368191d553e84ecc599d449055df985b1c. The native-required lane completed 8056 comparisons without unexpected skips. https://github.com/rybosome/tspice/actions/runs/45336611602/job/138250075470"
+      "observation": "The isolated Linux Node 22 validation runner exercised both complete lanes on 3c3e3f368191d553e84ecc599d449055df985b1c. The native-required lane completed 8056 comparisons without unexpected skips. https://github.com/rybosome/tspice/actions/runs/45336611602/job/138250075470",
+      "historical": true
     },
     {
       "backend": "node",
@@ -57906,7 +57907,8 @@
       "kind": "ci",
       "commit": "5759b72e80d904295926aa968ee1c07006abdf51",
       "url": "https://github.com/rybosome/tspice/actions/runs/45348374307/job/138288412178",
-      "observation": "The canonical Linux Node 22 native-required job tested the source revision tree and exercised 8056 live comparisons without unexpected skips."
+      "observation": "The canonical Linux Node 22 native-required job tested the source revision tree and exercised 8056 live comparisons without unexpected skips.",
+      "historical": true
     },
     {
       "backend": "wasm",
@@ -58105,7 +58107,8 @@
       ],
       "id": "local-cp04-3c3e3f368191-wasm",
       "kind": "local",
-      "observation": "The isolated Linux Node 22 validation runner exercised both complete lanes on 3c3e3f368191d553e84ecc599d449055df985b1c. The native-required lane completed 8056 comparisons without unexpected skips. https://github.com/rybosome/tspice/actions/runs/45336611602/job/138250075470"
+      "observation": "The isolated Linux Node 22 validation runner exercised both complete lanes on 3c3e3f368191d553e84ecc599d449055df985b1c. The native-required lane completed 8056 comparisons without unexpected skips. https://github.com/rybosome/tspice/actions/runs/45336611602/job/138250075470",
+      "historical": true
     },
     {
       "backend": "wasm",
@@ -58306,7 +58309,8 @@
       "kind": "ci",
       "commit": "5759b72e80d904295926aa968ee1c07006abdf51",
       "url": "https://github.com/rybosome/tspice/actions/runs/45348374307/job/138288412178",
-      "observation": "The canonical Linux Node 22 native-required job tested the source revision tree and exercised 8056 live comparisons without unexpected skips."
+      "observation": "The canonical Linux Node 22 native-required job tested the source revision tree and exercised 8056 live comparisons without unexpected skips.",
+      "historical": true
     },
     {
       "id": "local-e10-111ab299-node",
@@ -68193,14 +68197,12 @@
             "reviewed",
             "verified",
             "reviewed",
-            "verified"
+            "verified",
+            "reviewed"
           ],
           "route": "direct",
           "trace": "raw.subpnt -> typed node adapter -> actual registered N-API subpnt binding -> shared tspice_subpnt -> subpnt_c. Registered dispatcher calls the actual raw method; locked SpiceyPy calls actual subpnt. Independent formulas are assertions, never harness replacements.",
-          "executions": [
-            "local-cp04-3c3e3f368191-node",
-            "ci-cp04-3c3e3f368191-node"
-          ]
+          "executions": []
         },
         "wasm": {
           "history": [
@@ -68225,14 +68227,12 @@
             "reviewed",
             "verified",
             "reviewed",
-            "verified"
+            "verified",
+            "reviewed"
           ],
           "route": "direct",
           "trace": "raw.subpnt -> typed wasm adapter -> actual compiled _tspice_subpnt export -> shared tspice_subpnt -> subpnt_c. Registered dispatcher calls the actual raw method; locked SpiceyPy calls actual subpnt. Independent formulas are assertions, never harness replacements.",
-          "executions": [
-            "local-cp04-3c3e3f368191-wasm",
-            "ci-cp04-3c3e3f368191-wasm"
-          ]
+          "executions": []
         }
       }
     },
@@ -68471,14 +68471,12 @@
             "reviewed",
             "verified",
             "reviewed",
-            "verified"
+            "verified",
+            "reviewed"
           ],
           "route": "direct",
           "trace": "raw.subslr -> typed node adapter -> actual registered N-API subslr binding -> shared tspice_subslr -> subslr_c. Registered dispatcher calls the actual raw method; locked SpiceyPy calls actual subslr. Independent formulas are assertions, never harness replacements.",
-          "executions": [
-            "local-cp04-3c3e3f368191-node",
-            "ci-cp04-3c3e3f368191-node"
-          ]
+          "executions": []
         },
         "wasm": {
           "history": [
@@ -68503,14 +68501,12 @@
             "reviewed",
             "verified",
             "reviewed",
-            "verified"
+            "verified",
+            "reviewed"
           ],
           "route": "direct",
           "trace": "raw.subslr -> typed wasm adapter -> actual compiled _tspice_subslr export -> shared tspice_subslr -> subslr_c. Registered dispatcher calls the actual raw method; locked SpiceyPy calls actual subslr. Independent formulas are assertions, never harness replacements.",
-          "executions": [
-            "local-cp04-3c3e3f368191-wasm",
-            "ci-cp04-3c3e3f368191-wasm"
-          ]
+          "executions": []
         }
       }
     },
@@ -68778,14 +68774,12 @@
             "reviewed",
             "verified",
             "reviewed",
-            "verified"
+            "verified",
+            "reviewed"
           ],
           "route": "direct",
           "trace": "raw.sincpt -> typed node adapter -> actual registered N-API sincpt binding -> shared tspice_sincpt -> sincpt_c. Registered dispatcher calls the actual raw method; locked SpiceyPy calls actual sincpt. Independent formulas are assertions, never harness replacements.",
-          "executions": [
-            "local-cp04-3c3e3f368191-node",
-            "ci-cp04-3c3e3f368191-node"
-          ]
+          "executions": []
         },
         "wasm": {
           "history": [
@@ -68810,14 +68804,12 @@
             "reviewed",
             "verified",
             "reviewed",
-            "verified"
+            "verified",
+            "reviewed"
           ],
           "route": "direct",
           "trace": "raw.sincpt -> typed wasm adapter -> actual compiled _tspice_sincpt export -> shared tspice_sincpt -> sincpt_c. Registered dispatcher calls the actual raw method; locked SpiceyPy calls actual sincpt. Independent formulas are assertions, never harness replacements.",
-          "executions": [
-            "local-cp04-3c3e3f368191-wasm",
-            "ci-cp04-3c3e3f368191-wasm"
-          ]
+          "executions": []
         }
       }
     },
@@ -69044,14 +69036,12 @@
             "reviewed",
             "verified",
             "reviewed",
-            "verified"
+            "verified",
+            "reviewed"
           ],
           "route": "direct",
           "trace": "raw.ilumin -> typed node adapter -> actual registered N-API ilumin binding -> shared tspice_ilumin -> ilumin_c. Registered dispatcher calls the actual raw method; locked SpiceyPy calls actual ilumin. Independent formulas are assertions, never harness replacements.",
-          "executions": [
-            "local-cp04-3c3e3f368191-node",
-            "ci-cp04-3c3e3f368191-node"
-          ]
+          "executions": []
         },
         "wasm": {
           "history": [
@@ -69076,14 +69066,12 @@
             "reviewed",
             "verified",
             "reviewed",
-            "verified"
+            "verified",
+            "reviewed"
           ],
           "route": "direct",
           "trace": "raw.ilumin -> typed wasm adapter -> actual compiled _tspice_ilumin export -> shared tspice_ilumin -> ilumin_c. Registered dispatcher calls the actual raw method; locked SpiceyPy calls actual ilumin. Independent formulas are assertions, never harness replacements.",
-          "executions": [
-            "local-cp04-3c3e3f368191-wasm",
-            "ci-cp04-3c3e3f368191-wasm"
-          ]
+          "executions": []
         }
       }
     },
@@ -69328,14 +69316,12 @@
             "reviewed",
             "verified",
             "reviewed",
-            "verified"
+            "verified",
+            "reviewed"
           ],
           "route": "direct",
           "trace": "raw.illumg -> typed node adapter -> actual registered N-API illumg binding -> shared tspice_illumg -> illumg_c. Registered dispatcher calls the actual raw method; locked SpiceyPy calls actual illumg. Independent formulas are assertions, never harness replacements.",
-          "executions": [
-            "local-cp04-3c3e3f368191-node",
-            "ci-cp04-3c3e3f368191-node"
-          ]
+          "executions": []
         },
         "wasm": {
           "history": [
@@ -69360,14 +69346,12 @@
             "reviewed",
             "verified",
             "reviewed",
-            "verified"
+            "verified",
+            "reviewed"
           ],
           "route": "direct",
           "trace": "raw.illumg -> typed wasm adapter -> actual compiled _tspice_illumg export -> shared tspice_illumg -> illumg_c. Registered dispatcher calls the actual raw method; locked SpiceyPy calls actual illumg. Independent formulas are assertions, never harness replacements.",
-          "executions": [
-            "local-cp04-3c3e3f368191-wasm",
-            "ci-cp04-3c3e3f368191-wasm"
-          ]
+          "executions": []
         }
       }
     },
@@ -69651,14 +69635,12 @@
             "reviewed",
             "verified",
             "reviewed",
-            "verified"
+            "verified",
+            "reviewed"
           ],
           "route": "direct",
           "trace": "raw.illumf -> typed node adapter -> actual registered N-API illumf binding -> shared tspice_illumf -> illumf_c. Registered dispatcher calls the actual raw method; locked SpiceyPy calls actual illumf. Independent formulas are assertions, never harness replacements.",
-          "executions": [
-            "local-cp04-3c3e3f368191-node",
-            "ci-cp04-3c3e3f368191-node"
-          ]
+          "executions": []
         },
         "wasm": {
           "history": [
@@ -69683,14 +69665,12 @@
             "reviewed",
             "verified",
             "reviewed",
-            "verified"
+            "verified",
+            "reviewed"
           ],
           "route": "direct",
           "trace": "raw.illumf -> typed wasm adapter -> actual compiled _tspice_illumf export -> shared tspice_illumf -> illumf_c. Registered dispatcher calls the actual raw method; locked SpiceyPy calls actual illumf. Independent formulas are assertions, never harness replacements.",
-          "executions": [
-            "local-cp04-3c3e3f368191-wasm",
-            "ci-cp04-3c3e3f368191-wasm"
-          ]
+          "executions": []
         }
       }
     },
@@ -69989,14 +69969,12 @@
             "reviewed",
             "verified",
             "reviewed",
-            "verified"
+            "verified",
+            "reviewed"
           ],
           "route": "direct",
           "trace": "raw.occult -> typed node adapter -> actual registered N-API occult binding -> shared tspice_occult -> occult_c. Registered dispatcher calls the actual raw method; locked SpiceyPy calls actual occult. Independent formulas are assertions, never harness replacements.",
-          "executions": [
-            "local-cp04-3c3e3f368191-node",
-            "ci-cp04-3c3e3f368191-node"
-          ]
+          "executions": []
         },
         "wasm": {
           "history": [
@@ -70021,14 +69999,12 @@
             "reviewed",
             "verified",
             "reviewed",
-            "verified"
+            "verified",
+            "reviewed"
           ],
           "route": "direct",
           "trace": "raw.occult -> typed wasm adapter -> actual compiled _tspice_occult export -> shared tspice_occult -> occult_c. Registered dispatcher calls the actual raw method; locked SpiceyPy calls actual occult. Independent formulas are assertions, never harness replacements.",
-          "executions": [
-            "local-cp04-3c3e3f368191-wasm",
-            "ci-cp04-3c3e3f368191-wasm"
-          ]
+          "executions": []
         }
       }
     },
@@ -70146,14 +70122,12 @@
             "reviewed",
             "verified",
             "reviewed",
-            "verified"
+            "verified",
+            "reviewed"
           ],
           "route": "direct",
           "trace": "raw.nvc2pl -> typed node adapter -> actual registered N-API nvc2pl binding -> shared tspice_nvc2pl -> nvc2pl_c. Registered dispatcher calls the actual raw method; locked SpiceyPy calls actual nvc2pl. Independent formulas are assertions, never harness replacements.",
-          "executions": [
-            "local-cp04-3c3e3f368191-node",
-            "ci-cp04-3c3e3f368191-node"
-          ]
+          "executions": []
         },
         "wasm": {
           "history": [
@@ -70178,14 +70152,12 @@
             "reviewed",
             "verified",
             "reviewed",
-            "verified"
+            "verified",
+            "reviewed"
           ],
           "route": "direct",
           "trace": "raw.nvc2pl -> typed wasm adapter -> actual compiled _tspice_nvc2pl export -> shared tspice_nvc2pl -> nvc2pl_c. Registered dispatcher calls the actual raw method; locked SpiceyPy calls actual nvc2pl. Independent formulas are assertions, never harness replacements.",
-          "executions": [
-            "local-cp04-3c3e3f368191-wasm",
-            "ci-cp04-3c3e3f368191-wasm"
-          ]
+          "executions": []
         }
       }
     },
@@ -70292,14 +70264,12 @@
             "reviewed",
             "verified",
             "reviewed",
-            "verified"
+            "verified",
+            "reviewed"
           ],
           "route": "direct",
           "trace": "raw.pl2nvc -> typed node adapter -> actual registered N-API pl2nvc binding -> shared tspice_pl2nvc -> pl2nvc_c. Registered dispatcher calls the actual raw method; locked SpiceyPy calls actual pl2nvc. Independent formulas are assertions, never harness replacements.",
-          "executions": [
-            "local-cp04-3c3e3f368191-node",
-            "ci-cp04-3c3e3f368191-node"
-          ]
+          "executions": []
         },
         "wasm": {
           "history": [
@@ -70324,14 +70294,12 @@
             "reviewed",
             "verified",
             "reviewed",
-            "verified"
+            "verified",
+            "reviewed"
           ],
           "route": "direct",
           "trace": "raw.pl2nvc -> typed wasm adapter -> actual compiled _tspice_pl2nvc export -> shared tspice_pl2nvc -> pl2nvc_c. Registered dispatcher calls the actual raw method; locked SpiceyPy calls actual pl2nvc. Independent formulas are assertions, never harness replacements.",
-          "executions": [
-            "local-cp04-3c3e3f368191-wasm",
-            "ci-cp04-3c3e3f368191-wasm"
-          ]
+          "executions": []
         }
       }
     }
