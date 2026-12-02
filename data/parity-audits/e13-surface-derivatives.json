@@ -273,6 +273,226 @@
       "url": "https://github.com/rybosome/tspice/actions/runs/43581579340/job/132407254220",
       "observation": "Inspected successful Linux Node 22 native-required job 132407254220 on 0466c9bdef81bea12b0cceea443a8a053f5ec7d6: 2,410 registered Node/WASM live comparisons; 2,639 parity-package tests with no skips, including the native-required guard; 74 native wrapper, 629 WASM, 28 core and 150 facade tests passed.",
       "historical": true
+    },
+    {
+      "backend": "node",
+      "command": "TSPICE_EXPECT_NATIVE=true pnpm run check:native:required",
+      "result": "passed",
+      "nativeRequired": true,
+      "sourceDigest": "32150fd5a2b8560ca8067f11386e2f4c2b197a108f9dde710d778929fa55c58b",
+      "caseIds": [
+        "geometry-dnearp-bad-axis-0",
+        "geometry-dnearp-bad-axis-1",
+        "geometry-dnearp-bad-axis-2",
+        "geometry-dnearp-focal-set",
+        "geometry-dnearp-interior-exterior",
+        "geometry-dnearp-scale",
+        "geometry-dnearp-sphere",
+        "geometry-dnearp-triaxial",
+        "geometry-dnearp-velocity-linearity",
+        "geometry-surfpv-bad-axis-a",
+        "geometry-surfpv-bad-axis-b",
+        "geometry-surfpv-bad-axis-c",
+        "geometry-surfpv-direction-scale",
+        "geometry-surfpv-exact-tangent",
+        "geometry-surfpv-front-back",
+        "geometry-surfpv-invalid-vertex",
+        "geometry-surfpv-moving-ray",
+        "geometry-surfpv-sphere-axis",
+        "geometry-surfpv-zero-direction",
+        "geometry-tangpt-clear-reload",
+        "geometry-tangpt-correction-locus",
+        "geometry-tangpt-empty-dref",
+        "geometry-tangpt-empty-method",
+        "geometry-tangpt-invalid-axis",
+        "geometry-tangpt-invalid-correction",
+        "geometry-tangpt-invalid-locus",
+        "geometry-tangpt-invalid-method",
+        "geometry-tangpt-missing-radii",
+        "geometry-tangpt-missing-spk",
+        "geometry-tangpt-observer-and-epochs",
+        "geometry-tangpt-observer-missing",
+        "geometry-tangpt-outside-coverage",
+        "geometry-tangpt-radii",
+        "geometry-tangpt-ray-branches",
+        "geometry-tangpt-ray-frame",
+        "geometry-tangpt-same-bodies",
+        "geometry-tangpt-target-missing",
+        "geometry-tangpt-two-radii",
+        "geometry-tangpt-unrecognized-dref",
+        "geometry-tangpt-unrecognized-fixref",
+        "geometry-tangpt-wrong-center",
+        "geometry-tangpt-zero-ray"
+      ],
+      "id": "local-cp05-ebe2b110db04-node",
+      "kind": "local",
+      "observation": "Required JS and native lanes passed locally on macOS arm64 with Node 22 and the locked SpiceyPy oracle at ebe2b110db04905133c17057425c55c6944291b2. The native-required lane executed 9298 live comparisons across both backends with zero unexpected skips. The local run logs and exit codes are retained with the checkpoint records."
+    },
+    {
+      "backend": "node",
+      "command": "TSPICE_EXPECT_NATIVE=true pnpm run check:native:required",
+      "result": "passed",
+      "nativeRequired": true,
+      "sourceDigest": "32150fd5a2b8560ca8067f11386e2f4c2b197a108f9dde710d778929fa55c58b",
+      "caseIds": [
+        "geometry-dnearp-bad-axis-0",
+        "geometry-dnearp-bad-axis-1",
+        "geometry-dnearp-bad-axis-2",
+        "geometry-dnearp-focal-set",
+        "geometry-dnearp-interior-exterior",
+        "geometry-dnearp-scale",
+        "geometry-dnearp-sphere",
+        "geometry-dnearp-triaxial",
+        "geometry-dnearp-velocity-linearity",
+        "geometry-surfpv-bad-axis-a",
+        "geometry-surfpv-bad-axis-b",
+        "geometry-surfpv-bad-axis-c",
+        "geometry-surfpv-direction-scale",
+        "geometry-surfpv-exact-tangent",
+        "geometry-surfpv-front-back",
+        "geometry-surfpv-invalid-vertex",
+        "geometry-surfpv-moving-ray",
+        "geometry-surfpv-sphere-axis",
+        "geometry-surfpv-zero-direction",
+        "geometry-tangpt-clear-reload",
+        "geometry-tangpt-correction-locus",
+        "geometry-tangpt-empty-dref",
+        "geometry-tangpt-empty-method",
+        "geometry-tangpt-invalid-axis",
+        "geometry-tangpt-invalid-correction",
+        "geometry-tangpt-invalid-locus",
+        "geometry-tangpt-invalid-method",
+        "geometry-tangpt-missing-radii",
+        "geometry-tangpt-missing-spk",
+        "geometry-tangpt-observer-and-epochs",
+        "geometry-tangpt-observer-missing",
+        "geometry-tangpt-outside-coverage",
+        "geometry-tangpt-radii",
+        "geometry-tangpt-ray-branches",
+        "geometry-tangpt-ray-frame",
+        "geometry-tangpt-same-bodies",
+        "geometry-tangpt-target-missing",
+        "geometry-tangpt-two-radii",
+        "geometry-tangpt-unrecognized-dref",
+        "geometry-tangpt-unrecognized-fixref",
+        "geometry-tangpt-wrong-center",
+        "geometry-tangpt-zero-ray"
+      ],
+      "id": "ci-cp05-ebe2b110db04-node",
+      "kind": "ci",
+      "commit": "d9cf6197938def5e0747455ea82ccd09c3e18132",
+      "url": "https://github.com/rybosome/tspice/actions/runs/46953246169/job/143720229327",
+      "observation": "The canonical job check-native (ubuntu-latest, 20) / run tested the source revision tree and exercised 9298 live comparisons without unexpected skips."
+    },
+    {
+      "backend": "wasm",
+      "command": "TSPICE_EXPECT_NATIVE=true pnpm run check:native:required",
+      "result": "passed",
+      "nativeRequired": true,
+      "sourceDigest": "32150fd5a2b8560ca8067f11386e2f4c2b197a108f9dde710d778929fa55c58b",
+      "caseIds": [
+        "geometry-dnearp-bad-axis-0",
+        "geometry-dnearp-bad-axis-1",
+        "geometry-dnearp-bad-axis-2",
+        "geometry-dnearp-focal-set",
+        "geometry-dnearp-interior-exterior",
+        "geometry-dnearp-scale",
+        "geometry-dnearp-sphere",
+        "geometry-dnearp-triaxial",
+        "geometry-dnearp-velocity-linearity",
+        "geometry-surfpv-bad-axis-a",
+        "geometry-surfpv-bad-axis-b",
+        "geometry-surfpv-bad-axis-c",
+        "geometry-surfpv-direction-scale",
+        "geometry-surfpv-exact-tangent",
+        "geometry-surfpv-front-back",
+        "geometry-surfpv-invalid-vertex",
+        "geometry-surfpv-moving-ray",
+        "geometry-surfpv-sphere-axis",
+        "geometry-surfpv-zero-direction",
+        "geometry-tangpt-clear-reload",
+        "geometry-tangpt-correction-locus",
+        "geometry-tangpt-empty-dref",
+        "geometry-tangpt-empty-method",
+        "geometry-tangpt-invalid-axis",
+        "geometry-tangpt-invalid-correction",
+        "geometry-tangpt-invalid-locus",
+        "geometry-tangpt-invalid-method",
+        "geometry-tangpt-missing-radii",
+        "geometry-tangpt-missing-spk",
+        "geometry-tangpt-observer-and-epochs",
+        "geometry-tangpt-observer-missing",
+        "geometry-tangpt-outside-coverage",
+        "geometry-tangpt-radii",
+        "geometry-tangpt-ray-branches",
+        "geometry-tangpt-ray-frame",
+        "geometry-tangpt-same-bodies",
+        "geometry-tangpt-target-missing",
+        "geometry-tangpt-two-radii",
+        "geometry-tangpt-unrecognized-dref",
+        "geometry-tangpt-unrecognized-fixref",
+        "geometry-tangpt-wrong-center",
+        "geometry-tangpt-zero-ray"
+      ],
+      "id": "local-cp05-ebe2b110db04-wasm",
+      "kind": "local",
+      "observation": "Required JS and native lanes passed locally on macOS arm64 with Node 22 and the locked SpiceyPy oracle at ebe2b110db04905133c17057425c55c6944291b2. The native-required lane executed 9298 live comparisons across both backends with zero unexpected skips. The local run logs and exit codes are retained with the checkpoint records."
+    },
+    {
+      "backend": "wasm",
+      "command": "TSPICE_EXPECT_NATIVE=true pnpm run check:native:required",
+      "result": "passed",
+      "nativeRequired": true,
+      "sourceDigest": "32150fd5a2b8560ca8067f11386e2f4c2b197a108f9dde710d778929fa55c58b",
+      "caseIds": [
+        "geometry-dnearp-bad-axis-0",
+        "geometry-dnearp-bad-axis-1",
+        "geometry-dnearp-bad-axis-2",
+        "geometry-dnearp-focal-set",
+        "geometry-dnearp-interior-exterior",
+        "geometry-dnearp-scale",
+        "geometry-dnearp-sphere",
+        "geometry-dnearp-triaxial",
+        "geometry-dnearp-velocity-linearity",
+        "geometry-surfpv-bad-axis-a",
+        "geometry-surfpv-bad-axis-b",
+        "geometry-surfpv-bad-axis-c",
+        "geometry-surfpv-direction-scale",
+        "geometry-surfpv-exact-tangent",
+        "geometry-surfpv-front-back",
+        "geometry-surfpv-invalid-vertex",
+        "geometry-surfpv-moving-ray",
+        "geometry-surfpv-sphere-axis",
+        "geometry-surfpv-zero-direction",
+        "geometry-tangpt-clear-reload",
+        "geometry-tangpt-correction-locus",
+        "geometry-tangpt-empty-dref",
+        "geometry-tangpt-empty-method",
+        "geometry-tangpt-invalid-axis",
+        "geometry-tangpt-invalid-correction",
+        "geometry-tangpt-invalid-locus",
+        "geometry-tangpt-invalid-method",
+        "geometry-tangpt-missing-radii",
+        "geometry-tangpt-missing-spk",
+        "geometry-tangpt-observer-and-epochs",
+        "geometry-tangpt-observer-missing",
+        "geometry-tangpt-outside-coverage",
+        "geometry-tangpt-radii",
+        "geometry-tangpt-ray-branches",
+        "geometry-tangpt-ray-frame",
+        "geometry-tangpt-same-bodies",
+        "geometry-tangpt-target-missing",
+        "geometry-tangpt-two-radii",
+        "geometry-tangpt-unrecognized-dref",
+        "geometry-tangpt-unrecognized-fixref",
+        "geometry-tangpt-wrong-center",
+        "geometry-tangpt-zero-ray"
+      ],
+      "id": "ci-cp05-ebe2b110db04-wasm",
+      "kind": "ci",
+      "commit": "d9cf6197938def5e0747455ea82ccd09c3e18132",
+      "url": "https://github.com/rybosome/tspice/actions/runs/46953246169/job/143720229327",
+      "observation": "The canonical job check-native (ubuntu-latest, 20) / run tested the source revision tree and exercised 9298 live comparisons without unexpected skips."
     }
   ],
   "routines": [
@@ -341,11 +561,15 @@
             "needs-repair",
             "reviewed",
             "verified",
-            "reviewed"
+            "reviewed",
+            "verified"
           ],
           "route": "direct",
           "trace": "raw.dnearp -> serialized N-API geometry handler -> tspice_dnearp -> dnearp_c",
-          "executions": []
+          "executions": [
+            "local-cp05-ebe2b110db04-node",
+            "ci-cp05-ebe2b110db04-node"
+          ]
         },
         "wasm": {
           "history": [
@@ -353,11 +577,15 @@
             "needs-repair",
             "reviewed",
             "verified",
-            "reviewed"
+            "reviewed",
+            "verified"
           ],
           "route": "direct",
           "trace": "raw.dnearp -> scoped WASM adapter and compiled export -> tspice_dnearp -> dnearp_c",
-          "executions": []
+          "executions": [
+            "local-cp05-ebe2b110db04-wasm",
+            "ci-cp05-ebe2b110db04-wasm"
+          ]
         }
       },
       "findings": [
@@ -447,11 +675,15 @@
             "needs-repair",
             "reviewed",
             "verified",
-            "reviewed"
+            "reviewed",
+            "verified"
           ],
           "route": "direct",
           "trace": "raw.surfpv -> serialized N-API geometry handler -> tspice_surfpv -> surfpv_c",
-          "executions": []
+          "executions": [
+            "local-cp05-ebe2b110db04-node",
+            "ci-cp05-ebe2b110db04-node"
+          ]
         },
         "wasm": {
           "history": [
@@ -459,11 +691,15 @@
             "needs-repair",
             "reviewed",
             "verified",
-            "reviewed"
+            "reviewed",
+            "verified"
           ],
           "route": "direct",
           "trace": "raw.surfpv -> scoped WASM adapter and compiled export -> tspice_surfpv -> surfpv_c",
-          "executions": []
+          "executions": [
+            "local-cp05-ebe2b110db04-wasm",
+            "ci-cp05-ebe2b110db04-wasm"
+          ]
         }
       },
       "findings": [
@@ -629,11 +865,15 @@
             "needs-repair",
             "reviewed",
             "verified",
-            "reviewed"
+            "reviewed",
+            "verified"
           ],
           "route": "direct",
           "trace": "raw.tangpt -> serialized N-API geometry handler -> tspice_tangpt -> tangpt_c",
-          "executions": []
+          "executions": [
+            "local-cp05-ebe2b110db04-node",
+            "ci-cp05-ebe2b110db04-node"
+          ]
         },
         "wasm": {
           "history": [
@@ -641,11 +881,15 @@
             "needs-repair",
             "reviewed",
             "verified",
-            "reviewed"
+            "reviewed",
+            "verified"
           ],
           "route": "direct",
           "trace": "raw.tangpt -> scoped WASM adapter and compiled export -> tspice_tangpt -> tangpt_c",
-          "executions": []
+          "executions": [
+            "local-cp05-ebe2b110db04-wasm",
+            "ci-cp05-ebe2b110db04-wasm"
+          ]
         }
       },
       "findings": [

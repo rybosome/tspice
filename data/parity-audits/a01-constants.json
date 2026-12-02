@@ -660,6 +660,130 @@
       "url": "https://github.com/rybosome/tspice/actions/runs/45348374307/job/138288412178",
       "observation": "The canonical Linux Node 22 native-required job tested the source revision tree and exercised 8056 live comparisons without unexpected skips.",
       "historical": true
+    },
+    {
+      "backend": "node",
+      "command": "TSPICE_EXPECT_NATIVE=true pnpm run check:native:required",
+      "result": "passed",
+      "nativeRequired": true,
+      "sourceDigest": "44205e88a379dd4bbeec7514b7716f3cd1fb97030d387ef1e9d7e95502cf66b4",
+      "caseIds": [
+        "coords-vectors-dpr-constant-repeat-after-reset",
+        "coords-vectors-dpr-constant-value",
+        "coords-vectors-halfpi-constant-repeat-after-reset",
+        "coords-vectors-halfpi-constant-value",
+        "coords-vectors-pi-constant-repeat-after-reset",
+        "coords-vectors-pi-constant-value",
+        "coords-vectors-rpd-constant-repeat-after-reset",
+        "coords-vectors-rpd-constant-value",
+        "coords-vectors-twopi-constant-repeat-after-reset",
+        "coords-vectors-twopi-constant-value",
+        "time-b1950-constant-repeat-after-reset",
+        "time-b1950-constant-value",
+        "time-j1900-constant-repeat-after-reset",
+        "time-j1900-constant-value",
+        "time-j2000-constant-repeat-after-reset",
+        "time-j2000-constant-value",
+        "time-spd-constant-repeat-after-reset",
+        "time-spd-constant-value"
+      ],
+      "id": "local-cp05-ebe2b110db04-node",
+      "kind": "local",
+      "observation": "Required JS and native lanes passed locally on macOS arm64 with Node 22 and the locked SpiceyPy oracle at ebe2b110db04905133c17057425c55c6944291b2. The native-required lane executed 9298 live comparisons across both backends with zero unexpected skips. The local run logs and exit codes are retained with the checkpoint records."
+    },
+    {
+      "backend": "node",
+      "command": "TSPICE_EXPECT_NATIVE=true pnpm run check:native:required",
+      "result": "passed",
+      "nativeRequired": true,
+      "sourceDigest": "44205e88a379dd4bbeec7514b7716f3cd1fb97030d387ef1e9d7e95502cf66b4",
+      "caseIds": [
+        "coords-vectors-dpr-constant-repeat-after-reset",
+        "coords-vectors-dpr-constant-value",
+        "coords-vectors-halfpi-constant-repeat-after-reset",
+        "coords-vectors-halfpi-constant-value",
+        "coords-vectors-pi-constant-repeat-after-reset",
+        "coords-vectors-pi-constant-value",
+        "coords-vectors-rpd-constant-repeat-after-reset",
+        "coords-vectors-rpd-constant-value",
+        "coords-vectors-twopi-constant-repeat-after-reset",
+        "coords-vectors-twopi-constant-value",
+        "time-b1950-constant-repeat-after-reset",
+        "time-b1950-constant-value",
+        "time-j1900-constant-repeat-after-reset",
+        "time-j1900-constant-value",
+        "time-j2000-constant-repeat-after-reset",
+        "time-j2000-constant-value",
+        "time-spd-constant-repeat-after-reset",
+        "time-spd-constant-value"
+      ],
+      "id": "ci-cp05-ebe2b110db04-node",
+      "kind": "ci",
+      "commit": "d9cf6197938def5e0747455ea82ccd09c3e18132",
+      "url": "https://github.com/rybosome/tspice/actions/runs/46953246169/job/143720229327",
+      "observation": "The canonical job check-native (ubuntu-latest, 20) / run tested the source revision tree and exercised 9298 live comparisons without unexpected skips."
+    },
+    {
+      "backend": "wasm",
+      "command": "TSPICE_EXPECT_NATIVE=true pnpm run check:native:required",
+      "result": "passed",
+      "nativeRequired": true,
+      "sourceDigest": "44205e88a379dd4bbeec7514b7716f3cd1fb97030d387ef1e9d7e95502cf66b4",
+      "caseIds": [
+        "coords-vectors-dpr-constant-repeat-after-reset",
+        "coords-vectors-dpr-constant-value",
+        "coords-vectors-halfpi-constant-repeat-after-reset",
+        "coords-vectors-halfpi-constant-value",
+        "coords-vectors-pi-constant-repeat-after-reset",
+        "coords-vectors-pi-constant-value",
+        "coords-vectors-rpd-constant-repeat-after-reset",
+        "coords-vectors-rpd-constant-value",
+        "coords-vectors-twopi-constant-repeat-after-reset",
+        "coords-vectors-twopi-constant-value",
+        "time-b1950-constant-repeat-after-reset",
+        "time-b1950-constant-value",
+        "time-j1900-constant-repeat-after-reset",
+        "time-j1900-constant-value",
+        "time-j2000-constant-repeat-after-reset",
+        "time-j2000-constant-value",
+        "time-spd-constant-repeat-after-reset",
+        "time-spd-constant-value"
+      ],
+      "id": "local-cp05-ebe2b110db04-wasm",
+      "kind": "local",
+      "observation": "Required JS and native lanes passed locally on macOS arm64 with Node 22 and the locked SpiceyPy oracle at ebe2b110db04905133c17057425c55c6944291b2. The native-required lane executed 9298 live comparisons across both backends with zero unexpected skips. The local run logs and exit codes are retained with the checkpoint records."
+    },
+    {
+      "backend": "wasm",
+      "command": "TSPICE_EXPECT_NATIVE=true pnpm run check:native:required",
+      "result": "passed",
+      "nativeRequired": true,
+      "sourceDigest": "44205e88a379dd4bbeec7514b7716f3cd1fb97030d387ef1e9d7e95502cf66b4",
+      "caseIds": [
+        "coords-vectors-dpr-constant-repeat-after-reset",
+        "coords-vectors-dpr-constant-value",
+        "coords-vectors-halfpi-constant-repeat-after-reset",
+        "coords-vectors-halfpi-constant-value",
+        "coords-vectors-pi-constant-repeat-after-reset",
+        "coords-vectors-pi-constant-value",
+        "coords-vectors-rpd-constant-repeat-after-reset",
+        "coords-vectors-rpd-constant-value",
+        "coords-vectors-twopi-constant-repeat-after-reset",
+        "coords-vectors-twopi-constant-value",
+        "time-b1950-constant-repeat-after-reset",
+        "time-b1950-constant-value",
+        "time-j1900-constant-repeat-after-reset",
+        "time-j1900-constant-value",
+        "time-j2000-constant-repeat-after-reset",
+        "time-j2000-constant-value",
+        "time-spd-constant-repeat-after-reset",
+        "time-spd-constant-value"
+      ],
+      "id": "ci-cp05-ebe2b110db04-wasm",
+      "kind": "ci",
+      "commit": "d9cf6197938def5e0747455ea82ccd09c3e18132",
+      "url": "https://github.com/rybosome/tspice/actions/runs/46953246169/job/143720229327",
+      "observation": "The canonical job check-native (ubuntu-latest, 20) / run tested the source revision tree and exercised 9298 live comparisons without unexpected skips."
     }
   ],
   "routines": [
@@ -701,11 +825,15 @@
             "verified",
             "reviewed",
             "verified",
-            "reviewed"
+            "reviewed",
+            "verified"
           ],
           "route": "direct",
           "trace": "raw.pi -> Node domain adapter -> registered native scalar handler under g_cspice_mutex -> tspice_pi shared C shim -> pi_c; double scalar returned directly.",
-          "executions": []
+          "executions": [
+            "local-cp05-ebe2b110db04-node",
+            "ci-cp05-ebe2b110db04-node"
+          ]
         },
         "wasm": {
           "history": [
@@ -720,11 +848,15 @@
             "verified",
             "reviewed",
             "verified",
-            "reviewed"
+            "reviewed",
+            "verified"
           ],
           "route": "direct",
           "trace": "raw.pi -> WASM domain adapter -> typed/build-configured/binary _tspice_pi -> tspice_pi shared C shim -> pi_c; double scalar returned directly.",
-          "executions": []
+          "executions": [
+            "local-cp05-ebe2b110db04-wasm",
+            "ci-cp05-ebe2b110db04-wasm"
+          ]
         }
       }
     },
@@ -766,11 +898,15 @@
             "verified",
             "reviewed",
             "verified",
-            "reviewed"
+            "reviewed",
+            "verified"
           ],
           "route": "direct",
           "trace": "raw.twopi -> Node domain adapter -> registered native scalar handler under g_cspice_mutex -> tspice_twopi shared C shim -> twopi_c; double scalar returned directly.",
-          "executions": []
+          "executions": [
+            "local-cp05-ebe2b110db04-node",
+            "ci-cp05-ebe2b110db04-node"
+          ]
         },
         "wasm": {
           "history": [
@@ -785,11 +921,15 @@
             "verified",
             "reviewed",
             "verified",
-            "reviewed"
+            "reviewed",
+            "verified"
           ],
           "route": "direct",
           "trace": "raw.twopi -> WASM domain adapter -> typed/build-configured/binary _tspice_twopi -> tspice_twopi shared C shim -> twopi_c; double scalar returned directly.",
-          "executions": []
+          "executions": [
+            "local-cp05-ebe2b110db04-wasm",
+            "ci-cp05-ebe2b110db04-wasm"
+          ]
         }
       }
     },
@@ -831,11 +971,15 @@
             "verified",
             "reviewed",
             "verified",
-            "reviewed"
+            "reviewed",
+            "verified"
           ],
           "route": "direct",
           "trace": "raw.halfpi -> Node domain adapter -> registered native scalar handler under g_cspice_mutex -> tspice_halfpi shared C shim -> halfpi_c; double scalar returned directly.",
-          "executions": []
+          "executions": [
+            "local-cp05-ebe2b110db04-node",
+            "ci-cp05-ebe2b110db04-node"
+          ]
         },
         "wasm": {
           "history": [
@@ -850,11 +994,15 @@
             "verified",
             "reviewed",
             "verified",
-            "reviewed"
+            "reviewed",
+            "verified"
           ],
           "route": "direct",
           "trace": "raw.halfpi -> WASM domain adapter -> typed/build-configured/binary _tspice_halfpi -> tspice_halfpi shared C shim -> halfpi_c; double scalar returned directly.",
-          "executions": []
+          "executions": [
+            "local-cp05-ebe2b110db04-wasm",
+            "ci-cp05-ebe2b110db04-wasm"
+          ]
         }
       }
     },
@@ -896,11 +1044,15 @@
             "verified",
             "reviewed",
             "verified",
-            "reviewed"
+            "reviewed",
+            "verified"
           ],
           "route": "direct",
           "trace": "raw.dpr -> Node domain adapter -> registered native scalar handler under g_cspice_mutex -> tspice_dpr shared C shim -> dpr_c; double scalar returned directly.",
-          "executions": []
+          "executions": [
+            "local-cp05-ebe2b110db04-node",
+            "ci-cp05-ebe2b110db04-node"
+          ]
         },
         "wasm": {
           "history": [
@@ -915,11 +1067,15 @@
             "verified",
             "reviewed",
             "verified",
-            "reviewed"
+            "reviewed",
+            "verified"
           ],
           "route": "direct",
           "trace": "raw.dpr -> WASM domain adapter -> typed/build-configured/binary _tspice_dpr -> tspice_dpr shared C shim -> dpr_c; double scalar returned directly.",
-          "executions": []
+          "executions": [
+            "local-cp05-ebe2b110db04-wasm",
+            "ci-cp05-ebe2b110db04-wasm"
+          ]
         }
       }
     },
@@ -961,11 +1117,15 @@
             "verified",
             "reviewed",
             "verified",
-            "reviewed"
+            "reviewed",
+            "verified"
           ],
           "route": "direct",
           "trace": "raw.rpd -> Node domain adapter -> registered native scalar handler under g_cspice_mutex -> tspice_rpd shared C shim -> rpd_c; double scalar returned directly.",
-          "executions": []
+          "executions": [
+            "local-cp05-ebe2b110db04-node",
+            "ci-cp05-ebe2b110db04-node"
+          ]
         },
         "wasm": {
           "history": [
@@ -980,11 +1140,15 @@
             "verified",
             "reviewed",
             "verified",
-            "reviewed"
+            "reviewed",
+            "verified"
           ],
           "route": "direct",
           "trace": "raw.rpd -> WASM domain adapter -> typed/build-configured/binary _tspice_rpd -> tspice_rpd shared C shim -> rpd_c; double scalar returned directly.",
-          "executions": []
+          "executions": [
+            "local-cp05-ebe2b110db04-wasm",
+            "ci-cp05-ebe2b110db04-wasm"
+          ]
         }
       }
     },
@@ -1026,11 +1190,15 @@
             "verified",
             "reviewed",
             "verified",
-            "reviewed"
+            "reviewed",
+            "verified"
           ],
           "route": "direct",
           "trace": "raw.spd -> Node domain adapter -> registered native scalar handler under g_cspice_mutex -> tspice_spd shared C shim -> spd_c; double scalar returned directly.",
-          "executions": []
+          "executions": [
+            "local-cp05-ebe2b110db04-node",
+            "ci-cp05-ebe2b110db04-node"
+          ]
         },
         "wasm": {
           "history": [
@@ -1045,11 +1213,15 @@
             "verified",
             "reviewed",
             "verified",
-            "reviewed"
+            "reviewed",
+            "verified"
           ],
           "route": "direct",
           "trace": "raw.spd -> WASM domain adapter -> typed/build-configured/binary _tspice_spd -> tspice_spd shared C shim -> spd_c; double scalar returned directly.",
-          "executions": []
+          "executions": [
+            "local-cp05-ebe2b110db04-wasm",
+            "ci-cp05-ebe2b110db04-wasm"
+          ]
         }
       }
     },
@@ -1091,11 +1263,15 @@
             "verified",
             "reviewed",
             "verified",
-            "reviewed"
+            "reviewed",
+            "verified"
           ],
           "route": "direct",
           "trace": "raw.j2000 -> Node domain adapter -> registered native scalar handler under g_cspice_mutex -> tspice_j2000 shared C shim -> j2000_c; double scalar returned directly.",
-          "executions": []
+          "executions": [
+            "local-cp05-ebe2b110db04-node",
+            "ci-cp05-ebe2b110db04-node"
+          ]
         },
         "wasm": {
           "history": [
@@ -1110,11 +1286,15 @@
             "verified",
             "reviewed",
             "verified",
-            "reviewed"
+            "reviewed",
+            "verified"
           ],
           "route": "direct",
           "trace": "raw.j2000 -> WASM domain adapter -> typed/build-configured/binary _tspice_j2000 -> tspice_j2000 shared C shim -> j2000_c; double scalar returned directly.",
-          "executions": []
+          "executions": [
+            "local-cp05-ebe2b110db04-wasm",
+            "ci-cp05-ebe2b110db04-wasm"
+          ]
         }
       }
     },
@@ -1156,11 +1336,15 @@
             "verified",
             "reviewed",
             "verified",
-            "reviewed"
+            "reviewed",
+            "verified"
           ],
           "route": "direct",
           "trace": "raw.j1900 -> Node domain adapter -> registered native scalar handler under g_cspice_mutex -> tspice_j1900 shared C shim -> j1900_c; double scalar returned directly.",
-          "executions": []
+          "executions": [
+            "local-cp05-ebe2b110db04-node",
+            "ci-cp05-ebe2b110db04-node"
+          ]
         },
         "wasm": {
           "history": [
@@ -1175,11 +1359,15 @@
             "verified",
             "reviewed",
             "verified",
-            "reviewed"
+            "reviewed",
+            "verified"
           ],
           "route": "direct",
           "trace": "raw.j1900 -> WASM domain adapter -> typed/build-configured/binary _tspice_j1900 -> tspice_j1900 shared C shim -> j1900_c; double scalar returned directly.",
-          "executions": []
+          "executions": [
+            "local-cp05-ebe2b110db04-wasm",
+            "ci-cp05-ebe2b110db04-wasm"
+          ]
         }
       }
     },
@@ -1221,11 +1409,15 @@
             "verified",
             "reviewed",
             "verified",
-            "reviewed"
+            "reviewed",
+            "verified"
           ],
           "route": "direct",
           "trace": "raw.b1950 -> Node domain adapter -> registered native scalar handler under g_cspice_mutex -> tspice_b1950 shared C shim -> b1950_c; double scalar returned directly.",
-          "executions": []
+          "executions": [
+            "local-cp05-ebe2b110db04-node",
+            "ci-cp05-ebe2b110db04-node"
+          ]
         },
         "wasm": {
           "history": [
@@ -1240,11 +1432,15 @@
             "verified",
             "reviewed",
             "verified",
-            "reviewed"
+            "reviewed",
+            "verified"
           ],
           "route": "direct",
           "trace": "raw.b1950 -> WASM domain adapter -> typed/build-configured/binary _tspice_b1950 -> tspice_b1950 shared C shim -> b1950_c; double scalar returned directly.",
-          "executions": []
+          "executions": [
+            "local-cp05-ebe2b110db04-wasm",
+            "ci-cp05-ebe2b110db04-wasm"
+          ]
         }
       }
     }

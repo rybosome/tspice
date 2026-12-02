@@ -399,6 +399,354 @@
       "url": "https://github.com/rybosome/tspice/actions/runs/43589431229/job/132430818511",
       "observation": "Inspected successful Linux Node 22 native-required job 132430818511 on e1931437c65bc247f8a90694ce8e609df7452439: 2,474 registered Node/WASM live comparisons; 2,705 parity-package tests with no skips, including the native-required guard; 75 native wrapper, 660 WASM, 28 core and 150 facade tests passed.",
       "historical": true
+    },
+    {
+      "backend": "node",
+      "command": "TSPICE_EXPECT_NATIVE=true pnpm run check:native:required",
+      "result": "passed",
+      "nativeRequired": true,
+      "sourceDigest": "d3a7752b891d63c2b09a2df9bcb0db96093839492a5fcc442b09aafc9e505323",
+      "caseIds": [
+        "geometry-edterm-bad-frame",
+        "geometry-edterm-bad-type",
+        "geometry-edterm-coincident-source",
+        "geometry-edterm-empty-text",
+        "geometry-edterm-geometric-epochs",
+        "geometry-edterm-invalid-correction",
+        "geometry-edterm-larger-source",
+        "geometry-edterm-missing-spk",
+        "geometry-edterm-negative-count",
+        "geometry-edterm-one-and-two",
+        "geometry-edterm-outside-coverage",
+        "geometry-edterm-penumbral-ring",
+        "geometry-edterm-reception",
+        "geometry-edterm-rotated-output",
+        "geometry-edterm-transmission",
+        "geometry-edterm-unknown-body",
+        "geometry-edterm-zero-count",
+        "geometry-illum-empty-text",
+        "geometry-illum-geometric-epochs",
+        "geometry-illum-invalid-correction",
+        "geometry-illum-missing-spk",
+        "geometry-illum-no-associated-frame",
+        "geometry-illum-non-radial-gradient",
+        "geometry-illum-outside-coverage",
+        "geometry-illum-reception",
+        "geometry-illum-rotated-default",
+        "geometry-illum-same-body",
+        "geometry-illum-surface-axes",
+        "geometry-illum-unknown-body",
+        "geometry-illum-zero-normal",
+        "geometry-srfxpt-axis-hit",
+        "geometry-srfxpt-bad-method",
+        "geometry-srfxpt-bad-ray-frame",
+        "geometry-srfxpt-empty-text",
+        "geometry-srfxpt-geometric-epochs",
+        "geometry-srfxpt-invalid-correction",
+        "geometry-srfxpt-miss-hit",
+        "geometry-srfxpt-missing-spk",
+        "geometry-srfxpt-no-associated-frame",
+        "geometry-srfxpt-outside-coverage",
+        "geometry-srfxpt-reception",
+        "geometry-srfxpt-rotated-default",
+        "geometry-srfxpt-rotated-direction",
+        "geometry-srfxpt-same-body",
+        "geometry-srfxpt-transmission",
+        "geometry-srfxpt-unknown-body",
+        "geometry-srfxpt-zero-ray",
+        "geometry-subpt-axis-and-off-axis",
+        "geometry-subpt-bad-method",
+        "geometry-subpt-empty-text",
+        "geometry-subpt-geometric-epochs",
+        "geometry-subpt-interior-observer",
+        "geometry-subpt-invalid-correction",
+        "geometry-subpt-missing-spk",
+        "geometry-subpt-near-and-intercept",
+        "geometry-subpt-no-associated-frame",
+        "geometry-subpt-outside-coverage",
+        "geometry-subpt-reception",
+        "geometry-subpt-rotated-default",
+        "geometry-subpt-same-body",
+        "geometry-subpt-unknown-body",
+        "geometry-subsol-axis-and-off-axis",
+        "geometry-subsol-bad-method",
+        "geometry-subsol-empty-text",
+        "geometry-subsol-geometric-epochs",
+        "geometry-subsol-invalid-correction",
+        "geometry-subsol-missing-spk",
+        "geometry-subsol-near-and-intercept",
+        "geometry-subsol-no-associated-frame",
+        "geometry-subsol-outside-coverage",
+        "geometry-subsol-reception",
+        "geometry-subsol-rotated-default",
+        "geometry-subsol-same-body",
+        "geometry-subsol-unknown-body"
+      ],
+      "id": "local-cp05-ebe2b110db04-node",
+      "kind": "local",
+      "observation": "Required JS and native lanes passed locally on macOS arm64 with Node 22 and the locked SpiceyPy oracle at ebe2b110db04905133c17057425c55c6944291b2. The native-required lane executed 9298 live comparisons across both backends with zero unexpected skips. The local run logs and exit codes are retained with the checkpoint records."
+    },
+    {
+      "backend": "node",
+      "command": "TSPICE_EXPECT_NATIVE=true pnpm run check:native:required",
+      "result": "passed",
+      "nativeRequired": true,
+      "sourceDigest": "d3a7752b891d63c2b09a2df9bcb0db96093839492a5fcc442b09aafc9e505323",
+      "caseIds": [
+        "geometry-edterm-bad-frame",
+        "geometry-edterm-bad-type",
+        "geometry-edterm-coincident-source",
+        "geometry-edterm-empty-text",
+        "geometry-edterm-geometric-epochs",
+        "geometry-edterm-invalid-correction",
+        "geometry-edterm-larger-source",
+        "geometry-edterm-missing-spk",
+        "geometry-edterm-negative-count",
+        "geometry-edterm-one-and-two",
+        "geometry-edterm-outside-coverage",
+        "geometry-edterm-penumbral-ring",
+        "geometry-edterm-reception",
+        "geometry-edterm-rotated-output",
+        "geometry-edterm-transmission",
+        "geometry-edterm-unknown-body",
+        "geometry-edterm-zero-count",
+        "geometry-illum-empty-text",
+        "geometry-illum-geometric-epochs",
+        "geometry-illum-invalid-correction",
+        "geometry-illum-missing-spk",
+        "geometry-illum-no-associated-frame",
+        "geometry-illum-non-radial-gradient",
+        "geometry-illum-outside-coverage",
+        "geometry-illum-reception",
+        "geometry-illum-rotated-default",
+        "geometry-illum-same-body",
+        "geometry-illum-surface-axes",
+        "geometry-illum-unknown-body",
+        "geometry-illum-zero-normal",
+        "geometry-srfxpt-axis-hit",
+        "geometry-srfxpt-bad-method",
+        "geometry-srfxpt-bad-ray-frame",
+        "geometry-srfxpt-empty-text",
+        "geometry-srfxpt-geometric-epochs",
+        "geometry-srfxpt-invalid-correction",
+        "geometry-srfxpt-miss-hit",
+        "geometry-srfxpt-missing-spk",
+        "geometry-srfxpt-no-associated-frame",
+        "geometry-srfxpt-outside-coverage",
+        "geometry-srfxpt-reception",
+        "geometry-srfxpt-rotated-default",
+        "geometry-srfxpt-rotated-direction",
+        "geometry-srfxpt-same-body",
+        "geometry-srfxpt-transmission",
+        "geometry-srfxpt-unknown-body",
+        "geometry-srfxpt-zero-ray",
+        "geometry-subpt-axis-and-off-axis",
+        "geometry-subpt-bad-method",
+        "geometry-subpt-empty-text",
+        "geometry-subpt-geometric-epochs",
+        "geometry-subpt-interior-observer",
+        "geometry-subpt-invalid-correction",
+        "geometry-subpt-missing-spk",
+        "geometry-subpt-near-and-intercept",
+        "geometry-subpt-no-associated-frame",
+        "geometry-subpt-outside-coverage",
+        "geometry-subpt-reception",
+        "geometry-subpt-rotated-default",
+        "geometry-subpt-same-body",
+        "geometry-subpt-unknown-body",
+        "geometry-subsol-axis-and-off-axis",
+        "geometry-subsol-bad-method",
+        "geometry-subsol-empty-text",
+        "geometry-subsol-geometric-epochs",
+        "geometry-subsol-invalid-correction",
+        "geometry-subsol-missing-spk",
+        "geometry-subsol-near-and-intercept",
+        "geometry-subsol-no-associated-frame",
+        "geometry-subsol-outside-coverage",
+        "geometry-subsol-reception",
+        "geometry-subsol-rotated-default",
+        "geometry-subsol-same-body",
+        "geometry-subsol-unknown-body"
+      ],
+      "id": "ci-cp05-ebe2b110db04-node",
+      "kind": "ci",
+      "commit": "d9cf6197938def5e0747455ea82ccd09c3e18132",
+      "url": "https://github.com/rybosome/tspice/actions/runs/46953246169/job/143720229327",
+      "observation": "The canonical job check-native (ubuntu-latest, 20) / run tested the source revision tree and exercised 9298 live comparisons without unexpected skips."
+    },
+    {
+      "backend": "wasm",
+      "command": "TSPICE_EXPECT_NATIVE=true pnpm run check:native:required",
+      "result": "passed",
+      "nativeRequired": true,
+      "sourceDigest": "d3a7752b891d63c2b09a2df9bcb0db96093839492a5fcc442b09aafc9e505323",
+      "caseIds": [
+        "geometry-edterm-bad-frame",
+        "geometry-edterm-bad-type",
+        "geometry-edterm-coincident-source",
+        "geometry-edterm-empty-text",
+        "geometry-edterm-geometric-epochs",
+        "geometry-edterm-invalid-correction",
+        "geometry-edterm-larger-source",
+        "geometry-edterm-missing-spk",
+        "geometry-edterm-negative-count",
+        "geometry-edterm-one-and-two",
+        "geometry-edterm-outside-coverage",
+        "geometry-edterm-penumbral-ring",
+        "geometry-edterm-reception",
+        "geometry-edterm-rotated-output",
+        "geometry-edterm-transmission",
+        "geometry-edterm-unknown-body",
+        "geometry-edterm-zero-count",
+        "geometry-illum-empty-text",
+        "geometry-illum-geometric-epochs",
+        "geometry-illum-invalid-correction",
+        "geometry-illum-missing-spk",
+        "geometry-illum-no-associated-frame",
+        "geometry-illum-non-radial-gradient",
+        "geometry-illum-outside-coverage",
+        "geometry-illum-reception",
+        "geometry-illum-rotated-default",
+        "geometry-illum-same-body",
+        "geometry-illum-surface-axes",
+        "geometry-illum-unknown-body",
+        "geometry-illum-zero-normal",
+        "geometry-srfxpt-axis-hit",
+        "geometry-srfxpt-bad-method",
+        "geometry-srfxpt-bad-ray-frame",
+        "geometry-srfxpt-empty-text",
+        "geometry-srfxpt-geometric-epochs",
+        "geometry-srfxpt-invalid-correction",
+        "geometry-srfxpt-miss-hit",
+        "geometry-srfxpt-missing-spk",
+        "geometry-srfxpt-no-associated-frame",
+        "geometry-srfxpt-outside-coverage",
+        "geometry-srfxpt-reception",
+        "geometry-srfxpt-rotated-default",
+        "geometry-srfxpt-rotated-direction",
+        "geometry-srfxpt-same-body",
+        "geometry-srfxpt-transmission",
+        "geometry-srfxpt-unknown-body",
+        "geometry-srfxpt-zero-ray",
+        "geometry-subpt-axis-and-off-axis",
+        "geometry-subpt-bad-method",
+        "geometry-subpt-empty-text",
+        "geometry-subpt-geometric-epochs",
+        "geometry-subpt-interior-observer",
+        "geometry-subpt-invalid-correction",
+        "geometry-subpt-missing-spk",
+        "geometry-subpt-near-and-intercept",
+        "geometry-subpt-no-associated-frame",
+        "geometry-subpt-outside-coverage",
+        "geometry-subpt-reception",
+        "geometry-subpt-rotated-default",
+        "geometry-subpt-same-body",
+        "geometry-subpt-unknown-body",
+        "geometry-subsol-axis-and-off-axis",
+        "geometry-subsol-bad-method",
+        "geometry-subsol-empty-text",
+        "geometry-subsol-geometric-epochs",
+        "geometry-subsol-invalid-correction",
+        "geometry-subsol-missing-spk",
+        "geometry-subsol-near-and-intercept",
+        "geometry-subsol-no-associated-frame",
+        "geometry-subsol-outside-coverage",
+        "geometry-subsol-reception",
+        "geometry-subsol-rotated-default",
+        "geometry-subsol-same-body",
+        "geometry-subsol-unknown-body"
+      ],
+      "id": "local-cp05-ebe2b110db04-wasm",
+      "kind": "local",
+      "observation": "Required JS and native lanes passed locally on macOS arm64 with Node 22 and the locked SpiceyPy oracle at ebe2b110db04905133c17057425c55c6944291b2. The native-required lane executed 9298 live comparisons across both backends with zero unexpected skips. The local run logs and exit codes are retained with the checkpoint records."
+    },
+    {
+      "backend": "wasm",
+      "command": "TSPICE_EXPECT_NATIVE=true pnpm run check:native:required",
+      "result": "passed",
+      "nativeRequired": true,
+      "sourceDigest": "d3a7752b891d63c2b09a2df9bcb0db96093839492a5fcc442b09aafc9e505323",
+      "caseIds": [
+        "geometry-edterm-bad-frame",
+        "geometry-edterm-bad-type",
+        "geometry-edterm-coincident-source",
+        "geometry-edterm-empty-text",
+        "geometry-edterm-geometric-epochs",
+        "geometry-edterm-invalid-correction",
+        "geometry-edterm-larger-source",
+        "geometry-edterm-missing-spk",
+        "geometry-edterm-negative-count",
+        "geometry-edterm-one-and-two",
+        "geometry-edterm-outside-coverage",
+        "geometry-edterm-penumbral-ring",
+        "geometry-edterm-reception",
+        "geometry-edterm-rotated-output",
+        "geometry-edterm-transmission",
+        "geometry-edterm-unknown-body",
+        "geometry-edterm-zero-count",
+        "geometry-illum-empty-text",
+        "geometry-illum-geometric-epochs",
+        "geometry-illum-invalid-correction",
+        "geometry-illum-missing-spk",
+        "geometry-illum-no-associated-frame",
+        "geometry-illum-non-radial-gradient",
+        "geometry-illum-outside-coverage",
+        "geometry-illum-reception",
+        "geometry-illum-rotated-default",
+        "geometry-illum-same-body",
+        "geometry-illum-surface-axes",
+        "geometry-illum-unknown-body",
+        "geometry-illum-zero-normal",
+        "geometry-srfxpt-axis-hit",
+        "geometry-srfxpt-bad-method",
+        "geometry-srfxpt-bad-ray-frame",
+        "geometry-srfxpt-empty-text",
+        "geometry-srfxpt-geometric-epochs",
+        "geometry-srfxpt-invalid-correction",
+        "geometry-srfxpt-miss-hit",
+        "geometry-srfxpt-missing-spk",
+        "geometry-srfxpt-no-associated-frame",
+        "geometry-srfxpt-outside-coverage",
+        "geometry-srfxpt-reception",
+        "geometry-srfxpt-rotated-default",
+        "geometry-srfxpt-rotated-direction",
+        "geometry-srfxpt-same-body",
+        "geometry-srfxpt-transmission",
+        "geometry-srfxpt-unknown-body",
+        "geometry-srfxpt-zero-ray",
+        "geometry-subpt-axis-and-off-axis",
+        "geometry-subpt-bad-method",
+        "geometry-subpt-empty-text",
+        "geometry-subpt-geometric-epochs",
+        "geometry-subpt-interior-observer",
+        "geometry-subpt-invalid-correction",
+        "geometry-subpt-missing-spk",
+        "geometry-subpt-near-and-intercept",
+        "geometry-subpt-no-associated-frame",
+        "geometry-subpt-outside-coverage",
+        "geometry-subpt-reception",
+        "geometry-subpt-rotated-default",
+        "geometry-subpt-same-body",
+        "geometry-subpt-unknown-body",
+        "geometry-subsol-axis-and-off-axis",
+        "geometry-subsol-bad-method",
+        "geometry-subsol-empty-text",
+        "geometry-subsol-geometric-epochs",
+        "geometry-subsol-invalid-correction",
+        "geometry-subsol-missing-spk",
+        "geometry-subsol-near-and-intercept",
+        "geometry-subsol-no-associated-frame",
+        "geometry-subsol-outside-coverage",
+        "geometry-subsol-reception",
+        "geometry-subsol-rotated-default",
+        "geometry-subsol-same-body",
+        "geometry-subsol-unknown-body"
+      ],
+      "id": "ci-cp05-ebe2b110db04-wasm",
+      "kind": "ci",
+      "commit": "d9cf6197938def5e0747455ea82ccd09c3e18132",
+      "url": "https://github.com/rybosome/tspice/actions/runs/46953246169/job/143720229327",
+      "observation": "The canonical job check-native (ubuntu-latest, 20) / run tested the source revision tree and exercised 9298 live comparisons without unexpected skips."
     }
   ],
   "routines": [
@@ -525,11 +873,15 @@
             "needs-repair",
             "reviewed",
             "verified",
-            "reviewed"
+            "reviewed",
+            "verified"
           ],
           "route": "direct",
           "trace": "GeometryApi.illum -> validated native adapter and mutex-protected N-API handler -> tspice_illum -> illum_c; original public C routine linked with the staged N0067 error checks in its internal translation.",
-          "executions": []
+          "executions": [
+            "local-cp05-ebe2b110db04-node",
+            "ci-cp05-ebe2b110db04-node"
+          ]
         },
         "wasm": {
           "history": [
@@ -537,11 +889,15 @@
             "needs-repair",
             "reviewed",
             "verified",
-            "reviewed"
+            "reviewed",
+            "verified"
           ],
           "route": "direct",
           "trace": "GeometryApi.illum -> typed heap adapter and mandatory WASM export -> tspice_illum -> illum_c; original public C routine linked with the staged N0067 error checks in its internal translation.",
-          "executions": []
+          "executions": [
+            "local-cp05-ebe2b110db04-wasm",
+            "ci-cp05-ebe2b110db04-wasm"
+          ]
         }
       }
     },
@@ -688,11 +1044,15 @@
             "needs-repair",
             "reviewed",
             "verified",
-            "reviewed"
+            "reviewed",
+            "verified"
           ],
           "route": "direct",
           "trace": "GeometryApi.srfxpt -> validated native adapter and mutex-protected N-API handler -> tspice_srfxpt -> srfxpt_c; original public C routine linked with the staged N0067 error checks in its internal translation.",
-          "executions": []
+          "executions": [
+            "local-cp05-ebe2b110db04-node",
+            "ci-cp05-ebe2b110db04-node"
+          ]
         },
         "wasm": {
           "history": [
@@ -700,11 +1060,15 @@
             "needs-repair",
             "reviewed",
             "verified",
-            "reviewed"
+            "reviewed",
+            "verified"
           ],
           "route": "direct",
           "trace": "GeometryApi.srfxpt -> typed heap adapter and mandatory WASM export -> tspice_srfxpt -> srfxpt_c; original public C routine linked with the staged N0067 error checks in its internal translation.",
-          "executions": []
+          "executions": [
+            "local-cp05-ebe2b110db04-wasm",
+            "ci-cp05-ebe2b110db04-wasm"
+          ]
         }
       }
     },
@@ -836,11 +1200,15 @@
             "needs-repair",
             "reviewed",
             "verified",
-            "reviewed"
+            "reviewed",
+            "verified"
           ],
           "route": "direct",
           "trace": "GeometryApi.subpt -> validated native adapter and mutex-protected N-API handler -> tspice_subpt -> subpt_c; original public C routine linked with the staged N0067 error checks in its internal translation.",
-          "executions": []
+          "executions": [
+            "local-cp05-ebe2b110db04-node",
+            "ci-cp05-ebe2b110db04-node"
+          ]
         },
         "wasm": {
           "history": [
@@ -848,11 +1216,15 @@
             "needs-repair",
             "reviewed",
             "verified",
-            "reviewed"
+            "reviewed",
+            "verified"
           ],
           "route": "direct",
           "trace": "GeometryApi.subpt -> typed heap adapter and mandatory WASM export -> tspice_subpt -> subpt_c; original public C routine linked with the staged N0067 error checks in its internal translation.",
-          "executions": []
+          "executions": [
+            "local-cp05-ebe2b110db04-wasm",
+            "ci-cp05-ebe2b110db04-wasm"
+          ]
         }
       }
     },
@@ -979,11 +1351,15 @@
             "needs-repair",
             "reviewed",
             "verified",
-            "reviewed"
+            "reviewed",
+            "verified"
           ],
           "route": "direct",
           "trace": "GeometryApi.subsol -> validated native adapter and mutex-protected N-API handler -> tspice_subsol -> subsol_c; original public C routine linked with the staged N0067 error checks in its internal translation.",
-          "executions": []
+          "executions": [
+            "local-cp05-ebe2b110db04-node",
+            "ci-cp05-ebe2b110db04-node"
+          ]
         },
         "wasm": {
           "history": [
@@ -991,11 +1367,15 @@
             "needs-repair",
             "reviewed",
             "verified",
-            "reviewed"
+            "reviewed",
+            "verified"
           ],
           "route": "direct",
           "trace": "GeometryApi.subsol -> typed heap adapter and mandatory WASM export -> tspice_subsol -> subsol_c; original public C routine linked with the staged N0067 error checks in its internal translation.",
-          "executions": []
+          "executions": [
+            "local-cp05-ebe2b110db04-wasm",
+            "ci-cp05-ebe2b110db04-wasm"
+          ]
         }
       }
     },
@@ -1132,11 +1512,15 @@
             "needs-repair",
             "reviewed",
             "verified",
-            "reviewed"
+            "reviewed",
+            "verified"
           ],
           "route": "direct",
           "trace": "GeometryApi.edterm -> validated native adapter and mutex-protected N-API handler -> tspice_edterm -> edterm_c; original unmodified toolkit with full output points.",
-          "executions": []
+          "executions": [
+            "local-cp05-ebe2b110db04-node",
+            "ci-cp05-ebe2b110db04-node"
+          ]
         },
         "wasm": {
           "history": [
@@ -1144,11 +1528,15 @@
             "needs-repair",
             "reviewed",
             "verified",
-            "reviewed"
+            "reviewed",
+            "verified"
           ],
           "route": "direct",
           "trace": "GeometryApi.edterm -> typed heap adapter and mandatory WASM export -> tspice_edterm -> edterm_c; original unmodified toolkit with full output points.",
-          "executions": []
+          "executions": [
+            "local-cp05-ebe2b110db04-wasm",
+            "ci-cp05-ebe2b110db04-wasm"
+          ]
         }
       }
     }

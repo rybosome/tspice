@@ -606,6 +606,190 @@
       "url": "https://github.com/rybosome/tspice/actions/runs/45348374307/job/138288412178",
       "observation": "The canonical Linux Node 22 native-required job tested the source revision tree and exercised 8056 live comparisons without unexpected skips.",
       "historical": true
+    },
+    {
+      "backend": "node",
+      "command": "TSPICE_EXPECT_NATIVE=true pnpm run check:native:required",
+      "result": "passed",
+      "nativeRequired": true,
+      "sourceDigest": "3e5bdc89069d8deccf4567ad503753e55f7ba7d3700c70a6458319d48dc4094d",
+      "caseIds": [
+        "error-errch-blank-and-utf8",
+        "error-errch-capacity",
+        "error-errch-empty-marker",
+        "error-errch-empty-value",
+        "error-errch-positions",
+        "error-errch-repeat",
+        "error-errdp-capacity",
+        "error-errdp-empty-marker",
+        "error-errdp-format",
+        "error-errdp-positions",
+        "error-errdp-repeat",
+        "error-errint-capacity",
+        "error-errint-empty-marker",
+        "error-errint-limits",
+        "error-errint-positions",
+        "error-errint-repeat",
+        "error-qcktrc-byte-capacity",
+        "error-qcktrc-empty",
+        "error-qcktrc-length--3",
+        "error-qcktrc-length-1",
+        "error-qcktrc-nested",
+        "error-qcktrc-overflow",
+        "error-return-nested",
+        "error-return-recovery",
+        "error-trcdep-depth-overflow",
+        "error-trcdep-nested",
+        "error-trcnam-byte-capacity",
+        "error-trcnam-length--3",
+        "error-trcnam-length-1",
+        "error-trcnam-nested",
+        "error-trcnam-overflow",
+        "error-trcnam-range--1",
+        "error-trcnam-range-1"
+      ],
+      "id": "local-cp05-ebe2b110db04-node",
+      "kind": "local",
+      "observation": "Required JS and native lanes passed locally on macOS arm64 with Node 22 and the locked SpiceyPy oracle at ebe2b110db04905133c17057425c55c6944291b2. The native-required lane executed 9298 live comparisons across both backends with zero unexpected skips. The local run logs and exit codes are retained with the checkpoint records."
+    },
+    {
+      "backend": "node",
+      "command": "TSPICE_EXPECT_NATIVE=true pnpm run check:native:required",
+      "result": "passed",
+      "nativeRequired": true,
+      "sourceDigest": "3e5bdc89069d8deccf4567ad503753e55f7ba7d3700c70a6458319d48dc4094d",
+      "caseIds": [
+        "error-errch-blank-and-utf8",
+        "error-errch-capacity",
+        "error-errch-empty-marker",
+        "error-errch-empty-value",
+        "error-errch-positions",
+        "error-errch-repeat",
+        "error-errdp-capacity",
+        "error-errdp-empty-marker",
+        "error-errdp-format",
+        "error-errdp-positions",
+        "error-errdp-repeat",
+        "error-errint-capacity",
+        "error-errint-empty-marker",
+        "error-errint-limits",
+        "error-errint-positions",
+        "error-errint-repeat",
+        "error-qcktrc-byte-capacity",
+        "error-qcktrc-empty",
+        "error-qcktrc-length--3",
+        "error-qcktrc-length-1",
+        "error-qcktrc-nested",
+        "error-qcktrc-overflow",
+        "error-return-nested",
+        "error-return-recovery",
+        "error-trcdep-depth-overflow",
+        "error-trcdep-nested",
+        "error-trcnam-byte-capacity",
+        "error-trcnam-length--3",
+        "error-trcnam-length-1",
+        "error-trcnam-nested",
+        "error-trcnam-overflow",
+        "error-trcnam-range--1",
+        "error-trcnam-range-1"
+      ],
+      "id": "ci-cp05-ebe2b110db04-node",
+      "kind": "ci",
+      "commit": "d9cf6197938def5e0747455ea82ccd09c3e18132",
+      "url": "https://github.com/rybosome/tspice/actions/runs/46953246169/job/143720229327",
+      "observation": "The canonical job check-native (ubuntu-latest, 20) / run tested the source revision tree and exercised 9298 live comparisons without unexpected skips."
+    },
+    {
+      "backend": "wasm",
+      "command": "TSPICE_EXPECT_NATIVE=true pnpm run check:native:required",
+      "result": "passed",
+      "nativeRequired": true,
+      "sourceDigest": "3e5bdc89069d8deccf4567ad503753e55f7ba7d3700c70a6458319d48dc4094d",
+      "caseIds": [
+        "error-errch-blank-and-utf8",
+        "error-errch-capacity",
+        "error-errch-empty-marker",
+        "error-errch-empty-value",
+        "error-errch-positions",
+        "error-errch-repeat",
+        "error-errdp-capacity",
+        "error-errdp-empty-marker",
+        "error-errdp-format",
+        "error-errdp-positions",
+        "error-errdp-repeat",
+        "error-errint-capacity",
+        "error-errint-empty-marker",
+        "error-errint-limits",
+        "error-errint-positions",
+        "error-errint-repeat",
+        "error-qcktrc-byte-capacity",
+        "error-qcktrc-empty",
+        "error-qcktrc-length--3",
+        "error-qcktrc-length-1",
+        "error-qcktrc-nested",
+        "error-qcktrc-overflow",
+        "error-return-nested",
+        "error-return-recovery",
+        "error-trcdep-depth-overflow",
+        "error-trcdep-nested",
+        "error-trcnam-byte-capacity",
+        "error-trcnam-length--3",
+        "error-trcnam-length-1",
+        "error-trcnam-nested",
+        "error-trcnam-overflow",
+        "error-trcnam-range--1",
+        "error-trcnam-range-1"
+      ],
+      "id": "local-cp05-ebe2b110db04-wasm",
+      "kind": "local",
+      "observation": "Required JS and native lanes passed locally on macOS arm64 with Node 22 and the locked SpiceyPy oracle at ebe2b110db04905133c17057425c55c6944291b2. The native-required lane executed 9298 live comparisons across both backends with zero unexpected skips. The local run logs and exit codes are retained with the checkpoint records."
+    },
+    {
+      "backend": "wasm",
+      "command": "TSPICE_EXPECT_NATIVE=true pnpm run check:native:required",
+      "result": "passed",
+      "nativeRequired": true,
+      "sourceDigest": "3e5bdc89069d8deccf4567ad503753e55f7ba7d3700c70a6458319d48dc4094d",
+      "caseIds": [
+        "error-errch-blank-and-utf8",
+        "error-errch-capacity",
+        "error-errch-empty-marker",
+        "error-errch-empty-value",
+        "error-errch-positions",
+        "error-errch-repeat",
+        "error-errdp-capacity",
+        "error-errdp-empty-marker",
+        "error-errdp-format",
+        "error-errdp-positions",
+        "error-errdp-repeat",
+        "error-errint-capacity",
+        "error-errint-empty-marker",
+        "error-errint-limits",
+        "error-errint-positions",
+        "error-errint-repeat",
+        "error-qcktrc-byte-capacity",
+        "error-qcktrc-empty",
+        "error-qcktrc-length--3",
+        "error-qcktrc-length-1",
+        "error-qcktrc-nested",
+        "error-qcktrc-overflow",
+        "error-return-nested",
+        "error-return-recovery",
+        "error-trcdep-depth-overflow",
+        "error-trcdep-nested",
+        "error-trcnam-byte-capacity",
+        "error-trcnam-length--3",
+        "error-trcnam-length-1",
+        "error-trcnam-nested",
+        "error-trcnam-overflow",
+        "error-trcnam-range--1",
+        "error-trcnam-range-1"
+      ],
+      "id": "ci-cp05-ebe2b110db04-wasm",
+      "kind": "ci",
+      "commit": "d9cf6197938def5e0747455ea82ccd09c3e18132",
+      "url": "https://github.com/rybosome/tspice/actions/runs/46953246169/job/143720229327",
+      "observation": "The canonical job check-native (ubuntu-latest, 20) / run tested the source revision tree and exercised 9298 live comparisons without unexpected skips."
     }
   ],
   "routines": [
@@ -663,11 +847,15 @@
             "verified",
             "reviewed",
             "verified",
-            "reviewed"
+            "reviewed",
+            "verified"
           ],
           "route": "direct",
           "trace": "ErrorApi.errch -> serialized native addon -> tspice_errch -> errch_c. Independent locked library and exact exposed state are observed.",
-          "executions": []
+          "executions": [
+            "local-cp05-ebe2b110db04-node",
+            "ci-cp05-ebe2b110db04-node"
+          ]
         },
         "wasm": {
           "history": [
@@ -678,11 +866,15 @@
             "verified",
             "reviewed",
             "verified",
-            "reviewed"
+            "reviewed",
+            "verified"
           ],
           "route": "direct",
           "trace": "ErrorApi.errch -> scoped WASM adapter -> tspice_errch -> errch_c. Independent locked library and exact exposed state are observed.",
-          "executions": []
+          "executions": [
+            "local-cp05-ebe2b110db04-wasm",
+            "ci-cp05-ebe2b110db04-wasm"
+          ]
         }
       }
     },
@@ -735,11 +927,15 @@
             "verified",
             "reviewed",
             "verified",
-            "reviewed"
+            "reviewed",
+            "verified"
           ],
           "route": "direct",
           "trace": "ErrorApi.errdp -> serialized native addon -> tspice_errdp -> errdp_c. Independent locked library and exact exposed state are observed.",
-          "executions": []
+          "executions": [
+            "local-cp05-ebe2b110db04-node",
+            "ci-cp05-ebe2b110db04-node"
+          ]
         },
         "wasm": {
           "history": [
@@ -750,11 +946,15 @@
             "verified",
             "reviewed",
             "verified",
-            "reviewed"
+            "reviewed",
+            "verified"
           ],
           "route": "direct",
           "trace": "ErrorApi.errdp -> scoped WASM adapter -> tspice_errdp -> errdp_c. Independent locked library and exact exposed state are observed.",
-          "executions": []
+          "executions": [
+            "local-cp05-ebe2b110db04-wasm",
+            "ci-cp05-ebe2b110db04-wasm"
+          ]
         }
       }
     },
@@ -807,11 +1007,15 @@
             "verified",
             "reviewed",
             "verified",
-            "reviewed"
+            "reviewed",
+            "verified"
           ],
           "route": "direct",
           "trace": "ErrorApi.errint -> serialized native addon -> tspice_errint -> errint_c. Independent locked library and exact exposed state are observed.",
-          "executions": []
+          "executions": [
+            "local-cp05-ebe2b110db04-node",
+            "ci-cp05-ebe2b110db04-node"
+          ]
         },
         "wasm": {
           "history": [
@@ -822,11 +1026,15 @@
             "verified",
             "reviewed",
             "verified",
-            "reviewed"
+            "reviewed",
+            "verified"
           ],
           "route": "direct",
           "trace": "ErrorApi.errint -> scoped WASM adapter -> tspice_errint -> errint_c. Independent locked library and exact exposed state are observed.",
-          "executions": []
+          "executions": [
+            "local-cp05-ebe2b110db04-wasm",
+            "ci-cp05-ebe2b110db04-wasm"
+          ]
         }
       }
     },
@@ -898,11 +1106,15 @@
             "verified",
             "reviewed",
             "verified",
-            "reviewed"
+            "reviewed",
+            "verified"
           ],
           "route": "direct",
           "trace": "ErrorApi.qcktrc -> serialized native addon -> tspice_qcktrc -> qcktrc_c. Independent locked library and exact exposed state are observed.",
-          "executions": []
+          "executions": [
+            "local-cp05-ebe2b110db04-node",
+            "ci-cp05-ebe2b110db04-node"
+          ]
         },
         "wasm": {
           "history": [
@@ -914,11 +1126,15 @@
             "verified",
             "reviewed",
             "verified",
-            "reviewed"
+            "reviewed",
+            "verified"
           ],
           "route": "direct",
           "trace": "ErrorApi.qcktrc -> scoped WASM adapter -> tspice_qcktrc -> qcktrc_c. Independent locked library and exact exposed state are observed.",
-          "executions": []
+          "executions": [
+            "local-cp05-ebe2b110db04-wasm",
+            "ci-cp05-ebe2b110db04-wasm"
+          ]
         }
       }
     },
@@ -970,11 +1186,15 @@
             "verified",
             "reviewed",
             "verified",
-            "reviewed"
+            "reviewed",
+            "verified"
           ],
           "route": "direct",
           "trace": "ErrorApi.return -> serialized native addon -> tspice_return -> return_c. Independent locked library and exact exposed state are observed.",
-          "executions": []
+          "executions": [
+            "local-cp05-ebe2b110db04-node",
+            "ci-cp05-ebe2b110db04-node"
+          ]
         },
         "wasm": {
           "history": [
@@ -986,11 +1206,15 @@
             "verified",
             "reviewed",
             "verified",
-            "reviewed"
+            "reviewed",
+            "verified"
           ],
           "route": "direct",
           "trace": "ErrorApi.return -> scoped WASM adapter -> tspice_return -> return_c. Independent locked library and exact exposed state are observed.",
-          "executions": []
+          "executions": [
+            "local-cp05-ebe2b110db04-wasm",
+            "ci-cp05-ebe2b110db04-wasm"
+          ]
         }
       }
     },
@@ -1028,11 +1252,15 @@
             "verified",
             "reviewed",
             "verified",
-            "reviewed"
+            "reviewed",
+            "verified"
           ],
           "route": "direct",
           "trace": "ErrorApi.trcdep -> serialized native addon -> tspice_trcdep -> trcdep_c. Independent locked library and exact exposed state are observed.",
-          "executions": []
+          "executions": [
+            "local-cp05-ebe2b110db04-node",
+            "ci-cp05-ebe2b110db04-node"
+          ]
         },
         "wasm": {
           "history": [
@@ -1043,11 +1271,15 @@
             "verified",
             "reviewed",
             "verified",
-            "reviewed"
+            "reviewed",
+            "verified"
           ],
           "route": "direct",
           "trace": "ErrorApi.trcdep -> scoped WASM adapter -> tspice_trcdep -> trcdep_c. Independent locked library and exact exposed state are observed.",
-          "executions": []
+          "executions": [
+            "local-cp05-ebe2b110db04-wasm",
+            "ci-cp05-ebe2b110db04-wasm"
+          ]
         }
       }
     },
@@ -1124,11 +1356,15 @@
             "verified",
             "reviewed",
             "verified",
-            "reviewed"
+            "reviewed",
+            "verified"
           ],
           "route": "direct",
           "trace": "ErrorApi.trcnam -> serialized native addon -> tspice_trcnam -> trcnam_c. Independent locked library and exact exposed state are observed.",
-          "executions": []
+          "executions": [
+            "local-cp05-ebe2b110db04-node",
+            "ci-cp05-ebe2b110db04-node"
+          ]
         },
         "wasm": {
           "history": [
@@ -1140,11 +1376,15 @@
             "verified",
             "reviewed",
             "verified",
-            "reviewed"
+            "reviewed",
+            "verified"
           ],
           "route": "direct",
           "trace": "ErrorApi.trcnam -> scoped WASM adapter -> tspice_trcnam -> trcnam_c. Independent locked library and exact exposed state are observed.",
-          "executions": []
+          "executions": [
+            "local-cp05-ebe2b110db04-wasm",
+            "ci-cp05-ebe2b110db04-wasm"
+          ]
         }
       }
     }

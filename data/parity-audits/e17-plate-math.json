@@ -271,6 +271,238 @@
       "url": "https://github.com/rybosome/tspice/actions/runs/43575242344/job/132387941020",
       "observation": "Inspected successful Linux Node 22 native-required job 132387941020 on 19fb8dac5dc784bdaaad83e6681d847dc3ceb806: 2,308 registered Node/WASM live comparisons; 2,529 parity-package tests with no skips, including the native-required guard; 80 native wrapper, 635 WASM, 28 core and 150 facade tests passed.",
       "historical": true
+    },
+    {
+      "backend": "node",
+      "command": "TSPICE_EXPECT_NATIVE=true pnpm run check:native:required",
+      "result": "passed",
+      "nativeRequired": true,
+      "sourceDigest": "ff92fa91b2160b273c440a33219672f267692015b955c49f3178823285009c5f",
+      "caseIds": [
+        "dsk-dskrb2-cylindrical",
+        "dsk-dskrb2-degenerate-plate",
+        "dsk-dskrb2-empty-bounds",
+        "dsk-dskrb2-flattening-error",
+        "dsk-dskrb2-latitudinal-face",
+        "dsk-dskrb2-parameter-layout",
+        "dsk-dskrb2-planetodetic-shape",
+        "dsk-dskrb2-radius-error",
+        "dsk-dskrb2-rectangular",
+        "dsk-dskrb2-scaled-point-error",
+        "dsk-dskrb2-unknown",
+        "dsk-pltar-closed-mesh",
+        "dsk-pltar-degenerate",
+        "dsk-pltar-empty",
+        "dsk-pltar-index-above",
+        "dsk-pltar-index-below",
+        "dsk-pltar-oblique-scale",
+        "dsk-pltar-open-and-repeated",
+        "dsk-pltar-vertex-count",
+        "dsk-pltexp-centroid-expansion",
+        "dsk-pltexp-contraction-and-collapse",
+        "dsk-pltexp-coordinate-scale",
+        "dsk-pltexp-degenerate",
+        "dsk-pltexp-identity-and-order",
+        "dsk-pltexp-through-centroid",
+        "dsk-pltnp-coincident",
+        "dsk-pltnp-collinear",
+        "dsk-pltnp-coordinate-scale",
+        "dsk-pltnp-edge-projections",
+        "dsk-pltnp-face-interior",
+        "dsk-pltnp-oblique-winding",
+        "dsk-pltnp-vertex-regions",
+        "dsk-pltnrm-degenerate",
+        "dsk-pltnrm-handedness",
+        "dsk-pltnrm-oblique-components",
+        "dsk-pltnrm-quadratic-scale",
+        "dsk-pltnrm-translation",
+        "dsk-pltvol-coplanar-and-repeated",
+        "dsk-pltvol-index-large",
+        "dsk-pltvol-index-zero",
+        "dsk-pltvol-plate-count",
+        "dsk-pltvol-signed-orientation",
+        "dsk-pltvol-translation-and-scale",
+        "dsk-pltvol-unreferenced-and-reordered",
+        "dsk-pltvol-vertex-count"
+      ],
+      "id": "local-cp05-ebe2b110db04-node",
+      "kind": "local",
+      "observation": "Required JS and native lanes passed locally on macOS arm64 with Node 22 and the locked SpiceyPy oracle at ebe2b110db04905133c17057425c55c6944291b2. The native-required lane executed 9298 live comparisons across both backends with zero unexpected skips. The local run logs and exit codes are retained with the checkpoint records."
+    },
+    {
+      "backend": "node",
+      "command": "TSPICE_EXPECT_NATIVE=true pnpm run check:native:required",
+      "result": "passed",
+      "nativeRequired": true,
+      "sourceDigest": "ff92fa91b2160b273c440a33219672f267692015b955c49f3178823285009c5f",
+      "caseIds": [
+        "dsk-dskrb2-cylindrical",
+        "dsk-dskrb2-degenerate-plate",
+        "dsk-dskrb2-empty-bounds",
+        "dsk-dskrb2-flattening-error",
+        "dsk-dskrb2-latitudinal-face",
+        "dsk-dskrb2-parameter-layout",
+        "dsk-dskrb2-planetodetic-shape",
+        "dsk-dskrb2-radius-error",
+        "dsk-dskrb2-rectangular",
+        "dsk-dskrb2-scaled-point-error",
+        "dsk-dskrb2-unknown",
+        "dsk-pltar-closed-mesh",
+        "dsk-pltar-degenerate",
+        "dsk-pltar-empty",
+        "dsk-pltar-index-above",
+        "dsk-pltar-index-below",
+        "dsk-pltar-oblique-scale",
+        "dsk-pltar-open-and-repeated",
+        "dsk-pltar-vertex-count",
+        "dsk-pltexp-centroid-expansion",
+        "dsk-pltexp-contraction-and-collapse",
+        "dsk-pltexp-coordinate-scale",
+        "dsk-pltexp-degenerate",
+        "dsk-pltexp-identity-and-order",
+        "dsk-pltexp-through-centroid",
+        "dsk-pltnp-coincident",
+        "dsk-pltnp-collinear",
+        "dsk-pltnp-coordinate-scale",
+        "dsk-pltnp-edge-projections",
+        "dsk-pltnp-face-interior",
+        "dsk-pltnp-oblique-winding",
+        "dsk-pltnp-vertex-regions",
+        "dsk-pltnrm-degenerate",
+        "dsk-pltnrm-handedness",
+        "dsk-pltnrm-oblique-components",
+        "dsk-pltnrm-quadratic-scale",
+        "dsk-pltnrm-translation",
+        "dsk-pltvol-coplanar-and-repeated",
+        "dsk-pltvol-index-large",
+        "dsk-pltvol-index-zero",
+        "dsk-pltvol-plate-count",
+        "dsk-pltvol-signed-orientation",
+        "dsk-pltvol-translation-and-scale",
+        "dsk-pltvol-unreferenced-and-reordered",
+        "dsk-pltvol-vertex-count"
+      ],
+      "id": "ci-cp05-ebe2b110db04-node",
+      "kind": "ci",
+      "commit": "d9cf6197938def5e0747455ea82ccd09c3e18132",
+      "url": "https://github.com/rybosome/tspice/actions/runs/46953246169/job/143720229327",
+      "observation": "The canonical job check-native (ubuntu-latest, 20) / run tested the source revision tree and exercised 9298 live comparisons without unexpected skips."
+    },
+    {
+      "backend": "wasm",
+      "command": "TSPICE_EXPECT_NATIVE=true pnpm run check:native:required",
+      "result": "passed",
+      "nativeRequired": true,
+      "sourceDigest": "ff92fa91b2160b273c440a33219672f267692015b955c49f3178823285009c5f",
+      "caseIds": [
+        "dsk-dskrb2-cylindrical",
+        "dsk-dskrb2-degenerate-plate",
+        "dsk-dskrb2-empty-bounds",
+        "dsk-dskrb2-flattening-error",
+        "dsk-dskrb2-latitudinal-face",
+        "dsk-dskrb2-parameter-layout",
+        "dsk-dskrb2-planetodetic-shape",
+        "dsk-dskrb2-radius-error",
+        "dsk-dskrb2-rectangular",
+        "dsk-dskrb2-scaled-point-error",
+        "dsk-dskrb2-unknown",
+        "dsk-pltar-closed-mesh",
+        "dsk-pltar-degenerate",
+        "dsk-pltar-empty",
+        "dsk-pltar-index-above",
+        "dsk-pltar-index-below",
+        "dsk-pltar-oblique-scale",
+        "dsk-pltar-open-and-repeated",
+        "dsk-pltar-vertex-count",
+        "dsk-pltexp-centroid-expansion",
+        "dsk-pltexp-contraction-and-collapse",
+        "dsk-pltexp-coordinate-scale",
+        "dsk-pltexp-degenerate",
+        "dsk-pltexp-identity-and-order",
+        "dsk-pltexp-through-centroid",
+        "dsk-pltnp-coincident",
+        "dsk-pltnp-collinear",
+        "dsk-pltnp-coordinate-scale",
+        "dsk-pltnp-edge-projections",
+        "dsk-pltnp-face-interior",
+        "dsk-pltnp-oblique-winding",
+        "dsk-pltnp-vertex-regions",
+        "dsk-pltnrm-degenerate",
+        "dsk-pltnrm-handedness",
+        "dsk-pltnrm-oblique-components",
+        "dsk-pltnrm-quadratic-scale",
+        "dsk-pltnrm-translation",
+        "dsk-pltvol-coplanar-and-repeated",
+        "dsk-pltvol-index-large",
+        "dsk-pltvol-index-zero",
+        "dsk-pltvol-plate-count",
+        "dsk-pltvol-signed-orientation",
+        "dsk-pltvol-translation-and-scale",
+        "dsk-pltvol-unreferenced-and-reordered",
+        "dsk-pltvol-vertex-count"
+      ],
+      "id": "local-cp05-ebe2b110db04-wasm",
+      "kind": "local",
+      "observation": "Required JS and native lanes passed locally on macOS arm64 with Node 22 and the locked SpiceyPy oracle at ebe2b110db04905133c17057425c55c6944291b2. The native-required lane executed 9298 live comparisons across both backends with zero unexpected skips. The local run logs and exit codes are retained with the checkpoint records."
+    },
+    {
+      "backend": "wasm",
+      "command": "TSPICE_EXPECT_NATIVE=true pnpm run check:native:required",
+      "result": "passed",
+      "nativeRequired": true,
+      "sourceDigest": "ff92fa91b2160b273c440a33219672f267692015b955c49f3178823285009c5f",
+      "caseIds": [
+        "dsk-dskrb2-cylindrical",
+        "dsk-dskrb2-degenerate-plate",
+        "dsk-dskrb2-empty-bounds",
+        "dsk-dskrb2-flattening-error",
+        "dsk-dskrb2-latitudinal-face",
+        "dsk-dskrb2-parameter-layout",
+        "dsk-dskrb2-planetodetic-shape",
+        "dsk-dskrb2-radius-error",
+        "dsk-dskrb2-rectangular",
+        "dsk-dskrb2-scaled-point-error",
+        "dsk-dskrb2-unknown",
+        "dsk-pltar-closed-mesh",
+        "dsk-pltar-degenerate",
+        "dsk-pltar-empty",
+        "dsk-pltar-index-above",
+        "dsk-pltar-index-below",
+        "dsk-pltar-oblique-scale",
+        "dsk-pltar-open-and-repeated",
+        "dsk-pltar-vertex-count",
+        "dsk-pltexp-centroid-expansion",
+        "dsk-pltexp-contraction-and-collapse",
+        "dsk-pltexp-coordinate-scale",
+        "dsk-pltexp-degenerate",
+        "dsk-pltexp-identity-and-order",
+        "dsk-pltexp-through-centroid",
+        "dsk-pltnp-coincident",
+        "dsk-pltnp-collinear",
+        "dsk-pltnp-coordinate-scale",
+        "dsk-pltnp-edge-projections",
+        "dsk-pltnp-face-interior",
+        "dsk-pltnp-oblique-winding",
+        "dsk-pltnp-vertex-regions",
+        "dsk-pltnrm-degenerate",
+        "dsk-pltnrm-handedness",
+        "dsk-pltnrm-oblique-components",
+        "dsk-pltnrm-quadratic-scale",
+        "dsk-pltnrm-translation",
+        "dsk-pltvol-coplanar-and-repeated",
+        "dsk-pltvol-index-large",
+        "dsk-pltvol-index-zero",
+        "dsk-pltvol-plate-count",
+        "dsk-pltvol-signed-orientation",
+        "dsk-pltvol-translation-and-scale",
+        "dsk-pltvol-unreferenced-and-reordered",
+        "dsk-pltvol-vertex-count"
+      ],
+      "id": "ci-cp05-ebe2b110db04-wasm",
+      "kind": "ci",
+      "commit": "d9cf6197938def5e0747455ea82ccd09c3e18132",
+      "url": "https://github.com/rybosome/tspice/actions/runs/46953246169/job/143720229327",
+      "observation": "The canonical job check-native (ubuntu-latest, 20) / run tested the source revision tree and exercised 9298 live comparisons without unexpected skips."
     }
   ],
   "routines": [
@@ -330,16 +562,34 @@
       "findings": [],
       "backends": {
         "node": {
-          "history": ["unreviewed", "reviewed", "verified", "reviewed"],
+          "history": [
+            "unreviewed",
+            "reviewed",
+            "verified",
+            "reviewed",
+            "verified"
+          ],
           "route": "direct",
           "trace": "raw.pltar -> native domain and C++ addon under the process mutex -> tspice_pltar -> pltar_c. Full observable results and applicable errors compared with independent SpiceyPy plus a typed canonical binding for zero logical mesh dimensions.",
-          "executions": []
+          "executions": [
+            "local-cp05-ebe2b110db04-node",
+            "ci-cp05-ebe2b110db04-node"
+          ]
         },
         "wasm": {
-          "history": ["unreviewed", "reviewed", "verified", "reviewed"],
+          "history": [
+            "unreviewed",
+            "reviewed",
+            "verified",
+            "reviewed",
+            "verified"
+          ],
           "route": "direct",
           "trace": "raw.pltar -> WASM domain, checked allocations and compiled Emscripten export -> tspice_pltar -> pltar_c. Full observable results and applicable errors compared with independent SpiceyPy plus a typed canonical binding for zero logical mesh dimensions.",
-          "executions": []
+          "executions": [
+            "local-cp05-ebe2b110db04-wasm",
+            "ci-cp05-ebe2b110db04-wasm"
+          ]
         }
       }
     },
@@ -389,16 +639,34 @@
       "findings": [],
       "backends": {
         "node": {
-          "history": ["unreviewed", "reviewed", "verified", "reviewed"],
+          "history": [
+            "unreviewed",
+            "reviewed",
+            "verified",
+            "reviewed",
+            "verified"
+          ],
           "route": "direct",
           "trace": "raw.pltexp -> native domain and C++ addon under the process mutex -> tspice_pltexp -> pltexp_c. Full observable results and applicable errors compared with independent locked SpiceyPy wrapper.",
-          "executions": []
+          "executions": [
+            "local-cp05-ebe2b110db04-node",
+            "ci-cp05-ebe2b110db04-node"
+          ]
         },
         "wasm": {
-          "history": ["unreviewed", "reviewed", "verified", "reviewed"],
+          "history": [
+            "unreviewed",
+            "reviewed",
+            "verified",
+            "reviewed",
+            "verified"
+          ],
           "route": "direct",
           "trace": "raw.pltexp -> WASM domain, checked allocations and compiled Emscripten export -> tspice_pltexp -> pltexp_c. Full observable results and applicable errors compared with independent locked SpiceyPy wrapper.",
-          "executions": []
+          "executions": [
+            "local-cp05-ebe2b110db04-wasm",
+            "ci-cp05-ebe2b110db04-wasm"
+          ]
         }
       }
     },
@@ -453,16 +721,34 @@
       "findings": [],
       "backends": {
         "node": {
-          "history": ["unreviewed", "reviewed", "verified", "reviewed"],
+          "history": [
+            "unreviewed",
+            "reviewed",
+            "verified",
+            "reviewed",
+            "verified"
+          ],
           "route": "direct",
           "trace": "raw.pltnp -> native domain and C++ addon under the process mutex -> tspice_pltnp -> pltnp_c. Full observable results and applicable errors compared with independent locked SpiceyPy wrapper.",
-          "executions": []
+          "executions": [
+            "local-cp05-ebe2b110db04-node",
+            "ci-cp05-ebe2b110db04-node"
+          ]
         },
         "wasm": {
-          "history": ["unreviewed", "reviewed", "verified", "reviewed"],
+          "history": [
+            "unreviewed",
+            "reviewed",
+            "verified",
+            "reviewed",
+            "verified"
+          ],
           "route": "direct",
           "trace": "raw.pltnp -> WASM domain, checked allocations and compiled Emscripten export -> tspice_pltnp -> pltnp_c. Full observable results and applicable errors compared with independent locked SpiceyPy wrapper.",
-          "executions": []
+          "executions": [
+            "local-cp05-ebe2b110db04-wasm",
+            "ci-cp05-ebe2b110db04-wasm"
+          ]
         }
       }
     },
@@ -524,11 +810,15 @@
             "needs-repair",
             "reviewed",
             "verified",
-            "reviewed"
+            "reviewed",
+            "verified"
           ],
           "route": "direct",
           "trace": "raw.pltnrm -> native domain and C++ addon under the process mutex -> tspice_pltnrm -> pltnrm_c. Full observable results and applicable errors compared with independent locked SpiceyPy wrapper.",
-          "executions": []
+          "executions": [
+            "local-cp05-ebe2b110db04-node",
+            "ci-cp05-ebe2b110db04-node"
+          ]
         },
         "wasm": {
           "history": [
@@ -536,11 +826,15 @@
             "needs-repair",
             "reviewed",
             "verified",
-            "reviewed"
+            "reviewed",
+            "verified"
           ],
           "route": "direct",
           "trace": "raw.pltnrm -> WASM domain, checked allocations and compiled Emscripten export -> tspice_pltnrm -> pltnrm_c. Full observable results and applicable errors compared with independent locked SpiceyPy wrapper.",
-          "executions": []
+          "executions": [
+            "local-cp05-ebe2b110db04-wasm",
+            "ci-cp05-ebe2b110db04-wasm"
+          ]
         }
       }
     },
@@ -600,16 +894,34 @@
       "findings": [],
       "backends": {
         "node": {
-          "history": ["unreviewed", "reviewed", "verified", "reviewed"],
+          "history": [
+            "unreviewed",
+            "reviewed",
+            "verified",
+            "reviewed",
+            "verified"
+          ],
           "route": "direct",
           "trace": "raw.pltvol -> native domain and C++ addon under the process mutex -> tspice_pltvol -> pltvol_c. Full observable results and applicable errors compared with independent SpiceyPy plus a typed canonical binding for zero logical mesh dimensions.",
-          "executions": []
+          "executions": [
+            "local-cp05-ebe2b110db04-node",
+            "ci-cp05-ebe2b110db04-node"
+          ]
         },
         "wasm": {
-          "history": ["unreviewed", "reviewed", "verified", "reviewed"],
+          "history": [
+            "unreviewed",
+            "reviewed",
+            "verified",
+            "reviewed",
+            "verified"
+          ],
           "route": "direct",
           "trace": "raw.pltvol -> WASM domain, checked allocations and compiled Emscripten export -> tspice_pltvol -> pltvol_c. Full observable results and applicable errors compared with independent SpiceyPy plus a typed canonical binding for zero logical mesh dimensions.",
-          "executions": []
+          "executions": [
+            "local-cp05-ebe2b110db04-wasm",
+            "ci-cp05-ebe2b110db04-wasm"
+          ]
         }
       }
     },
@@ -708,11 +1020,15 @@
             "needs-repair",
             "reviewed",
             "verified",
-            "reviewed"
+            "reviewed",
+            "verified"
           ],
           "route": "direct",
           "trace": "raw.dskrb2 -> native domain and C++ addon under the process mutex -> tspice_dskrb2 -> dskrb2_c. Full observable results and applicable errors compared with independent SpiceyPy plus a typed canonical binding for zero logical mesh dimensions.",
-          "executions": []
+          "executions": [
+            "local-cp05-ebe2b110db04-node",
+            "ci-cp05-ebe2b110db04-node"
+          ]
         },
         "wasm": {
           "history": [
@@ -720,11 +1036,15 @@
             "needs-repair",
             "reviewed",
             "verified",
-            "reviewed"
+            "reviewed",
+            "verified"
           ],
           "route": "direct",
           "trace": "raw.dskrb2 -> WASM domain, checked allocations and compiled Emscripten export -> tspice_dskrb2 -> dskrb2_c. Full observable results and applicable errors compared with independent SpiceyPy plus a typed canonical binding for zero logical mesh dimensions.",
-          "executions": []
+          "executions": [
+            "local-cp05-ebe2b110db04-wasm",
+            "ci-cp05-ebe2b110db04-wasm"
+          ]
         }
       }
     }

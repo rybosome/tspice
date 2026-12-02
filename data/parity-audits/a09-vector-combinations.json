@@ -1275,6 +1275,210 @@
       "url": "https://github.com/rybosome/tspice/actions/runs/45348374307/job/138288412178",
       "observation": "The canonical Linux Node 22 native-required job tested the source revision tree and exercised 8056 live comparisons without unexpected skips.",
       "historical": true
+    },
+    {
+      "backend": "node",
+      "command": "TSPICE_EXPECT_NATIVE=true pnpm run check:native:required",
+      "result": "passed",
+      "nativeRequired": true,
+      "sourceDigest": "b61f2c742fa8ecc0601532d00f8f8105bad10359462423580a6488d2099a473a",
+      "caseIds": [
+        "coords-vectors-rotvec-coordinate-rotation-basis",
+        "coords-vectors-rotvec-mixed-negative-angle",
+        "coords-vectors-rotvec-unwrapped-angle",
+        "coords-vectors-rotvec-wrapped-axis-indices",
+        "coords-vectors-rotvec-zero-vector-and-zero-angle",
+        "coords-vectors-vlcom-distinct-coefficients",
+        "coords-vectors-vlcom-dyadic-cancellation",
+        "coords-vectors-vlcom-scaled-magnitudes",
+        "coords-vectors-vlcom-zero-and-identity-coefficients",
+        "coords-vectors-vlcom3-distinct-coefficients",
+        "coords-vectors-vlcom3-each-coefficient-slot",
+        "coords-vectors-vlcom3-scaled-magnitudes",
+        "coords-vectors-vlcom3-zero-and-dyadic-cancellation",
+        "coords-vectors-vperp-input-scaled-magnitudes",
+        "coords-vectors-vperp-mixed-and-reversed",
+        "coords-vectors-vperp-parallel-opposed-orthogonal",
+        "coords-vectors-vperp-reference-scale-and-sign",
+        "coords-vectors-vperp-zero-input-and-zero-reference",
+        "coords-vectors-vproj-input-scaled-magnitudes",
+        "coords-vectors-vproj-mixed-and-reversed",
+        "coords-vectors-vproj-parallel-opposed-orthogonal",
+        "coords-vectors-vproj-reference-scale-and-sign",
+        "coords-vectors-vproj-zero-input-and-zero-reference",
+        "coords-vectors-vrel-mixed-and-reversed",
+        "coords-vectors-vrel-nearby-large-components",
+        "coords-vectors-vrel-parallel-and-opposed",
+        "coords-vectors-vrel-scaled-magnitudes",
+        "coords-vectors-vrel-zero-and-identical",
+        "coords-vectors-vrotv-axis-scale-and-sign",
+        "coords-vectors-vrotv-mixed-axis-and-reversed-angle",
+        "coords-vectors-vrotv-parallel-axis",
+        "coords-vectors-vrotv-right-handed-basis",
+        "coords-vectors-vrotv-zero-and-unwrapped-angle",
+        "coords-vectors-vrotv-zero-vector-and-zero-axis",
+        "coords-vectors-vtmv-balanced-scales",
+        "coords-vectors-vtmv-nonsymmetric-matrix",
+        "coords-vectors-vtmv-row-column-basis",
+        "coords-vectors-vtmv-zero-and-identity"
+      ],
+      "id": "local-cp05-ebe2b110db04-node",
+      "kind": "local",
+      "observation": "Required JS and native lanes passed locally on macOS arm64 with Node 22 and the locked SpiceyPy oracle at ebe2b110db04905133c17057425c55c6944291b2. The native-required lane executed 9298 live comparisons across both backends with zero unexpected skips. The local run logs and exit codes are retained with the checkpoint records."
+    },
+    {
+      "backend": "node",
+      "command": "TSPICE_EXPECT_NATIVE=true pnpm run check:native:required",
+      "result": "passed",
+      "nativeRequired": true,
+      "sourceDigest": "b61f2c742fa8ecc0601532d00f8f8105bad10359462423580a6488d2099a473a",
+      "caseIds": [
+        "coords-vectors-rotvec-coordinate-rotation-basis",
+        "coords-vectors-rotvec-mixed-negative-angle",
+        "coords-vectors-rotvec-unwrapped-angle",
+        "coords-vectors-rotvec-wrapped-axis-indices",
+        "coords-vectors-rotvec-zero-vector-and-zero-angle",
+        "coords-vectors-vlcom-distinct-coefficients",
+        "coords-vectors-vlcom-dyadic-cancellation",
+        "coords-vectors-vlcom-scaled-magnitudes",
+        "coords-vectors-vlcom-zero-and-identity-coefficients",
+        "coords-vectors-vlcom3-distinct-coefficients",
+        "coords-vectors-vlcom3-each-coefficient-slot",
+        "coords-vectors-vlcom3-scaled-magnitudes",
+        "coords-vectors-vlcom3-zero-and-dyadic-cancellation",
+        "coords-vectors-vperp-input-scaled-magnitudes",
+        "coords-vectors-vperp-mixed-and-reversed",
+        "coords-vectors-vperp-parallel-opposed-orthogonal",
+        "coords-vectors-vperp-reference-scale-and-sign",
+        "coords-vectors-vperp-zero-input-and-zero-reference",
+        "coords-vectors-vproj-input-scaled-magnitudes",
+        "coords-vectors-vproj-mixed-and-reversed",
+        "coords-vectors-vproj-parallel-opposed-orthogonal",
+        "coords-vectors-vproj-reference-scale-and-sign",
+        "coords-vectors-vproj-zero-input-and-zero-reference",
+        "coords-vectors-vrel-mixed-and-reversed",
+        "coords-vectors-vrel-nearby-large-components",
+        "coords-vectors-vrel-parallel-and-opposed",
+        "coords-vectors-vrel-scaled-magnitudes",
+        "coords-vectors-vrel-zero-and-identical",
+        "coords-vectors-vrotv-axis-scale-and-sign",
+        "coords-vectors-vrotv-mixed-axis-and-reversed-angle",
+        "coords-vectors-vrotv-parallel-axis",
+        "coords-vectors-vrotv-right-handed-basis",
+        "coords-vectors-vrotv-zero-and-unwrapped-angle",
+        "coords-vectors-vrotv-zero-vector-and-zero-axis",
+        "coords-vectors-vtmv-balanced-scales",
+        "coords-vectors-vtmv-nonsymmetric-matrix",
+        "coords-vectors-vtmv-row-column-basis",
+        "coords-vectors-vtmv-zero-and-identity"
+      ],
+      "id": "ci-cp05-ebe2b110db04-node",
+      "kind": "ci",
+      "commit": "d9cf6197938def5e0747455ea82ccd09c3e18132",
+      "url": "https://github.com/rybosome/tspice/actions/runs/46953246169/job/143720229327",
+      "observation": "The canonical job check-native (ubuntu-latest, 20) / run tested the source revision tree and exercised 9298 live comparisons without unexpected skips."
+    },
+    {
+      "backend": "wasm",
+      "command": "TSPICE_EXPECT_NATIVE=true pnpm run check:native:required",
+      "result": "passed",
+      "nativeRequired": true,
+      "sourceDigest": "b61f2c742fa8ecc0601532d00f8f8105bad10359462423580a6488d2099a473a",
+      "caseIds": [
+        "coords-vectors-rotvec-coordinate-rotation-basis",
+        "coords-vectors-rotvec-mixed-negative-angle",
+        "coords-vectors-rotvec-unwrapped-angle",
+        "coords-vectors-rotvec-wrapped-axis-indices",
+        "coords-vectors-rotvec-zero-vector-and-zero-angle",
+        "coords-vectors-vlcom-distinct-coefficients",
+        "coords-vectors-vlcom-dyadic-cancellation",
+        "coords-vectors-vlcom-scaled-magnitudes",
+        "coords-vectors-vlcom-zero-and-identity-coefficients",
+        "coords-vectors-vlcom3-distinct-coefficients",
+        "coords-vectors-vlcom3-each-coefficient-slot",
+        "coords-vectors-vlcom3-scaled-magnitudes",
+        "coords-vectors-vlcom3-zero-and-dyadic-cancellation",
+        "coords-vectors-vperp-input-scaled-magnitudes",
+        "coords-vectors-vperp-mixed-and-reversed",
+        "coords-vectors-vperp-parallel-opposed-orthogonal",
+        "coords-vectors-vperp-reference-scale-and-sign",
+        "coords-vectors-vperp-zero-input-and-zero-reference",
+        "coords-vectors-vproj-input-scaled-magnitudes",
+        "coords-vectors-vproj-mixed-and-reversed",
+        "coords-vectors-vproj-parallel-opposed-orthogonal",
+        "coords-vectors-vproj-reference-scale-and-sign",
+        "coords-vectors-vproj-zero-input-and-zero-reference",
+        "coords-vectors-vrel-mixed-and-reversed",
+        "coords-vectors-vrel-nearby-large-components",
+        "coords-vectors-vrel-parallel-and-opposed",
+        "coords-vectors-vrel-scaled-magnitudes",
+        "coords-vectors-vrel-zero-and-identical",
+        "coords-vectors-vrotv-axis-scale-and-sign",
+        "coords-vectors-vrotv-mixed-axis-and-reversed-angle",
+        "coords-vectors-vrotv-parallel-axis",
+        "coords-vectors-vrotv-right-handed-basis",
+        "coords-vectors-vrotv-zero-and-unwrapped-angle",
+        "coords-vectors-vrotv-zero-vector-and-zero-axis",
+        "coords-vectors-vtmv-balanced-scales",
+        "coords-vectors-vtmv-nonsymmetric-matrix",
+        "coords-vectors-vtmv-row-column-basis",
+        "coords-vectors-vtmv-zero-and-identity"
+      ],
+      "id": "local-cp05-ebe2b110db04-wasm",
+      "kind": "local",
+      "observation": "Required JS and native lanes passed locally on macOS arm64 with Node 22 and the locked SpiceyPy oracle at ebe2b110db04905133c17057425c55c6944291b2. The native-required lane executed 9298 live comparisons across both backends with zero unexpected skips. The local run logs and exit codes are retained with the checkpoint records."
+    },
+    {
+      "backend": "wasm",
+      "command": "TSPICE_EXPECT_NATIVE=true pnpm run check:native:required",
+      "result": "passed",
+      "nativeRequired": true,
+      "sourceDigest": "b61f2c742fa8ecc0601532d00f8f8105bad10359462423580a6488d2099a473a",
+      "caseIds": [
+        "coords-vectors-rotvec-coordinate-rotation-basis",
+        "coords-vectors-rotvec-mixed-negative-angle",
+        "coords-vectors-rotvec-unwrapped-angle",
+        "coords-vectors-rotvec-wrapped-axis-indices",
+        "coords-vectors-rotvec-zero-vector-and-zero-angle",
+        "coords-vectors-vlcom-distinct-coefficients",
+        "coords-vectors-vlcom-dyadic-cancellation",
+        "coords-vectors-vlcom-scaled-magnitudes",
+        "coords-vectors-vlcom-zero-and-identity-coefficients",
+        "coords-vectors-vlcom3-distinct-coefficients",
+        "coords-vectors-vlcom3-each-coefficient-slot",
+        "coords-vectors-vlcom3-scaled-magnitudes",
+        "coords-vectors-vlcom3-zero-and-dyadic-cancellation",
+        "coords-vectors-vperp-input-scaled-magnitudes",
+        "coords-vectors-vperp-mixed-and-reversed",
+        "coords-vectors-vperp-parallel-opposed-orthogonal",
+        "coords-vectors-vperp-reference-scale-and-sign",
+        "coords-vectors-vperp-zero-input-and-zero-reference",
+        "coords-vectors-vproj-input-scaled-magnitudes",
+        "coords-vectors-vproj-mixed-and-reversed",
+        "coords-vectors-vproj-parallel-opposed-orthogonal",
+        "coords-vectors-vproj-reference-scale-and-sign",
+        "coords-vectors-vproj-zero-input-and-zero-reference",
+        "coords-vectors-vrel-mixed-and-reversed",
+        "coords-vectors-vrel-nearby-large-components",
+        "coords-vectors-vrel-parallel-and-opposed",
+        "coords-vectors-vrel-scaled-magnitudes",
+        "coords-vectors-vrel-zero-and-identical",
+        "coords-vectors-vrotv-axis-scale-and-sign",
+        "coords-vectors-vrotv-mixed-axis-and-reversed-angle",
+        "coords-vectors-vrotv-parallel-axis",
+        "coords-vectors-vrotv-right-handed-basis",
+        "coords-vectors-vrotv-zero-and-unwrapped-angle",
+        "coords-vectors-vrotv-zero-vector-and-zero-axis",
+        "coords-vectors-vtmv-balanced-scales",
+        "coords-vectors-vtmv-nonsymmetric-matrix",
+        "coords-vectors-vtmv-row-column-basis",
+        "coords-vectors-vtmv-zero-and-identity"
+      ],
+      "id": "ci-cp05-ebe2b110db04-wasm",
+      "kind": "ci",
+      "commit": "d9cf6197938def5e0747455ea82ccd09c3e18132",
+      "url": "https://github.com/rybosome/tspice/actions/runs/46953246169/job/143720229327",
+      "observation": "The canonical job check-native (ubuntu-latest, 20) / run tested the source revision tree and exercised 9298 live comparisons without unexpected skips."
     }
   ],
   "routines": [
@@ -1343,11 +1547,15 @@
             "verified",
             "reviewed",
             "verified",
-            "reviewed"
+            "reviewed",
+            "verified"
           ],
           "route": "direct",
           "trace": "raw.vlcom -> Node typed adapter -> registered native handler under global CSPICE mutex -> tspice_vlcom shared C shim -> vlcom_c; complete scalar/vector result copied and propagated.",
-          "executions": []
+          "executions": [
+            "local-cp05-ebe2b110db04-node",
+            "ci-cp05-ebe2b110db04-node"
+          ]
         },
         "wasm": {
           "history": [
@@ -1365,11 +1573,15 @@
             "verified",
             "reviewed",
             "verified",
-            "reviewed"
+            "reviewed",
+            "verified"
           ],
           "route": "direct",
           "trace": "raw.vlcom -> WASM typed adapter -> configured _tspice_vlcom export -> tspice_vlcom shared C shim -> vlcom_c; complete result copied from heap before withAllocs cleanup. Regenerated artifact/export and execution evidence remain required.",
-          "executions": []
+          "executions": [
+            "local-cp05-ebe2b110db04-wasm",
+            "ci-cp05-ebe2b110db04-wasm"
+          ]
         }
       }
     },
@@ -1438,11 +1650,15 @@
             "verified",
             "reviewed",
             "verified",
-            "reviewed"
+            "reviewed",
+            "verified"
           ],
           "route": "direct",
           "trace": "raw.vlcom3 -> Node typed adapter -> registered native handler under global CSPICE mutex -> tspice_vlcom3 shared C shim -> vlcom3_c; complete scalar/vector result copied and propagated.",
-          "executions": []
+          "executions": [
+            "local-cp05-ebe2b110db04-node",
+            "ci-cp05-ebe2b110db04-node"
+          ]
         },
         "wasm": {
           "history": [
@@ -1460,11 +1676,15 @@
             "verified",
             "reviewed",
             "verified",
-            "reviewed"
+            "reviewed",
+            "verified"
           ],
           "route": "direct",
           "trace": "raw.vlcom3 -> WASM typed adapter -> configured _tspice_vlcom3 export -> tspice_vlcom3 shared C shim -> vlcom3_c; complete result copied from heap before withAllocs cleanup. Regenerated artifact/export and execution evidence remain required.",
-          "executions": []
+          "executions": [
+            "local-cp05-ebe2b110db04-wasm",
+            "ci-cp05-ebe2b110db04-wasm"
+          ]
         }
       }
     },
@@ -1555,11 +1775,15 @@
             "verified",
             "reviewed",
             "verified",
-            "reviewed"
+            "reviewed",
+            "verified"
           ],
           "route": "direct",
           "trace": "raw.vperp -> Node typed adapter -> registered native handler under global CSPICE mutex -> tspice_vperp shared C shim -> vperp_c; complete scalar/vector result copied and propagated.",
-          "executions": []
+          "executions": [
+            "local-cp05-ebe2b110db04-node",
+            "ci-cp05-ebe2b110db04-node"
+          ]
         },
         "wasm": {
           "history": [
@@ -1578,11 +1802,15 @@
             "verified",
             "reviewed",
             "verified",
-            "reviewed"
+            "reviewed",
+            "verified"
           ],
           "route": "direct",
           "trace": "raw.vperp -> WASM typed adapter -> configured _tspice_vperp export -> tspice_vperp shared C shim -> vperp_c; complete result copied from heap before withAllocs cleanup. Regenerated artifact/export and execution evidence remain required.",
-          "executions": []
+          "executions": [
+            "local-cp05-ebe2b110db04-wasm",
+            "ci-cp05-ebe2b110db04-wasm"
+          ]
         }
       }
     },
@@ -1656,11 +1884,15 @@
             "verified",
             "reviewed",
             "verified",
-            "reviewed"
+            "reviewed",
+            "verified"
           ],
           "route": "direct",
           "trace": "raw.vproj -> Node typed adapter -> registered native handler under global CSPICE mutex -> tspice_vproj shared C shim -> vproj_c; complete scalar/vector result copied and propagated.",
-          "executions": []
+          "executions": [
+            "local-cp05-ebe2b110db04-node",
+            "ci-cp05-ebe2b110db04-node"
+          ]
         },
         "wasm": {
           "history": [
@@ -1678,11 +1910,15 @@
             "verified",
             "reviewed",
             "verified",
-            "reviewed"
+            "reviewed",
+            "verified"
           ],
           "route": "direct",
           "trace": "raw.vproj -> WASM typed adapter -> configured _tspice_vproj export -> tspice_vproj shared C shim -> vproj_c; complete result copied from heap before withAllocs cleanup. Regenerated artifact/export and execution evidence remain required.",
-          "executions": []
+          "executions": [
+            "local-cp05-ebe2b110db04-wasm",
+            "ci-cp05-ebe2b110db04-wasm"
+          ]
         }
       }
     },
@@ -1756,11 +1992,15 @@
             "verified",
             "reviewed",
             "verified",
-            "reviewed"
+            "reviewed",
+            "verified"
           ],
           "route": "direct",
           "trace": "raw.vrel -> Node typed adapter -> registered native handler under global CSPICE mutex -> tspice_vrel shared C shim -> vrel_c; complete scalar/vector result copied and propagated.",
-          "executions": []
+          "executions": [
+            "local-cp05-ebe2b110db04-node",
+            "ci-cp05-ebe2b110db04-node"
+          ]
         },
         "wasm": {
           "history": [
@@ -1778,11 +2018,15 @@
             "verified",
             "reviewed",
             "verified",
-            "reviewed"
+            "reviewed",
+            "verified"
           ],
           "route": "direct",
           "trace": "raw.vrel -> WASM typed adapter -> configured _tspice_vrel export -> tspice_vrel shared C shim -> vrel_c; complete result copied from heap before withAllocs cleanup. Regenerated artifact/export and execution evidence remain required.",
-          "executions": []
+          "executions": [
+            "local-cp05-ebe2b110db04-wasm",
+            "ci-cp05-ebe2b110db04-wasm"
+          ]
         }
       }
     },
@@ -1861,11 +2105,15 @@
             "verified",
             "reviewed",
             "verified",
-            "reviewed"
+            "reviewed",
+            "verified"
           ],
           "route": "direct",
           "trace": "raw.vrotv -> Node typed adapter -> registered native handler under global CSPICE mutex -> tspice_vrotv shared C shim -> vrotv_c; complete scalar/vector result copied and propagated.",
-          "executions": []
+          "executions": [
+            "local-cp05-ebe2b110db04-node",
+            "ci-cp05-ebe2b110db04-node"
+          ]
         },
         "wasm": {
           "history": [
@@ -1883,11 +2131,15 @@
             "verified",
             "reviewed",
             "verified",
-            "reviewed"
+            "reviewed",
+            "verified"
           ],
           "route": "direct",
           "trace": "raw.vrotv -> WASM typed adapter -> configured _tspice_vrotv export -> tspice_vrotv shared C shim -> vrotv_c; complete result copied from heap before withAllocs cleanup. Regenerated artifact/export and execution evidence remain required.",
-          "executions": []
+          "executions": [
+            "local-cp05-ebe2b110db04-wasm",
+            "ci-cp05-ebe2b110db04-wasm"
+          ]
         }
       }
     },
@@ -1961,11 +2213,15 @@
             "verified",
             "reviewed",
             "verified",
-            "reviewed"
+            "reviewed",
+            "verified"
           ],
           "route": "direct",
           "trace": "raw.rotvec -> Node typed adapter -> registered native handler under global CSPICE mutex -> tspice_rotvec shared C shim -> rotvec_c; complete scalar/vector result copied and propagated.",
-          "executions": []
+          "executions": [
+            "local-cp05-ebe2b110db04-node",
+            "ci-cp05-ebe2b110db04-node"
+          ]
         },
         "wasm": {
           "history": [
@@ -1983,11 +2239,15 @@
             "verified",
             "reviewed",
             "verified",
-            "reviewed"
+            "reviewed",
+            "verified"
           ],
           "route": "direct",
           "trace": "raw.rotvec -> WASM typed adapter -> configured _tspice_rotvec export -> tspice_rotvec shared C shim -> rotvec_c; complete result copied from heap before withAllocs cleanup. Regenerated artifact/export and execution evidence remain required.",
-          "executions": []
+          "executions": [
+            "local-cp05-ebe2b110db04-wasm",
+            "ci-cp05-ebe2b110db04-wasm"
+          ]
         }
       }
     },
@@ -2056,11 +2316,15 @@
             "verified",
             "reviewed",
             "verified",
-            "reviewed"
+            "reviewed",
+            "verified"
           ],
           "route": "direct",
           "trace": "raw.vtmv -> Node typed adapter -> registered native handler under global CSPICE mutex -> tspice_vtmv shared C shim -> vtmv_c; complete scalar/vector result copied and propagated.",
-          "executions": []
+          "executions": [
+            "local-cp05-ebe2b110db04-node",
+            "ci-cp05-ebe2b110db04-node"
+          ]
         },
         "wasm": {
           "history": [
@@ -2078,11 +2342,15 @@
             "verified",
             "reviewed",
             "verified",
-            "reviewed"
+            "reviewed",
+            "verified"
           ],
           "route": "direct",
           "trace": "raw.vtmv -> WASM typed adapter -> configured _tspice_vtmv export -> tspice_vtmv shared C shim -> vtmv_c; complete result copied from heap before withAllocs cleanup. Regenerated artifact/export and execution evidence remain required.",
-          "executions": []
+          "executions": [
+            "local-cp05-ebe2b110db04-wasm",
+            "ci-cp05-ebe2b110db04-wasm"
+          ]
         }
       }
     }

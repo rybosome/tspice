@@ -307,6 +307,254 @@
       "url": "https://github.com/rybosome/tspice/actions/runs/43573364855/job/132382270722",
       "observation": "Inspected successful Linux Node 22 native-required job 132382270722 on 337203c82401736275757e244afe315f86d9cca5: 2,472 registered Node/WASM live comparisons; 2,705 parity-package tests with no skips, including the native-required guard; 121 native wrapper, 727 WASM, 28 core and 150 facade tests passed.",
       "historical": true
+    },
+    {
+      "backend": "node",
+      "command": "TSPICE_EXPECT_NATIVE=true pnpm run check:native:required",
+      "result": "passed",
+      "nativeRequired": true,
+      "sourceDigest": "9562dce91c3d016468e5495d809465c06de415ef601e0ae2df96eb37c1341bef",
+      "caseIds": [
+        "geometry-edlimb-axis-underflow",
+        "geometry-edlimb-inside",
+        "geometry-edlimb-nonpositive-radius",
+        "geometry-edlimb-oblique-view",
+        "geometry-edlimb-sphere-and-scale",
+        "geometry-edlimb-surface-point-limb",
+        "geometry-edlimb-triaxial-axis-views",
+        "geometry-ednmpt-axis-normals",
+        "geometry-ednmpt-axis-underflow",
+        "geometry-ednmpt-bad-axis",
+        "geometry-ednmpt-normal-magnitude",
+        "geometry-ednmpt-normal-underflow",
+        "geometry-ednmpt-oblique-normals",
+        "geometry-ednmpt-sphere",
+        "geometry-ednmpt-zero-normal",
+        "geometry-edpnt-axis-radial",
+        "geometry-edpnt-bad-radii-precede-zero",
+        "geometry-edpnt-level-underflow",
+        "geometry-edpnt-mixed-octants",
+        "geometry-edpnt-radial-scale",
+        "geometry-edpnt-sphere",
+        "geometry-edpnt-zero-point",
+        "geometry-nearpt-axis-heights",
+        "geometry-nearpt-excessive-point",
+        "geometry-nearpt-extreme-ratio",
+        "geometry-nearpt-metric-scale",
+        "geometry-nearpt-nonpositive-radius",
+        "geometry-nearpt-origin-and-interior",
+        "geometry-nearpt-triaxial-oblique",
+        "geometry-npedln-axis-square-underflow",
+        "geometry-npedln-direction-and-origin",
+        "geometry-npedln-line-intersections",
+        "geometry-npedln-nonpositive-axis",
+        "geometry-npedln-oblique-separated",
+        "geometry-npedln-tangent-and-separated",
+        "geometry-npedln-unrepresentable-unit-direction",
+        "geometry-npedln-zero-direction-precedence",
+        "geometry-surfnm-axis-and-origin",
+        "geometry-surfnm-level-set-direction",
+        "geometry-surfnm-nonpositive-axes",
+        "geometry-surfnm-sphere",
+        "geometry-surfnm-triaxial-surface",
+        "geometry-surfpt-bad-axes",
+        "geometry-surfpt-forward-ray-and-miss",
+        "geometry-surfpt-inside-and-surface",
+        "geometry-surfpt-oblique-and-scale",
+        "geometry-surfpt-tangent-and-offset",
+        "geometry-surfpt-zero-direction",
+        "geometry-surfpt-zero-precedence"
+      ],
+      "id": "local-cp05-ebe2b110db04-node",
+      "kind": "local",
+      "observation": "Required JS and native lanes passed locally on macOS arm64 with Node 22 and the locked SpiceyPy oracle at ebe2b110db04905133c17057425c55c6944291b2. The native-required lane executed 9298 live comparisons across both backends with zero unexpected skips. The local run logs and exit codes are retained with the checkpoint records."
+    },
+    {
+      "backend": "node",
+      "command": "TSPICE_EXPECT_NATIVE=true pnpm run check:native:required",
+      "result": "passed",
+      "nativeRequired": true,
+      "sourceDigest": "9562dce91c3d016468e5495d809465c06de415ef601e0ae2df96eb37c1341bef",
+      "caseIds": [
+        "geometry-edlimb-axis-underflow",
+        "geometry-edlimb-inside",
+        "geometry-edlimb-nonpositive-radius",
+        "geometry-edlimb-oblique-view",
+        "geometry-edlimb-sphere-and-scale",
+        "geometry-edlimb-surface-point-limb",
+        "geometry-edlimb-triaxial-axis-views",
+        "geometry-ednmpt-axis-normals",
+        "geometry-ednmpt-axis-underflow",
+        "geometry-ednmpt-bad-axis",
+        "geometry-ednmpt-normal-magnitude",
+        "geometry-ednmpt-normal-underflow",
+        "geometry-ednmpt-oblique-normals",
+        "geometry-ednmpt-sphere",
+        "geometry-ednmpt-zero-normal",
+        "geometry-edpnt-axis-radial",
+        "geometry-edpnt-bad-radii-precede-zero",
+        "geometry-edpnt-level-underflow",
+        "geometry-edpnt-mixed-octants",
+        "geometry-edpnt-radial-scale",
+        "geometry-edpnt-sphere",
+        "geometry-edpnt-zero-point",
+        "geometry-nearpt-axis-heights",
+        "geometry-nearpt-excessive-point",
+        "geometry-nearpt-extreme-ratio",
+        "geometry-nearpt-metric-scale",
+        "geometry-nearpt-nonpositive-radius",
+        "geometry-nearpt-origin-and-interior",
+        "geometry-nearpt-triaxial-oblique",
+        "geometry-npedln-axis-square-underflow",
+        "geometry-npedln-direction-and-origin",
+        "geometry-npedln-line-intersections",
+        "geometry-npedln-nonpositive-axis",
+        "geometry-npedln-oblique-separated",
+        "geometry-npedln-tangent-and-separated",
+        "geometry-npedln-unrepresentable-unit-direction",
+        "geometry-npedln-zero-direction-precedence",
+        "geometry-surfnm-axis-and-origin",
+        "geometry-surfnm-level-set-direction",
+        "geometry-surfnm-nonpositive-axes",
+        "geometry-surfnm-sphere",
+        "geometry-surfnm-triaxial-surface",
+        "geometry-surfpt-bad-axes",
+        "geometry-surfpt-forward-ray-and-miss",
+        "geometry-surfpt-inside-and-surface",
+        "geometry-surfpt-oblique-and-scale",
+        "geometry-surfpt-tangent-and-offset",
+        "geometry-surfpt-zero-direction",
+        "geometry-surfpt-zero-precedence"
+      ],
+      "id": "ci-cp05-ebe2b110db04-node",
+      "kind": "ci",
+      "commit": "d9cf6197938def5e0747455ea82ccd09c3e18132",
+      "url": "https://github.com/rybosome/tspice/actions/runs/46953246169/job/143720229327",
+      "observation": "The canonical job check-native (ubuntu-latest, 20) / run tested the source revision tree and exercised 9298 live comparisons without unexpected skips."
+    },
+    {
+      "backend": "wasm",
+      "command": "TSPICE_EXPECT_NATIVE=true pnpm run check:native:required",
+      "result": "passed",
+      "nativeRequired": true,
+      "sourceDigest": "9562dce91c3d016468e5495d809465c06de415ef601e0ae2df96eb37c1341bef",
+      "caseIds": [
+        "geometry-edlimb-axis-underflow",
+        "geometry-edlimb-inside",
+        "geometry-edlimb-nonpositive-radius",
+        "geometry-edlimb-oblique-view",
+        "geometry-edlimb-sphere-and-scale",
+        "geometry-edlimb-surface-point-limb",
+        "geometry-edlimb-triaxial-axis-views",
+        "geometry-ednmpt-axis-normals",
+        "geometry-ednmpt-axis-underflow",
+        "geometry-ednmpt-bad-axis",
+        "geometry-ednmpt-normal-magnitude",
+        "geometry-ednmpt-normal-underflow",
+        "geometry-ednmpt-oblique-normals",
+        "geometry-ednmpt-sphere",
+        "geometry-ednmpt-zero-normal",
+        "geometry-edpnt-axis-radial",
+        "geometry-edpnt-bad-radii-precede-zero",
+        "geometry-edpnt-level-underflow",
+        "geometry-edpnt-mixed-octants",
+        "geometry-edpnt-radial-scale",
+        "geometry-edpnt-sphere",
+        "geometry-edpnt-zero-point",
+        "geometry-nearpt-axis-heights",
+        "geometry-nearpt-excessive-point",
+        "geometry-nearpt-extreme-ratio",
+        "geometry-nearpt-metric-scale",
+        "geometry-nearpt-nonpositive-radius",
+        "geometry-nearpt-origin-and-interior",
+        "geometry-nearpt-triaxial-oblique",
+        "geometry-npedln-axis-square-underflow",
+        "geometry-npedln-direction-and-origin",
+        "geometry-npedln-line-intersections",
+        "geometry-npedln-nonpositive-axis",
+        "geometry-npedln-oblique-separated",
+        "geometry-npedln-tangent-and-separated",
+        "geometry-npedln-unrepresentable-unit-direction",
+        "geometry-npedln-zero-direction-precedence",
+        "geometry-surfnm-axis-and-origin",
+        "geometry-surfnm-level-set-direction",
+        "geometry-surfnm-nonpositive-axes",
+        "geometry-surfnm-sphere",
+        "geometry-surfnm-triaxial-surface",
+        "geometry-surfpt-bad-axes",
+        "geometry-surfpt-forward-ray-and-miss",
+        "geometry-surfpt-inside-and-surface",
+        "geometry-surfpt-oblique-and-scale",
+        "geometry-surfpt-tangent-and-offset",
+        "geometry-surfpt-zero-direction",
+        "geometry-surfpt-zero-precedence"
+      ],
+      "id": "local-cp05-ebe2b110db04-wasm",
+      "kind": "local",
+      "observation": "Required JS and native lanes passed locally on macOS arm64 with Node 22 and the locked SpiceyPy oracle at ebe2b110db04905133c17057425c55c6944291b2. The native-required lane executed 9298 live comparisons across both backends with zero unexpected skips. The local run logs and exit codes are retained with the checkpoint records."
+    },
+    {
+      "backend": "wasm",
+      "command": "TSPICE_EXPECT_NATIVE=true pnpm run check:native:required",
+      "result": "passed",
+      "nativeRequired": true,
+      "sourceDigest": "9562dce91c3d016468e5495d809465c06de415ef601e0ae2df96eb37c1341bef",
+      "caseIds": [
+        "geometry-edlimb-axis-underflow",
+        "geometry-edlimb-inside",
+        "geometry-edlimb-nonpositive-radius",
+        "geometry-edlimb-oblique-view",
+        "geometry-edlimb-sphere-and-scale",
+        "geometry-edlimb-surface-point-limb",
+        "geometry-edlimb-triaxial-axis-views",
+        "geometry-ednmpt-axis-normals",
+        "geometry-ednmpt-axis-underflow",
+        "geometry-ednmpt-bad-axis",
+        "geometry-ednmpt-normal-magnitude",
+        "geometry-ednmpt-normal-underflow",
+        "geometry-ednmpt-oblique-normals",
+        "geometry-ednmpt-sphere",
+        "geometry-ednmpt-zero-normal",
+        "geometry-edpnt-axis-radial",
+        "geometry-edpnt-bad-radii-precede-zero",
+        "geometry-edpnt-level-underflow",
+        "geometry-edpnt-mixed-octants",
+        "geometry-edpnt-radial-scale",
+        "geometry-edpnt-sphere",
+        "geometry-edpnt-zero-point",
+        "geometry-nearpt-axis-heights",
+        "geometry-nearpt-excessive-point",
+        "geometry-nearpt-extreme-ratio",
+        "geometry-nearpt-metric-scale",
+        "geometry-nearpt-nonpositive-radius",
+        "geometry-nearpt-origin-and-interior",
+        "geometry-nearpt-triaxial-oblique",
+        "geometry-npedln-axis-square-underflow",
+        "geometry-npedln-direction-and-origin",
+        "geometry-npedln-line-intersections",
+        "geometry-npedln-nonpositive-axis",
+        "geometry-npedln-oblique-separated",
+        "geometry-npedln-tangent-and-separated",
+        "geometry-npedln-unrepresentable-unit-direction",
+        "geometry-npedln-zero-direction-precedence",
+        "geometry-surfnm-axis-and-origin",
+        "geometry-surfnm-level-set-direction",
+        "geometry-surfnm-nonpositive-axes",
+        "geometry-surfnm-sphere",
+        "geometry-surfnm-triaxial-surface",
+        "geometry-surfpt-bad-axes",
+        "geometry-surfpt-forward-ray-and-miss",
+        "geometry-surfpt-inside-and-surface",
+        "geometry-surfpt-oblique-and-scale",
+        "geometry-surfpt-tangent-and-offset",
+        "geometry-surfpt-zero-direction",
+        "geometry-surfpt-zero-precedence"
+      ],
+      "id": "ci-cp05-ebe2b110db04-wasm",
+      "kind": "ci",
+      "commit": "d9cf6197938def5e0747455ea82ccd09c3e18132",
+      "url": "https://github.com/rybosome/tspice/actions/runs/46953246169/job/143720229327",
+      "observation": "The canonical job check-native (ubuntu-latest, 20) / run tested the source revision tree and exercised 9298 live comparisons without unexpected skips."
     }
   ],
   "routines": [
@@ -361,16 +609,34 @@
       "findings": [],
       "backends": {
         "node": {
-          "history": ["unreviewed", "reviewed", "verified", "reviewed"],
+          "history": [
+            "unreviewed",
+            "reviewed",
+            "verified",
+            "reviewed",
+            "verified"
+          ],
           "route": "direct",
           "trace": "raw.nearpt -> typed native wrapper and registered C++ handler under the shared SPICE mutex -> tspice_nearpt -> nearpt_c. Independent locked SpiceyPy 6.0.3 sp.nearpt invokes its own library and returns all scientific components.",
-          "executions": []
+          "executions": [
+            "local-cp05-ebe2b110db04-node",
+            "ci-cp05-ebe2b110db04-node"
+          ]
         },
         "wasm": {
-          "history": ["unreviewed", "reviewed", "verified", "reviewed"],
+          "history": [
+            "unreviewed",
+            "reviewed",
+            "verified",
+            "reviewed",
+            "verified"
+          ],
           "route": "direct",
           "trace": "raw.nearpt -> typed WASM wrapper with bounded fixed buffers and the compiled Emscripten export -> tspice_nearpt -> nearpt_c. Independent locked SpiceyPy 6.0.3 sp.nearpt invokes its own library and returns all scientific components.",
-          "executions": []
+          "executions": [
+            "local-cp05-ebe2b110db04-wasm",
+            "ci-cp05-ebe2b110db04-wasm"
+          ]
         }
       }
     },
@@ -449,11 +715,15 @@
             "needs-repair",
             "reviewed",
             "verified",
-            "reviewed"
+            "reviewed",
+            "verified"
           ],
           "route": "direct",
           "trace": "raw.npedln -> typed native wrapper and registered C++ handler under the shared SPICE mutex -> tspice_npedln -> npedln_c. The locked oracle independently checks initialized component operations and uses the public SpiceyPy wrapper on defined inputs.",
-          "executions": []
+          "executions": [
+            "local-cp05-ebe2b110db04-node",
+            "ci-cp05-ebe2b110db04-node"
+          ]
         },
         "wasm": {
           "history": [
@@ -461,11 +731,15 @@
             "needs-repair",
             "reviewed",
             "verified",
-            "reviewed"
+            "reviewed",
+            "verified"
           ],
           "route": "direct",
           "trace": "raw.npedln -> typed WASM wrapper with bounded fixed buffers and the compiled Emscripten export -> tspice_npedln -> npedln_c. The locked oracle independently checks initialized component operations and uses the public SpiceyPy wrapper on defined inputs.",
-          "executions": []
+          "executions": [
+            "local-cp05-ebe2b110db04-wasm",
+            "ci-cp05-ebe2b110db04-wasm"
+          ]
         }
       }
     },
@@ -542,11 +816,15 @@
             "needs-repair",
             "reviewed",
             "verified",
-            "reviewed"
+            "reviewed",
+            "verified"
           ],
           "route": "direct",
           "trace": "raw.edlimb -> typed native wrapper and registered C++ handler under the shared SPICE mutex -> tspice_edlimb -> edlimb_c. The locked oracle independently checks initialized component operations and uses the public SpiceyPy wrapper on defined inputs.",
-          "executions": []
+          "executions": [
+            "local-cp05-ebe2b110db04-node",
+            "ci-cp05-ebe2b110db04-node"
+          ]
         },
         "wasm": {
           "history": [
@@ -554,11 +832,15 @@
             "needs-repair",
             "reviewed",
             "verified",
-            "reviewed"
+            "reviewed",
+            "verified"
           ],
           "route": "direct",
           "trace": "raw.edlimb -> typed WASM wrapper with bounded fixed buffers and the compiled Emscripten export -> tspice_edlimb -> edlimb_c. The locked oracle independently checks initialized component operations and uses the public SpiceyPy wrapper on defined inputs.",
-          "executions": []
+          "executions": [
+            "local-cp05-ebe2b110db04-wasm",
+            "ci-cp05-ebe2b110db04-wasm"
+          ]
         }
       }
     },
@@ -618,16 +900,34 @@
       "findings": [],
       "backends": {
         "node": {
-          "history": ["unreviewed", "reviewed", "verified", "reviewed"],
+          "history": [
+            "unreviewed",
+            "reviewed",
+            "verified",
+            "reviewed",
+            "verified"
+          ],
           "route": "direct",
           "trace": "raw.ednmpt -> typed native wrapper and registered C++ handler under the shared SPICE mutex -> tspice_ednmpt -> ednmpt_c. Independent locked SpiceyPy 6.0.3 sp.ednmpt invokes its own library and returns all scientific components.",
-          "executions": []
+          "executions": [
+            "local-cp05-ebe2b110db04-node",
+            "ci-cp05-ebe2b110db04-node"
+          ]
         },
         "wasm": {
-          "history": ["unreviewed", "reviewed", "verified", "reviewed"],
+          "history": [
+            "unreviewed",
+            "reviewed",
+            "verified",
+            "reviewed",
+            "verified"
+          ],
           "route": "direct",
           "trace": "raw.ednmpt -> typed WASM wrapper with bounded fixed buffers and the compiled Emscripten export -> tspice_ednmpt -> ednmpt_c. Independent locked SpiceyPy 6.0.3 sp.ednmpt invokes its own library and returns all scientific components.",
-          "executions": []
+          "executions": [
+            "local-cp05-ebe2b110db04-wasm",
+            "ci-cp05-ebe2b110db04-wasm"
+          ]
         }
       }
     },
@@ -682,16 +982,34 @@
       "findings": [],
       "backends": {
         "node": {
-          "history": ["unreviewed", "reviewed", "verified", "reviewed"],
+          "history": [
+            "unreviewed",
+            "reviewed",
+            "verified",
+            "reviewed",
+            "verified"
+          ],
           "route": "direct",
           "trace": "raw.edpnt -> typed native wrapper and registered C++ handler under the shared SPICE mutex -> tspice_edpnt -> edpnt_c. Independent locked SpiceyPy 6.0.3 sp.edpnt invokes its own library and returns all scientific components.",
-          "executions": []
+          "executions": [
+            "local-cp05-ebe2b110db04-node",
+            "ci-cp05-ebe2b110db04-node"
+          ]
         },
         "wasm": {
-          "history": ["unreviewed", "reviewed", "verified", "reviewed"],
+          "history": [
+            "unreviewed",
+            "reviewed",
+            "verified",
+            "reviewed",
+            "verified"
+          ],
           "route": "direct",
           "trace": "raw.edpnt -> typed WASM wrapper with bounded fixed buffers and the compiled Emscripten export -> tspice_edpnt -> edpnt_c. Independent locked SpiceyPy 6.0.3 sp.edpnt invokes its own library and returns all scientific components.",
-          "executions": []
+          "executions": [
+            "local-cp05-ebe2b110db04-wasm",
+            "ci-cp05-ebe2b110db04-wasm"
+          ]
         }
       }
     },
@@ -736,16 +1054,34 @@
       "findings": [],
       "backends": {
         "node": {
-          "history": ["unreviewed", "reviewed", "verified", "reviewed"],
+          "history": [
+            "unreviewed",
+            "reviewed",
+            "verified",
+            "reviewed",
+            "verified"
+          ],
           "route": "direct",
           "trace": "raw.surfnm -> typed native wrapper and registered C++ handler under the shared SPICE mutex -> tspice_surfnm -> surfnm_c. Independent locked SpiceyPy 6.0.3 sp.surfnm invokes its own library and returns all scientific components.",
-          "executions": []
+          "executions": [
+            "local-cp05-ebe2b110db04-node",
+            "ci-cp05-ebe2b110db04-node"
+          ]
         },
         "wasm": {
-          "history": ["unreviewed", "reviewed", "verified", "reviewed"],
+          "history": [
+            "unreviewed",
+            "reviewed",
+            "verified",
+            "reviewed",
+            "verified"
+          ],
           "route": "direct",
           "trace": "raw.surfnm -> typed WASM wrapper with bounded fixed buffers and the compiled Emscripten export -> tspice_surfnm -> surfnm_c. Independent locked SpiceyPy 6.0.3 sp.surfnm invokes its own library and returns all scientific components.",
-          "executions": []
+          "executions": [
+            "local-cp05-ebe2b110db04-wasm",
+            "ci-cp05-ebe2b110db04-wasm"
+          ]
         }
       }
     },
@@ -823,11 +1159,15 @@
             "needs-repair",
             "reviewed",
             "verified",
-            "reviewed"
+            "reviewed",
+            "verified"
           ],
           "route": "composed",
           "trace": "raw.surfpt -> typed native wrapper and registered C++ handler under the shared SPICE mutex -> tspice_surfpt -> external surfpt_ under chkin_c/chkout_c; reading the hit point is conditional. The locked oracle independently checks initialized component operations and uses the public SpiceyPy wrapper on defined inputs.",
-          "executions": []
+          "executions": [
+            "local-cp05-ebe2b110db04-node",
+            "ci-cp05-ebe2b110db04-node"
+          ]
         },
         "wasm": {
           "history": [
@@ -835,11 +1175,15 @@
             "needs-repair",
             "reviewed",
             "verified",
-            "reviewed"
+            "reviewed",
+            "verified"
           ],
           "route": "composed",
           "trace": "raw.surfpt -> typed WASM wrapper with bounded fixed buffers and the compiled Emscripten export -> tspice_surfpt -> external surfpt_ under chkin_c/chkout_c; reading the hit point is conditional. The locked oracle independently checks initialized component operations and uses the public SpiceyPy wrapper on defined inputs.",
-          "executions": []
+          "executions": [
+            "local-cp05-ebe2b110db04-wasm",
+            "ci-cp05-ebe2b110db04-wasm"
+          ]
         }
       }
     }

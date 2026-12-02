@@ -95,11 +95,15 @@
             "verified",
             "reviewed",
             "verified",
-            "reviewed"
+            "reviewed",
+            "verified"
           ],
           "route": "direct",
           "trace": "raw.cgv2el -> typed Node adapter, checked flat buffers, registered native method and mutex-serialized call -> tspice_cgv2el -> cgv2el_c. Independent sidecar calls installed SpiceyPy sp.cgv2el on original finite vectors or exact stored components.",
-          "executions": []
+          "executions": [
+            "local-cp05-ebe2b110db04-node",
+            "ci-cp05-ebe2b110db04-node"
+          ]
         },
         "wasm": {
           "history": [
@@ -108,11 +112,15 @@
             "verified",
             "reviewed",
             "verified",
-            "reviewed"
+            "reviewed",
+            "verified"
           ],
           "route": "direct",
           "trace": "raw.cgv2el -> typed WASM adapter, transactional fixed-size allocations and compiled module export -> tspice_cgv2el -> cgv2el_c. Independent sidecar calls installed SpiceyPy sp.cgv2el on original finite vectors or exact stored components.",
-          "executions": []
+          "executions": [
+            "local-cp05-ebe2b110db04-wasm",
+            "ci-cp05-ebe2b110db04-wasm"
+          ]
         }
       }
     },
@@ -153,11 +161,15 @@
             "verified",
             "reviewed",
             "verified",
-            "reviewed"
+            "reviewed",
+            "verified"
           ],
           "route": "direct",
           "trace": "raw.el2cgv -> typed Node adapter, checked flat buffers, registered native method and mutex-serialized call -> tspice_el2cgv -> el2cgv_c. Independent sidecar calls installed SpiceyPy sp.el2cgv on original finite vectors or exact stored components.",
-          "executions": []
+          "executions": [
+            "local-cp05-ebe2b110db04-node",
+            "ci-cp05-ebe2b110db04-node"
+          ]
         },
         "wasm": {
           "history": [
@@ -166,11 +178,15 @@
             "verified",
             "reviewed",
             "verified",
-            "reviewed"
+            "reviewed",
+            "verified"
           ],
           "route": "direct",
           "trace": "raw.el2cgv -> typed WASM adapter, transactional fixed-size allocations and compiled module export -> tspice_el2cgv -> el2cgv_c. Independent sidecar calls installed SpiceyPy sp.el2cgv on original finite vectors or exact stored components.",
-          "executions": []
+          "executions": [
+            "local-cp05-ebe2b110db04-wasm",
+            "ci-cp05-ebe2b110db04-wasm"
+          ]
         }
       }
     },
@@ -221,11 +237,15 @@
             "verified",
             "reviewed",
             "verified",
-            "reviewed"
+            "reviewed",
+            "verified"
           ],
           "route": "direct",
           "trace": "raw.saelgv -> typed Node adapter, checked flat buffers, registered native method and mutex-serialized call -> tspice_saelgv -> saelgv_c. Independent sidecar calls installed SpiceyPy sp.saelgv on original finite vectors or exact stored components.",
-          "executions": []
+          "executions": [
+            "local-cp05-ebe2b110db04-node",
+            "ci-cp05-ebe2b110db04-node"
+          ]
         },
         "wasm": {
           "history": [
@@ -234,11 +254,15 @@
             "verified",
             "reviewed",
             "verified",
-            "reviewed"
+            "reviewed",
+            "verified"
           ],
           "route": "direct",
           "trace": "raw.saelgv -> typed WASM adapter, transactional fixed-size allocations and compiled module export -> tspice_saelgv -> saelgv_c. Independent sidecar calls installed SpiceyPy sp.saelgv on original finite vectors or exact stored components.",
-          "executions": []
+          "executions": [
+            "local-cp05-ebe2b110db04-wasm",
+            "ci-cp05-ebe2b110db04-wasm"
+          ]
         }
       }
     },
@@ -284,11 +308,15 @@
             "verified",
             "reviewed",
             "verified",
-            "reviewed"
+            "reviewed",
+            "verified"
           ],
           "route": "direct",
           "trace": "raw.pjelpl -> typed Node adapter, checked flat buffers, registered native method and mutex-serialized call -> tspice_pjelpl -> pjelpl_c. Independent sidecar calls installed SpiceyPy sp.pjelpl on original finite vectors or exact stored components.",
-          "executions": []
+          "executions": [
+            "local-cp05-ebe2b110db04-node",
+            "ci-cp05-ebe2b110db04-node"
+          ]
         },
         "wasm": {
           "history": [
@@ -297,11 +325,15 @@
             "verified",
             "reviewed",
             "verified",
-            "reviewed"
+            "reviewed",
+            "verified"
           ],
           "route": "direct",
           "trace": "raw.pjelpl -> typed WASM adapter, transactional fixed-size allocations and compiled module export -> tspice_pjelpl -> pjelpl_c. Independent sidecar calls installed SpiceyPy sp.pjelpl on original finite vectors or exact stored components.",
-          "executions": []
+          "executions": [
+            "local-cp05-ebe2b110db04-wasm",
+            "ci-cp05-ebe2b110db04-wasm"
+          ]
         }
       }
     },
@@ -386,11 +418,15 @@
             "verified",
             "reviewed",
             "verified",
-            "reviewed"
+            "reviewed",
+            "verified"
           ],
           "route": "direct",
           "trace": "raw.inedpl -> typed Node adapter, checked flat buffers, registered native method and mutex-serialized call -> tspice_inedpl -> inedpl_c. Independent sidecar calls installed SpiceyPy sp.inedpl on original finite vectors or exact stored components.",
-          "executions": []
+          "executions": [
+            "local-cp05-ebe2b110db04-node",
+            "ci-cp05-ebe2b110db04-node"
+          ]
         },
         "wasm": {
           "history": [
@@ -400,11 +436,15 @@
             "verified",
             "reviewed",
             "verified",
-            "reviewed"
+            "reviewed",
+            "verified"
           ],
           "route": "direct",
           "trace": "raw.inedpl -> typed WASM adapter, transactional fixed-size allocations and compiled module export -> tspice_inedpl -> inedpl_c. Independent sidecar calls installed SpiceyPy sp.inedpl on original finite vectors or exact stored components.",
-          "executions": []
+          "executions": [
+            "local-cp05-ebe2b110db04-wasm",
+            "ci-cp05-ebe2b110db04-wasm"
+          ]
         }
       }
     },
@@ -475,11 +515,15 @@
             "verified",
             "reviewed",
             "verified",
-            "reviewed"
+            "reviewed",
+            "verified"
           ],
           "route": "direct",
           "trace": "raw.inelpl -> typed Node adapter, checked flat buffers, registered native method and mutex-serialized call -> tspice_inelpl -> inelpl_c. Independent sidecar calls installed SpiceyPy sp.inelpl on original finite vectors or exact stored components.",
-          "executions": []
+          "executions": [
+            "local-cp05-ebe2b110db04-node",
+            "ci-cp05-ebe2b110db04-node"
+          ]
         },
         "wasm": {
           "history": [
@@ -488,11 +532,15 @@
             "verified",
             "reviewed",
             "verified",
-            "reviewed"
+            "reviewed",
+            "verified"
           ],
           "route": "direct",
           "trace": "raw.inelpl -> typed WASM adapter, transactional fixed-size allocations and compiled module export -> tspice_inelpl -> inelpl_c. Independent sidecar calls installed SpiceyPy sp.inelpl on original finite vectors or exact stored components.",
-          "executions": []
+          "executions": [
+            "local-cp05-ebe2b110db04-wasm",
+            "ci-cp05-ebe2b110db04-wasm"
+          ]
         }
       }
     },
@@ -543,11 +591,15 @@
             "verified",
             "reviewed",
             "verified",
-            "reviewed"
+            "reviewed",
+            "verified"
           ],
           "route": "direct",
           "trace": "raw.npelpt -> typed Node adapter, checked flat buffers, registered native method and mutex-serialized call -> tspice_npelpt -> npelpt_c. Independent sidecar calls installed SpiceyPy sp.npelpt on original finite vectors or exact stored components.",
-          "executions": []
+          "executions": [
+            "local-cp05-ebe2b110db04-node",
+            "ci-cp05-ebe2b110db04-node"
+          ]
         },
         "wasm": {
           "history": [
@@ -556,11 +608,15 @@
             "verified",
             "reviewed",
             "verified",
-            "reviewed"
+            "reviewed",
+            "verified"
           ],
           "route": "direct",
           "trace": "raw.npelpt -> typed WASM adapter, transactional fixed-size allocations and compiled module export -> tspice_npelpt -> npelpt_c. Independent sidecar calls installed SpiceyPy sp.npelpt on original finite vectors or exact stored components.",
-          "executions": []
+          "executions": [
+            "local-cp05-ebe2b110db04-wasm",
+            "ci-cp05-ebe2b110db04-wasm"
+          ]
         }
       }
     }
@@ -989,6 +1045,214 @@
       "url": "https://github.com/rybosome/tspice/actions/runs/43573364855/job/132382270722",
       "observation": "Inspected successful Linux Node 22 native-required job 132382270722 on 337203c82401736275757e244afe315f86d9cca5: 2,472 registered Node/WASM live comparisons; 2,705 parity-package tests with no skips, including the native-required guard; 121 native wrapper, 727 WASM, 28 core and 150 facade tests passed.",
       "historical": true
+    },
+    {
+      "backend": "node",
+      "command": "TSPICE_EXPECT_NATIVE=true pnpm run check:native:required",
+      "result": "passed",
+      "nativeRequired": true,
+      "sourceDigest": "625ea7a4133929f6df2cadadd2e4c970b2a5c4b3f9cd922e242a4d3f85f70b15",
+      "caseIds": [
+        "geometry-cgv2el-circular",
+        "geometry-cgv2el-nonorthogonal",
+        "geometry-cgv2el-point-and-segment",
+        "geometry-cgv2el-principal-axes",
+        "geometry-cgv2el-scaling",
+        "geometry-el2cgv-degenerate",
+        "geometry-el2cgv-stored-components",
+        "geometry-el2cgv-stored-signed-scale",
+        "geometry-inedpl-bad-axis-0",
+        "geometry-inedpl-bad-axis-1",
+        "geometry-inedpl-bad-axis-2",
+        "geometry-inedpl-central-sections",
+        "geometry-inedpl-miss",
+        "geometry-inedpl-oblique",
+        "geometry-inedpl-parallel-sections",
+        "geometry-inedpl-spherical-section",
+        "geometry-inelpl-empty-or-contained",
+        "geometry-inelpl-invalid-stored-axes",
+        "geometry-inelpl-negative-constant",
+        "geometry-inelpl-oblique",
+        "geometry-inelpl-point-ellipse",
+        "geometry-inelpl-segment",
+        "geometry-inelpl-tangent",
+        "geometry-inelpl-two-points",
+        "geometry-inelpl-zero-normal",
+        "geometry-npelpt-degenerate-major-and-minor",
+        "geometry-npelpt-interior",
+        "geometry-npelpt-principal-nearest",
+        "geometry-npelpt-translated-and-rotated",
+        "geometry-npelpt-zero-minor",
+        "geometry-pjelpl-degenerate",
+        "geometry-pjelpl-edge-on",
+        "geometry-pjelpl-oblique",
+        "geometry-pjelpl-parallel-and-offset",
+        "geometry-saelgv-circular",
+        "geometry-saelgv-nonorthogonal",
+        "geometry-saelgv-point-and-segment",
+        "geometry-saelgv-principal-axes",
+        "geometry-saelgv-scaling"
+      ],
+      "id": "local-cp05-ebe2b110db04-node",
+      "kind": "local",
+      "observation": "Required JS and native lanes passed locally on macOS arm64 with Node 22 and the locked SpiceyPy oracle at ebe2b110db04905133c17057425c55c6944291b2. The native-required lane executed 9298 live comparisons across both backends with zero unexpected skips. The local run logs and exit codes are retained with the checkpoint records."
+    },
+    {
+      "backend": "node",
+      "command": "TSPICE_EXPECT_NATIVE=true pnpm run check:native:required",
+      "result": "passed",
+      "nativeRequired": true,
+      "sourceDigest": "625ea7a4133929f6df2cadadd2e4c970b2a5c4b3f9cd922e242a4d3f85f70b15",
+      "caseIds": [
+        "geometry-cgv2el-circular",
+        "geometry-cgv2el-nonorthogonal",
+        "geometry-cgv2el-point-and-segment",
+        "geometry-cgv2el-principal-axes",
+        "geometry-cgv2el-scaling",
+        "geometry-el2cgv-degenerate",
+        "geometry-el2cgv-stored-components",
+        "geometry-el2cgv-stored-signed-scale",
+        "geometry-inedpl-bad-axis-0",
+        "geometry-inedpl-bad-axis-1",
+        "geometry-inedpl-bad-axis-2",
+        "geometry-inedpl-central-sections",
+        "geometry-inedpl-miss",
+        "geometry-inedpl-oblique",
+        "geometry-inedpl-parallel-sections",
+        "geometry-inedpl-spherical-section",
+        "geometry-inelpl-empty-or-contained",
+        "geometry-inelpl-invalid-stored-axes",
+        "geometry-inelpl-negative-constant",
+        "geometry-inelpl-oblique",
+        "geometry-inelpl-point-ellipse",
+        "geometry-inelpl-segment",
+        "geometry-inelpl-tangent",
+        "geometry-inelpl-two-points",
+        "geometry-inelpl-zero-normal",
+        "geometry-npelpt-degenerate-major-and-minor",
+        "geometry-npelpt-interior",
+        "geometry-npelpt-principal-nearest",
+        "geometry-npelpt-translated-and-rotated",
+        "geometry-npelpt-zero-minor",
+        "geometry-pjelpl-degenerate",
+        "geometry-pjelpl-edge-on",
+        "geometry-pjelpl-oblique",
+        "geometry-pjelpl-parallel-and-offset",
+        "geometry-saelgv-circular",
+        "geometry-saelgv-nonorthogonal",
+        "geometry-saelgv-point-and-segment",
+        "geometry-saelgv-principal-axes",
+        "geometry-saelgv-scaling"
+      ],
+      "id": "ci-cp05-ebe2b110db04-node",
+      "kind": "ci",
+      "commit": "d9cf6197938def5e0747455ea82ccd09c3e18132",
+      "url": "https://github.com/rybosome/tspice/actions/runs/46953246169/job/143720229327",
+      "observation": "The canonical job check-native (ubuntu-latest, 20) / run tested the source revision tree and exercised 9298 live comparisons without unexpected skips."
+    },
+    {
+      "backend": "wasm",
+      "command": "TSPICE_EXPECT_NATIVE=true pnpm run check:native:required",
+      "result": "passed",
+      "nativeRequired": true,
+      "sourceDigest": "625ea7a4133929f6df2cadadd2e4c970b2a5c4b3f9cd922e242a4d3f85f70b15",
+      "caseIds": [
+        "geometry-cgv2el-circular",
+        "geometry-cgv2el-nonorthogonal",
+        "geometry-cgv2el-point-and-segment",
+        "geometry-cgv2el-principal-axes",
+        "geometry-cgv2el-scaling",
+        "geometry-el2cgv-degenerate",
+        "geometry-el2cgv-stored-components",
+        "geometry-el2cgv-stored-signed-scale",
+        "geometry-inedpl-bad-axis-0",
+        "geometry-inedpl-bad-axis-1",
+        "geometry-inedpl-bad-axis-2",
+        "geometry-inedpl-central-sections",
+        "geometry-inedpl-miss",
+        "geometry-inedpl-oblique",
+        "geometry-inedpl-parallel-sections",
+        "geometry-inedpl-spherical-section",
+        "geometry-inelpl-empty-or-contained",
+        "geometry-inelpl-invalid-stored-axes",
+        "geometry-inelpl-negative-constant",
+        "geometry-inelpl-oblique",
+        "geometry-inelpl-point-ellipse",
+        "geometry-inelpl-segment",
+        "geometry-inelpl-tangent",
+        "geometry-inelpl-two-points",
+        "geometry-inelpl-zero-normal",
+        "geometry-npelpt-degenerate-major-and-minor",
+        "geometry-npelpt-interior",
+        "geometry-npelpt-principal-nearest",
+        "geometry-npelpt-translated-and-rotated",
+        "geometry-npelpt-zero-minor",
+        "geometry-pjelpl-degenerate",
+        "geometry-pjelpl-edge-on",
+        "geometry-pjelpl-oblique",
+        "geometry-pjelpl-parallel-and-offset",
+        "geometry-saelgv-circular",
+        "geometry-saelgv-nonorthogonal",
+        "geometry-saelgv-point-and-segment",
+        "geometry-saelgv-principal-axes",
+        "geometry-saelgv-scaling"
+      ],
+      "id": "local-cp05-ebe2b110db04-wasm",
+      "kind": "local",
+      "observation": "Required JS and native lanes passed locally on macOS arm64 with Node 22 and the locked SpiceyPy oracle at ebe2b110db04905133c17057425c55c6944291b2. The native-required lane executed 9298 live comparisons across both backends with zero unexpected skips. The local run logs and exit codes are retained with the checkpoint records."
+    },
+    {
+      "backend": "wasm",
+      "command": "TSPICE_EXPECT_NATIVE=true pnpm run check:native:required",
+      "result": "passed",
+      "nativeRequired": true,
+      "sourceDigest": "625ea7a4133929f6df2cadadd2e4c970b2a5c4b3f9cd922e242a4d3f85f70b15",
+      "caseIds": [
+        "geometry-cgv2el-circular",
+        "geometry-cgv2el-nonorthogonal",
+        "geometry-cgv2el-point-and-segment",
+        "geometry-cgv2el-principal-axes",
+        "geometry-cgv2el-scaling",
+        "geometry-el2cgv-degenerate",
+        "geometry-el2cgv-stored-components",
+        "geometry-el2cgv-stored-signed-scale",
+        "geometry-inedpl-bad-axis-0",
+        "geometry-inedpl-bad-axis-1",
+        "geometry-inedpl-bad-axis-2",
+        "geometry-inedpl-central-sections",
+        "geometry-inedpl-miss",
+        "geometry-inedpl-oblique",
+        "geometry-inedpl-parallel-sections",
+        "geometry-inedpl-spherical-section",
+        "geometry-inelpl-empty-or-contained",
+        "geometry-inelpl-invalid-stored-axes",
+        "geometry-inelpl-negative-constant",
+        "geometry-inelpl-oblique",
+        "geometry-inelpl-point-ellipse",
+        "geometry-inelpl-segment",
+        "geometry-inelpl-tangent",
+        "geometry-inelpl-two-points",
+        "geometry-inelpl-zero-normal",
+        "geometry-npelpt-degenerate-major-and-minor",
+        "geometry-npelpt-interior",
+        "geometry-npelpt-principal-nearest",
+        "geometry-npelpt-translated-and-rotated",
+        "geometry-npelpt-zero-minor",
+        "geometry-pjelpl-degenerate",
+        "geometry-pjelpl-edge-on",
+        "geometry-pjelpl-oblique",
+        "geometry-pjelpl-parallel-and-offset",
+        "geometry-saelgv-circular",
+        "geometry-saelgv-nonorthogonal",
+        "geometry-saelgv-point-and-segment",
+        "geometry-saelgv-principal-axes",
+        "geometry-saelgv-scaling"
+      ],
+      "id": "ci-cp05-ebe2b110db04-wasm",
+      "kind": "ci",
+      "commit": "d9cf6197938def5e0747455ea82ccd09c3e18132",
+      "url": "https://github.com/rybosome/tspice/actions/runs/46953246169/job/143720229327",
+      "observation": "The canonical job check-native (ubuntu-latest, 20) / run tested the source revision tree and exercised 9298 live comparisons without unexpected skips."
     }
   ],
   "verificationNote": "Current source fingerprint has both complete required local lanes and inspected successful canonical Linux Node 22 native-required execution, covering every reviewed scenario on actual Node and WASM. Full PR matrix/readiness is recorded separately; prior source/job observations remain historical."

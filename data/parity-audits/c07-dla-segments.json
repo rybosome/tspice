@@ -629,6 +629,194 @@
       "url": "https://github.com/rybosome/tspice/actions/runs/45348374307/job/138288412178",
       "observation": "The canonical Linux Node 22 native-required job tested the source revision tree and exercised 8056 live comparisons without unexpected skips.",
       "historical": true
+    },
+    {
+      "backend": "node",
+      "command": "TSPICE_EXPECT_NATIVE=true pnpm run check:native:required",
+      "result": "passed",
+      "nativeRequired": true,
+      "sourceDigest": "2fcaf2b53734ac5ff8443484bc78264456b788edb354c5f25d618d90a16c990e",
+      "caseIds": [
+        "file-io-dlabbs-empty",
+        "file-io-dlabbs-independent-files",
+        "file-io-dlabbs-mixed",
+        "file-io-dlabbs-one-empty",
+        "file-io-dlabbs-pending",
+        "file-io-dlabbs-repeat",
+        "file-io-dlabbs-synthetic-dsk",
+        "file-io-dlabbs-without-controls",
+        "file-io-dlabns-character-only",
+        "file-io-dlabns-double-only",
+        "file-io-dlabns-first-word-state",
+        "file-io-dlabns-integer-only",
+        "file-io-dlabns-physical-crossing",
+        "file-io-dlabns-read-only",
+        "file-io-dlabns-reopened-writer",
+        "file-io-dlabns-successive-links",
+        "file-io-dlabns-without-header",
+        "file-io-dlaens-empty-last",
+        "file-io-dlaens-logical-ranges",
+        "file-io-dlaens-no-data",
+        "file-io-dlaens-no-segment",
+        "file-io-dlaens-read-only",
+        "file-io-dlaens-recompute-last",
+        "file-io-dlaens-reopened-pending",
+        "file-io-dlaens-three-components",
+        "file-io-dlaens-without-header",
+        "file-io-dlafps-closed-token",
+        "file-io-dlafps-complete-backward",
+        "file-io-dlafps-forward-to-back",
+        "file-io-dlafps-independent-descriptors",
+        "file-io-dlafps-one-end",
+        "file-io-dlafps-reverse-to-forward",
+        "file-io-dlafps-synthetic-dsk",
+        "file-io-dlafps-writer-pending"
+      ],
+      "id": "local-cp05-ebe2b110db04-node",
+      "kind": "local",
+      "observation": "Required JS and native lanes passed locally on macOS arm64 with Node 22 and the locked SpiceyPy oracle at ebe2b110db04905133c17057425c55c6944291b2. The native-required lane executed 9298 live comparisons across both backends with zero unexpected skips. The local run logs and exit codes are retained with the checkpoint records."
+    },
+    {
+      "backend": "node",
+      "command": "TSPICE_EXPECT_NATIVE=true pnpm run check:native:required",
+      "result": "passed",
+      "nativeRequired": true,
+      "sourceDigest": "2fcaf2b53734ac5ff8443484bc78264456b788edb354c5f25d618d90a16c990e",
+      "caseIds": [
+        "file-io-dlabbs-empty",
+        "file-io-dlabbs-independent-files",
+        "file-io-dlabbs-mixed",
+        "file-io-dlabbs-one-empty",
+        "file-io-dlabbs-pending",
+        "file-io-dlabbs-repeat",
+        "file-io-dlabbs-synthetic-dsk",
+        "file-io-dlabbs-without-controls",
+        "file-io-dlabns-character-only",
+        "file-io-dlabns-double-only",
+        "file-io-dlabns-first-word-state",
+        "file-io-dlabns-integer-only",
+        "file-io-dlabns-physical-crossing",
+        "file-io-dlabns-read-only",
+        "file-io-dlabns-reopened-writer",
+        "file-io-dlabns-successive-links",
+        "file-io-dlabns-without-header",
+        "file-io-dlaens-empty-last",
+        "file-io-dlaens-logical-ranges",
+        "file-io-dlaens-no-data",
+        "file-io-dlaens-no-segment",
+        "file-io-dlaens-read-only",
+        "file-io-dlaens-recompute-last",
+        "file-io-dlaens-reopened-pending",
+        "file-io-dlaens-three-components",
+        "file-io-dlaens-without-header",
+        "file-io-dlafps-closed-token",
+        "file-io-dlafps-complete-backward",
+        "file-io-dlafps-forward-to-back",
+        "file-io-dlafps-independent-descriptors",
+        "file-io-dlafps-one-end",
+        "file-io-dlafps-reverse-to-forward",
+        "file-io-dlafps-synthetic-dsk",
+        "file-io-dlafps-writer-pending"
+      ],
+      "id": "ci-cp05-ebe2b110db04-node",
+      "kind": "ci",
+      "commit": "d9cf6197938def5e0747455ea82ccd09c3e18132",
+      "url": "https://github.com/rybosome/tspice/actions/runs/46953246169/job/143720229327",
+      "observation": "The canonical job check-native (ubuntu-latest, 20) / run tested the source revision tree and exercised 9298 live comparisons without unexpected skips."
+    },
+    {
+      "backend": "wasm",
+      "command": "TSPICE_EXPECT_NATIVE=true pnpm run check:native:required",
+      "result": "passed",
+      "nativeRequired": true,
+      "sourceDigest": "2fcaf2b53734ac5ff8443484bc78264456b788edb354c5f25d618d90a16c990e",
+      "caseIds": [
+        "file-io-dlabbs-empty",
+        "file-io-dlabbs-independent-files",
+        "file-io-dlabbs-mixed",
+        "file-io-dlabbs-one-empty",
+        "file-io-dlabbs-pending",
+        "file-io-dlabbs-repeat",
+        "file-io-dlabbs-synthetic-dsk",
+        "file-io-dlabbs-without-controls",
+        "file-io-dlabns-character-only",
+        "file-io-dlabns-double-only",
+        "file-io-dlabns-first-word-state",
+        "file-io-dlabns-integer-only",
+        "file-io-dlabns-physical-crossing",
+        "file-io-dlabns-read-only",
+        "file-io-dlabns-reopened-writer",
+        "file-io-dlabns-successive-links",
+        "file-io-dlabns-without-header",
+        "file-io-dlaens-empty-last",
+        "file-io-dlaens-logical-ranges",
+        "file-io-dlaens-no-data",
+        "file-io-dlaens-no-segment",
+        "file-io-dlaens-read-only",
+        "file-io-dlaens-recompute-last",
+        "file-io-dlaens-reopened-pending",
+        "file-io-dlaens-three-components",
+        "file-io-dlaens-without-header",
+        "file-io-dlafps-closed-token",
+        "file-io-dlafps-complete-backward",
+        "file-io-dlafps-forward-to-back",
+        "file-io-dlafps-independent-descriptors",
+        "file-io-dlafps-one-end",
+        "file-io-dlafps-reverse-to-forward",
+        "file-io-dlafps-synthetic-dsk",
+        "file-io-dlafps-writer-pending"
+      ],
+      "id": "local-cp05-ebe2b110db04-wasm",
+      "kind": "local",
+      "observation": "Required JS and native lanes passed locally on macOS arm64 with Node 22 and the locked SpiceyPy oracle at ebe2b110db04905133c17057425c55c6944291b2. The native-required lane executed 9298 live comparisons across both backends with zero unexpected skips. The local run logs and exit codes are retained with the checkpoint records."
+    },
+    {
+      "backend": "wasm",
+      "command": "TSPICE_EXPECT_NATIVE=true pnpm run check:native:required",
+      "result": "passed",
+      "nativeRequired": true,
+      "sourceDigest": "2fcaf2b53734ac5ff8443484bc78264456b788edb354c5f25d618d90a16c990e",
+      "caseIds": [
+        "file-io-dlabbs-empty",
+        "file-io-dlabbs-independent-files",
+        "file-io-dlabbs-mixed",
+        "file-io-dlabbs-one-empty",
+        "file-io-dlabbs-pending",
+        "file-io-dlabbs-repeat",
+        "file-io-dlabbs-synthetic-dsk",
+        "file-io-dlabbs-without-controls",
+        "file-io-dlabns-character-only",
+        "file-io-dlabns-double-only",
+        "file-io-dlabns-first-word-state",
+        "file-io-dlabns-integer-only",
+        "file-io-dlabns-physical-crossing",
+        "file-io-dlabns-read-only",
+        "file-io-dlabns-reopened-writer",
+        "file-io-dlabns-successive-links",
+        "file-io-dlabns-without-header",
+        "file-io-dlaens-empty-last",
+        "file-io-dlaens-logical-ranges",
+        "file-io-dlaens-no-data",
+        "file-io-dlaens-no-segment",
+        "file-io-dlaens-read-only",
+        "file-io-dlaens-recompute-last",
+        "file-io-dlaens-reopened-pending",
+        "file-io-dlaens-three-components",
+        "file-io-dlaens-without-header",
+        "file-io-dlafps-closed-token",
+        "file-io-dlafps-complete-backward",
+        "file-io-dlafps-forward-to-back",
+        "file-io-dlafps-independent-descriptors",
+        "file-io-dlafps-one-end",
+        "file-io-dlafps-reverse-to-forward",
+        "file-io-dlafps-synthetic-dsk",
+        "file-io-dlafps-writer-pending"
+      ],
+      "id": "ci-cp05-ebe2b110db04-wasm",
+      "kind": "ci",
+      "commit": "d9cf6197938def5e0747455ea82ccd09c3e18132",
+      "url": "https://github.com/rybosome/tspice/actions/runs/46953246169/job/143720229327",
+      "observation": "The canonical job check-native (ubuntu-latest, 20) / run tested the source revision tree and exercised 9298 live comparisons without unexpected skips."
     }
   ],
   "routines": [
@@ -725,11 +913,15 @@
             "verified",
             "reviewed",
             "verified",
-            "reviewed"
+            "reviewed",
+            "verified"
           ],
           "route": "direct",
           "trace": "raw.dlabbs -> owned native handle under process mutex -> tspice_dlabbs -> dlabbs_c. Checked actual DLA/DAS operand reads precede the canonical call. The independent locked wrapper operates on a different file.",
-          "executions": []
+          "executions": [
+            "local-cp05-ebe2b110db04-node",
+            "ci-cp05-ebe2b110db04-node"
+          ]
         },
         "wasm": {
           "history": [
@@ -741,11 +933,15 @@
             "verified",
             "reviewed",
             "verified",
-            "reviewed"
+            "reviewed",
+            "verified"
           ],
           "route": "direct",
           "trace": "raw.dlabbs -> owned WASM handle and scoped buffers -> tspice_dlabbs -> dlabbs_c. Checked actual DLA/DAS operand reads precede the canonical call. The independent locked wrapper operates on a different file.",
-          "executions": []
+          "executions": [
+            "local-cp05-ebe2b110db04-wasm",
+            "ci-cp05-ebe2b110db04-wasm"
+          ]
         }
       }
     },
@@ -841,11 +1037,15 @@
             "verified",
             "reviewed",
             "verified",
-            "reviewed"
+            "reviewed",
+            "verified"
           ],
           "route": "direct",
           "trace": "raw.dlabns -> owned native handle under process mutex -> tspice_dlabns -> dlabns_c. Checked actual DLA/DAS operand reads precede the canonical call. The independent locked wrapper operates on a different file.",
-          "executions": []
+          "executions": [
+            "local-cp05-ebe2b110db04-node",
+            "ci-cp05-ebe2b110db04-node"
+          ]
         },
         "wasm": {
           "history": [
@@ -857,11 +1057,15 @@
             "verified",
             "reviewed",
             "verified",
-            "reviewed"
+            "reviewed",
+            "verified"
           ],
           "route": "direct",
           "trace": "raw.dlabns -> owned WASM handle and scoped buffers -> tspice_dlabns -> dlabns_c. Checked actual DLA/DAS operand reads precede the canonical call. The independent locked wrapper operates on a different file.",
-          "executions": []
+          "executions": [
+            "local-cp05-ebe2b110db04-wasm",
+            "ci-cp05-ebe2b110db04-wasm"
+          ]
         }
       }
     },
@@ -957,11 +1161,15 @@
             "verified",
             "reviewed",
             "verified",
-            "reviewed"
+            "reviewed",
+            "verified"
           ],
           "route": "direct",
           "trace": "raw.dlaens -> owned native handle under process mutex -> tspice_dlaens -> dlaens_c. Checked actual DLA/DAS operand reads precede the canonical call. The independent locked wrapper operates on a different file.",
-          "executions": []
+          "executions": [
+            "local-cp05-ebe2b110db04-node",
+            "ci-cp05-ebe2b110db04-node"
+          ]
         },
         "wasm": {
           "history": [
@@ -973,11 +1181,15 @@
             "verified",
             "reviewed",
             "verified",
-            "reviewed"
+            "reviewed",
+            "verified"
           ],
           "route": "direct",
           "trace": "raw.dlaens -> owned WASM handle and scoped buffers -> tspice_dlaens -> dlaens_c. Checked actual DLA/DAS operand reads precede the canonical call. The independent locked wrapper operates on a different file.",
-          "executions": []
+          "executions": [
+            "local-cp05-ebe2b110db04-wasm",
+            "ci-cp05-ebe2b110db04-wasm"
+          ]
         }
       }
     },
@@ -1075,11 +1287,15 @@
             "verified",
             "reviewed",
             "verified",
-            "reviewed"
+            "reviewed",
+            "verified"
           ],
           "route": "direct",
           "trace": "raw.dlafps -> owned native handle under process mutex -> tspice_dlafps -> dlafps_c. Checked actual DLA/DAS operand reads precede the canonical call. The independent locked wrapper operates on a different file.",
-          "executions": []
+          "executions": [
+            "local-cp05-ebe2b110db04-node",
+            "ci-cp05-ebe2b110db04-node"
+          ]
         },
         "wasm": {
           "history": [
@@ -1091,11 +1307,15 @@
             "verified",
             "reviewed",
             "verified",
-            "reviewed"
+            "reviewed",
+            "verified"
           ],
           "route": "direct",
           "trace": "raw.dlafps -> owned WASM handle and scoped buffers -> tspice_dlafps -> dlafps_c. Checked actual DLA/DAS operand reads precede the canonical call. The independent locked wrapper operates on a different file.",
-          "executions": []
+          "executions": [
+            "local-cp05-ebe2b110db04-wasm",
+            "ci-cp05-ebe2b110db04-wasm"
+          ]
         }
       }
     }

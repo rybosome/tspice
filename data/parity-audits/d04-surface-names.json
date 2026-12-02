@@ -756,6 +756,242 @@
       "url": "https://github.com/rybosome/tspice/actions/runs/45348374307/job/138288412178",
       "observation": "The canonical Linux Node 22 native-required job tested the source revision tree and exercised 8056 live comparisons without unexpected skips.",
       "historical": true
+    },
+    {
+      "backend": "node",
+      "command": "TSPICE_EXPECT_NATIVE=true pnpm run check:native:required",
+      "result": "passed",
+      "nativeRequired": true,
+      "sourceDigest": "4a8ef1cd3273fdbb61972391c9ac69cd9cdc17ac9909afc2ca6d4e1d203fa5b0",
+      "caseIds": [
+        "ids-names-srfc2s-blank-name",
+        "ids-names-srfc2s-body-scoped-aliases",
+        "ids-names-srfc2s-capacity-prefix",
+        "ids-names-srfc2s-decimal-fallback",
+        "ids-names-srfc2s-maximum-name",
+        "ids-names-srfc2s-missing-variables",
+        "ids-names-srfc2s-pool-clear-reload",
+        "ids-names-srfc2s-short-capacity-0",
+        "ids-names-srfc2s-short-capacity-1",
+        "ids-names-srfc2s-short-capacity-neg3",
+        "ids-names-srfc2s-unequal-lengths",
+        "ids-names-srfc2s-wrong-type",
+        "ids-names-srfcss-blank-name",
+        "ids-names-srfcss-body-lookup",
+        "ids-names-srfcss-body-scoped-aliases",
+        "ids-names-srfcss-capacity-prefix",
+        "ids-names-srfcss-decimal-fallback",
+        "ids-names-srfcss-empty-body",
+        "ids-names-srfcss-maximum-name",
+        "ids-names-srfcss-missing-variables",
+        "ids-names-srfcss-pool-clear-reload",
+        "ids-names-srfcss-short-capacity-0",
+        "ids-names-srfcss-short-capacity-1",
+        "ids-names-srfcss-short-capacity-neg3",
+        "ids-names-srfcss-unequal-lengths",
+        "ids-names-srfcss-wrong-type",
+        "ids-names-srfs2c-blank-name",
+        "ids-names-srfs2c-body-lookup",
+        "ids-names-srfs2c-body-scoped-aliases",
+        "ids-names-srfs2c-empty-body",
+        "ids-names-srfs2c-empty-surface",
+        "ids-names-srfs2c-missing-variables",
+        "ids-names-srfs2c-numeric-parser",
+        "ids-names-srfs2c-pool-clear-reload",
+        "ids-names-srfs2c-precedence-remap",
+        "ids-names-srfs2c-unequal-lengths",
+        "ids-names-srfs2c-wrong-type",
+        "ids-names-srfscc-blank-name",
+        "ids-names-srfscc-body-scoped-aliases",
+        "ids-names-srfscc-empty-surface",
+        "ids-names-srfscc-missing-variables",
+        "ids-names-srfscc-numeric-parser",
+        "ids-names-srfscc-pool-clear-reload",
+        "ids-names-srfscc-precedence-remap",
+        "ids-names-srfscc-unequal-lengths",
+        "ids-names-srfscc-wrong-type"
+      ],
+      "id": "local-cp05-ebe2b110db04-node",
+      "kind": "local",
+      "observation": "Required JS and native lanes passed locally on macOS arm64 with Node 22 and the locked SpiceyPy oracle at ebe2b110db04905133c17057425c55c6944291b2. The native-required lane executed 9298 live comparisons across both backends with zero unexpected skips. The local run logs and exit codes are retained with the checkpoint records."
+    },
+    {
+      "backend": "node",
+      "command": "TSPICE_EXPECT_NATIVE=true pnpm run check:native:required",
+      "result": "passed",
+      "nativeRequired": true,
+      "sourceDigest": "4a8ef1cd3273fdbb61972391c9ac69cd9cdc17ac9909afc2ca6d4e1d203fa5b0",
+      "caseIds": [
+        "ids-names-srfc2s-blank-name",
+        "ids-names-srfc2s-body-scoped-aliases",
+        "ids-names-srfc2s-capacity-prefix",
+        "ids-names-srfc2s-decimal-fallback",
+        "ids-names-srfc2s-maximum-name",
+        "ids-names-srfc2s-missing-variables",
+        "ids-names-srfc2s-pool-clear-reload",
+        "ids-names-srfc2s-short-capacity-0",
+        "ids-names-srfc2s-short-capacity-1",
+        "ids-names-srfc2s-short-capacity-neg3",
+        "ids-names-srfc2s-unequal-lengths",
+        "ids-names-srfc2s-wrong-type",
+        "ids-names-srfcss-blank-name",
+        "ids-names-srfcss-body-lookup",
+        "ids-names-srfcss-body-scoped-aliases",
+        "ids-names-srfcss-capacity-prefix",
+        "ids-names-srfcss-decimal-fallback",
+        "ids-names-srfcss-empty-body",
+        "ids-names-srfcss-maximum-name",
+        "ids-names-srfcss-missing-variables",
+        "ids-names-srfcss-pool-clear-reload",
+        "ids-names-srfcss-short-capacity-0",
+        "ids-names-srfcss-short-capacity-1",
+        "ids-names-srfcss-short-capacity-neg3",
+        "ids-names-srfcss-unequal-lengths",
+        "ids-names-srfcss-wrong-type",
+        "ids-names-srfs2c-blank-name",
+        "ids-names-srfs2c-body-lookup",
+        "ids-names-srfs2c-body-scoped-aliases",
+        "ids-names-srfs2c-empty-body",
+        "ids-names-srfs2c-empty-surface",
+        "ids-names-srfs2c-missing-variables",
+        "ids-names-srfs2c-numeric-parser",
+        "ids-names-srfs2c-pool-clear-reload",
+        "ids-names-srfs2c-precedence-remap",
+        "ids-names-srfs2c-unequal-lengths",
+        "ids-names-srfs2c-wrong-type",
+        "ids-names-srfscc-blank-name",
+        "ids-names-srfscc-body-scoped-aliases",
+        "ids-names-srfscc-empty-surface",
+        "ids-names-srfscc-missing-variables",
+        "ids-names-srfscc-numeric-parser",
+        "ids-names-srfscc-pool-clear-reload",
+        "ids-names-srfscc-precedence-remap",
+        "ids-names-srfscc-unequal-lengths",
+        "ids-names-srfscc-wrong-type"
+      ],
+      "id": "ci-cp05-ebe2b110db04-node",
+      "kind": "ci",
+      "commit": "d9cf6197938def5e0747455ea82ccd09c3e18132",
+      "url": "https://github.com/rybosome/tspice/actions/runs/46953246169/job/143720229327",
+      "observation": "The canonical job check-native (ubuntu-latest, 20) / run tested the source revision tree and exercised 9298 live comparisons without unexpected skips."
+    },
+    {
+      "backend": "wasm",
+      "command": "TSPICE_EXPECT_NATIVE=true pnpm run check:native:required",
+      "result": "passed",
+      "nativeRequired": true,
+      "sourceDigest": "4a8ef1cd3273fdbb61972391c9ac69cd9cdc17ac9909afc2ca6d4e1d203fa5b0",
+      "caseIds": [
+        "ids-names-srfc2s-blank-name",
+        "ids-names-srfc2s-body-scoped-aliases",
+        "ids-names-srfc2s-capacity-prefix",
+        "ids-names-srfc2s-decimal-fallback",
+        "ids-names-srfc2s-maximum-name",
+        "ids-names-srfc2s-missing-variables",
+        "ids-names-srfc2s-pool-clear-reload",
+        "ids-names-srfc2s-short-capacity-0",
+        "ids-names-srfc2s-short-capacity-1",
+        "ids-names-srfc2s-short-capacity-neg3",
+        "ids-names-srfc2s-unequal-lengths",
+        "ids-names-srfc2s-wrong-type",
+        "ids-names-srfcss-blank-name",
+        "ids-names-srfcss-body-lookup",
+        "ids-names-srfcss-body-scoped-aliases",
+        "ids-names-srfcss-capacity-prefix",
+        "ids-names-srfcss-decimal-fallback",
+        "ids-names-srfcss-empty-body",
+        "ids-names-srfcss-maximum-name",
+        "ids-names-srfcss-missing-variables",
+        "ids-names-srfcss-pool-clear-reload",
+        "ids-names-srfcss-short-capacity-0",
+        "ids-names-srfcss-short-capacity-1",
+        "ids-names-srfcss-short-capacity-neg3",
+        "ids-names-srfcss-unequal-lengths",
+        "ids-names-srfcss-wrong-type",
+        "ids-names-srfs2c-blank-name",
+        "ids-names-srfs2c-body-lookup",
+        "ids-names-srfs2c-body-scoped-aliases",
+        "ids-names-srfs2c-empty-body",
+        "ids-names-srfs2c-empty-surface",
+        "ids-names-srfs2c-missing-variables",
+        "ids-names-srfs2c-numeric-parser",
+        "ids-names-srfs2c-pool-clear-reload",
+        "ids-names-srfs2c-precedence-remap",
+        "ids-names-srfs2c-unequal-lengths",
+        "ids-names-srfs2c-wrong-type",
+        "ids-names-srfscc-blank-name",
+        "ids-names-srfscc-body-scoped-aliases",
+        "ids-names-srfscc-empty-surface",
+        "ids-names-srfscc-missing-variables",
+        "ids-names-srfscc-numeric-parser",
+        "ids-names-srfscc-pool-clear-reload",
+        "ids-names-srfscc-precedence-remap",
+        "ids-names-srfscc-unequal-lengths",
+        "ids-names-srfscc-wrong-type"
+      ],
+      "id": "local-cp05-ebe2b110db04-wasm",
+      "kind": "local",
+      "observation": "Required JS and native lanes passed locally on macOS arm64 with Node 22 and the locked SpiceyPy oracle at ebe2b110db04905133c17057425c55c6944291b2. The native-required lane executed 9298 live comparisons across both backends with zero unexpected skips. The local run logs and exit codes are retained with the checkpoint records."
+    },
+    {
+      "backend": "wasm",
+      "command": "TSPICE_EXPECT_NATIVE=true pnpm run check:native:required",
+      "result": "passed",
+      "nativeRequired": true,
+      "sourceDigest": "4a8ef1cd3273fdbb61972391c9ac69cd9cdc17ac9909afc2ca6d4e1d203fa5b0",
+      "caseIds": [
+        "ids-names-srfc2s-blank-name",
+        "ids-names-srfc2s-body-scoped-aliases",
+        "ids-names-srfc2s-capacity-prefix",
+        "ids-names-srfc2s-decimal-fallback",
+        "ids-names-srfc2s-maximum-name",
+        "ids-names-srfc2s-missing-variables",
+        "ids-names-srfc2s-pool-clear-reload",
+        "ids-names-srfc2s-short-capacity-0",
+        "ids-names-srfc2s-short-capacity-1",
+        "ids-names-srfc2s-short-capacity-neg3",
+        "ids-names-srfc2s-unequal-lengths",
+        "ids-names-srfc2s-wrong-type",
+        "ids-names-srfcss-blank-name",
+        "ids-names-srfcss-body-lookup",
+        "ids-names-srfcss-body-scoped-aliases",
+        "ids-names-srfcss-capacity-prefix",
+        "ids-names-srfcss-decimal-fallback",
+        "ids-names-srfcss-empty-body",
+        "ids-names-srfcss-maximum-name",
+        "ids-names-srfcss-missing-variables",
+        "ids-names-srfcss-pool-clear-reload",
+        "ids-names-srfcss-short-capacity-0",
+        "ids-names-srfcss-short-capacity-1",
+        "ids-names-srfcss-short-capacity-neg3",
+        "ids-names-srfcss-unequal-lengths",
+        "ids-names-srfcss-wrong-type",
+        "ids-names-srfs2c-blank-name",
+        "ids-names-srfs2c-body-lookup",
+        "ids-names-srfs2c-body-scoped-aliases",
+        "ids-names-srfs2c-empty-body",
+        "ids-names-srfs2c-empty-surface",
+        "ids-names-srfs2c-missing-variables",
+        "ids-names-srfs2c-numeric-parser",
+        "ids-names-srfs2c-pool-clear-reload",
+        "ids-names-srfs2c-precedence-remap",
+        "ids-names-srfs2c-unequal-lengths",
+        "ids-names-srfs2c-wrong-type",
+        "ids-names-srfscc-blank-name",
+        "ids-names-srfscc-body-scoped-aliases",
+        "ids-names-srfscc-empty-surface",
+        "ids-names-srfscc-missing-variables",
+        "ids-names-srfscc-numeric-parser",
+        "ids-names-srfscc-pool-clear-reload",
+        "ids-names-srfscc-precedence-remap",
+        "ids-names-srfscc-unequal-lengths",
+        "ids-names-srfscc-wrong-type"
+      ],
+      "id": "ci-cp05-ebe2b110db04-wasm",
+      "kind": "ci",
+      "commit": "d9cf6197938def5e0747455ea82ccd09c3e18132",
+      "url": "https://github.com/rybosome/tspice/actions/runs/46953246169/job/143720229327",
+      "observation": "The canonical job check-native (ubuntu-latest, 20) / run tested the source revision tree and exercised 9298 live comparisons without unexpected skips."
     }
   ],
   "routines": [
@@ -895,11 +1131,15 @@
             "verified",
             "reviewed",
             "verified",
-            "reviewed"
+            "reviewed",
+            "verified"
           ],
           "route": "direct",
           "trace": "raw.srfc2s -> IDs/names adapter -> registered native addon under the shared CSPICE lock -> shared tspice_srfc2s -> actual srfc2s_c. Independent comparison uses the independent typed caller buffer and name flag in the locked library.",
-          "executions": []
+          "executions": [
+            "local-cp05-ebe2b110db04-node",
+            "ci-cp05-ebe2b110db04-node"
+          ]
         },
         "wasm": {
           "history": [
@@ -911,11 +1151,15 @@
             "verified",
             "reviewed",
             "verified",
-            "reviewed"
+            "reviewed",
+            "verified"
           ],
           "route": "direct",
           "trace": "raw.srfc2s -> IDs/names adapter -> bounded WASM buffers and exported shim -> shared tspice_srfc2s -> actual srfc2s_c. Independent comparison uses the independent typed caller buffer and name flag in the locked library.",
-          "executions": []
+          "executions": [
+            "local-cp05-ebe2b110db04-wasm",
+            "ci-cp05-ebe2b110db04-wasm"
+          ]
         }
       }
     },
@@ -1065,11 +1309,15 @@
             "verified",
             "reviewed",
             "verified",
-            "reviewed"
+            "reviewed",
+            "verified"
           ],
           "route": "direct",
           "trace": "raw.srfcss -> IDs/names adapter -> registered native addon under the shared CSPICE lock -> shared tspice_srfcss -> actual srfcss_c. Independent comparison uses the independent typed caller buffer and name flag in the locked library.",
-          "executions": []
+          "executions": [
+            "local-cp05-ebe2b110db04-node",
+            "ci-cp05-ebe2b110db04-node"
+          ]
         },
         "wasm": {
           "history": [
@@ -1081,11 +1329,15 @@
             "verified",
             "reviewed",
             "verified",
-            "reviewed"
+            "reviewed",
+            "verified"
           ],
           "route": "direct",
           "trace": "raw.srfcss -> IDs/names adapter -> bounded WASM buffers and exported shim -> shared tspice_srfcss -> actual srfcss_c. Independent comparison uses the independent typed caller buffer and name flag in the locked library.",
-          "executions": []
+          "executions": [
+            "local-cp05-ebe2b110db04-wasm",
+            "ci-cp05-ebe2b110db04-wasm"
+          ]
         }
       }
     },
@@ -1204,11 +1456,15 @@
             "verified",
             "reviewed",
             "verified",
-            "reviewed"
+            "reviewed",
+            "verified"
           ],
           "route": "direct",
           "trace": "raw.srfs2c -> IDs/names adapter -> registered native addon under the shared CSPICE lock -> shared tspice_srfs2c -> actual srfs2c_c. Independent comparison uses the locked SpiceyPy wrapper with scoped no_found_check.",
-          "executions": []
+          "executions": [
+            "local-cp05-ebe2b110db04-node",
+            "ci-cp05-ebe2b110db04-node"
+          ]
         },
         "wasm": {
           "history": [
@@ -1220,11 +1476,15 @@
             "verified",
             "reviewed",
             "verified",
-            "reviewed"
+            "reviewed",
+            "verified"
           ],
           "route": "direct",
           "trace": "raw.srfs2c -> IDs/names adapter -> bounded WASM buffers and exported shim -> shared tspice_srfs2c -> actual srfs2c_c. Independent comparison uses the locked SpiceyPy wrapper with scoped no_found_check.",
-          "executions": []
+          "executions": [
+            "local-cp05-ebe2b110db04-wasm",
+            "ci-cp05-ebe2b110db04-wasm"
+          ]
         }
       }
     },
@@ -1333,11 +1593,15 @@
             "verified",
             "reviewed",
             "verified",
-            "reviewed"
+            "reviewed",
+            "verified"
           ],
           "route": "direct",
           "trace": "raw.srfscc -> IDs/names adapter -> registered native addon under the shared CSPICE lock -> shared tspice_srfscc -> actual srfscc_c. Independent comparison uses the locked SpiceyPy wrapper with scoped no_found_check.",
-          "executions": []
+          "executions": [
+            "local-cp05-ebe2b110db04-node",
+            "ci-cp05-ebe2b110db04-node"
+          ]
         },
         "wasm": {
           "history": [
@@ -1349,11 +1613,15 @@
             "verified",
             "reviewed",
             "verified",
-            "reviewed"
+            "reviewed",
+            "verified"
           ],
           "route": "direct",
           "trace": "raw.srfscc -> IDs/names adapter -> bounded WASM buffers and exported shim -> shared tspice_srfscc -> actual srfscc_c. Independent comparison uses the locked SpiceyPy wrapper with scoped no_found_check.",
-          "executions": []
+          "executions": [
+            "local-cp05-ebe2b110db04-wasm",
+            "ci-cp05-ebe2b110db04-wasm"
+          ]
         }
       }
     }

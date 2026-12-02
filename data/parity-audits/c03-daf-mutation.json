@@ -779,6 +779,242 @@
       "url": "https://github.com/rybosome/tspice/actions/runs/45348374307/job/138288412178",
       "observation": "The canonical Linux Node 22 native-required job tested the source revision tree and exercised 8056 live comparisons without unexpected skips.",
       "historical": true
+    },
+    {
+      "backend": "node",
+      "command": "TSPICE_EXPECT_NATIVE=true pnpm run check:native:required",
+      "result": "passed",
+      "nativeRequired": true,
+      "sourceDigest": "87fe2ada12869a2486281b5ac0919f5d93081c7227dcd640aed0b3c2a25aa659",
+      "caseIds": [
+        "file-io-dafac-all-blank",
+        "file-io-dafac-append-twice",
+        "file-io-dafac-del",
+        "file-io-dafac-multi-record",
+        "file-io-dafac-no-rows",
+        "file-io-dafac-pre-reserved",
+        "file-io-dafac-read-only",
+        "file-io-dafac-record-ends",
+        "file-io-dafac-relocated-summaries",
+        "file-io-dafac-single",
+        "file-io-dafac-tab",
+        "file-io-dafac-unicode",
+        "file-io-dafac-whitespace",
+        "file-io-dafdc-empty",
+        "file-io-dafdc-independent-files",
+        "file-io-dafdc-populated",
+        "file-io-dafdc-read-only",
+        "file-io-dafdc-repeat-and-append",
+        "file-io-dafdc-reserved-only",
+        "file-io-dafdc-spanning",
+        "file-io-dafec-aliases",
+        "file-io-dafec-blank-pages",
+        "file-io-dafec-changing-page-size",
+        "file-io-dafec-close-incomplete",
+        "file-io-dafec-cross-record",
+        "file-io-dafec-empty",
+        "file-io-dafec-exact-final-page",
+        "file-io-dafec-interleaved-files",
+        "file-io-dafec-negative-count",
+        "file-io-dafec-negative-width",
+        "file-io-dafec-row-too-long",
+        "file-io-dafec-short-final-page",
+        "file-io-dafec-single-default-width",
+        "file-io-dafec-width-one",
+        "file-io-dafec-width-precedes-count",
+        "file-io-dafec-zero-count",
+        "file-io-dafrs-after-last",
+        "file-io-dafrs-after-relocation",
+        "file-io-dafrs-before-first",
+        "file-io-dafrs-first",
+        "file-io-dafrs-first-vs-second",
+        "file-io-dafrs-last",
+        "file-io-dafrs-no-search",
+        "file-io-dafrs-preserve-addresses",
+        "file-io-dafrs-read-only",
+        "file-io-dafrs-select-file"
+      ],
+      "id": "local-cp05-ebe2b110db04-node",
+      "kind": "local",
+      "observation": "Required JS and native lanes passed locally on macOS arm64 with Node 22 and the locked SpiceyPy oracle at ebe2b110db04905133c17057425c55c6944291b2. The native-required lane executed 9298 live comparisons across both backends with zero unexpected skips. The local run logs and exit codes are retained with the checkpoint records."
+    },
+    {
+      "backend": "node",
+      "command": "TSPICE_EXPECT_NATIVE=true pnpm run check:native:required",
+      "result": "passed",
+      "nativeRequired": true,
+      "sourceDigest": "87fe2ada12869a2486281b5ac0919f5d93081c7227dcd640aed0b3c2a25aa659",
+      "caseIds": [
+        "file-io-dafac-all-blank",
+        "file-io-dafac-append-twice",
+        "file-io-dafac-del",
+        "file-io-dafac-multi-record",
+        "file-io-dafac-no-rows",
+        "file-io-dafac-pre-reserved",
+        "file-io-dafac-read-only",
+        "file-io-dafac-record-ends",
+        "file-io-dafac-relocated-summaries",
+        "file-io-dafac-single",
+        "file-io-dafac-tab",
+        "file-io-dafac-unicode",
+        "file-io-dafac-whitespace",
+        "file-io-dafdc-empty",
+        "file-io-dafdc-independent-files",
+        "file-io-dafdc-populated",
+        "file-io-dafdc-read-only",
+        "file-io-dafdc-repeat-and-append",
+        "file-io-dafdc-reserved-only",
+        "file-io-dafdc-spanning",
+        "file-io-dafec-aliases",
+        "file-io-dafec-blank-pages",
+        "file-io-dafec-changing-page-size",
+        "file-io-dafec-close-incomplete",
+        "file-io-dafec-cross-record",
+        "file-io-dafec-empty",
+        "file-io-dafec-exact-final-page",
+        "file-io-dafec-interleaved-files",
+        "file-io-dafec-negative-count",
+        "file-io-dafec-negative-width",
+        "file-io-dafec-row-too-long",
+        "file-io-dafec-short-final-page",
+        "file-io-dafec-single-default-width",
+        "file-io-dafec-width-one",
+        "file-io-dafec-width-precedes-count",
+        "file-io-dafec-zero-count",
+        "file-io-dafrs-after-last",
+        "file-io-dafrs-after-relocation",
+        "file-io-dafrs-before-first",
+        "file-io-dafrs-first",
+        "file-io-dafrs-first-vs-second",
+        "file-io-dafrs-last",
+        "file-io-dafrs-no-search",
+        "file-io-dafrs-preserve-addresses",
+        "file-io-dafrs-read-only",
+        "file-io-dafrs-select-file"
+      ],
+      "id": "ci-cp05-ebe2b110db04-node",
+      "kind": "ci",
+      "commit": "d9cf6197938def5e0747455ea82ccd09c3e18132",
+      "url": "https://github.com/rybosome/tspice/actions/runs/46953246169/job/143720229327",
+      "observation": "The canonical job check-native (ubuntu-latest, 20) / run tested the source revision tree and exercised 9298 live comparisons without unexpected skips."
+    },
+    {
+      "backend": "wasm",
+      "command": "TSPICE_EXPECT_NATIVE=true pnpm run check:native:required",
+      "result": "passed",
+      "nativeRequired": true,
+      "sourceDigest": "87fe2ada12869a2486281b5ac0919f5d93081c7227dcd640aed0b3c2a25aa659",
+      "caseIds": [
+        "file-io-dafac-all-blank",
+        "file-io-dafac-append-twice",
+        "file-io-dafac-del",
+        "file-io-dafac-multi-record",
+        "file-io-dafac-no-rows",
+        "file-io-dafac-pre-reserved",
+        "file-io-dafac-read-only",
+        "file-io-dafac-record-ends",
+        "file-io-dafac-relocated-summaries",
+        "file-io-dafac-single",
+        "file-io-dafac-tab",
+        "file-io-dafac-unicode",
+        "file-io-dafac-whitespace",
+        "file-io-dafdc-empty",
+        "file-io-dafdc-independent-files",
+        "file-io-dafdc-populated",
+        "file-io-dafdc-read-only",
+        "file-io-dafdc-repeat-and-append",
+        "file-io-dafdc-reserved-only",
+        "file-io-dafdc-spanning",
+        "file-io-dafec-aliases",
+        "file-io-dafec-blank-pages",
+        "file-io-dafec-changing-page-size",
+        "file-io-dafec-close-incomplete",
+        "file-io-dafec-cross-record",
+        "file-io-dafec-empty",
+        "file-io-dafec-exact-final-page",
+        "file-io-dafec-interleaved-files",
+        "file-io-dafec-negative-count",
+        "file-io-dafec-negative-width",
+        "file-io-dafec-row-too-long",
+        "file-io-dafec-short-final-page",
+        "file-io-dafec-single-default-width",
+        "file-io-dafec-width-one",
+        "file-io-dafec-width-precedes-count",
+        "file-io-dafec-zero-count",
+        "file-io-dafrs-after-last",
+        "file-io-dafrs-after-relocation",
+        "file-io-dafrs-before-first",
+        "file-io-dafrs-first",
+        "file-io-dafrs-first-vs-second",
+        "file-io-dafrs-last",
+        "file-io-dafrs-no-search",
+        "file-io-dafrs-preserve-addresses",
+        "file-io-dafrs-read-only",
+        "file-io-dafrs-select-file"
+      ],
+      "id": "local-cp05-ebe2b110db04-wasm",
+      "kind": "local",
+      "observation": "Required JS and native lanes passed locally on macOS arm64 with Node 22 and the locked SpiceyPy oracle at ebe2b110db04905133c17057425c55c6944291b2. The native-required lane executed 9298 live comparisons across both backends with zero unexpected skips. The local run logs and exit codes are retained with the checkpoint records."
+    },
+    {
+      "backend": "wasm",
+      "command": "TSPICE_EXPECT_NATIVE=true pnpm run check:native:required",
+      "result": "passed",
+      "nativeRequired": true,
+      "sourceDigest": "87fe2ada12869a2486281b5ac0919f5d93081c7227dcd640aed0b3c2a25aa659",
+      "caseIds": [
+        "file-io-dafac-all-blank",
+        "file-io-dafac-append-twice",
+        "file-io-dafac-del",
+        "file-io-dafac-multi-record",
+        "file-io-dafac-no-rows",
+        "file-io-dafac-pre-reserved",
+        "file-io-dafac-read-only",
+        "file-io-dafac-record-ends",
+        "file-io-dafac-relocated-summaries",
+        "file-io-dafac-single",
+        "file-io-dafac-tab",
+        "file-io-dafac-unicode",
+        "file-io-dafac-whitespace",
+        "file-io-dafdc-empty",
+        "file-io-dafdc-independent-files",
+        "file-io-dafdc-populated",
+        "file-io-dafdc-read-only",
+        "file-io-dafdc-repeat-and-append",
+        "file-io-dafdc-reserved-only",
+        "file-io-dafdc-spanning",
+        "file-io-dafec-aliases",
+        "file-io-dafec-blank-pages",
+        "file-io-dafec-changing-page-size",
+        "file-io-dafec-close-incomplete",
+        "file-io-dafec-cross-record",
+        "file-io-dafec-empty",
+        "file-io-dafec-exact-final-page",
+        "file-io-dafec-interleaved-files",
+        "file-io-dafec-negative-count",
+        "file-io-dafec-negative-width",
+        "file-io-dafec-row-too-long",
+        "file-io-dafec-short-final-page",
+        "file-io-dafec-single-default-width",
+        "file-io-dafec-width-one",
+        "file-io-dafec-width-precedes-count",
+        "file-io-dafec-zero-count",
+        "file-io-dafrs-after-last",
+        "file-io-dafrs-after-relocation",
+        "file-io-dafrs-before-first",
+        "file-io-dafrs-first",
+        "file-io-dafrs-first-vs-second",
+        "file-io-dafrs-last",
+        "file-io-dafrs-no-search",
+        "file-io-dafrs-preserve-addresses",
+        "file-io-dafrs-read-only",
+        "file-io-dafrs-select-file"
+      ],
+      "id": "ci-cp05-ebe2b110db04-wasm",
+      "kind": "ci",
+      "commit": "d9cf6197938def5e0747455ea82ccd09c3e18132",
+      "url": "https://github.com/rybosome/tspice/actions/runs/46953246169/job/143720229327",
+      "observation": "The canonical job check-native (ubuntu-latest, 20) / run tested the source revision tree and exercised 9298 live comparisons without unexpected skips."
     }
   ],
   "routines": [
@@ -898,11 +1134,15 @@
             "verified",
             "reviewed",
             "verified",
-            "reviewed"
+            "reviewed",
+            "verified"
           ],
           "route": "direct",
           "trace": "raw.dafac -> serialized Node addon -> tspice_dafac -> dafac_c. Locked SpiceyPy independently creates the scratch DAF and observes the actual mutation.",
-          "executions": []
+          "executions": [
+            "local-cp05-ebe2b110db04-node",
+            "ci-cp05-ebe2b110db04-node"
+          ]
         },
         "wasm": {
           "history": [
@@ -914,11 +1154,15 @@
             "verified",
             "reviewed",
             "verified",
-            "reviewed"
+            "reviewed",
+            "verified"
           ],
           "route": "direct",
           "trace": "raw.dafac -> compiled WASM export with bounded temporary allocations -> tspice_dafac -> dafac_c. Locked SpiceyPy independently creates the scratch DAF and observes the actual mutation.",
-          "executions": []
+          "executions": [
+            "local-cp05-ebe2b110db04-wasm",
+            "ci-cp05-ebe2b110db04-wasm"
+          ]
         }
       }
     },
@@ -1008,11 +1252,15 @@
             "verified",
             "reviewed",
             "verified",
-            "reviewed"
+            "reviewed",
+            "verified"
           ],
           "route": "direct",
           "trace": "raw.dafdc -> serialized Node addon -> tspice_dafdc -> dafdc_c. Locked SpiceyPy independently creates the scratch DAF and observes the actual mutation.",
-          "executions": []
+          "executions": [
+            "local-cp05-ebe2b110db04-node",
+            "ci-cp05-ebe2b110db04-node"
+          ]
         },
         "wasm": {
           "history": [
@@ -1024,11 +1272,15 @@
             "verified",
             "reviewed",
             "verified",
-            "reviewed"
+            "reviewed",
+            "verified"
           ],
           "route": "direct",
           "trace": "raw.dafdc -> compiled WASM export with bounded temporary allocations -> tspice_dafdc -> dafdc_c. Locked SpiceyPy independently creates the scratch DAF and observes the actual mutation.",
-          "executions": []
+          "executions": [
+            "local-cp05-ebe2b110db04-wasm",
+            "ci-cp05-ebe2b110db04-wasm"
+          ]
         }
       }
     },
@@ -1164,11 +1416,15 @@
             "verified",
             "reviewed",
             "verified",
-            "reviewed"
+            "reviewed",
+            "verified"
           ],
           "route": "composed",
           "trace": "raw.dafec -> serialized Node addon -> tspice_dafec -> initialized dafec_ with original trace and F2C_ConvertTrStrArr converter. Locked SpiceyPy independently creates the scratch DAF and observes the actual mutation.",
-          "executions": []
+          "executions": [
+            "local-cp05-ebe2b110db04-node",
+            "ci-cp05-ebe2b110db04-node"
+          ]
         },
         "wasm": {
           "history": [
@@ -1180,11 +1436,15 @@
             "verified",
             "reviewed",
             "verified",
-            "reviewed"
+            "reviewed",
+            "verified"
           ],
           "route": "composed",
           "trace": "raw.dafec -> compiled WASM export with bounded temporary allocations -> tspice_dafec -> initialized dafec_ with original trace and F2C_ConvertTrStrArr converter. Locked SpiceyPy independently creates the scratch DAF and observes the actual mutation.",
-          "executions": []
+          "executions": [
+            "local-cp05-ebe2b110db04-wasm",
+            "ci-cp05-ebe2b110db04-wasm"
+          ]
         }
       }
     },
@@ -1289,11 +1549,15 @@
             "verified",
             "reviewed",
             "verified",
-            "reviewed"
+            "reviewed",
+            "verified"
           ],
           "route": "direct",
           "trace": "raw.dafrs -> serialized Node addon -> tspice_dafrs -> dafrs_c. Locked SpiceyPy independently creates the scratch DAF and observes the actual mutation.",
-          "executions": []
+          "executions": [
+            "local-cp05-ebe2b110db04-node",
+            "ci-cp05-ebe2b110db04-node"
+          ]
         },
         "wasm": {
           "history": [
@@ -1305,11 +1569,15 @@
             "verified",
             "reviewed",
             "verified",
-            "reviewed"
+            "reviewed",
+            "verified"
           ],
           "route": "direct",
           "trace": "raw.dafrs -> compiled WASM export with bounded temporary allocations -> tspice_dafrs -> dafrs_c. Locked SpiceyPy independently creates the scratch DAF and observes the actual mutation.",
-          "executions": []
+          "executions": [
+            "local-cp05-ebe2b110db04-wasm",
+            "ci-cp05-ebe2b110db04-wasm"
+          ]
         }
       }
     }

@@ -733,6 +733,230 @@
       "url": "https://github.com/rybosome/tspice/actions/runs/45348374307/job/138288412178",
       "observation": "The canonical Linux Node 22 native-required job tested the source revision tree and exercised 8056 live comparisons without unexpected skips.",
       "historical": true
+    },
+    {
+      "backend": "node",
+      "command": "TSPICE_EXPECT_NATIVE=true pnpm run check:native:required",
+      "result": "passed",
+      "nativeRequired": true,
+      "sourceDigest": "b50a1e0879f66697456eafd678d8b49f38e22b5dc8d00f6f5e9044ba3f5149e7",
+      "caseIds": [
+        "frames-pckcls-empty",
+        "frames-pckcls-empty-then-write",
+        "frames-pckcls-two-classes",
+        "frames-pckcov-accumulate",
+        "frames-pckcov-body-not-class",
+        "frames-pckcov-capacity",
+        "frames-pckcov-frame-not-class",
+        "frames-pckcov-gapped",
+        "frames-pckcov-lunar",
+        "frames-pckcov-missing",
+        "frames-pckcov-text",
+        "frames-pckfrm-accumulate",
+        "frames-pckfrm-capacity",
+        "frames-pckfrm-fixture-classes",
+        "frames-pckfrm-missing",
+        "frames-pckfrm-text",
+        "frames-pckfrm-tight",
+        "frames-pcklof-endpoints",
+        "frames-pcklof-gap",
+        "frames-pcklof-inverse",
+        "frames-pcklof-missing",
+        "frames-pckopn-empty-internal-name",
+        "frames-pckopn-existing",
+        "frames-pckopn-negative",
+        "frames-pckopn-reserved",
+        "frames-pckopn-roundtrip",
+        "frames-pckuof-keeper",
+        "frames-pckuof-last-unload",
+        "frames-pckuof-priority",
+        "frames-pckuof-reload",
+        "frames-pckw02-bad-frame",
+        "frames-pckw02-count",
+        "frames-pckw02-degree-41",
+        "frames-pckw02-early",
+        "frames-pckw02-interval",
+        "frames-pckw02-late",
+        "frames-pckw02-long-segid",
+        "frames-pckw02-nonprinting",
+        "frames-pckw02-reversed",
+        "frames-pckw02-segment-priority",
+        "frames-pckw02-singleton",
+        "frames-pckw02-trim",
+        "frames-pckw02-two-records"
+      ],
+      "id": "local-cp05-ebe2b110db04-node",
+      "kind": "local",
+      "observation": "Required JS and native lanes passed locally on macOS arm64 with Node 22 and the locked SpiceyPy oracle at ebe2b110db04905133c17057425c55c6944291b2. The native-required lane executed 9298 live comparisons across both backends with zero unexpected skips. The local run logs and exit codes are retained with the checkpoint records."
+    },
+    {
+      "backend": "node",
+      "command": "TSPICE_EXPECT_NATIVE=true pnpm run check:native:required",
+      "result": "passed",
+      "nativeRequired": true,
+      "sourceDigest": "b50a1e0879f66697456eafd678d8b49f38e22b5dc8d00f6f5e9044ba3f5149e7",
+      "caseIds": [
+        "frames-pckcls-empty",
+        "frames-pckcls-empty-then-write",
+        "frames-pckcls-two-classes",
+        "frames-pckcov-accumulate",
+        "frames-pckcov-body-not-class",
+        "frames-pckcov-capacity",
+        "frames-pckcov-frame-not-class",
+        "frames-pckcov-gapped",
+        "frames-pckcov-lunar",
+        "frames-pckcov-missing",
+        "frames-pckcov-text",
+        "frames-pckfrm-accumulate",
+        "frames-pckfrm-capacity",
+        "frames-pckfrm-fixture-classes",
+        "frames-pckfrm-missing",
+        "frames-pckfrm-text",
+        "frames-pckfrm-tight",
+        "frames-pcklof-endpoints",
+        "frames-pcklof-gap",
+        "frames-pcklof-inverse",
+        "frames-pcklof-missing",
+        "frames-pckopn-empty-internal-name",
+        "frames-pckopn-existing",
+        "frames-pckopn-negative",
+        "frames-pckopn-reserved",
+        "frames-pckopn-roundtrip",
+        "frames-pckuof-keeper",
+        "frames-pckuof-last-unload",
+        "frames-pckuof-priority",
+        "frames-pckuof-reload",
+        "frames-pckw02-bad-frame",
+        "frames-pckw02-count",
+        "frames-pckw02-degree-41",
+        "frames-pckw02-early",
+        "frames-pckw02-interval",
+        "frames-pckw02-late",
+        "frames-pckw02-long-segid",
+        "frames-pckw02-nonprinting",
+        "frames-pckw02-reversed",
+        "frames-pckw02-segment-priority",
+        "frames-pckw02-singleton",
+        "frames-pckw02-trim",
+        "frames-pckw02-two-records"
+      ],
+      "id": "ci-cp05-ebe2b110db04-node",
+      "kind": "ci",
+      "commit": "d9cf6197938def5e0747455ea82ccd09c3e18132",
+      "url": "https://github.com/rybosome/tspice/actions/runs/46953246169/job/143720229327",
+      "observation": "The canonical job check-native (ubuntu-latest, 20) / run tested the source revision tree and exercised 9298 live comparisons without unexpected skips."
+    },
+    {
+      "backend": "wasm",
+      "command": "TSPICE_EXPECT_NATIVE=true pnpm run check:native:required",
+      "result": "passed",
+      "nativeRequired": true,
+      "sourceDigest": "b50a1e0879f66697456eafd678d8b49f38e22b5dc8d00f6f5e9044ba3f5149e7",
+      "caseIds": [
+        "frames-pckcls-empty",
+        "frames-pckcls-empty-then-write",
+        "frames-pckcls-two-classes",
+        "frames-pckcov-accumulate",
+        "frames-pckcov-body-not-class",
+        "frames-pckcov-capacity",
+        "frames-pckcov-frame-not-class",
+        "frames-pckcov-gapped",
+        "frames-pckcov-lunar",
+        "frames-pckcov-missing",
+        "frames-pckcov-text",
+        "frames-pckfrm-accumulate",
+        "frames-pckfrm-capacity",
+        "frames-pckfrm-fixture-classes",
+        "frames-pckfrm-missing",
+        "frames-pckfrm-text",
+        "frames-pckfrm-tight",
+        "frames-pcklof-endpoints",
+        "frames-pcklof-gap",
+        "frames-pcklof-inverse",
+        "frames-pcklof-missing",
+        "frames-pckopn-empty-internal-name",
+        "frames-pckopn-existing",
+        "frames-pckopn-negative",
+        "frames-pckopn-reserved",
+        "frames-pckopn-roundtrip",
+        "frames-pckuof-keeper",
+        "frames-pckuof-last-unload",
+        "frames-pckuof-priority",
+        "frames-pckuof-reload",
+        "frames-pckw02-bad-frame",
+        "frames-pckw02-count",
+        "frames-pckw02-degree-41",
+        "frames-pckw02-early",
+        "frames-pckw02-interval",
+        "frames-pckw02-late",
+        "frames-pckw02-long-segid",
+        "frames-pckw02-nonprinting",
+        "frames-pckw02-reversed",
+        "frames-pckw02-segment-priority",
+        "frames-pckw02-singleton",
+        "frames-pckw02-trim",
+        "frames-pckw02-two-records"
+      ],
+      "id": "local-cp05-ebe2b110db04-wasm",
+      "kind": "local",
+      "observation": "Required JS and native lanes passed locally on macOS arm64 with Node 22 and the locked SpiceyPy oracle at ebe2b110db04905133c17057425c55c6944291b2. The native-required lane executed 9298 live comparisons across both backends with zero unexpected skips. The local run logs and exit codes are retained with the checkpoint records."
+    },
+    {
+      "backend": "wasm",
+      "command": "TSPICE_EXPECT_NATIVE=true pnpm run check:native:required",
+      "result": "passed",
+      "nativeRequired": true,
+      "sourceDigest": "b50a1e0879f66697456eafd678d8b49f38e22b5dc8d00f6f5e9044ba3f5149e7",
+      "caseIds": [
+        "frames-pckcls-empty",
+        "frames-pckcls-empty-then-write",
+        "frames-pckcls-two-classes",
+        "frames-pckcov-accumulate",
+        "frames-pckcov-body-not-class",
+        "frames-pckcov-capacity",
+        "frames-pckcov-frame-not-class",
+        "frames-pckcov-gapped",
+        "frames-pckcov-lunar",
+        "frames-pckcov-missing",
+        "frames-pckcov-text",
+        "frames-pckfrm-accumulate",
+        "frames-pckfrm-capacity",
+        "frames-pckfrm-fixture-classes",
+        "frames-pckfrm-missing",
+        "frames-pckfrm-text",
+        "frames-pckfrm-tight",
+        "frames-pcklof-endpoints",
+        "frames-pcklof-gap",
+        "frames-pcklof-inverse",
+        "frames-pcklof-missing",
+        "frames-pckopn-empty-internal-name",
+        "frames-pckopn-existing",
+        "frames-pckopn-negative",
+        "frames-pckopn-reserved",
+        "frames-pckopn-roundtrip",
+        "frames-pckuof-keeper",
+        "frames-pckuof-last-unload",
+        "frames-pckuof-priority",
+        "frames-pckuof-reload",
+        "frames-pckw02-bad-frame",
+        "frames-pckw02-count",
+        "frames-pckw02-degree-41",
+        "frames-pckw02-early",
+        "frames-pckw02-interval",
+        "frames-pckw02-late",
+        "frames-pckw02-long-segid",
+        "frames-pckw02-nonprinting",
+        "frames-pckw02-reversed",
+        "frames-pckw02-segment-priority",
+        "frames-pckw02-singleton",
+        "frames-pckw02-trim",
+        "frames-pckw02-two-records"
+      ],
+      "id": "ci-cp05-ebe2b110db04-wasm",
+      "kind": "ci",
+      "commit": "d9cf6197938def5e0747455ea82ccd09c3e18132",
+      "url": "https://github.com/rybosome/tspice/actions/runs/46953246169/job/143720229327",
+      "observation": "The canonical job check-native (ubuntu-latest, 20) / run tested the source revision tree and exercised 9298 live comparisons without unexpected skips."
     }
   ],
   "routines": [
@@ -781,11 +1005,15 @@
             "verified",
             "reviewed",
             "verified",
-            "reviewed"
+            "reviewed",
+            "verified"
           ],
           "route": "direct",
           "trace": "FramesApi.pckcls -> owner-local adapter and serialized Node addon -> tspice_pckcls -> pckcls_c. The independent handler uses the actual locked SpiceyPy pckcls wrapper.",
-          "executions": []
+          "executions": [
+            "local-cp05-ebe2b110db04-node",
+            "ci-cp05-ebe2b110db04-node"
+          ]
         },
         "wasm": {
           "history": [
@@ -796,11 +1024,15 @@
             "verified",
             "reviewed",
             "verified",
-            "reviewed"
+            "reviewed",
+            "verified"
           ],
           "route": "direct",
           "trace": "FramesApi.pckcls -> owner-local adapter and required WASM export -> tspice_pckcls -> pckcls_c. The independent handler uses the actual locked SpiceyPy pckcls wrapper.",
-          "executions": []
+          "executions": [
+            "local-cp05-ebe2b110db04-wasm",
+            "ci-cp05-ebe2b110db04-wasm"
+          ]
         }
       }
     },
@@ -889,11 +1121,15 @@
             "verified",
             "reviewed",
             "verified",
-            "reviewed"
+            "reviewed",
+            "verified"
           ],
           "route": "direct",
           "trace": "FramesApi.pckcov -> owner-local adapter and serialized Node addon -> tspice_pckcov -> pckcov_c. The independent handler uses the actual locked SpiceyPy pckcov wrapper.",
-          "executions": []
+          "executions": [
+            "local-cp05-ebe2b110db04-node",
+            "ci-cp05-ebe2b110db04-node"
+          ]
         },
         "wasm": {
           "history": [
@@ -905,11 +1141,15 @@
             "verified",
             "reviewed",
             "verified",
-            "reviewed"
+            "reviewed",
+            "verified"
           ],
           "route": "direct",
           "trace": "FramesApi.pckcov -> owner-local adapter and required WASM export -> tspice_pckcov -> pckcov_c. The independent handler uses the actual locked SpiceyPy pckcov wrapper.",
-          "executions": []
+          "executions": [
+            "local-cp05-ebe2b110db04-wasm",
+            "ci-cp05-ebe2b110db04-wasm"
+          ]
         }
       }
     },
@@ -988,11 +1228,15 @@
             "verified",
             "reviewed",
             "verified",
-            "reviewed"
+            "reviewed",
+            "verified"
           ],
           "route": "direct",
           "trace": "FramesApi.pckfrm -> owner-local adapter and serialized Node addon -> tspice_pckfrm -> pckfrm_c. The independent handler uses the actual locked SpiceyPy pckfrm wrapper.",
-          "executions": []
+          "executions": [
+            "local-cp05-ebe2b110db04-node",
+            "ci-cp05-ebe2b110db04-node"
+          ]
         },
         "wasm": {
           "history": [
@@ -1004,11 +1248,15 @@
             "verified",
             "reviewed",
             "verified",
-            "reviewed"
+            "reviewed",
+            "verified"
           ],
           "route": "direct",
           "trace": "FramesApi.pckfrm -> owner-local adapter and required WASM export -> tspice_pckfrm -> pckfrm_c. The independent handler uses the actual locked SpiceyPy pckfrm wrapper.",
-          "executions": []
+          "executions": [
+            "local-cp05-ebe2b110db04-wasm",
+            "ci-cp05-ebe2b110db04-wasm"
+          ]
         }
       }
     },
@@ -1077,11 +1325,15 @@
             "verified",
             "reviewed",
             "verified",
-            "reviewed"
+            "reviewed",
+            "verified"
           ],
           "route": "direct",
           "trace": "FramesApi.pcklof -> owner-local adapter and serialized Node addon -> tspice_pcklof -> pcklof_c. The independent handler uses the actual locked SpiceyPy pcklof wrapper.",
-          "executions": []
+          "executions": [
+            "local-cp05-ebe2b110db04-node",
+            "ci-cp05-ebe2b110db04-node"
+          ]
         },
         "wasm": {
           "history": [
@@ -1093,11 +1345,15 @@
             "verified",
             "reviewed",
             "verified",
-            "reviewed"
+            "reviewed",
+            "verified"
           ],
           "route": "direct",
           "trace": "FramesApi.pcklof -> owner-local adapter and required WASM export -> tspice_pcklof -> pcklof_c. The independent handler uses the actual locked SpiceyPy pcklof wrapper.",
-          "executions": []
+          "executions": [
+            "local-cp05-ebe2b110db04-wasm",
+            "ci-cp05-ebe2b110db04-wasm"
+          ]
         }
       }
     },
@@ -1156,11 +1412,15 @@
             "verified",
             "reviewed",
             "verified",
-            "reviewed"
+            "reviewed",
+            "verified"
           ],
           "route": "direct",
           "trace": "FramesApi.pckopn -> owner-local adapter and serialized Node addon -> tspice_pckopn -> pckopn_c. The independent handler uses the actual locked SpiceyPy pckopn wrapper.",
-          "executions": []
+          "executions": [
+            "local-cp05-ebe2b110db04-node",
+            "ci-cp05-ebe2b110db04-node"
+          ]
         },
         "wasm": {
           "history": [
@@ -1171,11 +1431,15 @@
             "verified",
             "reviewed",
             "verified",
-            "reviewed"
+            "reviewed",
+            "verified"
           ],
           "route": "direct",
           "trace": "FramesApi.pckopn -> owner-local adapter and required WASM export -> tspice_pckopn -> pckopn_c. The independent handler uses the actual locked SpiceyPy pckopn wrapper.",
-          "executions": []
+          "executions": [
+            "local-cp05-ebe2b110db04-wasm",
+            "ci-cp05-ebe2b110db04-wasm"
+          ]
         }
       }
     },
@@ -1244,11 +1508,15 @@
             "verified",
             "reviewed",
             "verified",
-            "reviewed"
+            "reviewed",
+            "verified"
           ],
           "route": "direct",
           "trace": "FramesApi.pckuof -> owner-local adapter and serialized Node addon -> tspice_pckuof -> pckuof_c. The independent handler uses the actual locked SpiceyPy pckuof wrapper.",
-          "executions": []
+          "executions": [
+            "local-cp05-ebe2b110db04-node",
+            "ci-cp05-ebe2b110db04-node"
+          ]
         },
         "wasm": {
           "history": [
@@ -1260,11 +1528,15 @@
             "verified",
             "reviewed",
             "verified",
-            "reviewed"
+            "reviewed",
+            "verified"
           ],
           "route": "direct",
           "trace": "FramesApi.pckuof -> owner-local adapter and required WASM export -> tspice_pckuof -> pckuof_c. The independent handler uses the actual locked SpiceyPy pckuof wrapper.",
-          "executions": []
+          "executions": [
+            "local-cp05-ebe2b110db04-wasm",
+            "ci-cp05-ebe2b110db04-wasm"
+          ]
         }
       }
     },
@@ -1378,11 +1650,15 @@
             "verified",
             "reviewed",
             "verified",
-            "reviewed"
+            "reviewed",
+            "verified"
           ],
           "route": "direct",
           "trace": "FramesApi.pckw02 -> owner-local adapter and serialized Node addon -> tspice_pckw02 -> pckw02_c. The independent handler uses the actual locked SpiceyPy pckw02 wrapper.",
-          "executions": []
+          "executions": [
+            "local-cp05-ebe2b110db04-node",
+            "ci-cp05-ebe2b110db04-node"
+          ]
         },
         "wasm": {
           "history": [
@@ -1394,11 +1670,15 @@
             "verified",
             "reviewed",
             "verified",
-            "reviewed"
+            "reviewed",
+            "verified"
           ],
           "route": "direct",
           "trace": "FramesApi.pckw02 -> owner-local adapter and required WASM export -> tspice_pckw02 -> pckw02_c. The independent handler uses the actual locked SpiceyPy pckw02 wrapper.",
-          "executions": []
+          "executions": [
+            "local-cp05-ebe2b110db04-wasm",
+            "ci-cp05-ebe2b110db04-wasm"
+          ]
         }
       }
     }

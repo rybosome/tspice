@@ -392,6 +392,174 @@
       "url": "https://github.com/rybosome/tspice/actions/runs/45348374307/job/138288412178",
       "observation": "The canonical Linux Node 22 native-required job tested the source revision tree and exercised 8056 live comparisons without unexpected skips.",
       "historical": true
+    },
+    {
+      "backend": "node",
+      "command": "TSPICE_EXPECT_NATIVE=true pnpm run check:native:required",
+      "result": "passed",
+      "nativeRequired": true,
+      "sourceDigest": "83b9ea10b12fc8439a1bc075e9ba56089c7f6b36bf6d4ca421f8b3626e53ba88",
+      "caseIds": [
+        "error-errdev-blank",
+        "error-errdev-empty-setting",
+        "error-errdev-filename",
+        "error-errdev-fixed-storage",
+        "error-errdev-initial-capacities",
+        "error-errdev-leading-space",
+        "error-errdev-length--2147483648",
+        "error-errdev-length-0",
+        "error-errdev-length-1",
+        "error-errdev-null",
+        "error-errdev-screen",
+        "error-errdev-significant-tab",
+        "error-errprt-all-default",
+        "error-errprt-blank",
+        "error-errprt-clear-order",
+        "error-errprt-empty-setting",
+        "error-errprt-initial-capacities",
+        "error-errprt-invalid-list",
+        "error-errprt-length--2147483648",
+        "error-errprt-length-0",
+        "error-errprt-length-1",
+        "error-errprt-ordered",
+        "error-errprt-repeated",
+        "error-errprt-token-limit",
+        "error-trcoff-absent-index",
+        "error-trcoff-active-stack",
+        "error-trcoff-repeat",
+        "error-trcoff-reset-kclear",
+        "error-trcoff-signaled"
+      ],
+      "id": "local-cp05-ebe2b110db04-node",
+      "kind": "local",
+      "observation": "Required JS and native lanes passed locally on macOS arm64 with Node 22 and the locked SpiceyPy oracle at ebe2b110db04905133c17057425c55c6944291b2. The native-required lane executed 9298 live comparisons across both backends with zero unexpected skips. The local run logs and exit codes are retained with the checkpoint records."
+    },
+    {
+      "backend": "node",
+      "command": "TSPICE_EXPECT_NATIVE=true pnpm run check:native:required",
+      "result": "passed",
+      "nativeRequired": true,
+      "sourceDigest": "83b9ea10b12fc8439a1bc075e9ba56089c7f6b36bf6d4ca421f8b3626e53ba88",
+      "caseIds": [
+        "error-errdev-blank",
+        "error-errdev-empty-setting",
+        "error-errdev-filename",
+        "error-errdev-fixed-storage",
+        "error-errdev-initial-capacities",
+        "error-errdev-leading-space",
+        "error-errdev-length--2147483648",
+        "error-errdev-length-0",
+        "error-errdev-length-1",
+        "error-errdev-null",
+        "error-errdev-screen",
+        "error-errdev-significant-tab",
+        "error-errprt-all-default",
+        "error-errprt-blank",
+        "error-errprt-clear-order",
+        "error-errprt-empty-setting",
+        "error-errprt-initial-capacities",
+        "error-errprt-invalid-list",
+        "error-errprt-length--2147483648",
+        "error-errprt-length-0",
+        "error-errprt-length-1",
+        "error-errprt-ordered",
+        "error-errprt-repeated",
+        "error-errprt-token-limit",
+        "error-trcoff-absent-index",
+        "error-trcoff-active-stack",
+        "error-trcoff-repeat",
+        "error-trcoff-reset-kclear",
+        "error-trcoff-signaled"
+      ],
+      "id": "ci-cp05-ebe2b110db04-node",
+      "kind": "ci",
+      "commit": "d9cf6197938def5e0747455ea82ccd09c3e18132",
+      "url": "https://github.com/rybosome/tspice/actions/runs/46953246169/job/143720229327",
+      "observation": "The canonical job check-native (ubuntu-latest, 20) / run tested the source revision tree and exercised 9298 live comparisons without unexpected skips."
+    },
+    {
+      "backend": "wasm",
+      "command": "TSPICE_EXPECT_NATIVE=true pnpm run check:native:required",
+      "result": "passed",
+      "nativeRequired": true,
+      "sourceDigest": "83b9ea10b12fc8439a1bc075e9ba56089c7f6b36bf6d4ca421f8b3626e53ba88",
+      "caseIds": [
+        "error-errdev-blank",
+        "error-errdev-empty-setting",
+        "error-errdev-filename",
+        "error-errdev-fixed-storage",
+        "error-errdev-initial-capacities",
+        "error-errdev-leading-space",
+        "error-errdev-length--2147483648",
+        "error-errdev-length-0",
+        "error-errdev-length-1",
+        "error-errdev-null",
+        "error-errdev-screen",
+        "error-errdev-significant-tab",
+        "error-errprt-all-default",
+        "error-errprt-blank",
+        "error-errprt-clear-order",
+        "error-errprt-empty-setting",
+        "error-errprt-initial-capacities",
+        "error-errprt-invalid-list",
+        "error-errprt-length--2147483648",
+        "error-errprt-length-0",
+        "error-errprt-length-1",
+        "error-errprt-ordered",
+        "error-errprt-repeated",
+        "error-errprt-token-limit",
+        "error-trcoff-absent-index",
+        "error-trcoff-active-stack",
+        "error-trcoff-repeat",
+        "error-trcoff-reset-kclear",
+        "error-trcoff-signaled"
+      ],
+      "id": "local-cp05-ebe2b110db04-wasm",
+      "kind": "local",
+      "observation": "Required JS and native lanes passed locally on macOS arm64 with Node 22 and the locked SpiceyPy oracle at ebe2b110db04905133c17057425c55c6944291b2. The native-required lane executed 9298 live comparisons across both backends with zero unexpected skips. The local run logs and exit codes are retained with the checkpoint records."
+    },
+    {
+      "backend": "wasm",
+      "command": "TSPICE_EXPECT_NATIVE=true pnpm run check:native:required",
+      "result": "passed",
+      "nativeRequired": true,
+      "sourceDigest": "83b9ea10b12fc8439a1bc075e9ba56089c7f6b36bf6d4ca421f8b3626e53ba88",
+      "caseIds": [
+        "error-errdev-blank",
+        "error-errdev-empty-setting",
+        "error-errdev-filename",
+        "error-errdev-fixed-storage",
+        "error-errdev-initial-capacities",
+        "error-errdev-leading-space",
+        "error-errdev-length--2147483648",
+        "error-errdev-length-0",
+        "error-errdev-length-1",
+        "error-errdev-null",
+        "error-errdev-screen",
+        "error-errdev-significant-tab",
+        "error-errprt-all-default",
+        "error-errprt-blank",
+        "error-errprt-clear-order",
+        "error-errprt-empty-setting",
+        "error-errprt-initial-capacities",
+        "error-errprt-invalid-list",
+        "error-errprt-length--2147483648",
+        "error-errprt-length-0",
+        "error-errprt-length-1",
+        "error-errprt-ordered",
+        "error-errprt-repeated",
+        "error-errprt-token-limit",
+        "error-trcoff-absent-index",
+        "error-trcoff-active-stack",
+        "error-trcoff-repeat",
+        "error-trcoff-reset-kclear",
+        "error-trcoff-signaled"
+      ],
+      "id": "ci-cp05-ebe2b110db04-wasm",
+      "kind": "ci",
+      "commit": "d9cf6197938def5e0747455ea82ccd09c3e18132",
+      "url": "https://github.com/rybosome/tspice/actions/runs/46953246169/job/143720229327",
+      "observation": "The canonical job check-native (ubuntu-latest, 20) / run tested the source revision tree and exercised 9298 live comparisons without unexpected skips."
     }
   ],
   "routines": [
@@ -491,11 +659,15 @@
             "verified",
             "reviewed",
             "verified",
-            "reviewed"
+            "reviewed",
+            "verified"
           ],
           "route": "direct",
           "trace": "ErrorApi.errdev -> native addon under global mutex -> tspice_errdev -> errdev_c. Actual N0067 state observed in dedicated runtime.",
-          "executions": []
+          "executions": [
+            "local-cp05-ebe2b110db04-node",
+            "ci-cp05-ebe2b110db04-node"
+          ]
         },
         "wasm": {
           "history": [
@@ -505,11 +677,15 @@
             "verified",
             "reviewed",
             "verified",
-            "reviewed"
+            "reviewed",
+            "verified"
           ],
           "route": "direct",
           "trace": "ErrorApi.errdev -> bounded WASM adapter -> tspice_errdev -> errdev_c. Actual N0067 state observed in dedicated runtime.",
-          "executions": []
+          "executions": [
+            "local-cp05-ebe2b110db04-wasm",
+            "ci-cp05-ebe2b110db04-wasm"
+          ]
         }
       }
     },
@@ -608,11 +784,15 @@
             "verified",
             "reviewed",
             "verified",
-            "reviewed"
+            "reviewed",
+            "verified"
           ],
           "route": "direct",
           "trace": "ErrorApi.errprt -> native addon under global mutex -> tspice_errprt -> errprt_c. Actual N0067 state observed in dedicated runtime.",
-          "executions": []
+          "executions": [
+            "local-cp05-ebe2b110db04-node",
+            "ci-cp05-ebe2b110db04-node"
+          ]
         },
         "wasm": {
           "history": [
@@ -622,11 +802,15 @@
             "verified",
             "reviewed",
             "verified",
-            "reviewed"
+            "reviewed",
+            "verified"
           ],
           "route": "direct",
           "trace": "ErrorApi.errprt -> bounded WASM adapter -> tspice_errprt -> errprt_c. Actual N0067 state observed in dedicated runtime.",
-          "executions": []
+          "executions": [
+            "local-cp05-ebe2b110db04-wasm",
+            "ci-cp05-ebe2b110db04-wasm"
+          ]
         }
       }
     },
@@ -696,11 +880,15 @@
             "verified",
             "reviewed",
             "verified",
-            "reviewed"
+            "reviewed",
+            "verified"
           ],
           "route": "direct",
           "trace": "ErrorApi.trcoff -> native addon under global mutex -> tspice_trcoff -> trcoff_c. Actual N0067 state observed in dedicated runtime.",
-          "executions": []
+          "executions": [
+            "local-cp05-ebe2b110db04-node",
+            "ci-cp05-ebe2b110db04-node"
+          ]
         },
         "wasm": {
           "history": [
@@ -710,11 +898,15 @@
             "verified",
             "reviewed",
             "verified",
-            "reviewed"
+            "reviewed",
+            "verified"
           ],
           "route": "direct",
           "trace": "ErrorApi.trcoff -> bounded WASM adapter -> tspice_trcoff -> trcoff_c. Actual N0067 state observed in dedicated runtime.",
-          "executions": []
+          "executions": [
+            "local-cp05-ebe2b110db04-wasm",
+            "ci-cp05-ebe2b110db04-wasm"
+          ]
         }
       }
     }

@@ -1162,6 +1162,282 @@
       "url": "https://github.com/rybosome/tspice/actions/runs/45348374307/job/138288412178",
       "observation": "The canonical Linux Node 22 native-required job tested the source revision tree and exercised 8056 live comparisons without unexpected skips.",
       "historical": true
+    },
+    {
+      "backend": "node",
+      "command": "TSPICE_EXPECT_NATIVE=true pnpm run check:native:required",
+      "result": "passed",
+      "nativeRequired": true,
+      "sourceDigest": "e1219150089d76be2983d943bae5269bd8997d8ccdd9750f07d4b3ba6a749408",
+      "caseIds": [
+        "strings-cpos-bom-composed-and-decomposed",
+        "strings-cpos-empty-operands",
+        "strings-cpos-inclusive-positions",
+        "strings-cpos-literal-whitespace",
+        "strings-cpos-set-membership",
+        "strings-cpos-shared-utf8-byte",
+        "strings-cpos-signed-starts",
+        "strings-cpos-utf8-byte-starts",
+        "strings-cposr-bom-composed-and-decomposed",
+        "strings-cposr-empty-operands",
+        "strings-cposr-inclusive-positions",
+        "strings-cposr-literal-whitespace",
+        "strings-cposr-set-membership",
+        "strings-cposr-shared-utf8-byte",
+        "strings-cposr-signed-starts",
+        "strings-cposr-utf8-byte-starts",
+        "strings-esrchc-bom-and-no-unicode-casefold",
+        "strings-esrchc-empty-and-all-empty-tables",
+        "strings-esrchc-empty-versus-blank",
+        "strings-esrchc-first-equivalent-row",
+        "strings-esrchc-growing-and-shrinking-width",
+        "strings-esrchc-literal-punctuation-and-trailing-rows",
+        "strings-esrchc-portable-c-whitespace",
+        "strings-esrchc-wide-utf8-rows",
+        "strings-ncpos-bom-composed-and-decomposed",
+        "strings-ncpos-empty-operands",
+        "strings-ncpos-inclusive-positions",
+        "strings-ncpos-literal-whitespace",
+        "strings-ncpos-set-membership",
+        "strings-ncpos-shared-utf8-byte",
+        "strings-ncpos-signed-starts",
+        "strings-ncpos-utf8-byte-starts",
+        "strings-ncposr-bom-composed-and-decomposed",
+        "strings-ncposr-empty-operands",
+        "strings-ncposr-inclusive-positions",
+        "strings-ncposr-literal-whitespace",
+        "strings-ncposr-set-membership",
+        "strings-ncposr-shared-utf8-byte",
+        "strings-ncposr-signed-starts",
+        "strings-ncposr-utf8-byte-starts",
+        "strings-pos-bom-composed-and-decomposed",
+        "strings-pos-empty-operands",
+        "strings-pos-inclusive-positions",
+        "strings-pos-literal-case-and-spaces",
+        "strings-pos-literal-whitespace",
+        "strings-pos-overlap-and-last-start",
+        "strings-pos-signed-starts",
+        "strings-pos-utf8-byte-starts",
+        "strings-posr-bom-composed-and-decomposed",
+        "strings-posr-empty-operands",
+        "strings-posr-inclusive-positions",
+        "strings-posr-literal-case-and-spaces",
+        "strings-posr-literal-whitespace",
+        "strings-posr-overlap-and-last-start",
+        "strings-posr-signed-starts",
+        "strings-posr-utf8-byte-starts"
+      ],
+      "id": "local-cp05-ebe2b110db04-node",
+      "kind": "local",
+      "observation": "Required JS and native lanes passed locally on macOS arm64 with Node 22 and the locked SpiceyPy oracle at ebe2b110db04905133c17057425c55c6944291b2. The native-required lane executed 9298 live comparisons across both backends with zero unexpected skips. The local run logs and exit codes are retained with the checkpoint records."
+    },
+    {
+      "backend": "node",
+      "command": "TSPICE_EXPECT_NATIVE=true pnpm run check:native:required",
+      "result": "passed",
+      "nativeRequired": true,
+      "sourceDigest": "e1219150089d76be2983d943bae5269bd8997d8ccdd9750f07d4b3ba6a749408",
+      "caseIds": [
+        "strings-cpos-bom-composed-and-decomposed",
+        "strings-cpos-empty-operands",
+        "strings-cpos-inclusive-positions",
+        "strings-cpos-literal-whitespace",
+        "strings-cpos-set-membership",
+        "strings-cpos-shared-utf8-byte",
+        "strings-cpos-signed-starts",
+        "strings-cpos-utf8-byte-starts",
+        "strings-cposr-bom-composed-and-decomposed",
+        "strings-cposr-empty-operands",
+        "strings-cposr-inclusive-positions",
+        "strings-cposr-literal-whitespace",
+        "strings-cposr-set-membership",
+        "strings-cposr-shared-utf8-byte",
+        "strings-cposr-signed-starts",
+        "strings-cposr-utf8-byte-starts",
+        "strings-esrchc-bom-and-no-unicode-casefold",
+        "strings-esrchc-empty-and-all-empty-tables",
+        "strings-esrchc-empty-versus-blank",
+        "strings-esrchc-first-equivalent-row",
+        "strings-esrchc-growing-and-shrinking-width",
+        "strings-esrchc-literal-punctuation-and-trailing-rows",
+        "strings-esrchc-portable-c-whitespace",
+        "strings-esrchc-wide-utf8-rows",
+        "strings-ncpos-bom-composed-and-decomposed",
+        "strings-ncpos-empty-operands",
+        "strings-ncpos-inclusive-positions",
+        "strings-ncpos-literal-whitespace",
+        "strings-ncpos-set-membership",
+        "strings-ncpos-shared-utf8-byte",
+        "strings-ncpos-signed-starts",
+        "strings-ncpos-utf8-byte-starts",
+        "strings-ncposr-bom-composed-and-decomposed",
+        "strings-ncposr-empty-operands",
+        "strings-ncposr-inclusive-positions",
+        "strings-ncposr-literal-whitespace",
+        "strings-ncposr-set-membership",
+        "strings-ncposr-shared-utf8-byte",
+        "strings-ncposr-signed-starts",
+        "strings-ncposr-utf8-byte-starts",
+        "strings-pos-bom-composed-and-decomposed",
+        "strings-pos-empty-operands",
+        "strings-pos-inclusive-positions",
+        "strings-pos-literal-case-and-spaces",
+        "strings-pos-literal-whitespace",
+        "strings-pos-overlap-and-last-start",
+        "strings-pos-signed-starts",
+        "strings-pos-utf8-byte-starts",
+        "strings-posr-bom-composed-and-decomposed",
+        "strings-posr-empty-operands",
+        "strings-posr-inclusive-positions",
+        "strings-posr-literal-case-and-spaces",
+        "strings-posr-literal-whitespace",
+        "strings-posr-overlap-and-last-start",
+        "strings-posr-signed-starts",
+        "strings-posr-utf8-byte-starts"
+      ],
+      "id": "ci-cp05-ebe2b110db04-node",
+      "kind": "ci",
+      "commit": "d9cf6197938def5e0747455ea82ccd09c3e18132",
+      "url": "https://github.com/rybosome/tspice/actions/runs/46953246169/job/143720229327",
+      "observation": "The canonical job check-native (ubuntu-latest, 20) / run tested the source revision tree and exercised 9298 live comparisons without unexpected skips."
+    },
+    {
+      "backend": "wasm",
+      "command": "TSPICE_EXPECT_NATIVE=true pnpm run check:native:required",
+      "result": "passed",
+      "nativeRequired": true,
+      "sourceDigest": "e1219150089d76be2983d943bae5269bd8997d8ccdd9750f07d4b3ba6a749408",
+      "caseIds": [
+        "strings-cpos-bom-composed-and-decomposed",
+        "strings-cpos-empty-operands",
+        "strings-cpos-inclusive-positions",
+        "strings-cpos-literal-whitespace",
+        "strings-cpos-set-membership",
+        "strings-cpos-shared-utf8-byte",
+        "strings-cpos-signed-starts",
+        "strings-cpos-utf8-byte-starts",
+        "strings-cposr-bom-composed-and-decomposed",
+        "strings-cposr-empty-operands",
+        "strings-cposr-inclusive-positions",
+        "strings-cposr-literal-whitespace",
+        "strings-cposr-set-membership",
+        "strings-cposr-shared-utf8-byte",
+        "strings-cposr-signed-starts",
+        "strings-cposr-utf8-byte-starts",
+        "strings-esrchc-bom-and-no-unicode-casefold",
+        "strings-esrchc-empty-and-all-empty-tables",
+        "strings-esrchc-empty-versus-blank",
+        "strings-esrchc-first-equivalent-row",
+        "strings-esrchc-growing-and-shrinking-width",
+        "strings-esrchc-literal-punctuation-and-trailing-rows",
+        "strings-esrchc-portable-c-whitespace",
+        "strings-esrchc-wide-utf8-rows",
+        "strings-ncpos-bom-composed-and-decomposed",
+        "strings-ncpos-empty-operands",
+        "strings-ncpos-inclusive-positions",
+        "strings-ncpos-literal-whitespace",
+        "strings-ncpos-set-membership",
+        "strings-ncpos-shared-utf8-byte",
+        "strings-ncpos-signed-starts",
+        "strings-ncpos-utf8-byte-starts",
+        "strings-ncposr-bom-composed-and-decomposed",
+        "strings-ncposr-empty-operands",
+        "strings-ncposr-inclusive-positions",
+        "strings-ncposr-literal-whitespace",
+        "strings-ncposr-set-membership",
+        "strings-ncposr-shared-utf8-byte",
+        "strings-ncposr-signed-starts",
+        "strings-ncposr-utf8-byte-starts",
+        "strings-pos-bom-composed-and-decomposed",
+        "strings-pos-empty-operands",
+        "strings-pos-inclusive-positions",
+        "strings-pos-literal-case-and-spaces",
+        "strings-pos-literal-whitespace",
+        "strings-pos-overlap-and-last-start",
+        "strings-pos-signed-starts",
+        "strings-pos-utf8-byte-starts",
+        "strings-posr-bom-composed-and-decomposed",
+        "strings-posr-empty-operands",
+        "strings-posr-inclusive-positions",
+        "strings-posr-literal-case-and-spaces",
+        "strings-posr-literal-whitespace",
+        "strings-posr-overlap-and-last-start",
+        "strings-posr-signed-starts",
+        "strings-posr-utf8-byte-starts"
+      ],
+      "id": "local-cp05-ebe2b110db04-wasm",
+      "kind": "local",
+      "observation": "Required JS and native lanes passed locally on macOS arm64 with Node 22 and the locked SpiceyPy oracle at ebe2b110db04905133c17057425c55c6944291b2. The native-required lane executed 9298 live comparisons across both backends with zero unexpected skips. The local run logs and exit codes are retained with the checkpoint records."
+    },
+    {
+      "backend": "wasm",
+      "command": "TSPICE_EXPECT_NATIVE=true pnpm run check:native:required",
+      "result": "passed",
+      "nativeRequired": true,
+      "sourceDigest": "e1219150089d76be2983d943bae5269bd8997d8ccdd9750f07d4b3ba6a749408",
+      "caseIds": [
+        "strings-cpos-bom-composed-and-decomposed",
+        "strings-cpos-empty-operands",
+        "strings-cpos-inclusive-positions",
+        "strings-cpos-literal-whitespace",
+        "strings-cpos-set-membership",
+        "strings-cpos-shared-utf8-byte",
+        "strings-cpos-signed-starts",
+        "strings-cpos-utf8-byte-starts",
+        "strings-cposr-bom-composed-and-decomposed",
+        "strings-cposr-empty-operands",
+        "strings-cposr-inclusive-positions",
+        "strings-cposr-literal-whitespace",
+        "strings-cposr-set-membership",
+        "strings-cposr-shared-utf8-byte",
+        "strings-cposr-signed-starts",
+        "strings-cposr-utf8-byte-starts",
+        "strings-esrchc-bom-and-no-unicode-casefold",
+        "strings-esrchc-empty-and-all-empty-tables",
+        "strings-esrchc-empty-versus-blank",
+        "strings-esrchc-first-equivalent-row",
+        "strings-esrchc-growing-and-shrinking-width",
+        "strings-esrchc-literal-punctuation-and-trailing-rows",
+        "strings-esrchc-portable-c-whitespace",
+        "strings-esrchc-wide-utf8-rows",
+        "strings-ncpos-bom-composed-and-decomposed",
+        "strings-ncpos-empty-operands",
+        "strings-ncpos-inclusive-positions",
+        "strings-ncpos-literal-whitespace",
+        "strings-ncpos-set-membership",
+        "strings-ncpos-shared-utf8-byte",
+        "strings-ncpos-signed-starts",
+        "strings-ncpos-utf8-byte-starts",
+        "strings-ncposr-bom-composed-and-decomposed",
+        "strings-ncposr-empty-operands",
+        "strings-ncposr-inclusive-positions",
+        "strings-ncposr-literal-whitespace",
+        "strings-ncposr-set-membership",
+        "strings-ncposr-shared-utf8-byte",
+        "strings-ncposr-signed-starts",
+        "strings-ncposr-utf8-byte-starts",
+        "strings-pos-bom-composed-and-decomposed",
+        "strings-pos-empty-operands",
+        "strings-pos-inclusive-positions",
+        "strings-pos-literal-case-and-spaces",
+        "strings-pos-literal-whitespace",
+        "strings-pos-overlap-and-last-start",
+        "strings-pos-signed-starts",
+        "strings-pos-utf8-byte-starts",
+        "strings-posr-bom-composed-and-decomposed",
+        "strings-posr-empty-operands",
+        "strings-posr-inclusive-positions",
+        "strings-posr-literal-case-and-spaces",
+        "strings-posr-literal-whitespace",
+        "strings-posr-overlap-and-last-start",
+        "strings-posr-signed-starts",
+        "strings-posr-utf8-byte-starts"
+      ],
+      "id": "ci-cp05-ebe2b110db04-wasm",
+      "kind": "ci",
+      "commit": "d9cf6197938def5e0747455ea82ccd09c3e18132",
+      "url": "https://github.com/rybosome/tspice/actions/runs/46953246169/job/143720229327",
+      "observation": "The canonical job check-native (ubuntu-latest, 20) / run tested the source revision tree and exercised 9298 live comparisons without unexpected skips."
     }
   ],
   "routines": [
@@ -1248,11 +1524,15 @@
             "verified",
             "reviewed",
             "verified",
-            "reviewed"
+            "reviewed",
+            "verified"
           ],
           "route": "direct",
           "trace": "raw.cpos -> validated Node adapter and mutex-serialized native handler -> tspice_cpos -> cpos_c. Oracle: independent locked SpiceyPy cpos, calling the canonical entrypoint only with representable one-based starts.",
-          "executions": []
+          "executions": [
+            "local-cp05-ebe2b110db04-node",
+            "ci-cp05-ebe2b110db04-node"
+          ]
         },
         "wasm": {
           "history": [
@@ -1266,11 +1546,15 @@
             "verified",
             "reviewed",
             "verified",
-            "reviewed"
+            "reviewed",
+            "verified"
           ],
           "route": "direct",
           "trace": "raw.cpos -> WASM adapter, transactional allocations and typed module export -> tspice_cpos -> cpos_c. Oracle: independent locked SpiceyPy cpos, calling the canonical entrypoint only with representable one-based starts.",
-          "executions": []
+          "executions": [
+            "local-cp05-ebe2b110db04-wasm",
+            "ci-cp05-ebe2b110db04-wasm"
+          ]
         }
       }
     },
@@ -1357,11 +1641,15 @@
             "verified",
             "reviewed",
             "verified",
-            "reviewed"
+            "reviewed",
+            "verified"
           ],
           "route": "direct",
           "trace": "raw.cposr -> validated Node adapter and mutex-serialized native handler -> tspice_cposr -> cposr_c. Oracle: independent locked SpiceyPy cposr, calling the canonical entrypoint only with representable one-based starts.",
-          "executions": []
+          "executions": [
+            "local-cp05-ebe2b110db04-node",
+            "ci-cp05-ebe2b110db04-node"
+          ]
         },
         "wasm": {
           "history": [
@@ -1375,11 +1663,15 @@
             "verified",
             "reviewed",
             "verified",
-            "reviewed"
+            "reviewed",
+            "verified"
           ],
           "route": "direct",
           "trace": "raw.cposr -> WASM adapter, transactional allocations and typed module export -> tspice_cposr -> cposr_c. Oracle: independent locked SpiceyPy cposr, calling the canonical entrypoint only with representable one-based starts.",
-          "executions": []
+          "executions": [
+            "local-cp05-ebe2b110db04-wasm",
+            "ci-cp05-ebe2b110db04-wasm"
+          ]
         }
       }
     },
@@ -1466,11 +1758,15 @@
             "verified",
             "reviewed",
             "verified",
-            "reviewed"
+            "reviewed",
+            "verified"
           ],
           "route": "direct",
           "trace": "raw.ncpos -> validated Node adapter and mutex-serialized native handler -> tspice_ncpos -> ncpos_c. Oracle: independent locked SpiceyPy ncpos, calling the canonical entrypoint only with representable one-based starts.",
-          "executions": []
+          "executions": [
+            "local-cp05-ebe2b110db04-node",
+            "ci-cp05-ebe2b110db04-node"
+          ]
         },
         "wasm": {
           "history": [
@@ -1484,11 +1780,15 @@
             "verified",
             "reviewed",
             "verified",
-            "reviewed"
+            "reviewed",
+            "verified"
           ],
           "route": "direct",
           "trace": "raw.ncpos -> WASM adapter, transactional allocations and typed module export -> tspice_ncpos -> ncpos_c. Oracle: independent locked SpiceyPy ncpos, calling the canonical entrypoint only with representable one-based starts.",
-          "executions": []
+          "executions": [
+            "local-cp05-ebe2b110db04-wasm",
+            "ci-cp05-ebe2b110db04-wasm"
+          ]
         }
       }
     },
@@ -1575,11 +1875,15 @@
             "verified",
             "reviewed",
             "verified",
-            "reviewed"
+            "reviewed",
+            "verified"
           ],
           "route": "direct",
           "trace": "raw.ncposr -> validated Node adapter and mutex-serialized native handler -> tspice_ncposr -> ncposr_c. Oracle: independent locked SpiceyPy ncposr, calling the canonical entrypoint only with representable one-based starts.",
-          "executions": []
+          "executions": [
+            "local-cp05-ebe2b110db04-node",
+            "ci-cp05-ebe2b110db04-node"
+          ]
         },
         "wasm": {
           "history": [
@@ -1593,11 +1897,15 @@
             "verified",
             "reviewed",
             "verified",
-            "reviewed"
+            "reviewed",
+            "verified"
           ],
           "route": "direct",
           "trace": "raw.ncposr -> WASM adapter, transactional allocations and typed module export -> tspice_ncposr -> ncposr_c. Oracle: independent locked SpiceyPy ncposr, calling the canonical entrypoint only with representable one-based starts.",
-          "executions": []
+          "executions": [
+            "local-cp05-ebe2b110db04-wasm",
+            "ci-cp05-ebe2b110db04-wasm"
+          ]
         }
       }
     },
@@ -1684,11 +1992,15 @@
             "verified",
             "reviewed",
             "verified",
-            "reviewed"
+            "reviewed",
+            "verified"
           ],
           "route": "direct",
           "trace": "raw.pos -> validated Node adapter and mutex-serialized native handler -> tspice_pos -> pos_c. Oracle: independent locked SpiceyPy pos, calling the canonical entrypoint only with representable one-based starts.",
-          "executions": []
+          "executions": [
+            "local-cp05-ebe2b110db04-node",
+            "ci-cp05-ebe2b110db04-node"
+          ]
         },
         "wasm": {
           "history": [
@@ -1702,11 +2014,15 @@
             "verified",
             "reviewed",
             "verified",
-            "reviewed"
+            "reviewed",
+            "verified"
           ],
           "route": "direct",
           "trace": "raw.pos -> WASM adapter, transactional allocations and typed module export -> tspice_pos -> pos_c. Oracle: independent locked SpiceyPy pos, calling the canonical entrypoint only with representable one-based starts.",
-          "executions": []
+          "executions": [
+            "local-cp05-ebe2b110db04-wasm",
+            "ci-cp05-ebe2b110db04-wasm"
+          ]
         }
       }
     },
@@ -1793,11 +2109,15 @@
             "verified",
             "reviewed",
             "verified",
-            "reviewed"
+            "reviewed",
+            "verified"
           ],
           "route": "direct",
           "trace": "raw.posr -> validated Node adapter and mutex-serialized native handler -> tspice_posr -> posr_c. Oracle: independent locked SpiceyPy posr, calling the canonical entrypoint only with representable one-based starts.",
-          "executions": []
+          "executions": [
+            "local-cp05-ebe2b110db04-node",
+            "ci-cp05-ebe2b110db04-node"
+          ]
         },
         "wasm": {
           "history": [
@@ -1811,11 +2131,15 @@
             "verified",
             "reviewed",
             "verified",
-            "reviewed"
+            "reviewed",
+            "verified"
           ],
           "route": "direct",
           "trace": "raw.posr -> WASM adapter, transactional allocations and typed module export -> tspice_posr -> posr_c. Oracle: independent locked SpiceyPy posr, calling the canonical entrypoint only with representable one-based starts.",
-          "executions": []
+          "executions": [
+            "local-cp05-ebe2b110db04-wasm",
+            "ci-cp05-ebe2b110db04-wasm"
+          ]
         }
       }
     },
@@ -1906,11 +2230,15 @@
             "verified",
             "reviewed",
             "verified",
-            "reviewed"
+            "reviewed",
+            "verified"
           ],
           "route": "direct",
           "trace": "raw.esrchc -> validated Node adapter and mutex-serialized native handler -> tspice_esrchc -> esrchc_c. Oracle: independent pinned esrchc_c with typed NUL-terminated row table; eligible nonempty ASCII rows also cross-checked with SpiceyPy esrchc.",
-          "executions": []
+          "executions": [
+            "local-cp05-ebe2b110db04-node",
+            "ci-cp05-ebe2b110db04-node"
+          ]
         },
         "wasm": {
           "history": [
@@ -1924,11 +2252,15 @@
             "verified",
             "reviewed",
             "verified",
-            "reviewed"
+            "reviewed",
+            "verified"
           ],
           "route": "direct",
           "trace": "raw.esrchc -> WASM adapter, transactional allocations and typed module export -> tspice_esrchc -> esrchc_c. Oracle: independent pinned esrchc_c with typed NUL-terminated row table; eligible nonempty ASCII rows also cross-checked with SpiceyPy esrchc.",
-          "executions": []
+          "executions": [
+            "local-cp05-ebe2b110db04-wasm",
+            "ci-cp05-ebe2b110db04-wasm"
+          ]
         }
       }
     }

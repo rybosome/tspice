@@ -677,6 +677,214 @@
       "url": "https://github.com/rybosome/tspice/actions/runs/43573364855/job/132382270722",
       "observation": "Inspected successful Linux Node 22 native-required job 132382270722 on 337203c82401736275757e244afe315f86d9cca5: 2,472 registered Node/WASM live comparisons; 2,705 parity-package tests with no skips, including the native-required guard; 121 native wrapper, 727 WASM, 28 core and 150 facade tests passed.",
       "historical": true
+    },
+    {
+      "backend": "node",
+      "command": "TSPICE_EXPECT_NATIVE=true pnpm run check:native:required",
+      "result": "passed",
+      "nativeRequired": true,
+      "sourceDigest": "b746ed11a52b44ff6b3ac743b4ef280b4b2707d86b738c41b12f30a85a7d7dce",
+      "caseIds": [
+        "geometry-inrypl-excessive-plane",
+        "geometry-inrypl-excessive-vertex",
+        "geometry-inrypl-infinite",
+        "geometry-inrypl-oblique",
+        "geometry-inrypl-one",
+        "geometry-inrypl-zero",
+        "geometry-inrypl-zero-direction",
+        "geometry-nplnpt-axes",
+        "geometry-nplnpt-direction-scales",
+        "geometry-nplnpt-oblique",
+        "geometry-nplnpt-origin",
+        "geometry-nplnpt-zero-direction",
+        "geometry-nvp2pl-axis-sign",
+        "geometry-nvp2pl-scale",
+        "geometry-nvp2pl-through-origin",
+        "geometry-nvp2pl-varied-point",
+        "geometry-nvp2pl-zero-normal",
+        "geometry-pl2nvp-coordinate-planes",
+        "geometry-pl2nvp-distance-scales",
+        "geometry-pl2nvp-oblique",
+        "geometry-pl2nvp-origin",
+        "geometry-pl2psv-coordinate-planes",
+        "geometry-pl2psv-distance-scales",
+        "geometry-pl2psv-oblique",
+        "geometry-pl2psv-origin",
+        "geometry-psv2pl-coordinate-spans",
+        "geometry-psv2pl-oblique",
+        "geometry-psv2pl-parallel",
+        "geometry-psv2pl-scaled-spans",
+        "geometry-psv2pl-zero-first",
+        "geometry-psv2pl-zero-second",
+        "geometry-vprjp-already-in-plane",
+        "geometry-vprjp-axes",
+        "geometry-vprjp-oblique",
+        "geometry-vprjp-scales",
+        "geometry-vprjpi-conditioned",
+        "geometry-vprjpi-oblique",
+        "geometry-vprjpi-parallel",
+        "geometry-vprjpi-perpendicular"
+      ],
+      "id": "local-cp05-ebe2b110db04-node",
+      "kind": "local",
+      "observation": "Required JS and native lanes passed locally on macOS arm64 with Node 22 and the locked SpiceyPy oracle at ebe2b110db04905133c17057425c55c6944291b2. The native-required lane executed 9298 live comparisons across both backends with zero unexpected skips. The local run logs and exit codes are retained with the checkpoint records."
+    },
+    {
+      "backend": "node",
+      "command": "TSPICE_EXPECT_NATIVE=true pnpm run check:native:required",
+      "result": "passed",
+      "nativeRequired": true,
+      "sourceDigest": "b746ed11a52b44ff6b3ac743b4ef280b4b2707d86b738c41b12f30a85a7d7dce",
+      "caseIds": [
+        "geometry-inrypl-excessive-plane",
+        "geometry-inrypl-excessive-vertex",
+        "geometry-inrypl-infinite",
+        "geometry-inrypl-oblique",
+        "geometry-inrypl-one",
+        "geometry-inrypl-zero",
+        "geometry-inrypl-zero-direction",
+        "geometry-nplnpt-axes",
+        "geometry-nplnpt-direction-scales",
+        "geometry-nplnpt-oblique",
+        "geometry-nplnpt-origin",
+        "geometry-nplnpt-zero-direction",
+        "geometry-nvp2pl-axis-sign",
+        "geometry-nvp2pl-scale",
+        "geometry-nvp2pl-through-origin",
+        "geometry-nvp2pl-varied-point",
+        "geometry-nvp2pl-zero-normal",
+        "geometry-pl2nvp-coordinate-planes",
+        "geometry-pl2nvp-distance-scales",
+        "geometry-pl2nvp-oblique",
+        "geometry-pl2nvp-origin",
+        "geometry-pl2psv-coordinate-planes",
+        "geometry-pl2psv-distance-scales",
+        "geometry-pl2psv-oblique",
+        "geometry-pl2psv-origin",
+        "geometry-psv2pl-coordinate-spans",
+        "geometry-psv2pl-oblique",
+        "geometry-psv2pl-parallel",
+        "geometry-psv2pl-scaled-spans",
+        "geometry-psv2pl-zero-first",
+        "geometry-psv2pl-zero-second",
+        "geometry-vprjp-already-in-plane",
+        "geometry-vprjp-axes",
+        "geometry-vprjp-oblique",
+        "geometry-vprjp-scales",
+        "geometry-vprjpi-conditioned",
+        "geometry-vprjpi-oblique",
+        "geometry-vprjpi-parallel",
+        "geometry-vprjpi-perpendicular"
+      ],
+      "id": "ci-cp05-ebe2b110db04-node",
+      "kind": "ci",
+      "commit": "d9cf6197938def5e0747455ea82ccd09c3e18132",
+      "url": "https://github.com/rybosome/tspice/actions/runs/46953246169/job/143720229327",
+      "observation": "The canonical job check-native (ubuntu-latest, 20) / run tested the source revision tree and exercised 9298 live comparisons without unexpected skips."
+    },
+    {
+      "backend": "wasm",
+      "command": "TSPICE_EXPECT_NATIVE=true pnpm run check:native:required",
+      "result": "passed",
+      "nativeRequired": true,
+      "sourceDigest": "b746ed11a52b44ff6b3ac743b4ef280b4b2707d86b738c41b12f30a85a7d7dce",
+      "caseIds": [
+        "geometry-inrypl-excessive-plane",
+        "geometry-inrypl-excessive-vertex",
+        "geometry-inrypl-infinite",
+        "geometry-inrypl-oblique",
+        "geometry-inrypl-one",
+        "geometry-inrypl-zero",
+        "geometry-inrypl-zero-direction",
+        "geometry-nplnpt-axes",
+        "geometry-nplnpt-direction-scales",
+        "geometry-nplnpt-oblique",
+        "geometry-nplnpt-origin",
+        "geometry-nplnpt-zero-direction",
+        "geometry-nvp2pl-axis-sign",
+        "geometry-nvp2pl-scale",
+        "geometry-nvp2pl-through-origin",
+        "geometry-nvp2pl-varied-point",
+        "geometry-nvp2pl-zero-normal",
+        "geometry-pl2nvp-coordinate-planes",
+        "geometry-pl2nvp-distance-scales",
+        "geometry-pl2nvp-oblique",
+        "geometry-pl2nvp-origin",
+        "geometry-pl2psv-coordinate-planes",
+        "geometry-pl2psv-distance-scales",
+        "geometry-pl2psv-oblique",
+        "geometry-pl2psv-origin",
+        "geometry-psv2pl-coordinate-spans",
+        "geometry-psv2pl-oblique",
+        "geometry-psv2pl-parallel",
+        "geometry-psv2pl-scaled-spans",
+        "geometry-psv2pl-zero-first",
+        "geometry-psv2pl-zero-second",
+        "geometry-vprjp-already-in-plane",
+        "geometry-vprjp-axes",
+        "geometry-vprjp-oblique",
+        "geometry-vprjp-scales",
+        "geometry-vprjpi-conditioned",
+        "geometry-vprjpi-oblique",
+        "geometry-vprjpi-parallel",
+        "geometry-vprjpi-perpendicular"
+      ],
+      "id": "local-cp05-ebe2b110db04-wasm",
+      "kind": "local",
+      "observation": "Required JS and native lanes passed locally on macOS arm64 with Node 22 and the locked SpiceyPy oracle at ebe2b110db04905133c17057425c55c6944291b2. The native-required lane executed 9298 live comparisons across both backends with zero unexpected skips. The local run logs and exit codes are retained with the checkpoint records."
+    },
+    {
+      "backend": "wasm",
+      "command": "TSPICE_EXPECT_NATIVE=true pnpm run check:native:required",
+      "result": "passed",
+      "nativeRequired": true,
+      "sourceDigest": "b746ed11a52b44ff6b3ac743b4ef280b4b2707d86b738c41b12f30a85a7d7dce",
+      "caseIds": [
+        "geometry-inrypl-excessive-plane",
+        "geometry-inrypl-excessive-vertex",
+        "geometry-inrypl-infinite",
+        "geometry-inrypl-oblique",
+        "geometry-inrypl-one",
+        "geometry-inrypl-zero",
+        "geometry-inrypl-zero-direction",
+        "geometry-nplnpt-axes",
+        "geometry-nplnpt-direction-scales",
+        "geometry-nplnpt-oblique",
+        "geometry-nplnpt-origin",
+        "geometry-nplnpt-zero-direction",
+        "geometry-nvp2pl-axis-sign",
+        "geometry-nvp2pl-scale",
+        "geometry-nvp2pl-through-origin",
+        "geometry-nvp2pl-varied-point",
+        "geometry-nvp2pl-zero-normal",
+        "geometry-pl2nvp-coordinate-planes",
+        "geometry-pl2nvp-distance-scales",
+        "geometry-pl2nvp-oblique",
+        "geometry-pl2nvp-origin",
+        "geometry-pl2psv-coordinate-planes",
+        "geometry-pl2psv-distance-scales",
+        "geometry-pl2psv-oblique",
+        "geometry-pl2psv-origin",
+        "geometry-psv2pl-coordinate-spans",
+        "geometry-psv2pl-oblique",
+        "geometry-psv2pl-parallel",
+        "geometry-psv2pl-scaled-spans",
+        "geometry-psv2pl-zero-first",
+        "geometry-psv2pl-zero-second",
+        "geometry-vprjp-already-in-plane",
+        "geometry-vprjp-axes",
+        "geometry-vprjp-oblique",
+        "geometry-vprjp-scales",
+        "geometry-vprjpi-conditioned",
+        "geometry-vprjpi-oblique",
+        "geometry-vprjpi-parallel",
+        "geometry-vprjpi-perpendicular"
+      ],
+      "id": "ci-cp05-ebe2b110db04-wasm",
+      "kind": "ci",
+      "commit": "d9cf6197938def5e0747455ea82ccd09c3e18132",
+      "url": "https://github.com/rybosome/tspice/actions/runs/46953246169/job/143720229327",
+      "observation": "The canonical job check-native (ubuntu-latest, 20) / run tested the source revision tree and exercised 9298 live comparisons without unexpected skips."
     }
   ],
   "routines": [
@@ -729,11 +937,15 @@
             "verified",
             "reviewed",
             "verified",
-            "reviewed"
+            "reviewed",
+            "verified"
           ],
           "route": "direct",
           "trace": "raw.nvp2pl -> geometry adapter -> process-serialized native addon -> tspice_nvp2pl -> nvp2pl_c. The locked oracle calls sp.nvp2pl.",
-          "executions": []
+          "executions": [
+            "local-cp05-ebe2b110db04-node",
+            "ci-cp05-ebe2b110db04-node"
+          ]
         },
         "wasm": {
           "history": [
@@ -744,11 +956,15 @@
             "verified",
             "reviewed",
             "verified",
-            "reviewed"
+            "reviewed",
+            "verified"
           ],
           "route": "direct",
           "trace": "raw.nvp2pl -> geometry adapter -> module-owned scoped WASM buffers -> tspice_nvp2pl -> nvp2pl_c. The locked oracle calls sp.nvp2pl.",
-          "executions": []
+          "executions": [
+            "local-cp05-ebe2b110db04-wasm",
+            "ci-cp05-ebe2b110db04-wasm"
+          ]
         }
       }
     },
@@ -796,11 +1012,15 @@
             "verified",
             "reviewed",
             "verified",
-            "reviewed"
+            "reviewed",
+            "verified"
           ],
           "route": "direct",
           "trace": "raw.pl2nvp -> geometry adapter -> process-serialized native addon -> tspice_pl2nvp -> pl2nvp_c. The locked oracle calls sp.pl2nvp.",
-          "executions": []
+          "executions": [
+            "local-cp05-ebe2b110db04-node",
+            "ci-cp05-ebe2b110db04-node"
+          ]
         },
         "wasm": {
           "history": [
@@ -811,11 +1031,15 @@
             "verified",
             "reviewed",
             "verified",
-            "reviewed"
+            "reviewed",
+            "verified"
           ],
           "route": "direct",
           "trace": "raw.pl2nvp -> geometry adapter -> module-owned scoped WASM buffers -> tspice_pl2nvp -> pl2nvp_c. The locked oracle calls sp.pl2nvp.",
-          "executions": []
+          "executions": [
+            "local-cp05-ebe2b110db04-wasm",
+            "ci-cp05-ebe2b110db04-wasm"
+          ]
         }
       }
     },
@@ -863,11 +1087,15 @@
             "verified",
             "reviewed",
             "verified",
-            "reviewed"
+            "reviewed",
+            "verified"
           ],
           "route": "direct",
           "trace": "raw.pl2psv -> geometry adapter -> process-serialized native addon -> tspice_pl2psv -> pl2psv_c. The locked oracle calls sp.pl2psv.",
-          "executions": []
+          "executions": [
+            "local-cp05-ebe2b110db04-node",
+            "ci-cp05-ebe2b110db04-node"
+          ]
         },
         "wasm": {
           "history": [
@@ -878,11 +1106,15 @@
             "verified",
             "reviewed",
             "verified",
-            "reviewed"
+            "reviewed",
+            "verified"
           ],
           "route": "direct",
           "trace": "raw.pl2psv -> geometry adapter -> module-owned scoped WASM buffers -> tspice_pl2psv -> pl2psv_c. The locked oracle calls sp.pl2psv.",
-          "executions": []
+          "executions": [
+            "local-cp05-ebe2b110db04-wasm",
+            "ci-cp05-ebe2b110db04-wasm"
+          ]
         }
       }
     },
@@ -940,11 +1172,15 @@
             "verified",
             "reviewed",
             "verified",
-            "reviewed"
+            "reviewed",
+            "verified"
           ],
           "route": "direct",
           "trace": "raw.psv2pl -> geometry adapter -> process-serialized native addon -> tspice_psv2pl -> psv2pl_c. The locked oracle calls sp.psv2pl.",
-          "executions": []
+          "executions": [
+            "local-cp05-ebe2b110db04-node",
+            "ci-cp05-ebe2b110db04-node"
+          ]
         },
         "wasm": {
           "history": [
@@ -955,11 +1191,15 @@
             "verified",
             "reviewed",
             "verified",
-            "reviewed"
+            "reviewed",
+            "verified"
           ],
           "route": "direct",
           "trace": "raw.psv2pl -> geometry adapter -> module-owned scoped WASM buffers -> tspice_psv2pl -> psv2pl_c. The locked oracle calls sp.psv2pl.",
-          "executions": []
+          "executions": [
+            "local-cp05-ebe2b110db04-wasm",
+            "ci-cp05-ebe2b110db04-wasm"
+          ]
         }
       }
     },
@@ -1022,11 +1262,15 @@
             "verified",
             "reviewed",
             "verified",
-            "reviewed"
+            "reviewed",
+            "verified"
           ],
           "route": "direct",
           "trace": "raw.inrypl -> geometry adapter -> process-serialized native addon -> tspice_inrypl -> inrypl_c. The locked oracle calls sp.inrypl.",
-          "executions": []
+          "executions": [
+            "local-cp05-ebe2b110db04-node",
+            "ci-cp05-ebe2b110db04-node"
+          ]
         },
         "wasm": {
           "history": [
@@ -1037,11 +1281,15 @@
             "verified",
             "reviewed",
             "verified",
-            "reviewed"
+            "reviewed",
+            "verified"
           ],
           "route": "direct",
           "trace": "raw.inrypl -> geometry adapter -> module-owned scoped WASM buffers -> tspice_inrypl -> inrypl_c. The locked oracle calls sp.inrypl.",
-          "executions": []
+          "executions": [
+            "local-cp05-ebe2b110db04-wasm",
+            "ci-cp05-ebe2b110db04-wasm"
+          ]
         }
       }
     },
@@ -1089,11 +1337,15 @@
             "verified",
             "reviewed",
             "verified",
-            "reviewed"
+            "reviewed",
+            "verified"
           ],
           "route": "direct",
           "trace": "raw.vprjp -> geometry adapter -> process-serialized native addon -> tspice_vprjp -> vprjp_c. The locked oracle calls sp.vprjp.",
-          "executions": []
+          "executions": [
+            "local-cp05-ebe2b110db04-node",
+            "ci-cp05-ebe2b110db04-node"
+          ]
         },
         "wasm": {
           "history": [
@@ -1104,11 +1356,15 @@
             "verified",
             "reviewed",
             "verified",
-            "reviewed"
+            "reviewed",
+            "verified"
           ],
           "route": "direct",
           "trace": "raw.vprjp -> geometry adapter -> module-owned scoped WASM buffers -> tspice_vprjp -> vprjp_c. The locked oracle calls sp.vprjp.",
-          "executions": []
+          "executions": [
+            "local-cp05-ebe2b110db04-wasm",
+            "ci-cp05-ebe2b110db04-wasm"
+          ]
         }
       }
     },
@@ -1156,11 +1412,15 @@
             "verified",
             "reviewed",
             "verified",
-            "reviewed"
+            "reviewed",
+            "verified"
           ],
           "route": "direct",
           "trace": "raw.vprjpi -> geometry adapter -> process-serialized native addon -> tspice_vprjpi -> vprjpi_c. The locked oracle calls sp.vprjpi.",
-          "executions": []
+          "executions": [
+            "local-cp05-ebe2b110db04-node",
+            "ci-cp05-ebe2b110db04-node"
+          ]
         },
         "wasm": {
           "history": [
@@ -1171,11 +1431,15 @@
             "verified",
             "reviewed",
             "verified",
-            "reviewed"
+            "reviewed",
+            "verified"
           ],
           "route": "direct",
           "trace": "raw.vprjpi -> geometry adapter -> module-owned scoped WASM buffers -> tspice_vprjpi -> vprjpi_c. The locked oracle calls sp.vprjpi.",
-          "executions": []
+          "executions": [
+            "local-cp05-ebe2b110db04-wasm",
+            "ci-cp05-ebe2b110db04-wasm"
+          ]
         }
       }
     },
@@ -1228,11 +1492,15 @@
             "verified",
             "reviewed",
             "verified",
-            "reviewed"
+            "reviewed",
+            "verified"
           ],
           "route": "direct",
           "trace": "raw.nplnpt -> geometry adapter -> process-serialized native addon -> tspice_nplnpt -> nplnpt_c. The locked oracle calls sp.nplnpt.",
-          "executions": []
+          "executions": [
+            "local-cp05-ebe2b110db04-node",
+            "ci-cp05-ebe2b110db04-node"
+          ]
         },
         "wasm": {
           "history": [
@@ -1243,11 +1511,15 @@
             "verified",
             "reviewed",
             "verified",
-            "reviewed"
+            "reviewed",
+            "verified"
           ],
           "route": "direct",
           "trace": "raw.nplnpt -> geometry adapter -> module-owned scoped WASM buffers -> tspice_nplnpt -> nplnpt_c. The locked oracle calls sp.nplnpt.",
-          "executions": []
+          "executions": [
+            "local-cp05-ebe2b110db04-wasm",
+            "ci-cp05-ebe2b110db04-wasm"
+          ]
         }
       }
     }

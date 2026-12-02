@@ -344,6 +344,286 @@
       "url": "https://github.com/rybosome/tspice/actions/runs/43591172251/job/132436008369",
       "observation": "Inspected successful Linux Node 22 native-required job 132436008369 on fd1e2a3b029d254b0af6164b5f28e0fa862a729c: 2,640 registered Node/WASM live comparisons; 2,894 parity-package tests with no skips, including the native-required guard; 84 native wrapper, 750 WASM, 28 core and 150 facade tests passed.",
       "historical": true
+    },
+    {
+      "backend": "node",
+      "command": "TSPICE_EXPECT_NATIVE=true pnpm run check:native:required",
+      "result": "passed",
+      "nativeRequired": true,
+      "sourceDigest": "e15a5e61dc49e6e7d915d5a32032717ffef66570d9f746813694851f12911679",
+      "caseIds": [
+        "dsk-illum_pl02-geometry",
+        "dsk-illum_pl02-opposing-facets",
+        "dsk-illum_pl02-opposite-observer",
+        "dsk-illum_pl02-origin",
+        "dsk-illum_pl02-reception",
+        "dsk-illum_pl02-segment-target",
+        "dsk-illum_pl02-transmission",
+        "dsk-illum_pl02-unknown-target",
+        "dsk-illum_plid_pl02-geometry",
+        "dsk-illum_plid_pl02-opposing-facets",
+        "dsk-illum_plid_pl02-opposite-observer",
+        "dsk-illum_plid_pl02-plate-index",
+        "dsk-illum_plid_pl02-reception",
+        "dsk-illum_plid_pl02-rectangular-parameterization",
+        "dsk-illum_plid_pl02-segment-target",
+        "dsk-illum_plid_pl02-transmission",
+        "dsk-illum_plid_pl02-unknown-target",
+        "dsk-limb_pl02-dense-order",
+        "dsk-limb_pl02-fixed-frame",
+        "dsk-limb_pl02-geometry",
+        "dsk-limb_pl02-negative-count",
+        "dsk-limb_pl02-reception",
+        "dsk-limb_pl02-segment-target",
+        "dsk-limb_pl02-unknown-frame",
+        "dsk-limb_pl02-unknown-target",
+        "dsk-limb_pl02-zero-count",
+        "dsk-llgrid_pl02-empty",
+        "dsk-llgrid_pl02-miss",
+        "dsk-llgrid_pl02-periodic",
+        "dsk-llgrid_pl02-rectangular",
+        "dsk-llgrid_pl02-repeated",
+        "dsk-llgrid_pl02-signed-faces",
+        "dsk-subpt_pl02-geometry",
+        "dsk-subpt_pl02-method",
+        "dsk-subpt_pl02-method-error",
+        "dsk-subpt_pl02-observer",
+        "dsk-subpt_pl02-reception",
+        "dsk-subpt_pl02-segment-target",
+        "dsk-subpt_pl02-transmission",
+        "dsk-subpt_pl02-unknown-target",
+        "dsk-subsol_pl02-geometry",
+        "dsk-subsol_pl02-method",
+        "dsk-subsol_pl02-method-error",
+        "dsk-subsol_pl02-observer",
+        "dsk-subsol_pl02-reception",
+        "dsk-subsol_pl02-segment-target",
+        "dsk-subsol_pl02-transmission",
+        "dsk-subsol_pl02-unknown-target",
+        "dsk-term_pl02-dense-order",
+        "dsk-term_pl02-geometry",
+        "dsk-term_pl02-negative-count",
+        "dsk-term_pl02-reception",
+        "dsk-term_pl02-segment-target",
+        "dsk-term_pl02-shadow-type",
+        "dsk-term_pl02-unknown-source",
+        "dsk-term_pl02-unknown-target",
+        "dsk-term_pl02-zero-count"
+      ],
+      "id": "local-cp05-ebe2b110db04-node",
+      "kind": "local",
+      "observation": "Required JS and native lanes passed locally on macOS arm64 with Node 22 and the locked SpiceyPy oracle at ebe2b110db04905133c17057425c55c6944291b2. The native-required lane executed 9298 live comparisons across both backends with zero unexpected skips. The local run logs and exit codes are retained with the checkpoint records."
+    },
+    {
+      "backend": "node",
+      "command": "TSPICE_EXPECT_NATIVE=true pnpm run check:native:required",
+      "result": "passed",
+      "nativeRequired": true,
+      "sourceDigest": "e15a5e61dc49e6e7d915d5a32032717ffef66570d9f746813694851f12911679",
+      "caseIds": [
+        "dsk-illum_pl02-geometry",
+        "dsk-illum_pl02-opposing-facets",
+        "dsk-illum_pl02-opposite-observer",
+        "dsk-illum_pl02-origin",
+        "dsk-illum_pl02-reception",
+        "dsk-illum_pl02-segment-target",
+        "dsk-illum_pl02-transmission",
+        "dsk-illum_pl02-unknown-target",
+        "dsk-illum_plid_pl02-geometry",
+        "dsk-illum_plid_pl02-opposing-facets",
+        "dsk-illum_plid_pl02-opposite-observer",
+        "dsk-illum_plid_pl02-plate-index",
+        "dsk-illum_plid_pl02-reception",
+        "dsk-illum_plid_pl02-rectangular-parameterization",
+        "dsk-illum_plid_pl02-segment-target",
+        "dsk-illum_plid_pl02-transmission",
+        "dsk-illum_plid_pl02-unknown-target",
+        "dsk-limb_pl02-dense-order",
+        "dsk-limb_pl02-fixed-frame",
+        "dsk-limb_pl02-geometry",
+        "dsk-limb_pl02-negative-count",
+        "dsk-limb_pl02-reception",
+        "dsk-limb_pl02-segment-target",
+        "dsk-limb_pl02-unknown-frame",
+        "dsk-limb_pl02-unknown-target",
+        "dsk-limb_pl02-zero-count",
+        "dsk-llgrid_pl02-empty",
+        "dsk-llgrid_pl02-miss",
+        "dsk-llgrid_pl02-periodic",
+        "dsk-llgrid_pl02-rectangular",
+        "dsk-llgrid_pl02-repeated",
+        "dsk-llgrid_pl02-signed-faces",
+        "dsk-subpt_pl02-geometry",
+        "dsk-subpt_pl02-method",
+        "dsk-subpt_pl02-method-error",
+        "dsk-subpt_pl02-observer",
+        "dsk-subpt_pl02-reception",
+        "dsk-subpt_pl02-segment-target",
+        "dsk-subpt_pl02-transmission",
+        "dsk-subpt_pl02-unknown-target",
+        "dsk-subsol_pl02-geometry",
+        "dsk-subsol_pl02-method",
+        "dsk-subsol_pl02-method-error",
+        "dsk-subsol_pl02-observer",
+        "dsk-subsol_pl02-reception",
+        "dsk-subsol_pl02-segment-target",
+        "dsk-subsol_pl02-transmission",
+        "dsk-subsol_pl02-unknown-target",
+        "dsk-term_pl02-dense-order",
+        "dsk-term_pl02-geometry",
+        "dsk-term_pl02-negative-count",
+        "dsk-term_pl02-reception",
+        "dsk-term_pl02-segment-target",
+        "dsk-term_pl02-shadow-type",
+        "dsk-term_pl02-unknown-source",
+        "dsk-term_pl02-unknown-target",
+        "dsk-term_pl02-zero-count"
+      ],
+      "id": "ci-cp05-ebe2b110db04-node",
+      "kind": "ci",
+      "commit": "d9cf6197938def5e0747455ea82ccd09c3e18132",
+      "url": "https://github.com/rybosome/tspice/actions/runs/46953246169/job/143720229327",
+      "observation": "The canonical job check-native (ubuntu-latest, 20) / run tested the source revision tree and exercised 9298 live comparisons without unexpected skips."
+    },
+    {
+      "backend": "wasm",
+      "command": "TSPICE_EXPECT_NATIVE=true pnpm run check:native:required",
+      "result": "passed",
+      "nativeRequired": true,
+      "sourceDigest": "e15a5e61dc49e6e7d915d5a32032717ffef66570d9f746813694851f12911679",
+      "caseIds": [
+        "dsk-illum_pl02-geometry",
+        "dsk-illum_pl02-opposing-facets",
+        "dsk-illum_pl02-opposite-observer",
+        "dsk-illum_pl02-origin",
+        "dsk-illum_pl02-reception",
+        "dsk-illum_pl02-segment-target",
+        "dsk-illum_pl02-transmission",
+        "dsk-illum_pl02-unknown-target",
+        "dsk-illum_plid_pl02-geometry",
+        "dsk-illum_plid_pl02-opposing-facets",
+        "dsk-illum_plid_pl02-opposite-observer",
+        "dsk-illum_plid_pl02-plate-index",
+        "dsk-illum_plid_pl02-reception",
+        "dsk-illum_plid_pl02-rectangular-parameterization",
+        "dsk-illum_plid_pl02-segment-target",
+        "dsk-illum_plid_pl02-transmission",
+        "dsk-illum_plid_pl02-unknown-target",
+        "dsk-limb_pl02-dense-order",
+        "dsk-limb_pl02-fixed-frame",
+        "dsk-limb_pl02-geometry",
+        "dsk-limb_pl02-negative-count",
+        "dsk-limb_pl02-reception",
+        "dsk-limb_pl02-segment-target",
+        "dsk-limb_pl02-unknown-frame",
+        "dsk-limb_pl02-unknown-target",
+        "dsk-limb_pl02-zero-count",
+        "dsk-llgrid_pl02-empty",
+        "dsk-llgrid_pl02-miss",
+        "dsk-llgrid_pl02-periodic",
+        "dsk-llgrid_pl02-rectangular",
+        "dsk-llgrid_pl02-repeated",
+        "dsk-llgrid_pl02-signed-faces",
+        "dsk-subpt_pl02-geometry",
+        "dsk-subpt_pl02-method",
+        "dsk-subpt_pl02-method-error",
+        "dsk-subpt_pl02-observer",
+        "dsk-subpt_pl02-reception",
+        "dsk-subpt_pl02-segment-target",
+        "dsk-subpt_pl02-transmission",
+        "dsk-subpt_pl02-unknown-target",
+        "dsk-subsol_pl02-geometry",
+        "dsk-subsol_pl02-method",
+        "dsk-subsol_pl02-method-error",
+        "dsk-subsol_pl02-observer",
+        "dsk-subsol_pl02-reception",
+        "dsk-subsol_pl02-segment-target",
+        "dsk-subsol_pl02-transmission",
+        "dsk-subsol_pl02-unknown-target",
+        "dsk-term_pl02-dense-order",
+        "dsk-term_pl02-geometry",
+        "dsk-term_pl02-negative-count",
+        "dsk-term_pl02-reception",
+        "dsk-term_pl02-segment-target",
+        "dsk-term_pl02-shadow-type",
+        "dsk-term_pl02-unknown-source",
+        "dsk-term_pl02-unknown-target",
+        "dsk-term_pl02-zero-count"
+      ],
+      "id": "local-cp05-ebe2b110db04-wasm",
+      "kind": "local",
+      "observation": "Required JS and native lanes passed locally on macOS arm64 with Node 22 and the locked SpiceyPy oracle at ebe2b110db04905133c17057425c55c6944291b2. The native-required lane executed 9298 live comparisons across both backends with zero unexpected skips. The local run logs and exit codes are retained with the checkpoint records."
+    },
+    {
+      "backend": "wasm",
+      "command": "TSPICE_EXPECT_NATIVE=true pnpm run check:native:required",
+      "result": "passed",
+      "nativeRequired": true,
+      "sourceDigest": "e15a5e61dc49e6e7d915d5a32032717ffef66570d9f746813694851f12911679",
+      "caseIds": [
+        "dsk-illum_pl02-geometry",
+        "dsk-illum_pl02-opposing-facets",
+        "dsk-illum_pl02-opposite-observer",
+        "dsk-illum_pl02-origin",
+        "dsk-illum_pl02-reception",
+        "dsk-illum_pl02-segment-target",
+        "dsk-illum_pl02-transmission",
+        "dsk-illum_pl02-unknown-target",
+        "dsk-illum_plid_pl02-geometry",
+        "dsk-illum_plid_pl02-opposing-facets",
+        "dsk-illum_plid_pl02-opposite-observer",
+        "dsk-illum_plid_pl02-plate-index",
+        "dsk-illum_plid_pl02-reception",
+        "dsk-illum_plid_pl02-rectangular-parameterization",
+        "dsk-illum_plid_pl02-segment-target",
+        "dsk-illum_plid_pl02-transmission",
+        "dsk-illum_plid_pl02-unknown-target",
+        "dsk-limb_pl02-dense-order",
+        "dsk-limb_pl02-fixed-frame",
+        "dsk-limb_pl02-geometry",
+        "dsk-limb_pl02-negative-count",
+        "dsk-limb_pl02-reception",
+        "dsk-limb_pl02-segment-target",
+        "dsk-limb_pl02-unknown-frame",
+        "dsk-limb_pl02-unknown-target",
+        "dsk-limb_pl02-zero-count",
+        "dsk-llgrid_pl02-empty",
+        "dsk-llgrid_pl02-miss",
+        "dsk-llgrid_pl02-periodic",
+        "dsk-llgrid_pl02-rectangular",
+        "dsk-llgrid_pl02-repeated",
+        "dsk-llgrid_pl02-signed-faces",
+        "dsk-subpt_pl02-geometry",
+        "dsk-subpt_pl02-method",
+        "dsk-subpt_pl02-method-error",
+        "dsk-subpt_pl02-observer",
+        "dsk-subpt_pl02-reception",
+        "dsk-subpt_pl02-segment-target",
+        "dsk-subpt_pl02-transmission",
+        "dsk-subpt_pl02-unknown-target",
+        "dsk-subsol_pl02-geometry",
+        "dsk-subsol_pl02-method",
+        "dsk-subsol_pl02-method-error",
+        "dsk-subsol_pl02-observer",
+        "dsk-subsol_pl02-reception",
+        "dsk-subsol_pl02-segment-target",
+        "dsk-subsol_pl02-transmission",
+        "dsk-subsol_pl02-unknown-target",
+        "dsk-term_pl02-dense-order",
+        "dsk-term_pl02-geometry",
+        "dsk-term_pl02-negative-count",
+        "dsk-term_pl02-reception",
+        "dsk-term_pl02-segment-target",
+        "dsk-term_pl02-shadow-type",
+        "dsk-term_pl02-unknown-source",
+        "dsk-term_pl02-unknown-target",
+        "dsk-term_pl02-zero-count"
+      ],
+      "id": "ci-cp05-ebe2b110db04-wasm",
+      "kind": "ci",
+      "commit": "d9cf6197938def5e0747455ea82ccd09c3e18132",
+      "url": "https://github.com/rybosome/tspice/actions/runs/46953246169/job/143720229327",
+      "observation": "The canonical job check-native (ubuntu-latest, 20) / run tested the source revision tree and exercised 9298 live comparisons without unexpected skips."
     }
   ],
   "routines": [
@@ -424,16 +704,34 @@
       "findings": [],
       "backends": {
         "node": {
-          "history": ["unreviewed", "reviewed", "verified", "reviewed"],
+          "history": [
+            "unreviewed",
+            "reviewed",
+            "verified",
+            "reviewed",
+            "verified"
+          ],
           "route": "direct",
           "trace": "DskApi.illum_pl02 -> checked Node N-API callback with owned typed arrays -> tspice_illum_pl02 -> external unsuffixed illum_pl02. Compare independently typed locked SpiceyPy library outputs.",
-          "executions": []
+          "executions": [
+            "local-cp05-ebe2b110db04-node",
+            "ci-cp05-ebe2b110db04-node"
+          ]
         },
         "wasm": {
-          "history": ["unreviewed", "reviewed", "verified", "reviewed"],
+          "history": [
+            "unreviewed",
+            "reviewed",
+            "verified",
+            "reviewed",
+            "verified"
+          ],
           "route": "direct",
           "trace": "DskApi.illum_pl02 -> checked WASM adapter with bounded allocations and 2 MiB traversal stack -> tspice_illum_pl02 -> external unsuffixed illum_pl02. Compare independently typed locked SpiceyPy library outputs.",
-          "executions": []
+          "executions": [
+            "local-cp05-ebe2b110db04-wasm",
+            "ci-cp05-ebe2b110db04-wasm"
+          ]
         }
       }
     },
@@ -524,16 +822,34 @@
       "findings": [],
       "backends": {
         "node": {
-          "history": ["unreviewed", "reviewed", "verified", "reviewed"],
+          "history": [
+            "unreviewed",
+            "reviewed",
+            "verified",
+            "reviewed",
+            "verified"
+          ],
           "route": "direct",
           "trace": "DskApi.illum_plid_pl02 -> checked Node N-API callback with owned typed arrays -> tspice_illum_plid_pl02 -> external unsuffixed illum_plid_pl02. Compare independently typed locked SpiceyPy library outputs.",
-          "executions": []
+          "executions": [
+            "local-cp05-ebe2b110db04-node",
+            "ci-cp05-ebe2b110db04-node"
+          ]
         },
         "wasm": {
-          "history": ["unreviewed", "reviewed", "verified", "reviewed"],
+          "history": [
+            "unreviewed",
+            "reviewed",
+            "verified",
+            "reviewed",
+            "verified"
+          ],
           "route": "direct",
           "trace": "DskApi.illum_plid_pl02 -> checked WASM adapter with bounded allocations and 2 MiB traversal stack -> tspice_illum_plid_pl02 -> external unsuffixed illum_plid_pl02. Compare independently typed locked SpiceyPy library outputs.",
-          "executions": []
+          "executions": [
+            "local-cp05-ebe2b110db04-wasm",
+            "ci-cp05-ebe2b110db04-wasm"
+          ]
         }
       }
     },
@@ -637,11 +953,15 @@
             "needs-repair",
             "reviewed",
             "verified",
-            "reviewed"
+            "reviewed",
+            "verified"
           ],
           "route": "direct",
           "trace": "DskApi.limb_pl02 -> checked Node N-API callback with owned typed arrays -> tspice_limb_pl02 -> external unsuffixed limb_pl02. Compare independently typed locked SpiceyPy library outputs.",
-          "executions": []
+          "executions": [
+            "local-cp05-ebe2b110db04-node",
+            "ci-cp05-ebe2b110db04-node"
+          ]
         },
         "wasm": {
           "history": [
@@ -649,11 +969,15 @@
             "needs-repair",
             "reviewed",
             "verified",
-            "reviewed"
+            "reviewed",
+            "verified"
           ],
           "route": "direct",
           "trace": "DskApi.limb_pl02 -> checked WASM adapter with bounded allocations and 2 MiB traversal stack -> tspice_limb_pl02 -> external unsuffixed limb_pl02. Compare independently typed locked SpiceyPy library outputs.",
-          "executions": []
+          "executions": [
+            "local-cp05-ebe2b110db04-wasm",
+            "ci-cp05-ebe2b110db04-wasm"
+          ]
         }
       }
     },
@@ -719,16 +1043,34 @@
       "findings": [],
       "backends": {
         "node": {
-          "history": ["unreviewed", "reviewed", "verified", "reviewed"],
+          "history": [
+            "unreviewed",
+            "reviewed",
+            "verified",
+            "reviewed",
+            "verified"
+          ],
           "route": "direct",
           "trace": "DskApi.llgrid_pl02 -> checked Node N-API callback with owned typed arrays -> tspice_llgrid_pl02 -> external unsuffixed llgrid_pl02. Compare independently typed locked SpiceyPy library outputs.",
-          "executions": []
+          "executions": [
+            "local-cp05-ebe2b110db04-node",
+            "ci-cp05-ebe2b110db04-node"
+          ]
         },
         "wasm": {
-          "history": ["unreviewed", "reviewed", "verified", "reviewed"],
+          "history": [
+            "unreviewed",
+            "reviewed",
+            "verified",
+            "reviewed",
+            "verified"
+          ],
           "route": "direct",
           "trace": "DskApi.llgrid_pl02 -> checked WASM adapter with bounded allocations and 2 MiB traversal stack -> tspice_llgrid_pl02 -> external unsuffixed llgrid_pl02. Compare independently typed locked SpiceyPy library outputs.",
-          "executions": []
+          "executions": [
+            "local-cp05-ebe2b110db04-wasm",
+            "ci-cp05-ebe2b110db04-wasm"
+          ]
         }
       }
     },
@@ -809,16 +1151,34 @@
       "findings": [],
       "backends": {
         "node": {
-          "history": ["unreviewed", "reviewed", "verified", "reviewed"],
+          "history": [
+            "unreviewed",
+            "reviewed",
+            "verified",
+            "reviewed",
+            "verified"
+          ],
           "route": "direct",
           "trace": "DskApi.subpt_pl02 -> checked Node N-API callback with owned typed arrays -> tspice_subpt_pl02 -> external unsuffixed subpt_pl02. Compare independently typed locked SpiceyPy library outputs.",
-          "executions": []
+          "executions": [
+            "local-cp05-ebe2b110db04-node",
+            "ci-cp05-ebe2b110db04-node"
+          ]
         },
         "wasm": {
-          "history": ["unreviewed", "reviewed", "verified", "reviewed"],
+          "history": [
+            "unreviewed",
+            "reviewed",
+            "verified",
+            "reviewed",
+            "verified"
+          ],
           "route": "direct",
           "trace": "DskApi.subpt_pl02 -> checked WASM adapter with bounded allocations and 2 MiB traversal stack -> tspice_subpt_pl02 -> external unsuffixed subpt_pl02. Compare independently typed locked SpiceyPy library outputs.",
-          "executions": []
+          "executions": [
+            "local-cp05-ebe2b110db04-wasm",
+            "ci-cp05-ebe2b110db04-wasm"
+          ]
         }
       }
     },
@@ -917,11 +1277,15 @@
             "needs-repair",
             "reviewed",
             "verified",
-            "reviewed"
+            "reviewed",
+            "verified"
           ],
           "route": "direct",
           "trace": "DskApi.subsol_pl02 -> checked Node N-API callback with owned typed arrays -> tspice_subsol_pl02 -> external unsuffixed subsol_pl02. Compare independently typed locked SpiceyPy library outputs.",
-          "executions": []
+          "executions": [
+            "local-cp05-ebe2b110db04-node",
+            "ci-cp05-ebe2b110db04-node"
+          ]
         },
         "wasm": {
           "history": [
@@ -929,11 +1293,15 @@
             "needs-repair",
             "reviewed",
             "verified",
-            "reviewed"
+            "reviewed",
+            "verified"
           ],
           "route": "direct",
           "trace": "DskApi.subsol_pl02 -> checked WASM adapter with bounded allocations and 2 MiB traversal stack -> tspice_subsol_pl02 -> external unsuffixed subsol_pl02. Compare independently typed locked SpiceyPy library outputs.",
-          "executions": []
+          "executions": [
+            "local-cp05-ebe2b110db04-wasm",
+            "ci-cp05-ebe2b110db04-wasm"
+          ]
         }
       }
     },
@@ -1037,11 +1405,15 @@
             "needs-repair",
             "reviewed",
             "verified",
-            "reviewed"
+            "reviewed",
+            "verified"
           ],
           "route": "direct",
           "trace": "DskApi.term_pl02 -> checked Node N-API callback with owned typed arrays -> tspice_term_pl02 -> external unsuffixed term_pl02. Compare independently typed locked SpiceyPy library outputs.",
-          "executions": []
+          "executions": [
+            "local-cp05-ebe2b110db04-node",
+            "ci-cp05-ebe2b110db04-node"
+          ]
         },
         "wasm": {
           "history": [
@@ -1049,11 +1421,15 @@
             "needs-repair",
             "reviewed",
             "verified",
-            "reviewed"
+            "reviewed",
+            "verified"
           ],
           "route": "direct",
           "trace": "DskApi.term_pl02 -> checked WASM adapter with bounded allocations and 2 MiB traversal stack -> tspice_term_pl02 -> external unsuffixed term_pl02. Compare independently typed locked SpiceyPy library outputs.",
-          "executions": []
+          "executions": [
+            "local-cp05-ebe2b110db04-wasm",
+            "ci-cp05-ebe2b110db04-wasm"
+          ]
         }
       }
     }

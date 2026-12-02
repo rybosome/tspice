@@ -642,6 +642,298 @@
       "url": "https://github.com/rybosome/tspice/actions/runs/43591172251/job/132436008369",
       "observation": "Inspected successful Linux Node 22 native-required job 132436008369 on fd1e2a3b029d254b0af6164b5f28e0fa862a729c: 2,640 registered Node/WASM live comparisons; 2,894 parity-package tests with no skips, including the native-required guard; 84 native wrapper, 750 WASM, 28 core and 150 facade tests passed.",
       "historical": true
+    },
+    {
+      "backend": "node",
+      "command": "TSPICE_EXPECT_NATIVE=true pnpm run check:native:required",
+      "result": "passed",
+      "nativeRequired": true,
+      "sourceDigest": "8beb442efc6bb9ab201434ac87c462745b56775ae8cd3a7f1dc2c33da009c636",
+      "caseIds": [
+        "geometry-latsrf-bad-method",
+        "geometry-latsrf-disconnected-surface",
+        "geometry-latsrf-ellipsoid",
+        "geometry-latsrf-empty-grid",
+        "geometry-latsrf-empty-text",
+        "geometry-latsrf-no-segment",
+        "geometry-latsrf-outermost",
+        "geometry-latsrf-rotated-frame",
+        "geometry-latsrf-selected-shape",
+        "geometry-latsrf-uncovered-ray",
+        "geometry-latsrf-unknown-target",
+        "geometry-latsrf-wrong-center",
+        "geometry-limbpt-capacity",
+        "geometry-limbpt-ellipsoid-cuts",
+        "geometry-limbpt-empty-cut-rows",
+        "geometry-limbpt-empty-method",
+        "geometry-limbpt-guided-facets",
+        "geometry-limbpt-invalid-locus",
+        "geometry-limbpt-invalid-search-step",
+        "geometry-limbpt-locus-and-aberration",
+        "geometry-limbpt-missing-observer",
+        "geometry-limbpt-multi-point-cut",
+        "geometry-limbpt-negative-cuts",
+        "geometry-limbpt-one-cut",
+        "geometry-limbpt-rotated-and-reversed",
+        "geometry-limbpt-tangent-shape",
+        "geometry-limbpt-too-many-cuts",
+        "geometry-limbpt-zero-cuts",
+        "geometry-limbpt-zero-reference",
+        "geometry-limbpt-zero-roll",
+        "geometry-srfnrm-bad-method",
+        "geometry-srfnrm-ellipsoid",
+        "geometry-srfnrm-empty-grid",
+        "geometry-srfnrm-empty-text",
+        "geometry-srfnrm-no-segment",
+        "geometry-srfnrm-off-plate",
+        "geometry-srfnrm-outermost",
+        "geometry-srfnrm-rotated-frame",
+        "geometry-srfnrm-selected-shape",
+        "geometry-srfnrm-unknown-target",
+        "geometry-srfnrm-wrong-center",
+        "geometry-termpt-capacity",
+        "geometry-termpt-ellipsoid-cuts",
+        "geometry-termpt-empty-cut-rows",
+        "geometry-termpt-empty-method",
+        "geometry-termpt-guided-facets",
+        "geometry-termpt-invalid-locus",
+        "geometry-termpt-locus-and-aberration",
+        "geometry-termpt-missing-observer",
+        "geometry-termpt-multi-point-cut",
+        "geometry-termpt-negative-cuts",
+        "geometry-termpt-one-cut",
+        "geometry-termpt-rotated-and-reversed",
+        "geometry-termpt-tangent-room",
+        "geometry-termpt-tangent-shape",
+        "geometry-termpt-too-many-cuts",
+        "geometry-termpt-umbral-versus-penumbral",
+        "geometry-termpt-zero-cuts",
+        "geometry-termpt-zero-reference",
+        "geometry-termpt-zero-roll"
+      ],
+      "id": "local-cp05-ebe2b110db04-node",
+      "kind": "local",
+      "observation": "Required JS and native lanes passed locally on macOS arm64 with Node 22 and the locked SpiceyPy oracle at ebe2b110db04905133c17057425c55c6944291b2. The native-required lane executed 9298 live comparisons across both backends with zero unexpected skips. The local run logs and exit codes are retained with the checkpoint records."
+    },
+    {
+      "backend": "node",
+      "command": "TSPICE_EXPECT_NATIVE=true pnpm run check:native:required",
+      "result": "passed",
+      "nativeRequired": true,
+      "sourceDigest": "8beb442efc6bb9ab201434ac87c462745b56775ae8cd3a7f1dc2c33da009c636",
+      "caseIds": [
+        "geometry-latsrf-bad-method",
+        "geometry-latsrf-disconnected-surface",
+        "geometry-latsrf-ellipsoid",
+        "geometry-latsrf-empty-grid",
+        "geometry-latsrf-empty-text",
+        "geometry-latsrf-no-segment",
+        "geometry-latsrf-outermost",
+        "geometry-latsrf-rotated-frame",
+        "geometry-latsrf-selected-shape",
+        "geometry-latsrf-uncovered-ray",
+        "geometry-latsrf-unknown-target",
+        "geometry-latsrf-wrong-center",
+        "geometry-limbpt-capacity",
+        "geometry-limbpt-ellipsoid-cuts",
+        "geometry-limbpt-empty-cut-rows",
+        "geometry-limbpt-empty-method",
+        "geometry-limbpt-guided-facets",
+        "geometry-limbpt-invalid-locus",
+        "geometry-limbpt-invalid-search-step",
+        "geometry-limbpt-locus-and-aberration",
+        "geometry-limbpt-missing-observer",
+        "geometry-limbpt-multi-point-cut",
+        "geometry-limbpt-negative-cuts",
+        "geometry-limbpt-one-cut",
+        "geometry-limbpt-rotated-and-reversed",
+        "geometry-limbpt-tangent-shape",
+        "geometry-limbpt-too-many-cuts",
+        "geometry-limbpt-zero-cuts",
+        "geometry-limbpt-zero-reference",
+        "geometry-limbpt-zero-roll",
+        "geometry-srfnrm-bad-method",
+        "geometry-srfnrm-ellipsoid",
+        "geometry-srfnrm-empty-grid",
+        "geometry-srfnrm-empty-text",
+        "geometry-srfnrm-no-segment",
+        "geometry-srfnrm-off-plate",
+        "geometry-srfnrm-outermost",
+        "geometry-srfnrm-rotated-frame",
+        "geometry-srfnrm-selected-shape",
+        "geometry-srfnrm-unknown-target",
+        "geometry-srfnrm-wrong-center",
+        "geometry-termpt-capacity",
+        "geometry-termpt-ellipsoid-cuts",
+        "geometry-termpt-empty-cut-rows",
+        "geometry-termpt-empty-method",
+        "geometry-termpt-guided-facets",
+        "geometry-termpt-invalid-locus",
+        "geometry-termpt-locus-and-aberration",
+        "geometry-termpt-missing-observer",
+        "geometry-termpt-multi-point-cut",
+        "geometry-termpt-negative-cuts",
+        "geometry-termpt-one-cut",
+        "geometry-termpt-rotated-and-reversed",
+        "geometry-termpt-tangent-room",
+        "geometry-termpt-tangent-shape",
+        "geometry-termpt-too-many-cuts",
+        "geometry-termpt-umbral-versus-penumbral",
+        "geometry-termpt-zero-cuts",
+        "geometry-termpt-zero-reference",
+        "geometry-termpt-zero-roll"
+      ],
+      "id": "ci-cp05-ebe2b110db04-node",
+      "kind": "ci",
+      "commit": "d9cf6197938def5e0747455ea82ccd09c3e18132",
+      "url": "https://github.com/rybosome/tspice/actions/runs/46953246169/job/143720229327",
+      "observation": "The canonical job check-native (ubuntu-latest, 20) / run tested the source revision tree and exercised 9298 live comparisons without unexpected skips."
+    },
+    {
+      "backend": "wasm",
+      "command": "TSPICE_EXPECT_NATIVE=true pnpm run check:native:required",
+      "result": "passed",
+      "nativeRequired": true,
+      "sourceDigest": "8beb442efc6bb9ab201434ac87c462745b56775ae8cd3a7f1dc2c33da009c636",
+      "caseIds": [
+        "geometry-latsrf-bad-method",
+        "geometry-latsrf-disconnected-surface",
+        "geometry-latsrf-ellipsoid",
+        "geometry-latsrf-empty-grid",
+        "geometry-latsrf-empty-text",
+        "geometry-latsrf-no-segment",
+        "geometry-latsrf-outermost",
+        "geometry-latsrf-rotated-frame",
+        "geometry-latsrf-selected-shape",
+        "geometry-latsrf-uncovered-ray",
+        "geometry-latsrf-unknown-target",
+        "geometry-latsrf-wrong-center",
+        "geometry-limbpt-capacity",
+        "geometry-limbpt-ellipsoid-cuts",
+        "geometry-limbpt-empty-cut-rows",
+        "geometry-limbpt-empty-method",
+        "geometry-limbpt-guided-facets",
+        "geometry-limbpt-invalid-locus",
+        "geometry-limbpt-invalid-search-step",
+        "geometry-limbpt-locus-and-aberration",
+        "geometry-limbpt-missing-observer",
+        "geometry-limbpt-multi-point-cut",
+        "geometry-limbpt-negative-cuts",
+        "geometry-limbpt-one-cut",
+        "geometry-limbpt-rotated-and-reversed",
+        "geometry-limbpt-tangent-shape",
+        "geometry-limbpt-too-many-cuts",
+        "geometry-limbpt-zero-cuts",
+        "geometry-limbpt-zero-reference",
+        "geometry-limbpt-zero-roll",
+        "geometry-srfnrm-bad-method",
+        "geometry-srfnrm-ellipsoid",
+        "geometry-srfnrm-empty-grid",
+        "geometry-srfnrm-empty-text",
+        "geometry-srfnrm-no-segment",
+        "geometry-srfnrm-off-plate",
+        "geometry-srfnrm-outermost",
+        "geometry-srfnrm-rotated-frame",
+        "geometry-srfnrm-selected-shape",
+        "geometry-srfnrm-unknown-target",
+        "geometry-srfnrm-wrong-center",
+        "geometry-termpt-capacity",
+        "geometry-termpt-ellipsoid-cuts",
+        "geometry-termpt-empty-cut-rows",
+        "geometry-termpt-empty-method",
+        "geometry-termpt-guided-facets",
+        "geometry-termpt-invalid-locus",
+        "geometry-termpt-locus-and-aberration",
+        "geometry-termpt-missing-observer",
+        "geometry-termpt-multi-point-cut",
+        "geometry-termpt-negative-cuts",
+        "geometry-termpt-one-cut",
+        "geometry-termpt-rotated-and-reversed",
+        "geometry-termpt-tangent-room",
+        "geometry-termpt-tangent-shape",
+        "geometry-termpt-too-many-cuts",
+        "geometry-termpt-umbral-versus-penumbral",
+        "geometry-termpt-zero-cuts",
+        "geometry-termpt-zero-reference",
+        "geometry-termpt-zero-roll"
+      ],
+      "id": "local-cp05-ebe2b110db04-wasm",
+      "kind": "local",
+      "observation": "Required JS and native lanes passed locally on macOS arm64 with Node 22 and the locked SpiceyPy oracle at ebe2b110db04905133c17057425c55c6944291b2. The native-required lane executed 9298 live comparisons across both backends with zero unexpected skips. The local run logs and exit codes are retained with the checkpoint records."
+    },
+    {
+      "backend": "wasm",
+      "command": "TSPICE_EXPECT_NATIVE=true pnpm run check:native:required",
+      "result": "passed",
+      "nativeRequired": true,
+      "sourceDigest": "8beb442efc6bb9ab201434ac87c462745b56775ae8cd3a7f1dc2c33da009c636",
+      "caseIds": [
+        "geometry-latsrf-bad-method",
+        "geometry-latsrf-disconnected-surface",
+        "geometry-latsrf-ellipsoid",
+        "geometry-latsrf-empty-grid",
+        "geometry-latsrf-empty-text",
+        "geometry-latsrf-no-segment",
+        "geometry-latsrf-outermost",
+        "geometry-latsrf-rotated-frame",
+        "geometry-latsrf-selected-shape",
+        "geometry-latsrf-uncovered-ray",
+        "geometry-latsrf-unknown-target",
+        "geometry-latsrf-wrong-center",
+        "geometry-limbpt-capacity",
+        "geometry-limbpt-ellipsoid-cuts",
+        "geometry-limbpt-empty-cut-rows",
+        "geometry-limbpt-empty-method",
+        "geometry-limbpt-guided-facets",
+        "geometry-limbpt-invalid-locus",
+        "geometry-limbpt-invalid-search-step",
+        "geometry-limbpt-locus-and-aberration",
+        "geometry-limbpt-missing-observer",
+        "geometry-limbpt-multi-point-cut",
+        "geometry-limbpt-negative-cuts",
+        "geometry-limbpt-one-cut",
+        "geometry-limbpt-rotated-and-reversed",
+        "geometry-limbpt-tangent-shape",
+        "geometry-limbpt-too-many-cuts",
+        "geometry-limbpt-zero-cuts",
+        "geometry-limbpt-zero-reference",
+        "geometry-limbpt-zero-roll",
+        "geometry-srfnrm-bad-method",
+        "geometry-srfnrm-ellipsoid",
+        "geometry-srfnrm-empty-grid",
+        "geometry-srfnrm-empty-text",
+        "geometry-srfnrm-no-segment",
+        "geometry-srfnrm-off-plate",
+        "geometry-srfnrm-outermost",
+        "geometry-srfnrm-rotated-frame",
+        "geometry-srfnrm-selected-shape",
+        "geometry-srfnrm-unknown-target",
+        "geometry-srfnrm-wrong-center",
+        "geometry-termpt-capacity",
+        "geometry-termpt-ellipsoid-cuts",
+        "geometry-termpt-empty-cut-rows",
+        "geometry-termpt-empty-method",
+        "geometry-termpt-guided-facets",
+        "geometry-termpt-invalid-locus",
+        "geometry-termpt-locus-and-aberration",
+        "geometry-termpt-missing-observer",
+        "geometry-termpt-multi-point-cut",
+        "geometry-termpt-negative-cuts",
+        "geometry-termpt-one-cut",
+        "geometry-termpt-rotated-and-reversed",
+        "geometry-termpt-tangent-room",
+        "geometry-termpt-tangent-shape",
+        "geometry-termpt-too-many-cuts",
+        "geometry-termpt-umbral-versus-penumbral",
+        "geometry-termpt-zero-cuts",
+        "geometry-termpt-zero-reference",
+        "geometry-termpt-zero-roll"
+      ],
+      "id": "ci-cp05-ebe2b110db04-wasm",
+      "kind": "ci",
+      "commit": "d9cf6197938def5e0747455ea82ccd09c3e18132",
+      "url": "https://github.com/rybosome/tspice/actions/runs/46953246169/job/143720229327",
+      "observation": "The canonical job check-native (ubuntu-latest, 20) / run tested the source revision tree and exercised 9298 live comparisons without unexpected skips."
     }
   ],
   "routines": [
@@ -748,11 +1040,15 @@
             "verified",
             "reviewed",
             "verified",
-            "reviewed"
+            "reviewed",
+            "verified"
           ],
           "route": "direct",
           "trace": "GeometryApi.latsrf -> bounded Node adapter and serialized N-API handler -> tspice_latsrf -> latsrf_c; independent locked N0067 scientific comparison.",
-          "executions": []
+          "executions": [
+            "local-cp05-ebe2b110db04-node",
+            "ci-cp05-ebe2b110db04-node"
+          ]
         },
         "wasm": {
           "history": [
@@ -761,11 +1057,15 @@
             "verified",
             "reviewed",
             "verified",
-            "reviewed"
+            "reviewed",
+            "verified"
           ],
           "route": "direct",
           "trace": "GeometryApi.latsrf -> owned heap arrays, checked 2 MiB stack and mandatory WASM export -> tspice_latsrf -> latsrf_c; independent locked N0067 scientific comparison.",
-          "executions": []
+          "executions": [
+            "local-cp05-ebe2b110db04-wasm",
+            "ci-cp05-ebe2b110db04-wasm"
+          ]
         }
       }
     },
@@ -862,11 +1162,15 @@
             "verified",
             "reviewed",
             "verified",
-            "reviewed"
+            "reviewed",
+            "verified"
           ],
           "route": "direct",
           "trace": "GeometryApi.srfnrm -> bounded Node adapter and serialized N-API handler -> tspice_srfnrm -> srfnrm_c; independent locked N0067 scientific comparison.",
-          "executions": []
+          "executions": [
+            "local-cp05-ebe2b110db04-node",
+            "ci-cp05-ebe2b110db04-node"
+          ]
         },
         "wasm": {
           "history": [
@@ -875,11 +1179,15 @@
             "verified",
             "reviewed",
             "verified",
-            "reviewed"
+            "reviewed",
+            "verified"
           ],
           "route": "direct",
           "trace": "GeometryApi.srfnrm -> owned heap arrays, checked 2 MiB stack and mandatory WASM export -> tspice_srfnrm -> srfnrm_c; independent locked N0067 scientific comparison.",
-          "executions": []
+          "executions": [
+            "local-cp05-ebe2b110db04-wasm",
+            "ci-cp05-ebe2b110db04-wasm"
+          ]
         }
       }
     },
@@ -1052,11 +1360,15 @@
             "verified",
             "reviewed",
             "verified",
-            "reviewed"
+            "reviewed",
+            "verified"
           ],
           "route": "direct",
           "trace": "GeometryApi.limbpt -> bounded Node adapter and serialized N-API handler -> tspice_limbpt -> limbpt_c; both builds link the pinned toolkit with the remaining-capacity check at both LIMBPT correction loci.",
-          "executions": []
+          "executions": [
+            "local-cp05-ebe2b110db04-node",
+            "ci-cp05-ebe2b110db04-node"
+          ]
         },
         "wasm": {
           "history": [
@@ -1066,11 +1378,15 @@
             "verified",
             "reviewed",
             "verified",
-            "reviewed"
+            "reviewed",
+            "verified"
           ],
           "route": "direct",
           "trace": "GeometryApi.limbpt -> owned heap arrays, checked 2 MiB stack and mandatory WASM export -> tspice_limbpt -> limbpt_c; both builds link the pinned toolkit with the remaining-capacity check at both LIMBPT correction loci.",
-          "executions": []
+          "executions": [
+            "local-cp05-ebe2b110db04-wasm",
+            "ci-cp05-ebe2b110db04-wasm"
+          ]
         }
       }
     },
@@ -1250,11 +1566,15 @@
             "verified",
             "reviewed",
             "verified",
-            "reviewed"
+            "reviewed",
+            "verified"
           ],
           "route": "direct",
           "trace": "GeometryApi.termpt -> bounded Node adapter and serialized N-API handler -> tspice_termpt -> termpt_c; independent locked N0067 scientific comparison.",
-          "executions": []
+          "executions": [
+            "local-cp05-ebe2b110db04-node",
+            "ci-cp05-ebe2b110db04-node"
+          ]
         },
         "wasm": {
           "history": [
@@ -1264,11 +1584,15 @@
             "verified",
             "reviewed",
             "verified",
-            "reviewed"
+            "reviewed",
+            "verified"
           ],
           "route": "direct",
           "trace": "GeometryApi.termpt -> owned heap arrays, checked 2 MiB stack and mandatory WASM export -> tspice_termpt -> termpt_c; independent locked N0067 scientific comparison.",
-          "executions": []
+          "executions": [
+            "local-cp05-ebe2b110db04-wasm",
+            "ci-cp05-ebe2b110db04-wasm"
+          ]
         }
       }
     }

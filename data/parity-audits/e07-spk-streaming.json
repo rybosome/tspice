@@ -621,6 +621,190 @@
       "url": "https://github.com/rybosome/tspice/actions/runs/45348374307/job/138288412178",
       "observation": "The canonical Linux Node 22 native-required job tested the source revision tree and exercised 8056 live comparisons without unexpected skips.",
       "historical": true
+    },
+    {
+      "backend": "node",
+      "command": "TSPICE_EXPECT_NATIVE=true pnpm run check:native:required",
+      "result": "passed",
+      "nativeRequired": true,
+      "sourceDigest": "119e13757728d04913779a963c4dd6009234065bab61a41e7c373ceae2deae56",
+      "caseIds": [
+        "ephemeris-spk14a-before-prior",
+        "ephemeris-spk14a-degree-two",
+        "ephemeris-spk14a-degree-zero",
+        "ephemeris-spk14a-duplicate-in-batch",
+        "ephemeris-spk14a-duplicate-prior",
+        "ephemeris-spk14a-interleaved-type10",
+        "ephemeris-spk14a-negative-count",
+        "ephemeris-spk14a-reference-directory",
+        "ephemeris-spk14a-reversed-in-batch",
+        "ephemeris-spk14a-single-batch",
+        "ephemeris-spk14a-two-batches",
+        "ephemeris-spk14a-without-begin",
+        "ephemeris-spk14a-zero-count",
+        "ephemeris-spk14b-bad-frame",
+        "ephemeris-spk14b-barycenter-target",
+        "ephemeris-spk14b-degree-boundary",
+        "ephemeris-spk14b-descriptor-and-coverage",
+        "ephemeris-spk14b-duplicate-begin",
+        "ephemeris-spk14b-empty-frame",
+        "ephemeris-spk14b-empty-id",
+        "ephemeris-spk14b-long-id",
+        "ephemeris-spk14b-negative-degree",
+        "ephemeris-spk14b-nonprinting-id",
+        "ephemeris-spk14b-physical-degree32",
+        "ephemeris-spk14b-reversed-span",
+        "ephemeris-spk14b-self-center",
+        "ephemeris-spk14b-zero-span",
+        "ephemeris-spk14e-discontinuous-records",
+        "ephemeris-spk14e-end-and-reopen",
+        "ephemeris-spk14e-metadata-only",
+        "ephemeris-spk14e-no-begin",
+        "ephemeris-spk14e-nonstandard-radius",
+        "ephemeris-spk14e-twice"
+      ],
+      "id": "local-cp05-ebe2b110db04-node",
+      "kind": "local",
+      "observation": "Required JS and native lanes passed locally on macOS arm64 with Node 22 and the locked SpiceyPy oracle at ebe2b110db04905133c17057425c55c6944291b2. The native-required lane executed 9298 live comparisons across both backends with zero unexpected skips. The local run logs and exit codes are retained with the checkpoint records."
+    },
+    {
+      "backend": "node",
+      "command": "TSPICE_EXPECT_NATIVE=true pnpm run check:native:required",
+      "result": "passed",
+      "nativeRequired": true,
+      "sourceDigest": "119e13757728d04913779a963c4dd6009234065bab61a41e7c373ceae2deae56",
+      "caseIds": [
+        "ephemeris-spk14a-before-prior",
+        "ephemeris-spk14a-degree-two",
+        "ephemeris-spk14a-degree-zero",
+        "ephemeris-spk14a-duplicate-in-batch",
+        "ephemeris-spk14a-duplicate-prior",
+        "ephemeris-spk14a-interleaved-type10",
+        "ephemeris-spk14a-negative-count",
+        "ephemeris-spk14a-reference-directory",
+        "ephemeris-spk14a-reversed-in-batch",
+        "ephemeris-spk14a-single-batch",
+        "ephemeris-spk14a-two-batches",
+        "ephemeris-spk14a-without-begin",
+        "ephemeris-spk14a-zero-count",
+        "ephemeris-spk14b-bad-frame",
+        "ephemeris-spk14b-barycenter-target",
+        "ephemeris-spk14b-degree-boundary",
+        "ephemeris-spk14b-descriptor-and-coverage",
+        "ephemeris-spk14b-duplicate-begin",
+        "ephemeris-spk14b-empty-frame",
+        "ephemeris-spk14b-empty-id",
+        "ephemeris-spk14b-long-id",
+        "ephemeris-spk14b-negative-degree",
+        "ephemeris-spk14b-nonprinting-id",
+        "ephemeris-spk14b-physical-degree32",
+        "ephemeris-spk14b-reversed-span",
+        "ephemeris-spk14b-self-center",
+        "ephemeris-spk14b-zero-span",
+        "ephemeris-spk14e-discontinuous-records",
+        "ephemeris-spk14e-end-and-reopen",
+        "ephemeris-spk14e-metadata-only",
+        "ephemeris-spk14e-no-begin",
+        "ephemeris-spk14e-nonstandard-radius",
+        "ephemeris-spk14e-twice"
+      ],
+      "id": "ci-cp05-ebe2b110db04-node",
+      "kind": "ci",
+      "commit": "d9cf6197938def5e0747455ea82ccd09c3e18132",
+      "url": "https://github.com/rybosome/tspice/actions/runs/46953246169/job/143720229327",
+      "observation": "The canonical job check-native (ubuntu-latest, 20) / run tested the source revision tree and exercised 9298 live comparisons without unexpected skips."
+    },
+    {
+      "backend": "wasm",
+      "command": "TSPICE_EXPECT_NATIVE=true pnpm run check:native:required",
+      "result": "passed",
+      "nativeRequired": true,
+      "sourceDigest": "119e13757728d04913779a963c4dd6009234065bab61a41e7c373ceae2deae56",
+      "caseIds": [
+        "ephemeris-spk14a-before-prior",
+        "ephemeris-spk14a-degree-two",
+        "ephemeris-spk14a-degree-zero",
+        "ephemeris-spk14a-duplicate-in-batch",
+        "ephemeris-spk14a-duplicate-prior",
+        "ephemeris-spk14a-interleaved-type10",
+        "ephemeris-spk14a-negative-count",
+        "ephemeris-spk14a-reference-directory",
+        "ephemeris-spk14a-reversed-in-batch",
+        "ephemeris-spk14a-single-batch",
+        "ephemeris-spk14a-two-batches",
+        "ephemeris-spk14a-without-begin",
+        "ephemeris-spk14a-zero-count",
+        "ephemeris-spk14b-bad-frame",
+        "ephemeris-spk14b-barycenter-target",
+        "ephemeris-spk14b-degree-boundary",
+        "ephemeris-spk14b-descriptor-and-coverage",
+        "ephemeris-spk14b-duplicate-begin",
+        "ephemeris-spk14b-empty-frame",
+        "ephemeris-spk14b-empty-id",
+        "ephemeris-spk14b-long-id",
+        "ephemeris-spk14b-negative-degree",
+        "ephemeris-spk14b-nonprinting-id",
+        "ephemeris-spk14b-physical-degree32",
+        "ephemeris-spk14b-reversed-span",
+        "ephemeris-spk14b-self-center",
+        "ephemeris-spk14b-zero-span",
+        "ephemeris-spk14e-discontinuous-records",
+        "ephemeris-spk14e-end-and-reopen",
+        "ephemeris-spk14e-metadata-only",
+        "ephemeris-spk14e-no-begin",
+        "ephemeris-spk14e-nonstandard-radius",
+        "ephemeris-spk14e-twice"
+      ],
+      "id": "local-cp05-ebe2b110db04-wasm",
+      "kind": "local",
+      "observation": "Required JS and native lanes passed locally on macOS arm64 with Node 22 and the locked SpiceyPy oracle at ebe2b110db04905133c17057425c55c6944291b2. The native-required lane executed 9298 live comparisons across both backends with zero unexpected skips. The local run logs and exit codes are retained with the checkpoint records."
+    },
+    {
+      "backend": "wasm",
+      "command": "TSPICE_EXPECT_NATIVE=true pnpm run check:native:required",
+      "result": "passed",
+      "nativeRequired": true,
+      "sourceDigest": "119e13757728d04913779a963c4dd6009234065bab61a41e7c373ceae2deae56",
+      "caseIds": [
+        "ephemeris-spk14a-before-prior",
+        "ephemeris-spk14a-degree-two",
+        "ephemeris-spk14a-degree-zero",
+        "ephemeris-spk14a-duplicate-in-batch",
+        "ephemeris-spk14a-duplicate-prior",
+        "ephemeris-spk14a-interleaved-type10",
+        "ephemeris-spk14a-negative-count",
+        "ephemeris-spk14a-reference-directory",
+        "ephemeris-spk14a-reversed-in-batch",
+        "ephemeris-spk14a-single-batch",
+        "ephemeris-spk14a-two-batches",
+        "ephemeris-spk14a-without-begin",
+        "ephemeris-spk14a-zero-count",
+        "ephemeris-spk14b-bad-frame",
+        "ephemeris-spk14b-barycenter-target",
+        "ephemeris-spk14b-degree-boundary",
+        "ephemeris-spk14b-descriptor-and-coverage",
+        "ephemeris-spk14b-duplicate-begin",
+        "ephemeris-spk14b-empty-frame",
+        "ephemeris-spk14b-empty-id",
+        "ephemeris-spk14b-long-id",
+        "ephemeris-spk14b-negative-degree",
+        "ephemeris-spk14b-nonprinting-id",
+        "ephemeris-spk14b-physical-degree32",
+        "ephemeris-spk14b-reversed-span",
+        "ephemeris-spk14b-self-center",
+        "ephemeris-spk14b-zero-span",
+        "ephemeris-spk14e-discontinuous-records",
+        "ephemeris-spk14e-end-and-reopen",
+        "ephemeris-spk14e-metadata-only",
+        "ephemeris-spk14e-no-begin",
+        "ephemeris-spk14e-nonstandard-radius",
+        "ephemeris-spk14e-twice"
+      ],
+      "id": "ci-cp05-ebe2b110db04-wasm",
+      "kind": "ci",
+      "commit": "d9cf6197938def5e0747455ea82ccd09c3e18132",
+      "url": "https://github.com/rybosome/tspice/actions/runs/46953246169/job/143720229327",
+      "observation": "The canonical job check-native (ubuntu-latest, 20) / run tested the source revision tree and exercised 9298 live comparisons without unexpected skips."
     }
   ],
   "routines": [
@@ -737,11 +921,15 @@
             "verified",
             "reviewed",
             "verified",
-            "reviewed"
+            "reviewed",
+            "verified"
           ],
           "route": "direct",
           "trace": "Public spk14b -> owner-local token lookup, successful degree state and checked typed fields -> native addon under the CSPICE mutex -> shared tspice_spk14b -> spk14b_c. Locked sidecar invokes actual SpiceyPy spk14b and a separate DAF reader inspects independently emitted files.",
-          "executions": []
+          "executions": [
+            "local-cp05-ebe2b110db04-node",
+            "ci-cp05-ebe2b110db04-node"
+          ]
         },
         "wasm": {
           "history": [
@@ -753,11 +941,15 @@
             "verified",
             "reviewed",
             "verified",
-            "reviewed"
+            "reviewed",
+            "verified"
           ],
           "route": "direct",
           "trace": "Public spk14b -> owner-local token lookup, successful degree state and checked typed fields -> WASM export and checked heap allocations -> shared tspice_spk14b -> spk14b_c. Locked sidecar invokes actual SpiceyPy spk14b and a separate DAF reader inspects independently emitted files.",
-          "executions": []
+          "executions": [
+            "local-cp05-ebe2b110db04-wasm",
+            "ci-cp05-ebe2b110db04-wasm"
+          ]
         }
       }
     },
@@ -874,11 +1066,15 @@
             "verified",
             "reviewed",
             "verified",
-            "reviewed"
+            "reviewed",
+            "verified"
           ],
           "route": "direct",
           "trace": "Public spk14a -> owner-local token lookup, successful degree state and checked typed fields -> native addon under the CSPICE mutex -> shared tspice_spk14a -> spk14a_c. Locked sidecar invokes actual SpiceyPy spk14a and a separate DAF reader inspects independently emitted files.",
-          "executions": []
+          "executions": [
+            "local-cp05-ebe2b110db04-node",
+            "ci-cp05-ebe2b110db04-node"
+          ]
         },
         "wasm": {
           "history": [
@@ -890,11 +1086,15 @@
             "verified",
             "reviewed",
             "verified",
-            "reviewed"
+            "reviewed",
+            "verified"
           ],
           "route": "direct",
           "trace": "Public spk14a -> owner-local token lookup, successful degree state and checked typed fields -> WASM export and checked heap allocations -> shared tspice_spk14a -> spk14a_c. Locked sidecar invokes actual SpiceyPy spk14a and a separate DAF reader inspects independently emitted files.",
-          "executions": []
+          "executions": [
+            "local-cp05-ebe2b110db04-wasm",
+            "ci-cp05-ebe2b110db04-wasm"
+          ]
         }
       }
     },
@@ -971,11 +1171,15 @@
             "verified",
             "reviewed",
             "verified",
-            "reviewed"
+            "reviewed",
+            "verified"
           ],
           "route": "direct",
           "trace": "Public spk14e -> owner-local token lookup, successful degree state and checked typed fields -> native addon under the CSPICE mutex -> shared tspice_spk14e -> spk14e_c. Locked sidecar invokes actual SpiceyPy spk14e and a separate DAF reader inspects independently emitted files.",
-          "executions": []
+          "executions": [
+            "local-cp05-ebe2b110db04-node",
+            "ci-cp05-ebe2b110db04-node"
+          ]
         },
         "wasm": {
           "history": [
@@ -987,11 +1191,15 @@
             "verified",
             "reviewed",
             "verified",
-            "reviewed"
+            "reviewed",
+            "verified"
           ],
           "route": "direct",
           "trace": "Public spk14e -> owner-local token lookup, successful degree state and checked typed fields -> WASM export and checked heap allocations -> shared tspice_spk14e -> spk14e_c. Locked sidecar invokes actual SpiceyPy spk14e and a separate DAF reader inspects independently emitted files.",
-          "executions": []
+          "executions": [
+            "local-cp05-ebe2b110db04-wasm",
+            "ci-cp05-ebe2b110db04-wasm"
+          ]
         }
       }
     }

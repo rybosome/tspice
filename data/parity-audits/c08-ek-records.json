@@ -890,6 +890,210 @@
       "url": "https://github.com/rybosome/tspice/actions/runs/45348374307/job/138288412178",
       "observation": "The canonical Linux Node 22 native-required job tested the source revision tree and exercised 8056 live comparisons without unexpected skips.",
       "historical": true
+    },
+    {
+      "backend": "node",
+      "command": "TSPICE_EXPECT_NATIVE=true pnpm run check:native:required",
+      "result": "passed",
+      "nativeRequired": true,
+      "sourceDigest": "278139a9c606cfb6c0f53755ff47dc4bf9f35bcde6fb0bc2dad58c0ab2adae20",
+      "caseIds": [
+        "ek-ekappr-growth",
+        "ek-ekappr-negative-segment",
+        "ek-ekappr-past-segment",
+        "ek-ekappr-populated-file",
+        "ek-ekappr-read-only",
+        "ek-ekappr-segment-isolation",
+        "ek-ekbseg-bad-index",
+        "ek-ekbseg-bad-name",
+        "ek-ekbseg-blank-table",
+        "ek-ekbseg-fixed-schema",
+        "ek-ekbseg-hundred-columns",
+        "ek-ekbseg-long-column",
+        "ek-ekbseg-missing-type",
+        "ek-ekbseg-mixed-count",
+        "ek-ekbseg-multiple",
+        "ek-ekbseg-non-ascii-column",
+        "ek-ekbseg-reader",
+        "ek-ekbseg-schema",
+        "ek-ekdelr-empty-segment",
+        "ek-ekdelr-negative-record",
+        "ek-ekdelr-negative-segment",
+        "ek-ekdelr-newly-empty",
+        "ek-ekdelr-past-record",
+        "ek-ekdelr-past-segment",
+        "ek-ekdelr-populated-file",
+        "ek-ekdelr-read-only",
+        "ek-ekinsr-locations",
+        "ek-ekinsr-negative-record",
+        "ek-ekinsr-negative-segment",
+        "ek-ekinsr-past-record",
+        "ek-ekinsr-past-segment",
+        "ek-ekinsr-populated-file",
+        "ek-ekinsr-read-only",
+        "ek-ekinsr-second-segment",
+        "ek-ekops-cleanup-on-scientific-error",
+        "ek-ekops-empty",
+        "ek-ekops-independent",
+        "ek-ekops-scratch-vs-named"
+      ],
+      "id": "local-cp05-ebe2b110db04-node",
+      "kind": "local",
+      "observation": "Required JS and native lanes passed locally on macOS arm64 with Node 22 and the locked SpiceyPy oracle at ebe2b110db04905133c17057425c55c6944291b2. The native-required lane executed 9298 live comparisons across both backends with zero unexpected skips. The local run logs and exit codes are retained with the checkpoint records."
+    },
+    {
+      "backend": "node",
+      "command": "TSPICE_EXPECT_NATIVE=true pnpm run check:native:required",
+      "result": "passed",
+      "nativeRequired": true,
+      "sourceDigest": "278139a9c606cfb6c0f53755ff47dc4bf9f35bcde6fb0bc2dad58c0ab2adae20",
+      "caseIds": [
+        "ek-ekappr-growth",
+        "ek-ekappr-negative-segment",
+        "ek-ekappr-past-segment",
+        "ek-ekappr-populated-file",
+        "ek-ekappr-read-only",
+        "ek-ekappr-segment-isolation",
+        "ek-ekbseg-bad-index",
+        "ek-ekbseg-bad-name",
+        "ek-ekbseg-blank-table",
+        "ek-ekbseg-fixed-schema",
+        "ek-ekbseg-hundred-columns",
+        "ek-ekbseg-long-column",
+        "ek-ekbseg-missing-type",
+        "ek-ekbseg-mixed-count",
+        "ek-ekbseg-multiple",
+        "ek-ekbseg-non-ascii-column",
+        "ek-ekbseg-reader",
+        "ek-ekbseg-schema",
+        "ek-ekdelr-empty-segment",
+        "ek-ekdelr-negative-record",
+        "ek-ekdelr-negative-segment",
+        "ek-ekdelr-newly-empty",
+        "ek-ekdelr-past-record",
+        "ek-ekdelr-past-segment",
+        "ek-ekdelr-populated-file",
+        "ek-ekdelr-read-only",
+        "ek-ekinsr-locations",
+        "ek-ekinsr-negative-record",
+        "ek-ekinsr-negative-segment",
+        "ek-ekinsr-past-record",
+        "ek-ekinsr-past-segment",
+        "ek-ekinsr-populated-file",
+        "ek-ekinsr-read-only",
+        "ek-ekinsr-second-segment",
+        "ek-ekops-cleanup-on-scientific-error",
+        "ek-ekops-empty",
+        "ek-ekops-independent",
+        "ek-ekops-scratch-vs-named"
+      ],
+      "id": "ci-cp05-ebe2b110db04-node",
+      "kind": "ci",
+      "commit": "d9cf6197938def5e0747455ea82ccd09c3e18132",
+      "url": "https://github.com/rybosome/tspice/actions/runs/46953246169/job/143720229327",
+      "observation": "The canonical job check-native (ubuntu-latest, 20) / run tested the source revision tree and exercised 9298 live comparisons without unexpected skips."
+    },
+    {
+      "backend": "wasm",
+      "command": "TSPICE_EXPECT_NATIVE=true pnpm run check:native:required",
+      "result": "passed",
+      "nativeRequired": true,
+      "sourceDigest": "278139a9c606cfb6c0f53755ff47dc4bf9f35bcde6fb0bc2dad58c0ab2adae20",
+      "caseIds": [
+        "ek-ekappr-growth",
+        "ek-ekappr-negative-segment",
+        "ek-ekappr-past-segment",
+        "ek-ekappr-populated-file",
+        "ek-ekappr-read-only",
+        "ek-ekappr-segment-isolation",
+        "ek-ekbseg-bad-index",
+        "ek-ekbseg-bad-name",
+        "ek-ekbseg-blank-table",
+        "ek-ekbseg-fixed-schema",
+        "ek-ekbseg-hundred-columns",
+        "ek-ekbseg-long-column",
+        "ek-ekbseg-missing-type",
+        "ek-ekbseg-mixed-count",
+        "ek-ekbseg-multiple",
+        "ek-ekbseg-non-ascii-column",
+        "ek-ekbseg-reader",
+        "ek-ekbseg-schema",
+        "ek-ekdelr-empty-segment",
+        "ek-ekdelr-negative-record",
+        "ek-ekdelr-negative-segment",
+        "ek-ekdelr-newly-empty",
+        "ek-ekdelr-past-record",
+        "ek-ekdelr-past-segment",
+        "ek-ekdelr-populated-file",
+        "ek-ekdelr-read-only",
+        "ek-ekinsr-locations",
+        "ek-ekinsr-negative-record",
+        "ek-ekinsr-negative-segment",
+        "ek-ekinsr-past-record",
+        "ek-ekinsr-past-segment",
+        "ek-ekinsr-populated-file",
+        "ek-ekinsr-read-only",
+        "ek-ekinsr-second-segment",
+        "ek-ekops-cleanup-on-scientific-error",
+        "ek-ekops-empty",
+        "ek-ekops-independent",
+        "ek-ekops-scratch-vs-named"
+      ],
+      "id": "local-cp05-ebe2b110db04-wasm",
+      "kind": "local",
+      "observation": "Required JS and native lanes passed locally on macOS arm64 with Node 22 and the locked SpiceyPy oracle at ebe2b110db04905133c17057425c55c6944291b2. The native-required lane executed 9298 live comparisons across both backends with zero unexpected skips. The local run logs and exit codes are retained with the checkpoint records."
+    },
+    {
+      "backend": "wasm",
+      "command": "TSPICE_EXPECT_NATIVE=true pnpm run check:native:required",
+      "result": "passed",
+      "nativeRequired": true,
+      "sourceDigest": "278139a9c606cfb6c0f53755ff47dc4bf9f35bcde6fb0bc2dad58c0ab2adae20",
+      "caseIds": [
+        "ek-ekappr-growth",
+        "ek-ekappr-negative-segment",
+        "ek-ekappr-past-segment",
+        "ek-ekappr-populated-file",
+        "ek-ekappr-read-only",
+        "ek-ekappr-segment-isolation",
+        "ek-ekbseg-bad-index",
+        "ek-ekbseg-bad-name",
+        "ek-ekbseg-blank-table",
+        "ek-ekbseg-fixed-schema",
+        "ek-ekbseg-hundred-columns",
+        "ek-ekbseg-long-column",
+        "ek-ekbseg-missing-type",
+        "ek-ekbseg-mixed-count",
+        "ek-ekbseg-multiple",
+        "ek-ekbseg-non-ascii-column",
+        "ek-ekbseg-reader",
+        "ek-ekbseg-schema",
+        "ek-ekdelr-empty-segment",
+        "ek-ekdelr-negative-record",
+        "ek-ekdelr-negative-segment",
+        "ek-ekdelr-newly-empty",
+        "ek-ekdelr-past-record",
+        "ek-ekdelr-past-segment",
+        "ek-ekdelr-populated-file",
+        "ek-ekdelr-read-only",
+        "ek-ekinsr-locations",
+        "ek-ekinsr-negative-record",
+        "ek-ekinsr-negative-segment",
+        "ek-ekinsr-past-record",
+        "ek-ekinsr-past-segment",
+        "ek-ekinsr-populated-file",
+        "ek-ekinsr-read-only",
+        "ek-ekinsr-second-segment",
+        "ek-ekops-cleanup-on-scientific-error",
+        "ek-ekops-empty",
+        "ek-ekops-independent",
+        "ek-ekops-scratch-vs-named"
+      ],
+      "id": "ci-cp05-ebe2b110db04-wasm",
+      "kind": "ci",
+      "commit": "d9cf6197938def5e0747455ea82ccd09c3e18132",
+      "url": "https://github.com/rybosome/tspice/actions/runs/46953246169/job/143720229327",
+      "observation": "The canonical job check-native (ubuntu-latest, 20) / run tested the source revision tree and exercised 9298 live comparisons without unexpected skips."
     }
   ],
   "routines": [
@@ -959,11 +1163,15 @@
             "verified",
             "reviewed",
             "verified",
-            "reviewed"
+            "reviewed",
+            "verified"
           ],
           "route": "direct",
           "trace": "EkApi.ekops -> owner registry, serialized native addon -> tspice_ekops -> ekops_c. Verified against locked SpiceyPy ekops.",
-          "executions": []
+          "executions": [
+            "local-cp05-ebe2b110db04-node",
+            "ci-cp05-ebe2b110db04-node"
+          ]
         },
         "wasm": {
           "history": [
@@ -976,11 +1184,15 @@
             "verified",
             "reviewed",
             "verified",
-            "reviewed"
+            "reviewed",
+            "verified"
           ],
           "route": "direct",
           "trace": "EkApi.ekops -> owner registry, required WASM export and scoped buffers -> tspice_ekops -> ekops_c. Verified against locked SpiceyPy ekops.",
-          "executions": []
+          "executions": [
+            "local-cp05-ebe2b110db04-wasm",
+            "ci-cp05-ebe2b110db04-wasm"
+          ]
         }
       }
     },
@@ -1103,11 +1315,15 @@
             "verified",
             "reviewed",
             "verified",
-            "reviewed"
+            "reviewed",
+            "verified"
           ],
           "route": "direct",
           "trace": "EkApi.ekbseg -> owner registry, serialized native addon -> tspice_ekbseg -> ekbseg_c. Verified against locked SpiceyPy ekbseg and correctly strided typed fallback.",
-          "executions": []
+          "executions": [
+            "local-cp05-ebe2b110db04-node",
+            "ci-cp05-ebe2b110db04-node"
+          ]
         },
         "wasm": {
           "history": [
@@ -1120,11 +1336,15 @@
             "verified",
             "reviewed",
             "verified",
-            "reviewed"
+            "reviewed",
+            "verified"
           ],
           "route": "direct",
           "trace": "EkApi.ekbseg -> owner registry, required WASM export and scoped buffers -> tspice_ekbseg -> ekbseg_c. Verified against locked SpiceyPy ekbseg and correctly strided typed fallback.",
-          "executions": []
+          "executions": [
+            "local-cp05-ebe2b110db04-wasm",
+            "ci-cp05-ebe2b110db04-wasm"
+          ]
         }
       }
     },
@@ -1204,11 +1424,15 @@
             "verified",
             "reviewed",
             "verified",
-            "reviewed"
+            "reviewed",
+            "verified"
           ],
           "route": "direct",
           "trace": "EkApi.ekappr -> owner registry, serialized native addon -> tspice_ekappr -> ekappr_c. Verified against locked SpiceyPy ekappr.",
-          "executions": []
+          "executions": [
+            "local-cp05-ebe2b110db04-node",
+            "ci-cp05-ebe2b110db04-node"
+          ]
         },
         "wasm": {
           "history": [
@@ -1221,11 +1445,15 @@
             "verified",
             "reviewed",
             "verified",
-            "reviewed"
+            "reviewed",
+            "verified"
           ],
           "route": "direct",
           "trace": "EkApi.ekappr -> owner registry, required WASM export and scoped buffers -> tspice_ekappr -> ekappr_c. Verified against locked SpiceyPy ekappr.",
-          "executions": []
+          "executions": [
+            "local-cp05-ebe2b110db04-wasm",
+            "ci-cp05-ebe2b110db04-wasm"
+          ]
         }
       }
     },
@@ -1315,11 +1543,15 @@
             "verified",
             "reviewed",
             "verified",
-            "reviewed"
+            "reviewed",
+            "verified"
           ],
           "route": "direct",
           "trace": "EkApi.ekinsr -> owner registry, serialized native addon -> tspice_ekinsr -> ekinsr_c. Verified against locked SpiceyPy ekinsr.",
-          "executions": []
+          "executions": [
+            "local-cp05-ebe2b110db04-node",
+            "ci-cp05-ebe2b110db04-node"
+          ]
         },
         "wasm": {
           "history": [
@@ -1332,11 +1564,15 @@
             "verified",
             "reviewed",
             "verified",
-            "reviewed"
+            "reviewed",
+            "verified"
           ],
           "route": "direct",
           "trace": "EkApi.ekinsr -> owner registry, required WASM export and scoped buffers -> tspice_ekinsr -> ekinsr_c. Verified against locked SpiceyPy ekinsr.",
-          "executions": []
+          "executions": [
+            "local-cp05-ebe2b110db04-wasm",
+            "ci-cp05-ebe2b110db04-wasm"
+          ]
         }
       }
     },
@@ -1426,11 +1662,15 @@
             "verified",
             "reviewed",
             "verified",
-            "reviewed"
+            "reviewed",
+            "verified"
           ],
           "route": "direct",
           "trace": "EkApi.ekdelr -> owner registry, serialized native addon -> tspice_ekdelr -> ekdelr_c. Verified against locked SpiceyPy ekdelr.",
-          "executions": []
+          "executions": [
+            "local-cp05-ebe2b110db04-node",
+            "ci-cp05-ebe2b110db04-node"
+          ]
         },
         "wasm": {
           "history": [
@@ -1443,11 +1683,15 @@
             "verified",
             "reviewed",
             "verified",
-            "reviewed"
+            "reviewed",
+            "verified"
           ],
           "route": "direct",
           "trace": "EkApi.ekdelr -> owner registry, required WASM export and scoped buffers -> tspice_ekdelr -> ekdelr_c. Verified against locked SpiceyPy ekdelr.",
-          "executions": []
+          "executions": [
+            "local-cp05-ebe2b110db04-wasm",
+            "ci-cp05-ebe2b110db04-wasm"
+          ]
         }
       }
     }
