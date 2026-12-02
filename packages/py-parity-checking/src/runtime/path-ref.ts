@@ -101,6 +101,26 @@ export function toVirtualKernelPath(
   return `py-parity/scratch/${scope}${pathRef.rel}`;
 }
 
+/** Return a backend-reported path without physical roots or the per-case scratch scope. */
+export function normalizeReportedPath(
+  paths: RuntimePaths,
+  value: string,
+): string {
+  if (value === "") return "";
+  const normalized = value.replace(/\\/g, "/");
+  const fixtureRoot = paths.fixturesRoot.replace(/\\/g, "/") + "/";
+  const scratchRoot = paths.scratchRoot.replace(/\\/g, "/") + "/";
+  if (normalized.startsWith(fixtureRoot))
+    return normalized.slice(fixtureRoot.length);
+  if (normalized.startsWith(scratchRoot))
+    return "scratch/" + normalized.slice(scratchRoot.length);
+  const relative = normalized.replace(/^.*?\/py-parity\/|^py-parity\//, "");
+  const scoped = `scratch/${path.basename(paths.scratchRoot)}/`;
+  return relative.startsWith(scoped)
+    ? "scratch/" + relative.slice(scoped.length)
+    : relative;
+}
+
 /** Normalize backend-reported kernel paths to stable basename-only parity values. */
 export function normalizeKernelPathForParity(pathValue: string): string {
   if (pathValue.trim().length === 0) {

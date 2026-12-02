@@ -72,6 +72,7 @@ import {
   toVirtualKernelPath,
 } from "../../fixtures.js";
 
+import { normalizeReportedPath } from "../../runtime/path-ref.js";
 import type { RunTspiceContext } from "../context.js";
 
 type FileIoStep =
@@ -242,7 +243,7 @@ export function runFileIoStep(
       const path =
         ref.kind === "scratch" && context.spice.raw.kind === "node"
           ? resolvePathRef(context.paths, ref)
-          : toVirtualKernelPath(ref);
+          : toVirtualKernelPath(ref, context.paths);
       const handle =
         step.op === "file-io.dafopw"
           ? context.spice.raw.dafopw(path)
@@ -512,7 +513,7 @@ export function runFileIoStep(
       else {
         if (toPathRef(step.path).kind !== "scratch")
           throw new Error("DAS writer workflows require a scratch path");
-        const path = resolveFileIoPath(step.path);
+        const path = toVirtualKernelPath(step.path, context.paths);
         handle =
           step.op === "file-io.dasopw"
             ? raw.dasopw(path)
@@ -526,9 +527,8 @@ export function runFileIoStep(
       const raw = context.spice.raw;
       const value = raw.dashfn(handle, step.namlen);
       const full = raw.dashfn(handle);
-      // Remove the backend-generated staging root, retaining every logical
-      // directory. Capacity applies to the physical path before normalization.
-      const name = full.replace(/^.*?\/py-parity\//, "");
+      // Capacity applies to the physical path before normalization.
+      const name = normalizeReportedPath(context.paths, full);
       return {
         op: step.op,
         value: {

@@ -1,4 +1,3 @@
-import path from "node:path";
 import fs from "node:fs";
 
 import type {
@@ -17,6 +16,7 @@ import {
   toPathRef,
   toVirtualKernelPath,
 } from "../../fixtures.js";
+import { normalizeReportedPath } from "../../runtime/path-ref.js";
 import type { RunTspiceContext } from "../context.js";
 
 type KernelsStep =
@@ -28,25 +28,6 @@ type KernelsStep =
   | StepKernelsKdata
   | StepKernelsKxtrct
   | StepKernelsUnload;
-
-function metadataPath(context: RunTspiceContext, value: string): string {
-  if (value === "") return "";
-  const normalized = value.replace(/\\/g, "/");
-  const fixtureRoot = context.paths.fixturesRoot.replace(/\\/g, "/") + "/";
-  const scratchRoot = context.paths.scratchRoot.replace(/\\/g, "/") + "/";
-  if (normalized.startsWith(fixtureRoot))
-    return normalized.slice(fixtureRoot.length);
-  if (normalized.startsWith(scratchRoot))
-    return "scratch/" + normalized.slice(scratchRoot.length);
-  const relative = normalized.replace(
-    /^\/?kernels\/py-parity\/|^py-parity\//,
-    "",
-  );
-  const scoped = `scratch/${path.basename(context.paths.scratchRoot)}/`;
-  return relative.startsWith(scoped)
-    ? "scratch/" + relative.slice(scoped.length)
-    : relative;
-}
 
 const KPLFRM_MAX_IDS = 1_024;
 
@@ -150,9 +131,9 @@ export function runKernelsStep(
         const entry = context.spice.raw.kdata(i, "ALL");
         if (
           entry.found &&
-          metadataPath(context, entry.file) ===
-            metadataPath(
-              context,
+          normalizeReportedPath(context.paths, entry.file) ===
+            normalizeReportedPath(
+              context.paths,
               resolveKernelPathForTspice(context, step.path),
             ) &&
           entry.handle === out.handle
@@ -165,7 +146,7 @@ export function runKernelsStep(
         value: {
           found: true,
           filtyp: out.filtyp,
-          source: metadataPath(context, out.source),
+          source: normalizeReportedPath(context.paths, out.source),
           handleIsZero: out.handle === 0,
           handleMatchesEntry,
         },
@@ -194,9 +175,9 @@ export function runKernelsStep(
         op: step.op,
         value: {
           found: true,
-          file: metadataPath(context, out.file),
+          file: normalizeReportedPath(context.paths, out.file),
           filtyp: out.filtyp,
-          source: metadataPath(context, out.source),
+          source: normalizeReportedPath(context.paths, out.source),
           handleIsZero: out.handle === 0,
         },
       };

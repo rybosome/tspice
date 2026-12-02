@@ -267,7 +267,7 @@ export function runEkStep(context: RunTspiceContext, step: EkStep): StepOutput {
     case "ek.eklef": {
       if (context.state.ek.handles.has(step.handleId))
         throw new Error("Duplicate EK workflow handle");
-      const h = context.spice.raw.eklef(resolveEkPath(step.path));
+      const h = context.spice.raw.eklef(resolveEkPath(context, step.path));
       registerEkHandle(context, step.handleId, h, true);
       return { op: step.op, value: { handleId: step.handleId } };
     }
