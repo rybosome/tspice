@@ -200,6 +200,7 @@ function scenarioPaths(scenario, tracked) {
 export function buildLedger(root = defaultRoot, options = {}) {
   const errors = [];
   const inventory = canonicalInventory(root);
+  const canonicalNames = new Set(inventory.map((routine) => routine.name));
   const policy = readJson(root, "data/coverage-ledger-policy.json");
   if (policy.schemaVersion !== 1)
     throw new Error("Unknown coverage-ledger policy schema");
@@ -470,7 +471,10 @@ export function buildLedger(root = defaultRoot, options = {}) {
           symbol,
         );
       if (
-        symbol.endsWith("_c") ||
+        (!definition &&
+          (canonicalNames.has(symbol) ||
+            symbol.endsWith("_c") ||
+            symbol === "dskxsi_")) ||
         (!definition &&
           (symbol === "eul2m_" ||
             symbol === "sce2t_" ||

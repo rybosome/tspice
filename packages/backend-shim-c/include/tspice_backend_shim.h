@@ -499,6 +499,19 @@ int tspice_dsksrf(
 //
 // `outDoubles18` layout:
 // [corpar(10), co1min, co1max, co2min, co2max, co3min, co3max, start, stop]
+int tspice_illum_pl02(int handle, const int *descr, const char *target, double et, const char *abcorr, const char *obsrvr, const double *spoint, double *out, int *ids, char *err, int cap);
+int tspice_illum_plid_pl02(int handle, const int *descr, const char *target, double et, const char *abcorr, const char *obsrvr, const double *spoint, int plid, double *out, int *ids, char *err, int cap);
+int tspice_limb_pl02(int handle, const int *descr, const char *target, double et, const char *fixref, const char *abcorr, const char *obsrvr, int npts, double *out, int *ids, char *err, int cap);
+int tspice_llgrid_pl02(int handle, const int *descr, int npts, const double *grid, double *out, int *ids, char *err, int cap);
+int tspice_subpt_pl02(int handle, const int *descr, const char *method, const char *target, double et, const char *abcorr, const char *obsrvr, double *out, int *ids, char *err, int cap);
+int tspice_subsol_pl02(int handle, const int *descr, const char *method, const char *target, double et, const char *abcorr, const char *obsrvr, double *out, int *ids, char *err, int cap);
+int tspice_term_pl02(int handle, const int *descr, const char *trmtyp, const char *source, const char *target, double et, const char *fixref, const char *abcorr, const char *obsrvr, int npts, double *out, int *ids, char *err, int cap);
+int tspice_dskx02(int handle, const int *descr, const double *vertex, const double *dir, int *plid, double *xpt, int *found, char *err, int cap);
+int tspice_dskxsi(int pri, const char *target, int nsurf, const int *surfaces, double et, const char *fixref, const double *vertex, const double *dir, int maxd, int maxi, double *out, int *ints, char *err, int cap);
+int tspice_dskxv(int pri, const char *target, int nsurf, const int *surfaces, double et, const char *fixref, int nrays, const double *vertices, const double *dirs, double *out, int *found, char *err, int cap);
+int tspice_dskgtl(int key, double *out, char *err, int cap);
+int tspice_dskstl(int key, double value, char *err, int cap);
+
 int tspice_dskgd(
     int handle,
     const int32_t *dladscInts8,
@@ -523,6 +536,18 @@ int tspice_pltvol(int nv, const double* vertices, int np, const int* plates, dou
                   int cap);
 int tspice_dskrb2(int nv, const double* vertices, int np, const int* plates, int corsys, int npar,
                   const double* corpar, double* out, char* err, int cap);
+
+int tspice_dskd02(int handle, const int32_t* descr, int item, int start, int room, int storage,
+                  int* count, double* out, char* err, int cap);
+int tspice_dski02(int handle, const int32_t* descr, int item, int start, int room, int storage,
+                  int* count, int* out, char* err, int cap);
+int tspice_dskn02(int handle, const int32_t* descr, int plid, double* out, char* err, int cap);
+int tspice_dskp02(int handle, const int32_t* descr, int start, int room, int storage, int* count,
+                  int* out, char* err, int cap);
+int tspice_dskv02(int handle, const int32_t* descr, int start, int room, int storage, int* count,
+                  double* out, char* err, int cap);
+int tspice_dskz02(int handle, const int32_t* descr, int* out, char* err, int cap);
+int tspice_dskcls(int handle, int optmiz, char* err, int cap);
 
 int tspice_dskb02(
     int handle,
@@ -1364,6 +1389,11 @@ int tspice_subslr(
     double *outSrfvec3,
     char *err,
     int errMaxBytes);
+
+int tspice_latsrf(const char *method, const char *target, double et, const char *fixref, int npts, const double *input, double *out, char *err, int cap);
+int tspice_srfnrm(const char *method, const char *target, double et, const char *fixref, int npts, const double *input, double *out, char *err, int cap);
+int tspice_limbpt(const char *method, const char *target, double et, const char *fixref, const char *abcorr, const char *corloc, const char *observer, const double *refvec, double rolstp, int ncuts, double schstp, double soltol, int maxn, int *npts, double *points, double *epochs, double *vectors, char *err, int cap);
+int tspice_termpt(const char *method, const char *ilusrc, const char *target, double et, const char *fixref, const char *abcorr, const char *corloc, const char *observer, const double *refvec, double rolstp, int ncuts, double schstp, double soltol, int maxn, int *npts, double *points, double *epochs, double *vectors, char *err, int cap);
 
 // sincpt_c: compute the surface intercept point of a ray.
 int tspice_sincpt(

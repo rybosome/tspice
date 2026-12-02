@@ -355,3 +355,26 @@ export {
   legacySurfaceVector,
   edtermStorage,
 } from "./spice-runtime/domains/legacy-surface.js";
+
+export {
+  snapshotDskDataDescriptor,
+  dskPageStorage,
+  dskDataRows,
+} from "./spice-runtime/domains/dsk-data.js";
+
+export {
+  legacyPlateRows,
+  maxLegacyPlateRows,
+  surfaceGrid,
+  surfaceCutLimits,
+  surfaceVectors,
+  surfaceCutCount,
+} from "./spice-runtime/domains/surface-grid.js";
+export {
+  dskRay,
+  dskRayBatch,
+  surfaceTextBytes,
+  dskRaySelection,
+  dskPoint,
+  dskRaySource,
+} from "./spice-runtime/domains/dsk-rays.js";

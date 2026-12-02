@@ -434,6 +434,61 @@ test("an existing but disconnected harness fallback does not count", (t) => {
   assert.throws(f.build, /Stale harness fallback dispatch for kplfrm/);
 });
 
+test("legacy routines require their external, unsuffixed inventory symbols", (t) => {
+  const f = fixture(t);
+  const ledger = f.build();
+  const names = [
+    "illum_pl02",
+    "illum_plid_pl02",
+    "limb_pl02",
+    "llgrid_pl02",
+    "subpt_pl02",
+    "subsol_pl02",
+    "term_pl02",
+  ];
+  for (const name of names) {
+    const entry = ledger.routines.find((row) => row.routine === name);
+    for (const backend of ["node", "wasm"]) {
+      assert.equal(
+        entry.mapping[backend].classification,
+        "same-named-cspice-entrypoint",
+      );
+      assert.ok(entry.mapping[backend].cspiceEntrypoints.includes(name));
+    }
+  }
+  f.edit(
+    "packages/backend-shim-c/src/domains/dsk.c",
+    "  llgrid_pl02(handle,",
+    "  unrelated_grid(handle,",
+  );
+  assert.throws(f.build, /Unexplained non-direct .* mapping for llgrid_pl02/);
+});
+
+test("DSKXSI requires the external SPICELIB operation and both outer trace calls", (t) => {
+  const f = fixture(t);
+  const routine = f.build().routines.find((row) => row.routine === "dskxsi_c");
+  for (const backend of ["node", "wasm"]) {
+    const mapping = routine.mapping[backend];
+    assert.equal(mapping.classification, "alias-or-composed");
+    for (const name of ["dskxsi_", "chkin_c", "chkout_c"])
+      assert.ok(mapping.cspiceEntrypoints.includes(name));
+    assert.ok(!mapping.cspiceEntrypoints.includes("dskxsi_c"));
+  }
+  const file = "packages/backend-shim-c/src/domains/dsk.c";
+  for (const [call, replacement] of [
+    ["else dskxsi_(&priority", "else undocumented_stub(&priority"],
+    ['chkin_c("dskxsi_c");', '/* chkin_c("dskxsi_c"); */'],
+    ['chkout_c("dskxsi_c");', '/* chkout_c("dskxsi_c"); */'],
+  ]) {
+    const mutation = fixture(t);
+    mutation.edit(file, call, replacement);
+    assert.throws(
+      mutation.build,
+      /Stale non-direct mapping policy for (node|wasm).dskxsi/,
+    );
+  }
+});
+
 test("non-direct mappings require an explicit evidence-backed policy", (t) => {
   const f = fixture(t);
   const file = path.join(f.root, "data/coverage-ledger-policy.json");

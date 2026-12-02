@@ -357,6 +357,24 @@
           "chkout_c"
         ]
       }
+    },
+    "dskxsi": {
+      "node": {
+        "reason": "N0067 dskxsi_c converts private uninitialized DSK descriptor fields after misses and errors. Preserve its trace, input string diagnostics and linked SPICELIB implementation with initialized output and found-only copies.",
+        "expectedEntrypoints": [
+          "dskxsi_",
+          "chkin_c",
+          "chkout_c"
+        ]
+      },
+      "wasm": {
+        "reason": "N0067 dskxsi_c converts private uninitialized DSK descriptor fields after misses and errors. Preserve its trace, input string diagnostics and linked SPICELIB implementation with initialized output and found-only copies.",
+        "expectedEntrypoints": [
+          "dskxsi_",
+          "chkin_c",
+          "chkout_c"
+        ]
+      }
     }
   }
 }

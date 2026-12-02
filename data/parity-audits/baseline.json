@@ -1277,6 +1277,50 @@
       "dependsOn": ["e16-geometry-quantities"],
       "prs": ["https://github.com/rybosome/tspice/pull/776"],
       "nextAction": "Source-bound local and canonical Linux Node 22 native-required executions observed. Await final complete PR matrix and confirm rebaseability."
+    },
+    {
+      "id": "e18-dsk-data",
+      "routines": [
+        "dskcls_c",
+        "dskd02_c",
+        "dski02_c",
+        "dskn02_c",
+        "dskp02_c",
+        "dskv02_c",
+        "dskz02_c"
+      ],
+      "dependsOn": [],
+      "prs": ["https://github.com/rybosome/tspice/pull/754"],
+      "nextAction": "Run both full uncached local lanes and inspect the canonical Linux Node 22 native-required job on the combined source, then require final-head checks and rebaseability."
+    },
+    {
+      "id": "e19-dsk-intersections",
+      "routines": ["dskx02_c", "dskxsi_c", "dskxv_c", "dskgtl_c", "dskstl_c"],
+      "dependsOn": ["e18-dsk-data"],
+      "prs": ["https://github.com/rybosome/tspice/pull/769"],
+      "nextAction": "Run both full uncached local lanes and inspect the canonical Linux Node 22 native-required job on the combined source, then require final-head checks and rebaseability."
+    },
+    {
+      "id": "e20-extended-surfaces",
+      "routines": ["latsrf_c", "srfnrm_c", "limbpt_c", "termpt_c"],
+      "dependsOn": ["e19-dsk-intersections"],
+      "prs": ["https://github.com/rybosome/tspice/pull/773"],
+      "nextAction": "Run both full uncached local lanes and inspect the canonical Linux Node 22 native-required job on the combined source, then require final-head checks and rebaseability."
+    },
+    {
+      "id": "e21-legacy-plate-geometry",
+      "routines": [
+        "illum_pl02",
+        "illum_plid_pl02",
+        "limb_pl02",
+        "llgrid_pl02",
+        "subpt_pl02",
+        "subsol_pl02",
+        "term_pl02"
+      ],
+      "dependsOn": ["e20-extended-surfaces"],
+      "prs": ["https://github.com/rybosome/tspice/pull/778"],
+      "nextAction": "Source-bound local and canonical Linux Node 22 native-required executions observed. Await final complete PR matrix and confirm rebaseability."
     }
   ]
 }

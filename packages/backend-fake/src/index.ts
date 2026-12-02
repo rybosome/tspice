@@ -2546,6 +2546,18 @@ export function createFakeBackend(
       return { spoint, trgepc: et, srfvec } satisfies SubPointResult;
     },
 
+    latsrf: () => {
+      throw new Error("Fake backend: latsrf is not implemented");
+    },
+    srfnrm: () => {
+      throw new Error("Fake backend: srfnrm is not implemented");
+    },
+    limbpt: () => {
+      throw new Error("Fake backend: limbpt is not implemented");
+    },
+    termpt: () => {
+      throw new Error("Fake backend: termpt is not implemented");
+    },
     sincpt: (
       _method,
       _target,
@@ -3050,6 +3062,42 @@ export function createFakeBackend(
 
     // -- DSK ----------------------------------------------------------------
 
+    illum_pl02: () => {
+      throw new Error("Fake backend: illum_pl02 is not implemented");
+    },
+    illum_plid_pl02: () => {
+      throw new Error("Fake backend: illum_plid_pl02 is not implemented");
+    },
+    limb_pl02: () => {
+      throw new Error("Fake backend: limb_pl02 is not implemented");
+    },
+    llgrid_pl02: () => {
+      throw new Error("Fake backend: llgrid_pl02 is not implemented");
+    },
+    subpt_pl02: () => {
+      throw new Error("Fake backend: subpt_pl02 is not implemented");
+    },
+    subsol_pl02: () => {
+      throw new Error("Fake backend: subsol_pl02 is not implemented");
+    },
+    term_pl02: () => {
+      throw new Error("Fake backend: term_pl02 is not implemented");
+    },
+    dskx02: () => {
+      throw new Error("Fake backend: dskx02 is not implemented");
+    },
+    dskxsi: () => {
+      throw new Error("Fake backend: dskxsi is not implemented");
+    },
+    dskxv: () => {
+      throw new Error("Fake backend: dskxv is not implemented");
+    },
+    dskgtl: () => {
+      throw new Error("Fake backend: dskgtl is not implemented");
+    },
+    dskstl: () => {
+      throw new Error("Fake backend: dskstl is not implemented");
+    },
     dskobj: (_dsk: string, _bodids: SpiceIntCell) => {
       throw new Error("Fake backend: dskobj() is not implemented");
     },
@@ -3076,6 +3124,27 @@ export function createFakeBackend(
     },
     dskrb2: () => {
       throw new Error("Fake backend: dskrb2() is not implemented");
+    },
+    dskd02: () => {
+      throw new Error("Fake backend: dskd02() is not implemented");
+    },
+    dski02: () => {
+      throw new Error("Fake backend: dski02() is not implemented");
+    },
+    dskn02: () => {
+      throw new Error("Fake backend: dskn02() is not implemented");
+    },
+    dskp02: () => {
+      throw new Error("Fake backend: dskp02() is not implemented");
+    },
+    dskv02: () => {
+      throw new Error("Fake backend: dskv02() is not implemented");
+    },
+    dskz02: () => {
+      throw new Error("Fake backend: dskz02() is not implemented");
+    },
+    dskcls: () => {
+      throw new Error("Fake backend: dskcls() is not implemented");
     },
     dskb02: (_handle: SpiceHandle, _dladsc: DlaDescriptor) => {
       throw new Error("Fake backend: dskb02() is not implemented");

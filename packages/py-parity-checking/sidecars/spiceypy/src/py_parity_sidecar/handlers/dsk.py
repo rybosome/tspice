@@ -10,6 +10,9 @@ from spiceypy.utils import support_types as stypes
 from spiceypy.utils.libspicehelper import libspice
 
 from .. import plate_oracle
+from ..dsk_ray_oracle import source_intercept, batch_intercepts
+from ..dsk_data_oracle import read_page
+from ..legacy_plates_oracle import legacy_plate
 from ..models import (
     StepDskDascls,
     StepDskDasopr,
@@ -21,6 +24,26 @@ from ..models import (
     StepDskPltnrm,
     StepDskPltvol,
     StepDskDskrb2,
+    StepDskDskd02,
+    StepDskDski02,
+    StepDskIllumPl02,
+    StepDskIllumPlidPl02,
+    StepDskLimbPl02,
+    StepDskLlgridPl02,
+    StepDskSubptPl02,
+    StepDskSubsolPl02,
+    StepDskTermPl02,
+    StepDskDskx02,
+    StepDskDskxsi,
+    StepDskDskxv,
+    StepDskDskgtl,
+    StepDskDskstl,
+    StepDskDskn02,
+    StepDskDskp02,
+    StepDskDskv02,
+    StepDskDskz02,
+    StepDskDskcls,
+    StepDskDlafns,
     StepDskDskgd,
     StepDskDskmi2,
     StepDskDskobj,
@@ -225,10 +248,13 @@ def run_dsk_step(step: WorkflowStep, context: SidecarRuntimeContext) -> StepOutp
     if isinstance(step, StepDskDskopn):
         path = _resolve_dsk_path(context, step.path)
         path_ref = to_path_ref(step.path)
-        if path_ref.kind == "scratch" and os.path.exists(path):
+        if path_ref.kind != "scratch":
+            raise ValueError("DSK writer workflows require a scratch path")
+        if os.path.exists(path):
             os.remove(path)
         handle = int(sp.dskopn(path, step.ifname, step.ncomch))
         _set_handle(context, step.handleId, handle, is_open=True)
+        context.state.dsk.handles[step.handleId]["path"] = path
         return StepOutput(op=step.op, value=None)
 
     if isinstance(step, StepDskDskmi2):
@@ -280,6 +306,7 @@ def run_dsk_step(step: WorkflowStep, context: SidecarRuntimeContext) -> StepOutp
         path = _resolve_dsk_path(context, step.path)
         handle = int(sp.dasopr(path))
         _set_handle(context, step.handleId, handle, is_open=True)
+        context.state.dsk.handles[step.handleId]["path"] = path
         return StepOutput(op=step.op, value=None)
 
     if isinstance(step, StepDskDascls):
@@ -298,9 +325,11 @@ def run_dsk_step(step: WorkflowStep, context: SidecarRuntimeContext) -> StepOutp
             found, descr = False, None
         if not found:
             context.state.dsk.dladsc.pop(step.dladscId, None)
+            context.state.dsk.descriptorOwners.pop(step.dladscId, None)
             return StepOutput(op=step.op, value={"found": False})
 
         context.state.dsk.dladsc[step.dladscId] = descr
+        context.state.dsk.descriptorOwners[step.dladscId] = tracked
         return StepOutput(op=step.op, value={"found": True})
 
     if isinstance(step, StepDskPltar):
@@ -327,6 +356,101 @@ def run_dsk_step(step: WorkflowStep, context: SidecarRuntimeContext) -> StepOutp
     if isinstance(step, StepDskDskrb2):
         lower, upper = plate_oracle.dskrb2(step.vertices, step.plates, step.corsys, step.corpar)
         value = {"mncor3": float(lower), "mxcor3": float(upper)}
+        return StepOutput(op=step.op, value=value)
+
+    if isinstance(step, StepDskDskd02):
+        handle = int(_require_handle(context, step.handleId)["handle"])
+        descriptor = _require_dladsc(context, step.dladscId)
+        value = read_page("dskd02", handle, descriptor, step.item, step.start, step.room)
+        return StepOutput(op=step.op, value=value)
+
+    if isinstance(step, StepDskDski02):
+        handle = int(_require_handle(context, step.handleId)["handle"])
+        descriptor = _require_dladsc(context, step.dladscId)
+        value = read_page("dski02", handle, descriptor, step.item, step.start, step.room)
+        return StepOutput(op=step.op, value=value)
+
+    if isinstance(step, StepDskDskgtl):
+        return StepOutput(op=step.op, value=sp.dskgtl(step.key))
+    if isinstance(step, StepDskDskstl):
+        if 1 <= step.key <= 4 and step.key not in context.state.dsk.savedTolerances:
+            saved = sp.dskgtl(step.key)
+            context.state.dsk.savedTolerances[step.key] = saved
+            context.register_finalizer("restore DSK tolerance", lambda: sp.dskstl(step.key, saved))
+        sp.dskstl(step.key, step.value)
+        return StepOutput(op=step.op, value=None)
+    if isinstance(step, (StepDskIllumPl02, StepDskIllumPlidPl02, StepDskLimbPl02, StepDskLlgridPl02, StepDskSubptPl02, StepDskSubsolPl02, StepDskTermPl02)):
+        tracked = _require_handle(context, step.handleId)
+        desc = _require_dladsc(context, step.dladscId)
+        if not tracked["isOpen"] or context.state.dsk.descriptorOwners.get(step.dladscId) is not tracked:
+            raise ValueError("Legacy plate request needs its original open file")
+        handle = int(tracked["handle"])
+        if sp.getfat(tracked["path"]) != ("DAS", "DSK") or sp.dskgd(handle,desc).dtype != 2:
+            raise ValueError("Expected a type 2 DSK segment")
+        return StepOutput(op=step.op,value=legacy_plate(step, handle,desc))
+    if isinstance(step, StepDskDskx02):
+        tracked = _require_handle(context, step.handleId)
+        descriptor = _require_dladsc(context, step.dladscId)
+        # Only call the type-2 routine with a descriptor obtained from this open
+        # file. Reuse or closure of a workflow handle replaces its state object.
+        if not tracked["isOpen"] or context.state.dsk.descriptorOwners.get(step.dladscId) is not tracked:
+            raise ValueError("DSKX02 requires its original open descriptor owner")
+        handle = int(tracked["handle"])
+        if sp.getfat(tracked["path"]) != ("DAS", "DSK") or sp.dskgd(handle, descriptor).dtype != 2:
+            raise ValueError("DSKX02 requires a type 2 DSK segment")
+        plate, point, found = sp.dskx02(handle, descriptor, step.vertex, step.raydir)
+        value = {"found": True, "plid": plate, "xpt": point.tolist()} if found else {"found": False}
+        return StepOutput(op=step.op, value=value)
+    if isinstance(step, StepDskDskxsi):
+        return StepOutput(op=step.op, value=source_intercept(step))
+    if isinstance(step, StepDskDskxv):
+        return StepOutput(op=step.op, value=batch_intercepts(step))
+
+    if isinstance(step, StepDskDskn02):
+        handle = int(_require_handle(context, step.handleId)["handle"])
+        descriptor = _require_dladsc(context, step.dladscId)
+        value = sp.dskn02(handle, descriptor, step.plid).tolist()
+        return StepOutput(op=step.op, value=value)
+
+    if isinstance(step, StepDskDskp02):
+        handle = int(_require_handle(context, step.handleId)["handle"])
+        descriptor = _require_dladsc(context, step.dladscId)
+        value = read_page("dskp02", handle, descriptor, None, step.start, step.room)
+        return StepOutput(op=step.op, value=value)
+
+    if isinstance(step, StepDskDskv02):
+        handle = int(_require_handle(context, step.handleId)["handle"])
+        descriptor = _require_dladsc(context, step.dladscId)
+        value = read_page("dskv02", handle, descriptor, None, step.start, step.room)
+        return StepOutput(op=step.op, value=value)
+
+    if isinstance(step, StepDskDskz02):
+        handle = int(_require_handle(context, step.handleId)["handle"])
+        descriptor = _require_dladsc(context, step.dladscId)
+        nv, np = sp.dskz02(handle, descriptor)
+        value = {"nv": int(nv), "np": int(np)}
+        return StepOutput(op=step.op, value=value)
+
+    if isinstance(step, StepDskDskcls):
+        handle = int(_require_handle(context, step.handleId)["handle"])
+        sp.dskcls(handle, step.optmiz)
+        _set_handle(context, step.handleId, handle, is_open=False)
+        value = None
+        return StepOutput(op=step.op, value=value)
+
+    if isinstance(step, StepDskDlafns):
+        tracked = _require_handle(context, step.handleId)
+        handle = int(tracked["handle"])
+        descriptor = _require_dladsc(context, step.dladscId)
+        with sp.no_found_check():
+            following, found = sp.dlafns(handle, descriptor)
+        if found:
+            context.state.dsk.dladsc[step.nextId] = following
+            context.state.dsk.descriptorOwners[step.nextId] = tracked
+        else:
+            context.state.dsk.dladsc.pop(step.nextId, None)
+            context.state.dsk.descriptorOwners.pop(step.nextId, None)
+        value = {"found": bool(found)}
         return StepOutput(op=step.op, value=value)
 
     if isinstance(step, StepDskDskgd):

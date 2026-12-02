@@ -549,6 +549,26 @@ export function dispatchStep(
     case "dsk.pltnrm":
     case "dsk.pltvol":
     case "dsk.dskrb2":
+    case "dsk.dskd02":
+    case "dsk.dski02":
+    case "dsk.illum_pl02":
+    case "dsk.illum_plid_pl02":
+    case "dsk.limb_pl02":
+    case "dsk.llgrid_pl02":
+    case "dsk.subpt_pl02":
+    case "dsk.subsol_pl02":
+    case "dsk.term_pl02":
+    case "dsk.dskx02":
+    case "dsk.dskxsi":
+    case "dsk.dskxv":
+    case "dsk.dskgtl":
+    case "dsk.dskstl":
+    case "dsk.dskn02":
+    case "dsk.dskp02":
+    case "dsk.dskv02":
+    case "dsk.dskz02":
+    case "dsk.dskcls":
+    case "dsk.dlafns":
     case "dsk.dskgd":
     case "dsk.dskb02":
       return runDskStep(context, step);
@@ -606,6 +626,10 @@ export function dispatchStep(
 
     case "geometry.subpnt":
     case "geometry.subslr":
+    case "geometry.latsrf":
+    case "geometry.srfnrm":
+    case "geometry.limbpt":
+    case "geometry.termpt":
     case "geometry.sincpt":
     case "geometry.ilumin":
     case "geometry.illumg":

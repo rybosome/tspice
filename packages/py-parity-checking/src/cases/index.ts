@@ -258,6 +258,25 @@ import dskPltnpCasesRaw from "./dsk/pltnp.cases.json" with { type: "json" };
 import dskPltnrmCasesRaw from "./dsk/pltnrm.cases.json" with { type: "json" };
 import dskPltvolCasesRaw from "./dsk/pltvol.cases.json" with { type: "json" };
 import dskDskrb2CasesRaw from "./dsk/dskrb2.cases.json" with { type: "json" };
+import dskDskd02CasesRaw from "./dsk/dskd02.cases.json" with { type: "json" };
+import dskDski02CasesRaw from "./dsk/dski02.cases.json" with { type: "json" };
+import dskIllumPl02 from "./dsk/illum_pl02.cases.json" with { type: "json" };
+import dskIllumPlidPl02 from "./dsk/illum_plid_pl02.cases.json" with { type: "json" };
+import dskLimbPl02 from "./dsk/limb_pl02.cases.json" with { type: "json" };
+import dskLlgridPl02 from "./dsk/llgrid_pl02.cases.json" with { type: "json" };
+import dskSubptPl02 from "./dsk/subpt_pl02.cases.json" with { type: "json" };
+import dskSubsolPl02 from "./dsk/subsol_pl02.cases.json" with { type: "json" };
+import dskTermPl02 from "./dsk/term_pl02.cases.json" with { type: "json" };
+import dskDskx02CasesRaw from "./dsk/dskx02.cases.json" with { type: "json" };
+import dskDskxsiCasesRaw from "./dsk/dskxsi.cases.json" with { type: "json" };
+import dskDskxvCasesRaw from "./dsk/dskxv.cases.json" with { type: "json" };
+import dskDskgtlCasesRaw from "./dsk/dskgtl.cases.json" with { type: "json" };
+import dskDskstlCasesRaw from "./dsk/dskstl.cases.json" with { type: "json" };
+import dskDskn02CasesRaw from "./dsk/dskn02.cases.json" with { type: "json" };
+import dskDskp02CasesRaw from "./dsk/dskp02.cases.json" with { type: "json" };
+import dskDskv02CasesRaw from "./dsk/dskv02.cases.json" with { type: "json" };
+import dskDskz02CasesRaw from "./dsk/dskz02.cases.json" with { type: "json" };
+import dskDskclsCasesRaw from "./dsk/dskcls.cases.json" with { type: "json" };
 import dskDskgdCasesRaw from "./dsk/dskgd.cases.json" with { type: "json" };
 import dskDskobjCasesRaw from "./dsk/dskobj.cases.json" with { type: "json" };
 import dskDsksrfCasesRaw from "./dsk/dsksrf.cases.json" with { type: "json" };
@@ -465,6 +484,10 @@ import geometrySubsolCasesRaw from "./geometry/subsol.cases.json" with { type: "
 import geometryEdtermCasesRaw from "./geometry/edterm.cases.json" with { type: "json" };
 import geometryOccultCasesRaw from "./geometry/occult.cases.json" with { type: "json" };
 import geometryPl2nvcCasesRaw from "./geometry/pl2nvc.cases.json" with { type: "json" };
+import geoLatsrf from "./geometry/latsrf.cases.json" with { type: "json" };
+import geoSrfnrm from "./geometry/srfnrm.cases.json" with { type: "json" };
+import geoLimbpt from "./geometry/limbpt.cases.json" with { type: "json" };
+import geoTermpt from "./geometry/termpt.cases.json" with { type: "json" };
 import geometrySincptCasesRaw from "./geometry/sincpt.cases.json" with { type: "json" };
 import geometrySubpntCasesRaw from "./geometry/subpnt.cases.json" with { type: "json" };
 import geometrySubslrCasesRaw from "./geometry/subslr.cases.json" with { type: "json" };
@@ -970,6 +993,25 @@ export const dskCases: ParityCase[] = [
   ...(dskPltnrmCasesRaw as ParityCase[]),
   ...(dskPltvolCasesRaw as ParityCase[]),
   ...(dskDskrb2CasesRaw as ParityCase[]),
+  ...(dskDskd02CasesRaw as ParityCase[]),
+  ...(dskDski02CasesRaw as ParityCase[]),
+  ...(dskIllumPl02 as ParityCase[]),
+  ...(dskIllumPlidPl02 as ParityCase[]),
+  ...(dskLimbPl02 as ParityCase[]),
+  ...(dskLlgridPl02 as ParityCase[]),
+  ...(dskSubptPl02 as ParityCase[]),
+  ...(dskSubsolPl02 as ParityCase[]),
+  ...(dskTermPl02 as ParityCase[]),
+  ...(dskDskx02CasesRaw as ParityCase[]),
+  ...(dskDskxsiCasesRaw as ParityCase[]),
+  ...(dskDskxvCasesRaw as ParityCase[]),
+  ...(dskDskgtlCasesRaw as ParityCase[]),
+  ...(dskDskstlCasesRaw as ParityCase[]),
+  ...(dskDskn02CasesRaw as ParityCase[]),
+  ...(dskDskp02CasesRaw as ParityCase[]),
+  ...(dskDskv02CasesRaw as ParityCase[]),
+  ...(dskDskz02CasesRaw as ParityCase[]),
+  ...(dskDskclsCasesRaw as ParityCase[]),
   ...(dskDskgdCasesRaw as ParityCase[]),
   ...(dskDskb02CasesRaw as ParityCase[]),
 ];
@@ -978,6 +1020,10 @@ export { framesCases };
 export const geometryCases: ParityCase[] = [
   ...(geometrySubpntCasesRaw as ParityCase[]),
   ...(geometrySubslrCasesRaw as ParityCase[]),
+  ...(geoLatsrf as ParityCase[]),
+  ...(geoSrfnrm as ParityCase[]),
+  ...(geoLimbpt as ParityCase[]),
+  ...(geoTermpt as ParityCase[]),
   ...(geometrySincptCasesRaw as ParityCase[]),
   ...(geometryIluminCasesRaw as ParityCase[]),
   ...(geometryIllumgCasesRaw as ParityCase[]),

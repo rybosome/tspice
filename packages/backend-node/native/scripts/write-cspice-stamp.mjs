@@ -1,6 +1,7 @@
 import { execFileSync } from "node:child_process";
 import { stageCheckedTextSources } from "../../../../scripts/checked-text-sources.mjs";
 import { stageLegacyGeometry } from "../../../../scripts/stage-legacy-geometry.mjs";
+import { stageLegacyPlates } from "../../../../scripts/stage-legacy-plates.mjs";
 import crypto from "node:crypto";
 import fs from "node:fs";
 import { stageAberrationCache } from "../../../../scripts/stage-aberration-cache.mjs";
@@ -253,7 +254,13 @@ async function main() {
   // Standard platform archives include the matching translated sources. An
   // override with only headers and libraries uses the pinned source cache.
   let sourceDir = path.join(cspiceDir, "src", "cspice");
-  const requiredSources = ["rdtext.c", "spkacs.c", "npedln.c", "srfxpt.c"];
+  const requiredSources = [
+    "rdtext.c",
+    "spkacs.c",
+    "npedln.c",
+    "srfxpt.c",
+    "limbpt.c",
+  ];
   if (
     requiredSources.some((file) => !fs.existsSync(path.join(sourceDir, file)))
   ) {
@@ -274,6 +281,7 @@ async function main() {
   stageAberrationCache(sourceDir, generatedDir);
   stageCheckedGeometrySources(sourceDir, generatedDir);
   stageLegacyGeometry(sourceDir, generatedDir);
+  stageLegacyPlates(sourceDir, generatedDir);
 
   // Print the absolute generated directory path for consumption by binding.gyp via
   // the tspice_native_generated_dir variable.

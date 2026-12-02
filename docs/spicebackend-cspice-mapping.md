@@ -428,6 +428,15 @@ E10 adds eight direct canonical mappings on Node and WASM. All use the existing 
 | `vprjpi`   | `vprjpi_c` | Found flag and three inverse coordinates on a hit     |
 | `nplnpt`   | `nplnpt_c` | Closest point on an infinite line and distance        |
 
+[Surface grid and cut semantics, corrected capacity and independent checks](step8-extended-surfaces.md)
+
+| Raw method | CSPICE entry | Result                                                                                                                         |
+| ---------- | ------------ | ------------------------------------------------------------------------------------------------------------------------------ |
+| `latsrf`   | `latsrf_c`   | Convert planetocentric longitude/latitude to outermost shaped surface points in the requested target frame.                    |
+| `srfnrm`   | `srfnrm_c`   | Compute outward unit normals on the selected target surface at ordered target-frame coordinates.                               |
+| `limbpt`   | `limbpt_c`   | Return per-half-plane limb counts and dense target-frame surface points, surface epochs and observer-to-point tangent vectors. |
+| `termpt`   | `termpt_c`   | Return per-half-plane umbral or penumbral terminator counts and dense surface points, epochs and observer-to-point vectors.    |
+
 | domain.method                                                                         | CSPICE entrypoint(s) | Args (TS shape)                                                                                                                                                     | Returns (TS shape)                                                                        | Comparison notes (tolerance/normalization)       | Statefulness / required kernels                                                                                                                                            |
 | ------------------------------------------------------------------------------------- | -------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------- | ------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `geometry.subpnt(method, target, et, fixref, abcorr, observer)`                       | `subpnt_c`           | `(method: string, target: string, et: number, fixref: string, abcorr: AbCorr \| string, observer: string): SubPointResult`                                          | `{ spoint: SpiceVector3; trgepc: number; srfvec: SpiceVector3 }`                          | float tolerance on vectors + `trgepc`            | **stateful**: requires SPK (observer/target positions) and body shape/frames (often PCK + FK); method choice may require additional kernels (e.g. DSK for high-res shapes) |
@@ -1120,6 +1129,28 @@ explicit contract preconditions, not claims of executing CSPICE error paths.
 
 ## Domain: `dsk` queries (`DskApi`)
 
+[Legacy plate methods, checked source paths and independent reference](step8-legacy-plates.md)
+
+| Raw method        | CSPICE entry      | Result                                                                                                                                                                            |
+| ----------------- | ----------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `illum_pl02`      | `illum_pl02`      | Use the radially selected facet normal and supplied surface point to compute phase, solar incidence and emission angles.                                                          |
+| `illum_plid_pl02` | `illum_plid_pl02` | Use the supplied one-based plate and surface point on a latitudinal segment. Return target epoch, surface vector, three angles and independent illumination and visibility flags. |
+| `limb_pl02`       | `limb_pl02`       | Project the reference-ellipsoid limb samples onto the selected plate mesh and return epoch, observer position, points and IDs in calculation order.                               |
+| `llgrid_pl02`     | `llgrid_pl02`     | Use each ordered longitude and latitude to locate a radial plate intercept, retaining every point/plate-ID pair.                                                                  |
+| `subpt_pl02`      | `subpt_pl02`      | Choose an intercept or ellipsoid-near-point ray and return its sub-observer point, signed altitude and plate ID.                                                                  |
+| `subsol_pl02`     | `subsol_pl02`     | Choose a solar intercept or ellipsoid-near-point ray and return the subsolar surface point, distance to the observer and plate ID.                                                |
+| `term_pl02`       | `term_pl02`       | Project the penumbral or umbral extended-source terminator onto the selected mesh and return epoch, observer position and all point/plate-ID pairs.                               |
+
+[Ray intersections, source metadata and tolerance lifecycle](step8-dsk-intersections.md)
+
+| Raw method | CSPICE operation                                | Contract effect                                                                                                    |
+| ---------- | ----------------------------------------------- | ------------------------------------------------------------------------------------------------------------------ |
+| `dskx02`   | `dskx02_c`                                      | Find the nearest intercept and one-based plate ID in an owned type 2 DSK segment.                                  |
+| `dskxsi`   | `dskxsi_` (linked implementation of `dskxsi_c`) | Find the nearest loaded surface at ET and return the complete source descriptor, identity and type-dependent data. |
+| `dskxv`    | `dskxv_c`                                       | Return an ordered hit or miss for every paired vertex and direction in the loaded target frame.                    |
+| `dskgtl`   | `dskgtl_c`                                      | Read all six N0067 DSK margin and tolerance keys.                                                                  |
+| `dskstl`   | `dskstl_c`                                      | Change mutable runtime-wide tolerance keys and report immutable or invalid keys.                                   |
+
 | Raw method | Actual CSPICE route | Observations                                                                                                                |
 | ---------- | ------------------- | --------------------------------------------------------------------------------------------------------------------------- |
 | `dskobj`   | `dskobj_c`          | Full body-ID union, retained initial IDs, repeated segment IDs, repeated calls and all intermediate snapshots.              |
@@ -1165,6 +1196,20 @@ Vertices and one-based plate IDs use flat triples. The adapters infer counts fro
 | `pltnrm(v1, v2, v3)`                        | `pltnrm_c`      | owned xyz vector              |
 | `pltvol(vertices, plates)`                  | `pltvol_c`      | number                        |
 | `dskrb2(vertices, plates, corsys, corpar?)` | `dskrb2_c`      | `{mncor3, mxcor3}`            |
+
+### DSK component pages, geometry and physical closure
+
+Item offsets are zero-based. Plate/vertex numbers, including IDs inside plate triples, are one-based. Partial pages return the reported values or rows. [Detailed DSK behavior and independent evidence](step8-dsk-data.md)
+
+| Raw signature                               | Canonical route | Return                  |
+| ------------------------------------------- | --------------- | ----------------------- |
+| `dskd02(handle, dladsc, item, start, room)` | `dskd02_c`      | `number[]`              |
+| `dski02(handle, dladsc, item, start, room)` | `dski02_c`      | `number[]`              |
+| `dskn02(handle, dladsc, plid)`              | `dskn02_c`      | `SpiceVector3`          |
+| `dskp02(handle, dladsc, start, room)`       | `dskp02_c`      | `SpiceVector3[]`        |
+| `dskv02(handle, dladsc, start, room)`       | `dskv02_c`      | `SpiceVector3[]`        |
+| `dskz02(handle, dladsc)`                    | `dskz02_c`      | `{nv:number;np:number}` |
+| `dskcls(handle, optmiz)`                    | `dskcls_c`      | `void`                  |
 
 ## Domain: `ek` file and segment lifecycle (`EkApi`)
 

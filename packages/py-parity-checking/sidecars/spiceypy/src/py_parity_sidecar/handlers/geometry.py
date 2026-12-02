@@ -12,6 +12,7 @@ from .. import field_of_view_oracle
 from .. import surface_derivatives_oracle
 from .. import geometry_quantities_oracle
 from .. import legacy_surface_oracle
+from ..surface_oracle import surface_grid, surface_cuts
 from ..models import (
     StepGeometryIlumin,
     StepGeometryIllumf,
@@ -56,6 +57,10 @@ from ..models import (
     StepGeometryEdterm,
     StepGeometryOccult,
     StepGeometryPl2nvc,
+    StepGeometryLatsrf,
+    StepGeometrySrfnrm,
+    StepGeometryLimbpt,
+    StepGeometryTermpt,
     StepGeometrySincpt,
     StepGeometrySubpnt,
     StepGeometrySubslr,
@@ -90,6 +95,14 @@ def _stored_plane(values: tuple[float, float, float, float]) -> stypes.Plane:
 
 
 def run_geometry_step(step: WorkflowStep) -> StepOutput | None:
+    if isinstance(step, StepGeometryLatsrf):
+        return StepOutput(op=step.op, value=surface_grid(step))
+    if isinstance(step, StepGeometrySrfnrm):
+        return StepOutput(op=step.op, value=surface_grid(step))
+    if isinstance(step, StepGeometryLimbpt):
+        return StepOutput(op=step.op, value=surface_cuts(step))
+    if isinstance(step, StepGeometryTermpt):
+        return StepOutput(op=step.op, value=surface_cuts(step))
     if isinstance(step, StepGeometrySubpnt):
         spoint, trgepc, srfvec = sp.subpnt(
             step.method,

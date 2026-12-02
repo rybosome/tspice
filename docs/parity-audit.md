@@ -576,3 +576,19 @@ Six direct routines have 45 registered workflows. Their audit compares triangle 
 ## Legacy surface geometry
 
 E14 independently compares the five canonical legacy operations, center and intercept epochs, default frame changes, misses and whole finite-source terminators. [Scientific checks and source staging](step8-legacy-surface-geometry.md) · [Per-routine judgments](../data/parity-audits/e14-legacy-surface-geometry.json)
+
+## Type 2 DSK data access
+
+Seven direct operations expose geometry data and physical closure. Each page comparison uses the count reported by the locked library. Scratch writers verify both close modes through independent readback. [DSK data and closure](step8-dsk-data.md) [Routine audits](../data/parity-audits/e18-dsk-data.json)
+
+## DSK ray intersections and tolerances
+
+E19 compares type 2 plate intercepts, loaded surface search and source metadata, and global tolerance changes through separate real N0067 runtimes. [Scientific checks and source adapter](step8-dsk-intersections.md) [Per-routine judgments](../data/parity-audits/e19-dsk-intersections.json)
+
+## Extended surface geometry
+
+E20 compares surface grids, normals and complete dense limb and terminator arrays on analytic and disconnected geometry. [Source checks and independent observations](step8-extended-surfaces.md) · [Per-routine judgments](../data/parity-audits/e20-extended-surfaces.json)
+
+## Legacy plate geometry
+
+E21 compares every defined field of the seven legacy, segment-specific plate operations through their literal N0067 ABI. [Methods and source checks](step8-legacy-plates.md) · [Per-routine evidence](../data/parity-audits/e21-legacy-plate-geometry.json)

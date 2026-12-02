@@ -286,6 +286,26 @@ from .dsk import (
     StepDskPltnrm,
     StepDskPltvol,
     StepDskDskrb2,
+    StepDskDskd02,
+    StepDskDski02,
+    StepDskIllumPl02,
+    StepDskIllumPlidPl02,
+    StepDskLimbPl02,
+    StepDskLlgridPl02,
+    StepDskSubptPl02,
+    StepDskSubsolPl02,
+    StepDskTermPl02,
+    StepDskDskx02,
+    StepDskDskxsi,
+    StepDskDskxv,
+    StepDskDskgtl,
+    StepDskDskstl,
+    StepDskDskn02,
+    StepDskDskp02,
+    StepDskDskv02,
+    StepDskDskz02,
+    StepDskDskcls,
+    StepDskDlafns,
     StepDskDskgd,
     StepDskDskmi2,
     StepDskDskobj,
@@ -457,6 +477,10 @@ from .geometry import (
     StepGeometryEdterm,
     StepGeometryOccult,
     StepGeometryPl2nvc,
+    StepGeometryLatsrf,
+    StepGeometrySrfnrm,
+    StepGeometryLimbpt,
+    StepGeometryTermpt,
     StepGeometrySincpt,
     StepGeometrySubpnt,
     StepGeometrySubslr,
@@ -1194,10 +1218,34 @@ WorkflowStep: TypeAlias = (
     | StepDskPltnrm
     | StepDskPltvol
     | StepDskDskrb2
+    | StepDskDskd02
+    | StepDskDski02
+    | StepDskIllumPl02
+    | StepDskIllumPlidPl02
+    | StepDskLimbPl02
+    | StepDskLlgridPl02
+    | StepDskSubptPl02
+    | StepDskSubsolPl02
+    | StepDskTermPl02
+    | StepDskDskx02
+    | StepDskDskxsi
+    | StepDskDskxv
+    | StepDskDskgtl
+    | StepDskDskstl
+    | StepDskDskn02
+    | StepDskDskp02
+    | StepDskDskv02
+    | StepDskDskz02
+    | StepDskDskcls
+    | StepDskDlafns
     | StepDskDskgd
     | StepDskDskb02
     | StepGeometrySubpnt
     | StepGeometrySubslr
+    | StepGeometryLatsrf
+    | StepGeometrySrfnrm
+    | StepGeometryLimbpt
+    | StepGeometryTermpt
     | StepGeometrySincpt
     | StepGeometryIlumin
     | StepGeometryIllumg

@@ -1,4 +1,5 @@
 import { stageLegacyGeometry } from "./stage-legacy-geometry.mjs";
+import { stageLegacyPlates } from "./stage-legacy-plates.mjs";
 import { execFileSync } from "node:child_process";
 import { stageCheckedTextSources } from "./checked-text-sources.mjs";
 import fs from "node:fs";
@@ -310,6 +311,11 @@ function patchReturnInt(filePath, symbol, indentation = "") {
   }
 }
 
+stageLegacyPlates(
+  path.join(cspiceSourceRoot, "src", "cspice"),
+  cspiceCspiceDir,
+);
+
 patchReturnInt(path.join(cspiceCspiceDir, "s_copy.c"), "s_copy", "\t");
 patchReturnInt(path.join(cspiceCspiceDir, "s_cat.c"), "s_cat", "\t");
 patchReturnInt(path.join(cspiceCspiceDir, "getenv_.c"), "getenv_", "   ");
@@ -544,6 +550,18 @@ const exportedFunctions = [
   "_tspice_dskw02",
   "_tspice_dskobj",
   "_tspice_dsksrf",
+  "_tspice_illum_pl02",
+  "_tspice_illum_plid_pl02",
+  "_tspice_limb_pl02",
+  "_tspice_llgrid_pl02",
+  "_tspice_subpt_pl02",
+  "_tspice_subsol_pl02",
+  "_tspice_term_pl02",
+  "_tspice_dskx02",
+  "_tspice_dskxsi",
+  "_tspice_dskxv",
+  "_tspice_dskgtl",
+  "_tspice_dskstl",
   "_tspice_dskgd",
   "_tspice_pltar",
   "_tspice_pltexp",
@@ -551,6 +569,13 @@ const exportedFunctions = [
   "_tspice_pltnrm",
   "_tspice_pltvol",
   "_tspice_dskrb2",
+  "_tspice_dskd02",
+  "_tspice_dski02",
+  "_tspice_dskn02",
+  "_tspice_dskp02",
+  "_tspice_dskv02",
+  "_tspice_dskz02",
+  "_tspice_dskcls",
   "_tspice_dskb02",
 
   // --- kernel pool ---
@@ -766,6 +791,10 @@ const exportedFunctions = [
   "_tspice_trgsep",
   "_tspice_subpnt",
   "_tspice_subslr",
+  "_tspice_latsrf",
+  "_tspice_srfnrm",
+  "_tspice_limbpt",
+  "_tspice_termpt",
   "_tspice_sincpt",
   "_tspice_ilumin",
   "_tspice_occult",
@@ -1049,6 +1078,12 @@ const commonEmccArgs = [
   "EXPORT_ES6=1",
   "-s",
   "ALLOW_MEMORY_GROWTH=1",
+  // N0067's DSK ray traversal uses an 88,336-byte frame in this toolchain.
+  // Reserve space for its nested callers and check every stack adjustment.
+  "-s",
+  "STACK_SIZE=2097152",
+  "-s",
+  "STACK_OVERFLOW_CHECK=2",
   "-s",
   // Some Emscripten toolchains require initial memory to cover static data.
   // (ALLOW_MEMORY_GROWTH does not help at link time.)
