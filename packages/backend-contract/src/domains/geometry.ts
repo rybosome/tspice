@@ -18,8 +18,111 @@ import type {
   SpiceVector3,
 } from "../shared/types.js";
 
+/** Instrument kernel FOV parameters. Bounds are ordered three-component directions. */
+export type FieldOfView = {
+  shape: string;
+  frame: string;
+  bsight: SpiceVector3;
+  n: number;
+  bounds: SpiceVector3[];
+};
+
 /** Backend contract for common SPICE geometry computations (subpoints, intercepts, illumination, etc). */
 export interface GeometryApi {
+  /**
+   * Read the kernel-pool FOV for a numeric instrument ID. Supply room in boundary vectors. Both optional text capacities include the NUL and default to 81 bytes. Shape is read into the requested field before the toolkit interprets it. Preserves the boresight and ordered boundary magnitudes.
+   * @see https://naif.jpl.nasa.gov/pub/naif/toolkit_docs/C/cspice/getfov_c.html
+   */
+  getfov(
+    instid: number,
+    room: number,
+    shapelen?: number,
+    framelen?: number,
+  ): FieldOfView;
+
+  /**
+   * Read the kernel-pool FOV by instrument name or numeric string. The room and output capacities follow getfov. The returned frame and bounds are independently owned.
+   * @see https://naif.jpl.nasa.gov/pub/naif/toolkit_docs/C/cspice/getfvn_c.html
+   */
+  getfvn(
+    inst: string,
+    room: number,
+    shapelen?: number,
+    framelen?: number,
+  ): FieldOfView;
+
+  /**
+   * Test visibility of a ray direction in rframe at ephemeris time (TDB seconds past J2000), with the supplied observer and stellar aberration correction. Return the toolkit boolean, including a legitimate outside result.
+   * @see https://naif.jpl.nasa.gov/pub/naif/toolkit_docs/C/cspice/fovray_c.html
+   */
+  fovray(
+    inst: string,
+    raydir: Readonly<SpiceVector3>,
+    rframe: string,
+    abcorr: string,
+    observer: string,
+    et: number,
+  ): boolean;
+
+  /**
+   * Test a point or ellipsoidal target against the instrument FOV at ephemeris time. Input strings retain their CSPICE meanings. An empty target frame is permitted for a point; an ellipsoid needs a body-fixed frame and radii.
+   * @see https://naif.jpl.nasa.gov/pub/naif/toolkit_docs/C/cspice/fovtrg_c.html
+   */
+  fovtrg(
+    inst: string,
+    target: string,
+    tshape: string,
+    tframe: string,
+    abcorr: string,
+    observer: string,
+    et: number,
+  ): boolean;
+
+  /**
+   * Compute the angle at the target center between illuminator and observer, in radians
+   * from 0 to π. Use three distinct body names or numeric strings, finite ET in TDB
+   * seconds past J2000, and a geometric or reception correction. An SPK must connect the
+   * bodies at the required epochs.
+   * @see https://naif.jpl.nasa.gov/pub/naif/toolkit_docs/C/cspice/phaseq_c.html
+   */
+  phaseq(
+    et: number,
+    target: string,
+    illmn: string,
+    observer: string,
+    abcorr: AbCorr | string,
+  ): number;
+
+  /**
+   * Return the planetocentric solar longitude in radians from 0 to 2π, measured from the
+   * ascending equinox in the instantaneous orbital plane. Provide a central body name or
+   * numeric string, finite TDB seconds past J2000 and an aberration correction for the
+   * apparent Sun state. Requires body orientation and geometric heliocentric state. The
+   * linked N0067 stages are checked before consuming their results.
+   * @see https://naif.jpl.nasa.gov/pub/naif/toolkit_docs/C/cspice/lspcn_c.html
+   */
+  lspcn(body: string, et: number, abcorr: AbCorr | string): number;
+
+  /**
+   * Return the apparent angular gap between two targets as seen from the observer, in
+   * radians. POINT has zero radius; SPHERE uses the largest PCK semi-axis. A negative
+   * gap means apparent overlap. Provide three distinct body names or numeric strings, a
+   * finite epoch in TDB seconds past J2000 and an aberration correction. Both frame
+   * strings must be nonempty; N0067 ignores their values for these two shapes.
+   * @see https://naif.jpl.nasa.gov/pub/naif/toolkit_docs/C/cspice/trgsep_c.html
+   */
+  trgsep(
+    et: number,
+    targ1: string,
+    shape1: string,
+    frame1: string,
+    targ2: string,
+    shape2: string,
+    frame2: string,
+    observer: string,
+    abcorr: AbCorr | string,
+  ): number;
+
   /**
    * Compute the sub-observer point using nearest/radial ellipsoid or nadir/radial DSK geometry.
    * Returns the complete target-fixed point and observer-to-point vector (km),

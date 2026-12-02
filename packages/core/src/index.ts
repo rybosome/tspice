@@ -342,3 +342,8 @@ export {
   snapshotPlateInput,
   readPlateResult,
 } from "./spice-runtime/domains/plate-math.js";
+
+export {
+  fovRayDirection,
+  fovWorkspace,
+} from "./spice-runtime/domains/field-of-view.js";

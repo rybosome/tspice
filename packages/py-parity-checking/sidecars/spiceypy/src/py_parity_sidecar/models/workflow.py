@@ -440,6 +440,13 @@ from .geometry import (
     StepGeometrySurfnm,
     StepGeometrySurfpt,
     StepGeometryNvc2pl,
+    StepGeometryGetfov,
+    StepGeometryGetfvn,
+    StepGeometryFovray,
+    StepGeometryFovtrg,
+    StepGeometryPhaseq,
+    StepGeometryLspcn,
+    StepGeometryTrgsep,
     StepGeometryOccult,
     StepGeometryPl2nvc,
     StepGeometrySincpt,
@@ -1187,6 +1194,13 @@ WorkflowStep: TypeAlias = (
     | StepGeometryIlumin
     | StepGeometryIllumg
     | StepGeometryIllumf
+    | StepGeometryGetfov
+    | StepGeometryGetfvn
+    | StepGeometryFovray
+    | StepGeometryFovtrg
+    | StepGeometryPhaseq
+    | StepGeometryLspcn
+    | StepGeometryTrgsep
     | StepGeometryOccult
     | StepGeometryNvp2pl
     | StepGeometryPl2nvp

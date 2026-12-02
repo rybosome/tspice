@@ -85,6 +85,79 @@ class StepGeometryIllumf:
 
 
 @dataclass(frozen=True)
+class StepGeometryGetfov:
+    op: Literal["geometry.getfov"]
+    instid: int
+    room: int
+    shapelen: int
+    framelen: int
+
+
+@dataclass(frozen=True)
+class StepGeometryGetfvn:
+    op: Literal["geometry.getfvn"]
+    inst: str
+    room: int
+    shapelen: int
+    framelen: int
+
+
+@dataclass(frozen=True)
+class StepGeometryFovray:
+    op: Literal["geometry.fovray"]
+    inst: str
+    raydir: tuple[float, float, float]
+    rframe: str
+    abcorr: str
+    observer: str
+    et: float
+
+
+@dataclass(frozen=True)
+class StepGeometryFovtrg:
+    op: Literal["geometry.fovtrg"]
+    inst: str
+    target: str
+    tshape: str
+    tframe: str
+    abcorr: str
+    observer: str
+    et: float
+
+
+@dataclass(frozen=True)
+class StepGeometryPhaseq:
+    op: Literal["geometry.phaseq"]
+    et: float
+    target: str
+    illmn: str
+    observer: str
+    abcorr: str
+
+
+@dataclass(frozen=True)
+class StepGeometryLspcn:
+    op: Literal["geometry.lspcn"]
+    body: str
+    et: float
+    abcorr: str
+
+
+@dataclass(frozen=True)
+class StepGeometryTrgsep:
+    op: Literal["geometry.trgsep"]
+    et: float
+    targ1: str
+    shape1: str
+    frame1: str
+    targ2: str
+    shape2: str
+    frame2: str
+    observer: str
+    abcorr: str
+
+
+@dataclass(frozen=True)
 class StepGeometryOccult:
     op: Literal["geometry.occult"]
     targ1: str

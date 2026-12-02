@@ -1,7 +1,14 @@
+import {
+  assertSpiceInt32,
+  fovRayDirection,
+  fovWorkspace,
+  spiceStringByteLength,
+} from "@rybosome/tspice-core";
 import type {
   AbCorr,
   Found,
   GeometryApi,
+  FieldOfView,
   IllumfResult,
   IllumgResult,
   IluminResult,
@@ -22,7 +29,11 @@ import {
 } from "@rybosome/tspice-core";
 import type { EmscriptenModule } from "../lowlevel/exports.js";
 
-import { WASM_ERR_MAX_BYTES, withAllocs } from "../codec/alloc.js";
+import {
+  WASM_ERR_MAX_BYTES,
+  WASM_MAX_ALLOC_BYTES,
+  withAllocs,
+} from "../codec/alloc.js";
 import { throwWasmSpiceError } from "../codec/errors.js";
 import { writeUtf8CString } from "../codec/strings.js";
 
@@ -54,6 +65,22 @@ function readPlaneResult(module: EmscriptenModule, ptr: number): SpicePlane {
     ...readPlaneResultVector(module, ptr),
     planeComponent(module.HEAPF64[ptr / 8 + 3], "result[3]", false),
   ];
+}
+
+const geometryTextEncoder = new TextEncoder();
+
+function writeGeometryText(
+  module: EmscriptenModule,
+  ptr: number,
+  bytes: number,
+  value: string,
+): void {
+  const start = ptr >>> 0;
+  geometryTextEncoder.encodeInto(
+    value,
+    module.HEAPU8.subarray(start, start + bytes),
+  );
+  module.HEAPU8[start + bytes] = 0;
 }
 
 function geometryInputs(
@@ -733,9 +760,371 @@ function assertFiniteNumberArrayFixed(
   }
 }
 
+const fovDecoder = new TextDecoder("utf-8", { fatal: true, ignoreBOM: true });
+function readFovText(
+  module: EmscriptenModule,
+  ptr: number,
+  capacity: number,
+): string {
+  const start = ptr >>> 0;
+  const view = module.HEAPU8.subarray(start, start + capacity),
+    end = view.indexOf(0);
+  if (end < 0) throw new Error("FOV text has no NUL terminator");
+  return fovDecoder.decode(view.subarray(0, end));
+}
+
+function readFovVector(module: EmscriptenModule, ptr: number): SpiceVector3 {
+  const i = ptr >>> 3;
+  return [module.HEAPF64[i]!, module.HEAPF64[i + 1]!, module.HEAPF64[i + 2]!];
+}
+
+function getFov(
+  module: EmscriptenModule,
+  inst: string | number,
+  room: number,
+  shapelen: number,
+  framelen: number,
+): FieldOfView {
+  const w = fovWorkspace(room, shapelen, framelen);
+  if (typeof inst === "number") assertSpiceInt32(inst, "instid");
+  const nameBytes =
+    typeof inst === "string" ? spiceStringByteLength(inst, "inst") : 0;
+  const sizes = [
+    Math.max(1, w.shapelen),
+    Math.max(1, w.framelen),
+    24,
+    4,
+    24 * Math.max(1, w.room),
+    WASM_ERR_MAX_BYTES,
+  ];
+  if (typeof inst === "string") sizes.push(nameBytes + 1);
+  return withAllocs(
+    module,
+    sizes,
+    (shape, frame, bsight, nPtr, bounds, err, namePtr) => {
+      let status: number;
+      if (typeof inst === "number")
+        status = module._tspice_getfov(
+          inst,
+          w.room,
+          w.shapelen,
+          w.framelen,
+          shape,
+          frame,
+          bsight,
+          nPtr,
+          bounds,
+          err,
+          WASM_ERR_MAX_BYTES,
+        );
+      else {
+        writeGeometryText(module, namePtr, nameBytes, inst);
+        status = module._tspice_getfvn(
+          namePtr,
+          w.room,
+          w.shapelen,
+          w.framelen,
+          shape,
+          frame,
+          bsight,
+          nPtr,
+          bounds,
+          err,
+          WASM_ERR_MAX_BYTES,
+        );
+      }
+      if (status) throwWasmSpiceError(module, err, WASM_ERR_MAX_BYTES, status);
+      const n = module.HEAP32[nPtr >>> 2]!;
+      if (n < 0 || n > w.room)
+        throw new Error("Invalid instrument boundary count");
+      return {
+        shape: readFovText(module, shape, w.shapelen),
+        frame: readFovText(module, frame, w.framelen),
+        bsight: readFovVector(module, bsight),
+        n,
+        bounds: Array.from({ length: n }, (_, i) =>
+          readFovVector(module, bounds + 24 * i),
+        ),
+      };
+    },
+  );
+}
+
 /** Create a {@link GeometryApi} implementation backed by a WASM Emscripten module. */
 export function createGeometryApi(module: EmscriptenModule): GeometryApi {
   return {
+    getfov: (id, room, shapelen = 81, framelen = 81) => {
+      assertSpiceInt32(id, "instid");
+      return getFov(module, id, room, shapelen, framelen);
+    },
+    getfvn: (inst, room, shapelen = 81, framelen = 81) => {
+      if (typeof inst !== "string")
+        throw new TypeError("inst must be a string");
+      return getFov(module, inst, room, shapelen, framelen);
+    },
+    fovray: (inst, raydir, rframe, abcorr, observer, et) => {
+      geometryNumber(et, "et");
+      const texts = [inst, rframe, abcorr, observer];
+      const sizes = texts.map(
+        (t) => spiceStringByteLength(t, "fovray argument") + 1,
+      );
+      const dir = fovRayDirection(raydir);
+      return withAllocs(
+        module,
+        [...sizes, 24, 4, WASM_ERR_MAX_BYTES],
+        (name, frame, cor, obs, ray, out, err) => {
+          [name, frame, cor, obs].forEach((p, i) =>
+            writeGeometryText(module, p, sizes[i]! - 1, texts[i]!),
+          );
+          module.HEAPF64.set(dir, ray >>> 3);
+          const status = module._tspice_fovray(
+            name,
+            ray,
+            frame,
+            cor,
+            obs,
+            et,
+            out,
+            err,
+            WASM_ERR_MAX_BYTES,
+          );
+          if (status)
+            throwWasmSpiceError(module, err, WASM_ERR_MAX_BYTES, status);
+          return module.HEAP32[out >>> 2] !== 0;
+        },
+      );
+    },
+    fovtrg: (inst, target, tshape, tframe, abcorr, observer, et) => {
+      geometryNumber(et, "et");
+      const texts = [inst, target, tshape, tframe, abcorr, observer];
+      const sizes = texts.map(
+        (t) => spiceStringByteLength(t, "fovtrg argument") + 1,
+      );
+      return withAllocs(
+        module,
+        [...sizes, 4, WASM_ERR_MAX_BYTES],
+        (name, tgt, shape, frame, cor, obs, out, err) => {
+          [name, tgt, shape, frame, cor, obs].forEach((p, i) =>
+            writeGeometryText(module, p, sizes[i]! - 1, texts[i]!),
+          );
+          const status = module._tspice_fovtrg(
+            name,
+            tgt,
+            shape,
+            frame,
+            cor,
+            obs,
+            et,
+            out,
+            err,
+            WASM_ERR_MAX_BYTES,
+          );
+          if (status)
+            throwWasmSpiceError(module, err, WASM_ERR_MAX_BYTES, status);
+          return module.HEAP32[out >>> 2] !== 0;
+        },
+      );
+    },
+    phaseq: (et, target, illmn, observer, abcorr) => {
+      geometryNumber(et, "phaseq(et)");
+      const targetBytes = spiceStringByteLength(
+        target,
+        "phaseq(target)",
+        WASM_MAX_ALLOC_BYTES - 1,
+      );
+      const illmnBytes = spiceStringByteLength(
+        illmn,
+        "phaseq(illmn)",
+        WASM_MAX_ALLOC_BYTES - 1,
+      );
+      const observerBytes = spiceStringByteLength(
+        observer,
+        "phaseq(observer)",
+        WASM_MAX_ALLOC_BYTES - 1,
+      );
+      const abcorrBytes = spiceStringByteLength(
+        abcorr,
+        "phaseq(abcorr)",
+        WASM_MAX_ALLOC_BYTES - 1,
+      );
+      return withAllocs(
+        module,
+        [
+          WASM_ERR_MAX_BYTES,
+          targetBytes + 1,
+          illmnBytes + 1,
+          observerBytes + 1,
+          abcorrBytes + 1,
+          8,
+        ],
+        (errPtr, targetPtr, illmnPtr, observerPtr, abcorrPtr, outPtr) => {
+          writeGeometryText(module, targetPtr, targetBytes, target);
+          writeGeometryText(module, illmnPtr, illmnBytes, illmn);
+          writeGeometryText(module, observerPtr, observerBytes, observer);
+          writeGeometryText(module, abcorrPtr, abcorrBytes, abcorr);
+          const status = module._tspice_phaseq(
+            et,
+            targetPtr,
+            illmnPtr,
+            observerPtr,
+            abcorrPtr,
+            outPtr,
+            errPtr,
+            WASM_ERR_MAX_BYTES,
+          );
+          if (status)
+            throwWasmSpiceError(module, errPtr, WASM_ERR_MAX_BYTES, status);
+          const result = module.HEAPF64[outPtr >>> 3];
+          if (result === undefined)
+            throw new TypeError("Missing geometry result");
+          return result;
+        },
+      );
+    },
+    lspcn: (body, et, abcorr) => {
+      geometryNumber(et, "lspcn(et)");
+      const bodyBytes = spiceStringByteLength(
+        body,
+        "lspcn(body)",
+        WASM_MAX_ALLOC_BYTES - 1,
+      );
+      const abcorrBytes = spiceStringByteLength(
+        abcorr,
+        "lspcn(abcorr)",
+        WASM_MAX_ALLOC_BYTES - 1,
+      );
+      return withAllocs(
+        module,
+        [WASM_ERR_MAX_BYTES, bodyBytes + 1, abcorrBytes + 1, 8],
+        (errPtr, bodyPtr, abcorrPtr, outPtr) => {
+          writeGeometryText(module, bodyPtr, bodyBytes, body);
+          writeGeometryText(module, abcorrPtr, abcorrBytes, abcorr);
+          const status = module._tspice_lspcn(
+            bodyPtr,
+            et,
+            abcorrPtr,
+            outPtr,
+            errPtr,
+            WASM_ERR_MAX_BYTES,
+          );
+          if (status)
+            throwWasmSpiceError(module, errPtr, WASM_ERR_MAX_BYTES, status);
+          const result = module.HEAPF64[outPtr >>> 3];
+          if (result === undefined)
+            throw new TypeError("Missing geometry result");
+          return result;
+        },
+      );
+    },
+    trgsep: (
+      et,
+      targ1,
+      shape1,
+      frame1,
+      targ2,
+      shape2,
+      frame2,
+      observer,
+      abcorr,
+    ) => {
+      geometryNumber(et, "trgsep(et)");
+      const targ1Bytes = spiceStringByteLength(
+        targ1,
+        "trgsep(targ1)",
+        WASM_MAX_ALLOC_BYTES - 1,
+      );
+      const shape1Bytes = spiceStringByteLength(
+        shape1,
+        "trgsep(shape1)",
+        WASM_MAX_ALLOC_BYTES - 1,
+      );
+      const frame1Bytes = spiceStringByteLength(
+        frame1,
+        "trgsep(frame1)",
+        WASM_MAX_ALLOC_BYTES - 1,
+      );
+      const targ2Bytes = spiceStringByteLength(
+        targ2,
+        "trgsep(targ2)",
+        WASM_MAX_ALLOC_BYTES - 1,
+      );
+      const shape2Bytes = spiceStringByteLength(
+        shape2,
+        "trgsep(shape2)",
+        WASM_MAX_ALLOC_BYTES - 1,
+      );
+      const frame2Bytes = spiceStringByteLength(
+        frame2,
+        "trgsep(frame2)",
+        WASM_MAX_ALLOC_BYTES - 1,
+      );
+      const observerBytes = spiceStringByteLength(
+        observer,
+        "trgsep(observer)",
+        WASM_MAX_ALLOC_BYTES - 1,
+      );
+      const abcorrBytes = spiceStringByteLength(
+        abcorr,
+        "trgsep(abcorr)",
+        WASM_MAX_ALLOC_BYTES - 1,
+      );
+      return withAllocs(
+        module,
+        [
+          WASM_ERR_MAX_BYTES,
+          targ1Bytes + 1,
+          shape1Bytes + 1,
+          frame1Bytes + 1,
+          targ2Bytes + 1,
+          shape2Bytes + 1,
+          frame2Bytes + 1,
+          observerBytes + 1,
+          abcorrBytes + 1,
+          8,
+        ],
+        (
+          errPtr,
+          targ1Ptr,
+          shape1Ptr,
+          frame1Ptr,
+          targ2Ptr,
+          shape2Ptr,
+          frame2Ptr,
+          observerPtr,
+          abcorrPtr,
+          outPtr,
+        ) => {
+          writeGeometryText(module, targ1Ptr, targ1Bytes, targ1);
+          writeGeometryText(module, shape1Ptr, shape1Bytes, shape1);
+          writeGeometryText(module, frame1Ptr, frame1Bytes, frame1);
+          writeGeometryText(module, targ2Ptr, targ2Bytes, targ2);
+          writeGeometryText(module, shape2Ptr, shape2Bytes, shape2);
+          writeGeometryText(module, frame2Ptr, frame2Bytes, frame2);
+          writeGeometryText(module, observerPtr, observerBytes, observer);
+          writeGeometryText(module, abcorrPtr, abcorrBytes, abcorr);
+          const status = module._tspice_trgsep(
+            et,
+            targ1Ptr,
+            shape1Ptr,
+            frame1Ptr,
+            targ2Ptr,
+            shape2Ptr,
+            frame2Ptr,
+            observerPtr,
+            abcorrPtr,
+            outPtr,
+            errPtr,
+            WASM_ERR_MAX_BYTES,
+          );
+          if (status)
+            throwWasmSpiceError(module, errPtr, WASM_ERR_MAX_BYTES, status);
+          const result = module.HEAPF64[outPtr >>> 3];
+          if (result === undefined)
+            throw new TypeError("Missing geometry result");
+          return result;
+        },
+      );
+    },
     subpnt: (
       method: string,
       target: string,

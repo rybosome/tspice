@@ -6,6 +6,8 @@ import { fileURLToPath } from "node:url";
 
 import type {
   Found,
+  FieldOfView,
+  SpiceVector3,
   SpiceIntCell,
   SpiceWindow,
 } from "@rybosome/tspice-backend-contract";
@@ -1215,6 +1217,54 @@ export type NativeAddon = {
     step: number,
   ): void;
 
+  getfov(
+    instid: number,
+    room: number,
+    shapelen: number,
+    framelen: number,
+  ): FieldOfView;
+  getfvn(
+    inst: string,
+    room: number,
+    shapelen: number,
+    framelen: number,
+  ): FieldOfView;
+  fovray(
+    inst: string,
+    raydir: Readonly<SpiceVector3>,
+    rframe: string,
+    abcorr: string,
+    observer: string,
+    et: number,
+  ): boolean;
+  fovtrg(
+    inst: string,
+    target: string,
+    tshape: string,
+    tframe: string,
+    abcorr: string,
+    observer: string,
+    et: number,
+  ): boolean;
+  phaseq(
+    et: number,
+    target: string,
+    illmn: string,
+    observer: string,
+    abcorr: string,
+  ): number;
+  lspcn(body: string, et: number, abcorr: string): number;
+  trgsep(
+    et: number,
+    targ1: string,
+    shape1: string,
+    frame1: string,
+    targ2: string,
+    shape2: string,
+    frame2: string,
+    observer: string,
+    abcorr: string,
+  ): number;
   subpnt(
     method: string,
     target: string,

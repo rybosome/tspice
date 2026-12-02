@@ -438,6 +438,18 @@ export function buildLedger(root = defaultRoot, options = {}) {
     });
   }
 
+  // In LSPCN the same-named C entry handles only the upstream empty-body
+  // check. The numeric result comes from these linked N0067 SPICELIB stages.
+  const seasonalStages = new Set([
+    "bods2c_",
+    "tipbod_",
+    "spkgeo_",
+    "ucrss_",
+    "twovec_",
+    "spkezr_",
+    "mxv_",
+    "recrad_",
+  ]);
   function cspiceCalls(symbols) {
     const seen = new Set();
     const result = new Set();
@@ -469,7 +481,10 @@ export function buildLedger(root = defaultRoot, options = {}) {
             symbol,
           )) ||
         dafExtraction ||
-        dasExtraction
+        dasExtraction ||
+        (symbols.includes("tspice_lspcn") &&
+          !definition &&
+          seasonalStages.has(symbol))
       ) {
         result.add(symbol);
         return;
@@ -683,7 +698,10 @@ export function buildLedger(root = defaultRoot, options = {}) {
         const isEkEntryRead = ["ekrcec", "ekrced", "ekrcei"].includes(name);
         const ekMetadataInner = ["ekcii", "eknelt"].includes(name);
         const sameNamed =
-          !isEkEntryRead && !ekMetadataInner && targets.includes(routine.name);
+          name !== "lspcn" &&
+          !isEkEntryRead &&
+          !ekMetadataInner &&
+          targets.includes(routine.name);
         if (isEkEntryRead && !targets.includes(name + "_"))
           errors.push(
             `Missing scientific SPICELIB reader for ${backend}.${name}`,

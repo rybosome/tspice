@@ -610,6 +610,13 @@ export function dispatchStep(
     case "geometry.ilumin":
     case "geometry.illumg":
     case "geometry.illumf":
+    case "geometry.getfov":
+    case "geometry.getfvn":
+    case "geometry.fovray":
+    case "geometry.fovtrg":
+    case "geometry.phaseq":
+    case "geometry.lspcn":
+    case "geometry.trgsep":
     case "geometry.occult":
     case "geometry.nvp2pl":
     case "geometry.pl2nvp":

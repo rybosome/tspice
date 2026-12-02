@@ -523,6 +523,32 @@ test("the ray mapping requires the real SURFPT symbol and scoped public trace", 
   }
 });
 
+test("LSPCN's empty-string entry cannot establish the scientific composition", (t) => {
+  const f = fixture(t);
+  const routine = f.build().routines.find((r) => r.routine === "lspcn_c");
+  for (const backend of ["node", "wasm"]) {
+    const mapping = routine.mapping[backend];
+    assert.equal(mapping.classification, "alias-or-composed");
+    assert.ok(mapping.cspiceEntrypoints.includes("lspcn_c"));
+    assert.ok(mapping.cspiceEntrypoints.includes("recrad_"));
+  }
+  const source = "packages/backend-shim-c/src/domains/geometry.c";
+  for (const call of [
+    'tipbod_("J2000", &id, &et, tip, 5);',
+    'spkgeo_(&id, &et, "J2000", &sun, state, &lt, 5);',
+    "ucrss_(state, state + 3, axis);",
+    "twovec_(axis, &z, pole, &y, frame);",
+    'spkezr_("SUN", &et, "J2000", (char *)abcorr, (char *)body, ss, &lt, 3, 5,',
+    "mxv_(frame, ss, pos);",
+    "recrad_(pos, &range, &angle, &lat);",
+  ]) {
+    const replaced = "unrelated_stage(" + call.slice(call.indexOf("(") + 1);
+    f.edit(source, call, replaced);
+    assert.throws(f.build, /Stale non-direct mapping policy for node.lspcn/);
+    f.edit(source, replaced, call);
+  }
+});
+
 test("CI native expectation forwarding is distinct from exporting it in the shell", (t) => {
   const f = fixture(t);
   const file = path.join(f.root, "turbo.json");
