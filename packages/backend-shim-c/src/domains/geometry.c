@@ -1487,7 +1487,7 @@ int tspice_surfpv(const double vertex[6], const double direction[6], double a, d
 }
 
 static int check_tangent_names(const char* target, const char* observer, char* err, int cap) {
-  if (check_body_mapping_codes(err, cap)) return 1;
+  if (tspice_check_body_mapping_codes(err, cap)) return 1;
   const char* names[] = {target, observer};
   chkin_c("tangpt_c");
   chkin_c("TANGPT");
@@ -1554,7 +1554,7 @@ int tspice_tangpt(const char* method, const char* target, double et, const char*
 // A text ID can resolve to INT_MIN before a body/frame lookup reaches the signed hash.
 // Leave ordinary unknown names to the canonical routine in its own input order.
 static int legacy_body_domain(const char *const *bodies, size_t count, char *err, int cap) {
-  if (check_body_mapping_codes(err, cap)) return 1;
+  if (tspice_check_body_mapping_codes(err, cap)) return 1;
   for (size_t i = 0; i < count; ++i) {
     SpiceInt code = 0;
     SpiceBoolean found = SPICEFALSE;
