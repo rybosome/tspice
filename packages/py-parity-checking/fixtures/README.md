@@ -241,3 +241,7 @@ derive limb contact directly from the authored linear tracks and radii.
 ### Disconnected shape and missing surface cuts
 
 `generate-surface-cuts.py` builds `kernels/audit-surface-cuts.bds` with locked SpiceyPy from two project-authored, outward-oriented octahedra. Surface 103 contains a central body and a separated northern component. Surface 104 contains the northern component alone. The target frame and observer/source ephemerides come from the existing synthetic geometry fixtures. [Shape coordinates, missing intercepts and multi-point cuts](../../../docs/step8-extended-surfaces.md)
+
+### Sweeping GF instrument
+
+`audit-gf-ray.tf` defines a synthetic +X camera on the existing CK frame used by `audit-pointing.bc`. Its circular field has a half-angle of atan(0.005) radians. The original, hand-authored NAIF text kernel is distributed under the repository MIT license. It requires the generated CK and its published `audit-ck-clock.tsc` fixture. SHA-256 `b47d3e9340bcb7633711b961035009899783246ba0e180bece0afdb50a790dd5`.

@@ -344,6 +344,7 @@ export {
 } from "./spice-runtime/domains/plate-math.js";
 
 export {
+  finiteGeometryVector,
   fovRayDirection,
   fovWorkspace,
 } from "./spice-runtime/domains/field-of-view.js";

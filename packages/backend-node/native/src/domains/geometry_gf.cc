@@ -1,4 +1,6 @@
 #include "geometry_gf.h"
+#include "geometry_text.h"
+#include <cmath>
 
 #include <cmath>
 #include <climits>
@@ -269,6 +271,351 @@ static void Gfrepf(const Napi::CallbackInfo& info) {
   }
 }
 
+static bool SearchWindowPointers(const tspice_backend_node::CspiceLock& lock, const Napi::CallbackInfo& info,
+                                     size_t index, uintptr_t *cnfine, uintptr_t *result) {
+  Napi::Env env = info.Env();
+  uint32_t in=0,out=0;
+  if (!tspice_backend_node::ReadCellHandleArg(env,info[index],"cnfine",&in) ||
+      !tspice_backend_node::ReadCellHandleArg(env,info[index+1],"result",&out)) return false;
+  *cnfine=tspice_backend_node::GetCellHandlePtrOrThrow(lock,env,in,SPICE_DP,"visibility(cnfine)","SpiceWindow");
+  if (env.IsExceptionPending()) return false;
+  *result=tspice_backend_node::GetCellHandlePtrOrThrow(lock,env,out,SPICE_DP,"visibility(result)","SpiceWindow");
+  return !env.IsExceptionPending();
+}
+
+struct ScalarSearchBounds {
+  double refval, adjust, step;
+  int intervals;
+};
+static bool ReadScalarSearchBounds(const Napi::CallbackInfo &info, size_t start,
+                                   ScalarSearchBounds *out) {
+  auto env = info.Env();
+  if (info.Length() != start + 6) {
+    ThrowSpiceError(Napi::TypeError::New(env, "Invalid GF search arguments"));
+    return false;
+  }
+  for (size_t i = start; i < start + 4; i++)
+    if (!info[i].IsNumber()) {
+      ThrowSpiceError(Napi::TypeError::New(
+          env, "GF search expects numeric bounds, step and workspace size"));
+      return false;
+    }
+  const double count = info[start + 3].As<Napi::Number>().DoubleValue();
+  if (!std::isfinite(count) || std::trunc(count) != count ||
+      count < INT32_MIN || count > INT32_MAX) {
+    ThrowSpiceError(Napi::RangeError::New(
+        env, "GF workspace size must be a signed SpiceInt"));
+    return false;
+  }
+  *out = {info[start].As<Napi::Number>().DoubleValue(),
+          info[start + 1].As<Napi::Number>().DoubleValue(),
+          info[start + 2].As<Napi::Number>().DoubleValue(),
+          static_cast<int>(count)};
+  return true;
+}
+
+static void Gfpa(const Napi::CallbackInfo &info) {
+  auto env = info.Env();
+  ScalarSearchBounds bounds{};
+  if (!ReadScalarSearchBounds(info, 5, &bounds))
+    return;
+  std::string target, illmn, abcorr, obsrvr, relate;
+  if (!tspice_napi::ReadGeometryString(env, info[0], &target))
+    return;
+  if (!tspice_napi::ReadGeometryString(env, info[1], &illmn))
+    return;
+  if (!tspice_napi::ReadGeometryString(env, info[2], &abcorr))
+    return;
+  if (!tspice_napi::ReadGeometryString(env, info[3], &obsrvr))
+    return;
+  if (!tspice_napi::ReadGeometryString(env, info[4], &relate))
+    return;
+  tspice_backend_node::CspiceLock lock;
+  uintptr_t cnfine = 0, result = 0;
+  if (!SearchWindowPointers(lock, info, 9, &cnfine, &result))
+    return;
+  char err[tspice_backend_node::kErrMaxBytes] = {0};
+  if (tspice_gfpa(target.c_str(), illmn.c_str(), abcorr.c_str(), obsrvr.c_str(),
+                  relate.c_str(), bounds.refval, bounds.adjust, bounds.step,
+                  bounds.intervals, cnfine, result, err, sizeof(err)))
+    ThrowSpiceError(env, "CSPICE failed while calling gfpa", err);
+}
+
+static void Gfposc(const Napi::CallbackInfo &info) {
+  auto env = info.Env();
+  ScalarSearchBounds bounds{};
+  if (!ReadScalarSearchBounds(info, 7, &bounds))
+    return;
+  std::string target, frame, abcorr, obsrvr, crdsys, coord, relate;
+  if (!tspice_napi::ReadGeometryString(env, info[0], &target))
+    return;
+  if (!tspice_napi::ReadGeometryString(env, info[1], &frame))
+    return;
+  if (!tspice_napi::ReadGeometryString(env, info[2], &abcorr))
+    return;
+  if (!tspice_napi::ReadGeometryString(env, info[3], &obsrvr))
+    return;
+  if (!tspice_napi::ReadGeometryString(env, info[4], &crdsys))
+    return;
+  if (!tspice_napi::ReadGeometryString(env, info[5], &coord))
+    return;
+  if (!tspice_napi::ReadGeometryString(env, info[6], &relate))
+    return;
+  tspice_backend_node::CspiceLock lock;
+  uintptr_t cnfine = 0, result = 0;
+  if (!SearchWindowPointers(lock, info, 11, &cnfine, &result))
+    return;
+  char err[tspice_backend_node::kErrMaxBytes] = {0};
+  if (tspice_gfposc(target.c_str(), frame.c_str(), abcorr.c_str(),
+                    obsrvr.c_str(), crdsys.c_str(), coord.c_str(),
+                    relate.c_str(), bounds.refval, bounds.adjust, bounds.step,
+                    bounds.intervals, cnfine, result, err, sizeof(err)))
+    ThrowSpiceError(env, "CSPICE failed while calling gfposc", err);
+}
+
+static void Gfrr(const Napi::CallbackInfo &info) {
+  auto env = info.Env();
+  ScalarSearchBounds bounds{};
+  if (!ReadScalarSearchBounds(info, 4, &bounds))
+    return;
+  std::string target, abcorr, obsrvr, relate;
+  if (!tspice_napi::ReadGeometryString(env, info[0], &target))
+    return;
+  if (!tspice_napi::ReadGeometryString(env, info[1], &abcorr))
+    return;
+  if (!tspice_napi::ReadGeometryString(env, info[2], &obsrvr))
+    return;
+  if (!tspice_napi::ReadGeometryString(env, info[3], &relate))
+    return;
+  tspice_backend_node::CspiceLock lock;
+  uintptr_t cnfine = 0, result = 0;
+  if (!SearchWindowPointers(lock, info, 8, &cnfine, &result))
+    return;
+  char err[tspice_backend_node::kErrMaxBytes] = {0};
+  if (tspice_gfrr(target.c_str(), abcorr.c_str(), obsrvr.c_str(),
+                  relate.c_str(), bounds.refval, bounds.adjust, bounds.step,
+                  bounds.intervals, cnfine, result, err, sizeof(err)))
+    ThrowSpiceError(env, "CSPICE failed while calling gfrr", err);
+}
+
+static void Gfsntc(const Napi::CallbackInfo &info) {
+  auto env = info.Env();
+  ScalarSearchBounds bounds{};
+  if (!ReadScalarSearchBounds(info, 10, &bounds))
+    return;
+  std::string target, fixref, method, abcorr, obsrvr, dref, crdsys, coord,
+      relate;
+  if (!tspice_napi::ReadGeometryString(env, info[0], &target))
+    return;
+  if (!tspice_napi::ReadGeometryString(env, info[1], &fixref))
+    return;
+  if (!tspice_napi::ReadGeometryString(env, info[2], &method))
+    return;
+  if (!tspice_napi::ReadGeometryString(env, info[3], &abcorr))
+    return;
+  if (!tspice_napi::ReadGeometryString(env, info[4], &obsrvr))
+    return;
+  if (!tspice_napi::ReadGeometryString(env, info[5], &dref))
+    return;
+  if (!tspice_napi::ReadGeometryString(env, info[7], &crdsys))
+    return;
+  if (!tspice_napi::ReadGeometryString(env, info[8], &coord))
+    return;
+  if (!tspice_napi::ReadGeometryString(env, info[9], &relate))
+    return;
+  double dvec[3];
+  if (!tspice_backend_node::ReadNumberArrayFixed(env, info[6], 3, dvec, "dvec"))
+    return;
+  tspice_backend_node::CspiceLock lock;
+  uintptr_t cnfine = 0, result = 0;
+  if (!SearchWindowPointers(lock, info, 14, &cnfine, &result))
+    return;
+  char err[tspice_backend_node::kErrMaxBytes] = {0};
+  if (tspice_gfsntc(target.c_str(), fixref.c_str(), method.c_str(),
+                    abcorr.c_str(), obsrvr.c_str(), dref.c_str(), dvec,
+                    crdsys.c_str(), coord.c_str(), relate.c_str(),
+                    bounds.refval, bounds.adjust, bounds.step, bounds.intervals,
+                    cnfine, result, err, sizeof(err)))
+    ThrowSpiceError(env, "CSPICE failed while calling gfsntc", err);
+}
+
+static void Gfsubc(const Napi::CallbackInfo &info) {
+  auto env = info.Env();
+  ScalarSearchBounds bounds{};
+  if (!ReadScalarSearchBounds(info, 8, &bounds))
+    return;
+  std::string target, fixref, method, abcorr, obsrvr, crdsys, coord, relate;
+  if (!tspice_napi::ReadGeometryString(env, info[0], &target))
+    return;
+  if (!tspice_napi::ReadGeometryString(env, info[1], &fixref))
+    return;
+  if (!tspice_napi::ReadGeometryString(env, info[2], &method))
+    return;
+  if (!tspice_napi::ReadGeometryString(env, info[3], &abcorr))
+    return;
+  if (!tspice_napi::ReadGeometryString(env, info[4], &obsrvr))
+    return;
+  if (!tspice_napi::ReadGeometryString(env, info[5], &crdsys))
+    return;
+  if (!tspice_napi::ReadGeometryString(env, info[6], &coord))
+    return;
+  if (!tspice_napi::ReadGeometryString(env, info[7], &relate))
+    return;
+  tspice_backend_node::CspiceLock lock;
+  uintptr_t cnfine = 0, result = 0;
+  if (!SearchWindowPointers(lock, info, 12, &cnfine, &result))
+    return;
+  char err[tspice_backend_node::kErrMaxBytes] = {0};
+  if (tspice_gfsubc(target.c_str(), fixref.c_str(), method.c_str(),
+                    abcorr.c_str(), obsrvr.c_str(), crdsys.c_str(),
+                    coord.c_str(), relate.c_str(), bounds.refval, bounds.adjust,
+                    bounds.step, bounds.intervals, cnfine, result, err,
+                    sizeof(err)))
+    ThrowSpiceError(env, "CSPICE failed while calling gfsubc", err);
+}
+
+static void Gfilum(const Napi::CallbackInfo &info) {
+  auto env = info.Env();
+  ScalarSearchBounds bounds{};
+  if (!ReadScalarSearchBounds(info, 9, &bounds))
+    return;
+  std::string method, angtyp, target, illmn, fixref, abcorr, obsrvr, relate;
+  if (!tspice_napi::ReadGeometryString(env, info[0], &method))
+    return;
+  if (!tspice_napi::ReadGeometryString(env, info[1], &angtyp))
+    return;
+  if (!tspice_napi::ReadGeometryString(env, info[2], &target))
+    return;
+  if (!tspice_napi::ReadGeometryString(env, info[3], &illmn))
+    return;
+  if (!tspice_napi::ReadGeometryString(env, info[4], &fixref))
+    return;
+  if (!tspice_napi::ReadGeometryString(env, info[5], &abcorr))
+    return;
+  if (!tspice_napi::ReadGeometryString(env, info[6], &obsrvr))
+    return;
+  if (!tspice_napi::ReadGeometryString(env, info[8], &relate))
+    return;
+  double spoint[3];
+  if (!tspice_backend_node::ReadNumberArrayFixed(env, info[7], 3, spoint,
+                                                 "spoint"))
+    return;
+  tspice_backend_node::CspiceLock lock;
+  uintptr_t cnfine = 0, result = 0;
+  if (!SearchWindowPointers(lock, info, 13, &cnfine, &result))
+    return;
+  char err[tspice_backend_node::kErrMaxBytes] = {0};
+  if (tspice_gfilum(method.c_str(), angtyp.c_str(), target.c_str(),
+                    illmn.c_str(), fixref.c_str(), abcorr.c_str(),
+                    obsrvr.c_str(), spoint, relate.c_str(), bounds.refval,
+                    bounds.adjust, bounds.step, bounds.intervals, cnfine,
+                    result, err, sizeof(err)))
+    ThrowSpiceError(env, "CSPICE failed while calling gfilum", err);
+}
+
+static void Gfoclt(const Napi::CallbackInfo &info) {
+  auto env = info.Env();
+  if (info.Length() != 12 || !info[9].IsNumber()) {
+    ThrowSpiceError(
+        Napi::TypeError::New(env, "gfoclt: invalid argument count or step"));
+    return;
+  }
+  std::string occtyp, front, fshape, fframe, back, bshape, bframe, abcorr,
+      obsrvr;
+  if (!tspice_napi::ReadGeometryString(env, info[0], &occtyp))
+    return;
+  if (!tspice_napi::ReadGeometryString(env, info[1], &front))
+    return;
+  if (!tspice_napi::ReadGeometryString(env, info[2], &fshape))
+    return;
+  if (!tspice_napi::ReadGeometryString(env, info[3], &fframe))
+    return;
+  if (!tspice_napi::ReadGeometryString(env, info[4], &back))
+    return;
+  if (!tspice_napi::ReadGeometryString(env, info[5], &bshape))
+    return;
+  if (!tspice_napi::ReadGeometryString(env, info[6], &bframe))
+    return;
+  if (!tspice_napi::ReadGeometryString(env, info[7], &abcorr))
+    return;
+  if (!tspice_napi::ReadGeometryString(env, info[8], &obsrvr))
+    return;
+  const double step = info[9].As<Napi::Number>().DoubleValue();
+  tspice_backend_node::CspiceLock lock;
+  uintptr_t cnfine = 0, result = 0;
+  if (!SearchWindowPointers(lock, info, 10, &cnfine, &result))
+    return;
+  char err[tspice_backend_node::kErrMaxBytes] = {0};
+  if (tspice_gfoclt(occtyp.c_str(), front.c_str(), fshape.c_str(),
+                    fframe.c_str(), back.c_str(), bshape.c_str(),
+                    bframe.c_str(), abcorr.c_str(), obsrvr.c_str(), step,
+                    cnfine, result, err, sizeof(err)))
+    ThrowSpiceError(env, "CSPICE failed while calling gfoclt", err);
+}
+
+static void Gfrfov(const Napi::CallbackInfo &info) {
+  auto env = info.Env();
+  if (info.Length() != 8 || !info[5].IsNumber()) {
+    ThrowSpiceError(
+        Napi::TypeError::New(env, "gfrfov: invalid argument count or step"));
+    return;
+  }
+  std::string inst, rframe, abcorr, obsrvr;
+  if (!tspice_napi::ReadGeometryString(env, info[0], &inst))
+    return;
+  if (!tspice_napi::ReadGeometryString(env, info[2], &rframe))
+    return;
+  if (!tspice_napi::ReadGeometryString(env, info[3], &abcorr))
+    return;
+  if (!tspice_napi::ReadGeometryString(env, info[4], &obsrvr))
+    return;
+  double raydir[3] = {0};
+  if (!tspice_backend_node::ReadNumberArrayFixed(env, info[1], 3, raydir,
+                                                 "raydir"))
+    return;
+  const double step = info[5].As<Napi::Number>().DoubleValue();
+  tspice_backend_node::CspiceLock lock;
+  uintptr_t cnfine = 0, result = 0;
+  if (!SearchWindowPointers(lock, info, 6, &cnfine, &result))
+    return;
+  char err[tspice_backend_node::kErrMaxBytes] = {0};
+  if (tspice_gfrfov(inst.c_str(), raydir, rframe.c_str(), abcorr.c_str(),
+                    obsrvr.c_str(), step, cnfine, result, err, sizeof(err)))
+    ThrowSpiceError(env, "CSPICE failed while calling gfrfov", err);
+}
+
+static void Gftfov(const Napi::CallbackInfo &info) {
+  auto env = info.Env();
+  if (info.Length() != 9 || !info[6].IsNumber()) {
+    ThrowSpiceError(
+        Napi::TypeError::New(env, "gftfov: invalid argument count or step"));
+    return;
+  }
+  std::string inst, target, tshape, tframe, abcorr, obsrvr;
+  if (!tspice_napi::ReadGeometryString(env, info[0], &inst))
+    return;
+  if (!tspice_napi::ReadGeometryString(env, info[1], &target))
+    return;
+  if (!tspice_napi::ReadGeometryString(env, info[2], &tshape))
+    return;
+  if (!tspice_napi::ReadGeometryString(env, info[3], &tframe))
+    return;
+  if (!tspice_napi::ReadGeometryString(env, info[4], &abcorr))
+    return;
+  if (!tspice_napi::ReadGeometryString(env, info[5], &obsrvr))
+    return;
+  const double step = info[6].As<Napi::Number>().DoubleValue();
+  tspice_backend_node::CspiceLock lock;
+  uintptr_t cnfine = 0, result = 0;
+  if (!SearchWindowPointers(lock, info, 7, &cnfine, &result))
+    return;
+  char err[tspice_backend_node::kErrMaxBytes] = {0};
+  if (tspice_gftfov(inst.c_str(), target.c_str(), tshape.c_str(),
+                    tframe.c_str(), abcorr.c_str(), obsrvr.c_str(), step,
+                    cnfine, result, err, sizeof(err)))
+    ThrowSpiceError(env, "CSPICE failed while calling gftfov", err);
+}
+
 static void Gfsep(const Napi::CallbackInfo& info) {
   Napi::Env env = info.Env();
 
@@ -441,6 +788,21 @@ void RegisterGeometryGf(Napi::Env env, Napi::Object exports) {
   if (!SetExportChecked(env, exports, "gfrefn", Napi::Function::New(env, Gfrefn), __func__)) return;
   if (!SetExportChecked(env, exports, "gfrepi", Napi::Function::New(env, Gfrepi), __func__)) return;
   if (!SetExportChecked(env, exports, "gfrepf", Napi::Function::New(env, Gfrepf), __func__)) return;
+  if (!SetExportChecked(env, exports, "gfoclt",
+                        Napi::Function::New(env, Gfoclt), __func__))
+    return;
+  if (!SetExportChecked(env, exports, "gfrfov",
+                        Napi::Function::New(env, Gfrfov), __func__))
+    return;
+  if (!SetExportChecked(env, exports, "gftfov",
+                        Napi::Function::New(env, Gftfov), __func__))
+    return;
+  if (!SetExportChecked(env,exports,"gfpa",Napi::Function::New(env,Gfpa),__func__)) return;
+  if (!SetExportChecked(env,exports,"gfposc",Napi::Function::New(env,Gfposc),__func__)) return;
+  if (!SetExportChecked(env,exports,"gfrr",Napi::Function::New(env,Gfrr),__func__)) return;
+  if (!SetExportChecked(env,exports,"gfsntc",Napi::Function::New(env,Gfsntc),__func__)) return;
+  if (!SetExportChecked(env,exports,"gfsubc",Napi::Function::New(env,Gfsubc),__func__)) return;
+  if (!SetExportChecked(env,exports,"gfilum",Napi::Function::New(env,Gfilum),__func__)) return;
   if (!SetExportChecked(env, exports, "gfsep", Napi::Function::New(env, Gfsep), __func__)) return;
   if (!SetExportChecked(env, exports, "gfdist", Napi::Function::New(env, Gfdist), __func__)) return;
 }

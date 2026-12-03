@@ -1529,3 +1529,11 @@ The raw geometry methods `dnearp`, `surfpv` and `tangpt` use their matching CSPI
 ### GF signal receipt and progress
 
 `gfbail`, `gfclrh`, `gfinth` and `gfrepu` use their same-named public N0067 entry points on Node and WASM. Signals and reports are shared within a toolkit runtime. Native handler installation retains the previous host disposition for client disposal. [Interrupt flag, ownership and reporter output](step8-gf-progress.md)
+
+### Visibility search windows
+
+`gfoclt`, `gfrfov` and `gftfov` dispatch to their same-named CSPICE entry points on native Node and WASM. Each replaces a distinct result window with the complete intervals for the selected occultation, ray visibility or apparent target visibility. [Search semantics, limitations and evidence](step8-gf-visibility.md)
+
+### Scalar Geometry Finder searches
+
+`gfpa`, `gfposc`, `gfrr`, `gfsntc`, `gfsubc` and `gfilum` use the matching CSPICE entry point on each backend. They find phase, target coordinate, range rate, surface-intercept coordinate, sub-observer coordinate and surface illumination events in the complete confinement window. [Semantics, units and independent evidence](step8-gf-scalar.md)

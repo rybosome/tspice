@@ -8,6 +8,15 @@ import type {
   StepGeometryGfGfrepu,
   StepGeometryGfGfrepf,
   StepGeometryGfGfrepi,
+  StepGeometryGfGfoclt,
+  StepGeometryGfGfrfov,
+  StepGeometryGfGftfov,
+  StepGeometryGfGfpa,
+  StepGeometryGfGfposc,
+  StepGeometryGfGfrr,
+  StepGeometryGfGfsntc,
+  StepGeometryGfGfsubc,
+  StepGeometryGfGfilum,
   StepGeometryGfGfsep,
   StepGeometryGfGfsstp,
   StepGeometryGfGfstep,
@@ -30,6 +39,15 @@ type GeometryGfStep =
   | StepGeometryGfGfrepu
   | StepGeometryGfGfrepf
   | StepGeometryGfGfrepi
+  | StepGeometryGfGfoclt
+  | StepGeometryGfGfrfov
+  | StepGeometryGfGftfov
+  | StepGeometryGfGfpa
+  | StepGeometryGfGfposc
+  | StepGeometryGfGfrr
+  | StepGeometryGfGfsntc
+  | StepGeometryGfGfsubc
+  | StepGeometryGfGfilum
   | StepGeometryGfGfsep
   | StepGeometryGfGfsstp
   | StepGeometryGfGfstep
@@ -65,6 +83,23 @@ function preserveInterruptFlag(context: RunTspiceContext): void {
   registerFinalizer(context, label, () => {
     if (before) context.spice.raw.gfinth(2);
     else context.spice.raw.gfclrh();
+  });
+}
+
+/** Each sidecar gets a fresh process. Restore the native runtime's existing
+ * step once per workflow when N0067 has one. Its initial unset state has no setter. */
+function preserveSearchStep(context: RunTspiceContext): void {
+  const label = "geometryGF.restoreSearchStep";
+  if (context.lifecycle.finalizers.some((item) => item.label === label)) return;
+  let previous: number | undefined;
+  try {
+    previous = context.spice.raw.gfstep(0);
+  } catch (error) {
+    if (!(error instanceof Error && error.message.includes("NOTINITIALIZED")))
+      throw error;
+  }
+  registerFinalizer(context, label, () => {
+    if (previous !== undefined) context.spice.raw.gfsstp(previous);
   });
 }
 
@@ -133,6 +168,276 @@ export function runGeometryGfStep(
       );
       return { op: step.op, value: null };
 
+    case "geometry-gf.gfoclt": {
+      preserveSearchStep(context);
+      const cnfine = requireWindow(context, step.cnfineWindowId),
+        result = getOrCreateWindow(
+          context,
+          step.resultWindowId,
+          step.resultMaxIntervals ?? 8,
+        );
+      context.spice.raw.gfoclt(
+        step.occtyp,
+        step.front,
+        step.fshape,
+        step.fframe,
+        step.back,
+        step.bshape,
+        step.bframe,
+        step.abcorr,
+        step.obsrvr,
+        step.step,
+        cnfine,
+        result,
+      );
+      return {
+        op: step.op,
+        value: {
+          intervals: windowIntervals(context, result),
+          confinementIntervals: windowIntervals(context, cnfine),
+        },
+      };
+    }
+    case "geometry-gf.gfrfov": {
+      preserveSearchStep(context);
+      const cnfine = requireWindow(context, step.cnfineWindowId),
+        result = getOrCreateWindow(
+          context,
+          step.resultWindowId,
+          step.resultMaxIntervals ?? 8,
+        );
+      context.spice.raw.gfrfov(
+        step.inst,
+        step.raydir,
+        step.rframe,
+        step.abcorr,
+        step.obsrvr,
+        step.step,
+        cnfine,
+        result,
+      );
+      return {
+        op: step.op,
+        value: {
+          intervals: windowIntervals(context, result),
+          confinementIntervals: windowIntervals(context, cnfine),
+        },
+      };
+    }
+    case "geometry-gf.gftfov": {
+      preserveSearchStep(context);
+      const cnfine = requireWindow(context, step.cnfineWindowId),
+        result = getOrCreateWindow(
+          context,
+          step.resultWindowId,
+          step.resultMaxIntervals ?? 8,
+        );
+      context.spice.raw.gftfov(
+        step.inst,
+        step.target,
+        step.tshape,
+        step.tframe,
+        step.abcorr,
+        step.obsrvr,
+        step.step,
+        cnfine,
+        result,
+      );
+      return {
+        op: step.op,
+        value: {
+          intervals: windowIntervals(context, result),
+          confinementIntervals: windowIntervals(context, cnfine),
+        },
+      };
+    }
+    case "geometry-gf.gfpa": {
+      preserveSearchStep(context);
+      const cnfine = requireWindow(context, step.cnfineWindowId),
+        result = getOrCreateWindow(
+          context,
+          step.resultWindowId,
+          step.resultMaxIntervals ?? 8,
+        );
+      context.spice.raw.gfpa(
+        step.target,
+        step.illmn,
+        step.abcorr,
+        step.obsrvr,
+        step.relate,
+        step.refval,
+        step.adjust,
+        step.step,
+        step.nintvls,
+        cnfine,
+        result,
+      );
+      return {
+        op: step.op,
+        value: {
+          intervals: windowIntervals(context, result),
+          confinementIntervals: windowIntervals(context, cnfine),
+        },
+      };
+    }
+    case "geometry-gf.gfposc": {
+      preserveSearchStep(context);
+      const cnfine = requireWindow(context, step.cnfineWindowId),
+        result = getOrCreateWindow(
+          context,
+          step.resultWindowId,
+          step.resultMaxIntervals ?? 8,
+        );
+      context.spice.raw.gfposc(
+        step.target,
+        step.frame,
+        step.abcorr,
+        step.obsrvr,
+        step.crdsys,
+        step.coord,
+        step.relate,
+        step.refval,
+        step.adjust,
+        step.step,
+        step.nintvls,
+        cnfine,
+        result,
+      );
+      return {
+        op: step.op,
+        value: {
+          intervals: windowIntervals(context, result),
+          confinementIntervals: windowIntervals(context, cnfine),
+        },
+      };
+    }
+    case "geometry-gf.gfrr": {
+      preserveSearchStep(context);
+      const cnfine = requireWindow(context, step.cnfineWindowId),
+        result = getOrCreateWindow(
+          context,
+          step.resultWindowId,
+          step.resultMaxIntervals ?? 8,
+        );
+      context.spice.raw.gfrr(
+        step.target,
+        step.abcorr,
+        step.obsrvr,
+        step.relate,
+        step.refval,
+        step.adjust,
+        step.step,
+        step.nintvls,
+        cnfine,
+        result,
+      );
+      return {
+        op: step.op,
+        value: {
+          intervals: windowIntervals(context, result),
+          confinementIntervals: windowIntervals(context, cnfine),
+        },
+      };
+    }
+    case "geometry-gf.gfsntc": {
+      preserveSearchStep(context);
+      const cnfine = requireWindow(context, step.cnfineWindowId),
+        result = getOrCreateWindow(
+          context,
+          step.resultWindowId,
+          step.resultMaxIntervals ?? 8,
+        );
+      context.spice.raw.gfsntc(
+        step.target,
+        step.fixref,
+        step.method,
+        step.abcorr,
+        step.obsrvr,
+        step.dref,
+        step.dvec,
+        step.crdsys,
+        step.coord,
+        step.relate,
+        step.refval,
+        step.adjust,
+        step.step,
+        step.nintvls,
+        cnfine,
+        result,
+      );
+      return {
+        op: step.op,
+        value: {
+          intervals: windowIntervals(context, result),
+          confinementIntervals: windowIntervals(context, cnfine),
+        },
+      };
+    }
+    case "geometry-gf.gfsubc": {
+      preserveSearchStep(context);
+      const cnfine = requireWindow(context, step.cnfineWindowId),
+        result = getOrCreateWindow(
+          context,
+          step.resultWindowId,
+          step.resultMaxIntervals ?? 8,
+        );
+      context.spice.raw.gfsubc(
+        step.target,
+        step.fixref,
+        step.method,
+        step.abcorr,
+        step.obsrvr,
+        step.crdsys,
+        step.coord,
+        step.relate,
+        step.refval,
+        step.adjust,
+        step.step,
+        step.nintvls,
+        cnfine,
+        result,
+      );
+      return {
+        op: step.op,
+        value: {
+          intervals: windowIntervals(context, result),
+          confinementIntervals: windowIntervals(context, cnfine),
+        },
+      };
+    }
+    case "geometry-gf.gfilum": {
+      preserveSearchStep(context);
+      const cnfine = requireWindow(context, step.cnfineWindowId),
+        result = getOrCreateWindow(
+          context,
+          step.resultWindowId,
+          step.resultMaxIntervals ?? 8,
+        );
+      context.spice.raw.gfilum(
+        step.method,
+        step.angtyp,
+        step.target,
+        step.illmn,
+        step.fixref,
+        step.abcorr,
+        step.obsrvr,
+        step.spoint,
+        step.relate,
+        step.refval,
+        step.adjust,
+        step.step,
+        step.nintvls,
+        cnfine,
+        result,
+      );
+      return {
+        op: step.op,
+        value: {
+          intervals: windowIntervals(context, result),
+          confinementIntervals: windowIntervals(context, cnfine),
+        },
+      };
+    }
     case "geometry-gf.gfsep": {
       const cnfine = requireWindow(context, step.cnfineWindowId);
       const result = getOrCreateWindow(

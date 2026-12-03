@@ -1340,3 +1340,26 @@ test("interrupt and progress methods trace to their source and compiled WASM exp
     assert.ok(row.backends.wasm.shimSymbols.includes("tspice_" + name));
   }
 });
+
+test("each visibility and scalar search has a compiled export and two same-named CSPICE routes", (t) => {
+  const { routines } = fixture(t).build();
+  for (const method of [
+    "gfoclt",
+    "gfrfov",
+    "gftfov",
+    "gfpa",
+    "gfposc",
+    "gfrr",
+    "gfsntc",
+    "gfsubc",
+    "gfilum",
+  ]) {
+    const row = routines.find((entry) => entry.routine === method + "_c");
+    assert.equal(
+      row.mapping.node.classification,
+      "same-named-cspice-entrypoint",
+    );
+    assert.equal(row.backends.wasm.status, "source-and-binary-route-present");
+    assert.ok(row.backends.wasm.shimSymbols.includes("tspice_" + method));
+  }
+});

@@ -105,6 +105,16 @@ const DEFAULT_UNSAFE_NO_STORE_OPS = Object.freeze([
   "raw.termpt",
   "raw.dskgtl",
   "raw.dskstl",
+  // Each visibility search overwrites a live result window.
+  "raw.gfpa",
+  "raw.gfposc",
+  "raw.gfrr",
+  "raw.gfsntc",
+  "raw.gfsubc",
+  "raw.gfilum",
+  "raw.gfoclt",
+  "raw.gfrfov",
+  "raw.gftfov",
 ]) satisfies readonly string[];
 
 const DEFAULT_UNSAFE_NO_STORE_OPS_LOOKUP: Readonly<Record<string, true>> =
