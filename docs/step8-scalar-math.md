@@ -2,7 +2,7 @@
 
 A03 adds nine direct raw routines: `brcktd_c`, `brckti_c`, `convrt_c`, `sumad_c`,
 `sumai_c`, `maxd_c`, `maxi_c`, `mind_c` and `mini_c`. The
-[per-routine audit](../data/parity-audits/a03-scalar-math.json) records all 47
+[per-routine audit](https://github.com/rybosome/tspice/blob/accb600748216dbd39398208a4e3379d32c71a5e/data/parity-audits/a03-scalar-math.json) records all 47
 registered scenarios and 373 actual routine calls, including seven genuine
 conversion-error cases. None needs a kernel or external data fixture. Independent
 oracle observations and source review are distinct from fresh compiled-backend

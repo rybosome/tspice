@@ -35,4 +35,4 @@ The 47 registered workflows contain 220 steps, 132 calls to the new methods and 
 | `audit-geometry.bds`      | `8d771a5ae801b0009b5507e46bb1ab67f152e9c79a32158fb805cb7a22f408e9` |
 | `audit-geometry.tf`       | `8992adcda22c74c5c9e4ea70656c302b70b7229550a0d872731c31c14d827c6f` |
 
-[Per-routine judgments and source-bound execution history](../data/parity-audits/e19-dsk-intersections.json)
+[Per-routine judgments and source-bound execution history](https://github.com/rybosome/tspice/blob/accb600748216dbd39398208a4e3379d32c71a5e/data/parity-audits/e19-dsk-intersections.json)

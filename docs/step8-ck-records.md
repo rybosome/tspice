@@ -35,4 +35,4 @@ The actual public Chrome worker exercised all seven operations on the regenerate
 | `audit-pointing-priority.bc`   | `ac946f4e1a251b2562b46d34369471a33018548912f08f532af8bcc75704f8c9` |
 | `audit-ck-clock.tsc`           | `609d7f8d8563964d231855833a859bd594e4ed831872842f54cb491865d1efa8` |
 
-[Per-routine judgments and execution evidence](../data/parity-audits/c13-ck-records.json)
+[Per-routine judgments and execution evidence](https://github.com/rybosome/tspice/blob/accb600748216dbd39398208a4e3379d32c71a5e/data/parity-audits/c13-ck-records.json)
