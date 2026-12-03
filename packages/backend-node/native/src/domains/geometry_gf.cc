@@ -616,7 +616,7 @@ static void Gfudb(const Napi::CallbackInfo &info) {
   char err[tspice_backend_node::kErrMaxBytes] = {};
   uintptr_t cnfine, result;
   tspice_backend_node::CspiceLock lock;
-  if (!VisibilityWindowPointers(lock, info, 3, &cnfine, &result)) return;
+  if (!SearchWindowPointers(lock, info, 3, &cnfine, &result)) return;
   int status = tspice_gfudb(CallGfFunction, &callbacks, info[2].As<Napi::Number>().DoubleValue(),
                             cnfine, result, err, sizeof(err));
   FinishUserCall(callbacks, status, err);
@@ -640,7 +640,7 @@ static void Gfuds(const Napi::CallbackInfo &info) {
   char err[tspice_backend_node::kErrMaxBytes] = {};
   uintptr_t cnfine, result;
   tspice_backend_node::CspiceLock lock;
-  if (!VisibilityWindowPointers(lock, info, 7, &cnfine, &result)) return;
+  if (!SearchWindowPointers(lock, info, 7, &cnfine, &result)) return;
   int status = tspice_gfuds(CallGfFunction, &callbacks, relate.c_str(), info[3].As<Napi::Number>().DoubleValue(),
                             info[4].As<Napi::Number>().DoubleValue(), info[5].As<Napi::Number>().DoubleValue(),
                             static_cast<int>(count), cnfine, result, err, sizeof(err));
@@ -781,7 +781,7 @@ static void Gfevnt(const Napi::CallbackInfo &info) {
   UserCallbacks callback{env, fn, fn, env.Undefined()};
   tspice_backend_node::CspiceLock lock;
   uintptr_t input = 0, output = 0;
-  if (!VisibilityWindowPointers(lock, info, 1, &input, &output)) return;
+  if (!SearchWindowPointers(lock, info, 1, &input, &output)) return;
   char error[tspice_backend_node::kErrMaxBytes] = {};
   const int status = tspice_gfevnt(CallConfiguredGf, &callback, text[0].c_str(),
       static_cast<int>(count), static_cast<int>(width), name_column.data(), text_column.data(),
@@ -805,7 +805,7 @@ static void Gffove(const Napi::CallbackInfo &info) {
   UserCallbacks callback{env, fn, fn, env.Undefined()};
   tspice_backend_node::CspiceLock lock;
   uintptr_t input = 0, output = 0;
-  if (!VisibilityWindowPointers(lock, info, 1, &input, &output)) return;
+  if (!SearchWindowPointers(lock, info, 1, &input, &output)) return;
   char error[tspice_backend_node::kErrMaxBytes] = {};
   const int status = tspice_gffove(CallConfiguredGf, &callback, text[0].c_str(), text[1].c_str(),
       ray, text[2].c_str(), text[3].c_str(), text[4].c_str(), text[5].c_str(),
@@ -826,7 +826,7 @@ static void Gfocce(const Napi::CallbackInfo &info) {
   UserCallbacks callback{env, fn, fn, env.Undefined()};
   tspice_backend_node::CspiceLock lock;
   uintptr_t input = 0, output = 0;
-  if (!VisibilityWindowPointers(lock, info, 1, &input, &output)) return;
+  if (!SearchWindowPointers(lock, info, 1, &input, &output)) return;
   char error[tspice_backend_node::kErrMaxBytes] = {};
   const int status = tspice_gfocce(CallConfiguredGf, &callback, text[0].c_str(), text[1].c_str(),
       text[2].c_str(), text[3].c_str(), text[4].c_str(), text[5].c_str(), text[6].c_str(),
