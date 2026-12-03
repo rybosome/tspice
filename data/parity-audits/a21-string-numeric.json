@@ -1391,7 +1391,8 @@
       ],
       "id": "local-cp05-ebe2b110db04-node",
       "kind": "local",
-      "observation": "Required JS and native lanes passed locally on macOS arm64 with Node 22 and the locked SpiceyPy oracle at ebe2b110db04905133c17057425c55c6944291b2. The native-required lane executed 9298 live comparisons across both backends with zero unexpected skips. The local run logs and exit codes are retained with the checkpoint records."
+      "observation": "Required JS and native lanes passed locally on macOS arm64 with Node 22 and the locked SpiceyPy oracle at ebe2b110db04905133c17057425c55c6944291b2. The native-required lane executed 9298 live comparisons across both backends with zero unexpected skips. The local run logs and exit codes are retained with the checkpoint records.",
+      "historical": true
     },
     {
       "backend": "node",
@@ -1470,7 +1471,8 @@
       "kind": "ci",
       "commit": "d9cf6197938def5e0747455ea82ccd09c3e18132",
       "url": "https://github.com/rybosome/tspice/actions/runs/46953246169/job/143720229327",
-      "observation": "The canonical job check-native (ubuntu-latest, 20) / run tested the source revision tree and exercised 9298 live comparisons without unexpected skips."
+      "observation": "The canonical job check-native (ubuntu-latest, 20) / run tested the source revision tree and exercised 9298 live comparisons without unexpected skips.",
+      "historical": true
     },
     {
       "backend": "wasm",
@@ -1547,7 +1549,8 @@
       ],
       "id": "local-cp05-ebe2b110db04-wasm",
       "kind": "local",
-      "observation": "Required JS and native lanes passed locally on macOS arm64 with Node 22 and the locked SpiceyPy oracle at ebe2b110db04905133c17057425c55c6944291b2. The native-required lane executed 9298 live comparisons across both backends with zero unexpected skips. The local run logs and exit codes are retained with the checkpoint records."
+      "observation": "Required JS and native lanes passed locally on macOS arm64 with Node 22 and the locked SpiceyPy oracle at ebe2b110db04905133c17057425c55c6944291b2. The native-required lane executed 9298 live comparisons across both backends with zero unexpected skips. The local run logs and exit codes are retained with the checkpoint records.",
+      "historical": true
     },
     {
       "backend": "wasm",
@@ -1626,7 +1629,8 @@
       "kind": "ci",
       "commit": "d9cf6197938def5e0747455ea82ccd09c3e18132",
       "url": "https://github.com/rybosome/tspice/actions/runs/46953246169/job/143720229327",
-      "observation": "The canonical job check-native (ubuntu-latest, 20) / run tested the source revision tree and exercised 9298 live comparisons without unexpected skips."
+      "observation": "The canonical job check-native (ubuntu-latest, 20) / run tested the source revision tree and exercised 9298 live comparisons without unexpected skips.",
+      "historical": true
     }
   ],
   "routines": [
@@ -1682,7 +1686,8 @@
             "reviewed",
             "verified",
             "reviewed",
-            "verified"
+            "verified",
+            "reviewed"
           ],
           "route": "direct",
           "trace": "raw.dp2hx → StringsApi serialized native addon → tspice_dp2hx → dp2hx_c. Independent locked library canonical typed C symbol.",
@@ -1703,7 +1708,8 @@
             "reviewed",
             "verified",
             "reviewed",
-            "verified"
+            "verified",
+            "reviewed"
           ],
           "route": "direct",
           "trace": "raw.dp2hx → StringsApi WASM adapter with owned call-scoped buffers → tspice_dp2hx → dp2hx_c. Independent locked library canonical typed C symbol.",
@@ -1786,7 +1792,8 @@
             "reviewed",
             "verified",
             "reviewed",
-            "verified"
+            "verified",
+            "reviewed"
           ],
           "route": "direct",
           "trace": "raw.hx2dp → StringsApi serialized native addon → tspice_hx2dp → hx2dp_c. Independent locked library canonical typed C symbol.",
@@ -1808,7 +1815,8 @@
             "reviewed",
             "verified",
             "reviewed",
-            "verified"
+            "verified",
+            "reviewed"
           ],
           "route": "direct",
           "trace": "raw.hx2dp → StringsApi WASM adapter with owned call-scoped buffers → tspice_hx2dp → hx2dp_c. Independent locked library canonical typed C symbol.",
@@ -1881,7 +1889,8 @@
             "reviewed",
             "verified",
             "reviewed",
-            "verified"
+            "verified",
+            "reviewed"
           ],
           "route": "direct",
           "trace": "raw.prsdp → StringsApi serialized native addon → tspice_prsdp → prsdp_c. Independent locked library checked high-level wrapper.",
@@ -1902,7 +1911,8 @@
             "reviewed",
             "verified",
             "reviewed",
-            "verified"
+            "verified",
+            "reviewed"
           ],
           "route": "direct",
           "trace": "raw.prsdp → StringsApi WASM adapter with owned call-scoped buffers → tspice_prsdp → prsdp_c. Independent locked library checked high-level wrapper.",
@@ -1980,7 +1990,8 @@
             "reviewed",
             "verified",
             "reviewed",
-            "verified"
+            "verified",
+            "reviewed"
           ],
           "route": "direct",
           "trace": "raw.prsint → StringsApi serialized native addon → tspice_prsint → prsint_c. Independent locked library checked high-level wrapper.",
@@ -2001,7 +2012,8 @@
             "reviewed",
             "verified",
             "reviewed",
-            "verified"
+            "verified",
+            "reviewed"
           ],
           "route": "direct",
           "trace": "raw.prsint → StringsApi WASM adapter with owned call-scoped buffers → tspice_prsint → prsint_c. Independent locked library checked high-level wrapper.",
@@ -2064,7 +2076,8 @@
             "reviewed",
             "verified",
             "reviewed",
-            "verified"
+            "verified",
+            "reviewed"
           ],
           "route": "direct",
           "trace": "raw.repmc → StringsApi serialized native addon → tspice_repmc → repmc_c. Independent locked library canonical typed C symbol.",
@@ -2085,7 +2098,8 @@
             "reviewed",
             "verified",
             "reviewed",
-            "verified"
+            "verified",
+            "reviewed"
           ],
           "route": "direct",
           "trace": "raw.repmc → StringsApi WASM adapter with owned call-scoped buffers → tspice_repmc → repmc_c. Independent locked library canonical typed C symbol.",
@@ -2171,7 +2185,8 @@
             "reviewed",
             "verified",
             "reviewed",
-            "verified"
+            "verified",
+            "reviewed"
           ],
           "route": "direct",
           "trace": "raw.repmct → StringsApi serialized native addon → tspice_repmct → repmct_c. Independent locked library canonical typed C symbol.",
@@ -2193,7 +2208,8 @@
             "reviewed",
             "verified",
             "reviewed",
-            "verified"
+            "verified",
+            "reviewed"
           ],
           "route": "direct",
           "trace": "raw.repmct → StringsApi WASM adapter with owned call-scoped buffers → tspice_repmct → repmct_c. Independent locked library canonical typed C symbol.",
@@ -2256,7 +2272,8 @@
             "reviewed",
             "verified",
             "reviewed",
-            "verified"
+            "verified",
+            "reviewed"
           ],
           "route": "direct",
           "trace": "raw.repmd → StringsApi serialized native addon → tspice_repmd → repmd_c. Independent locked library canonical typed C symbol.",
@@ -2277,7 +2294,8 @@
             "reviewed",
             "verified",
             "reviewed",
-            "verified"
+            "verified",
+            "reviewed"
           ],
           "route": "direct",
           "trace": "raw.repmd → StringsApi WASM adapter with owned call-scoped buffers → tspice_repmd → repmd_c. Independent locked library canonical typed C symbol.",
@@ -2345,7 +2363,8 @@
             "reviewed",
             "verified",
             "reviewed",
-            "verified"
+            "verified",
+            "reviewed"
           ],
           "route": "direct",
           "trace": "raw.repmf → StringsApi serialized native addon → tspice_repmf → repmf_c. Independent locked library canonical typed C symbol.",
@@ -2366,7 +2385,8 @@
             "reviewed",
             "verified",
             "reviewed",
-            "verified"
+            "verified",
+            "reviewed"
           ],
           "route": "direct",
           "trace": "raw.repmf → StringsApi WASM adapter with owned call-scoped buffers → tspice_repmf → repmf_c. Independent locked library canonical typed C symbol.",
@@ -2429,7 +2449,8 @@
             "reviewed",
             "verified",
             "reviewed",
-            "verified"
+            "verified",
+            "reviewed"
           ],
           "route": "direct",
           "trace": "raw.repmi → StringsApi serialized native addon → tspice_repmi → repmi_c. Independent locked library canonical typed C symbol.",
@@ -2450,7 +2471,8 @@
             "reviewed",
             "verified",
             "reviewed",
-            "verified"
+            "verified",
+            "reviewed"
           ],
           "route": "direct",
           "trace": "raw.repmi → StringsApi WASM adapter with owned call-scoped buffers → tspice_repmi → repmi_c. Independent locked library canonical typed C symbol.",
@@ -2535,7 +2557,8 @@
             "reviewed",
             "verified",
             "reviewed",
-            "verified"
+            "verified",
+            "reviewed"
           ],
           "route": "direct",
           "trace": "raw.repml → StringsApi serialized native addon → tspice_repml → repml_c. Independent locked library canonical typed C symbol.",
@@ -2557,7 +2580,8 @@
             "reviewed",
             "verified",
             "reviewed",
-            "verified"
+            "verified",
+            "reviewed"
           ],
           "route": "direct",
           "trace": "raw.repml → StringsApi WASM adapter with owned call-scoped buffers → tspice_repml → repml_c. Independent locked library canonical typed C symbol.",
@@ -2643,7 +2667,8 @@
             "reviewed",
             "verified",
             "reviewed",
-            "verified"
+            "verified",
+            "reviewed"
           ],
           "route": "direct",
           "trace": "raw.repmot → StringsApi serialized native addon → tspice_repmot → repmot_c. Independent locked library canonical typed C symbol.",
@@ -2665,7 +2690,8 @@
             "reviewed",
             "verified",
             "reviewed",
-            "verified"
+            "verified",
+            "reviewed"
           ],
           "route": "direct",
           "trace": "raw.repmot → StringsApi WASM adapter with owned call-scoped buffers → tspice_repmot → repmot_c. Independent locked library canonical typed C symbol.",

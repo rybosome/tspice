@@ -2614,7 +2614,8 @@
       ],
       "id": "local-cp05-ebe2b110db04-node",
       "kind": "local",
-      "observation": "Required JS and native lanes passed locally on macOS arm64 with Node 22 and the locked SpiceyPy oracle at ebe2b110db04905133c17057425c55c6944291b2. The native-required lane executed 9298 live comparisons across both backends with zero unexpected skips. The local run logs and exit codes are retained with the checkpoint records."
+      "observation": "Required JS and native lanes passed locally on macOS arm64 with Node 22 and the locked SpiceyPy oracle at ebe2b110db04905133c17057425c55c6944291b2. The native-required lane executed 9298 live comparisons across both backends with zero unexpected skips. The local run logs and exit codes are retained with the checkpoint records.",
+      "historical": true
     },
     {
       "backend": "node",
@@ -2692,7 +2693,8 @@
       "kind": "ci",
       "commit": "d9cf6197938def5e0747455ea82ccd09c3e18132",
       "url": "https://github.com/rybosome/tspice/actions/runs/46953246169/job/143720229327",
-      "observation": "The canonical job check-native (ubuntu-latest, 20) / run tested the source revision tree and exercised 9298 live comparisons without unexpected skips."
+      "observation": "The canonical job check-native (ubuntu-latest, 20) / run tested the source revision tree and exercised 9298 live comparisons without unexpected skips.",
+      "historical": true
     },
     {
       "backend": "wasm",
@@ -2768,7 +2770,8 @@
       ],
       "id": "local-cp05-ebe2b110db04-wasm",
       "kind": "local",
-      "observation": "Required JS and native lanes passed locally on macOS arm64 with Node 22 and the locked SpiceyPy oracle at ebe2b110db04905133c17057425c55c6944291b2. The native-required lane executed 9298 live comparisons across both backends with zero unexpected skips. The local run logs and exit codes are retained with the checkpoint records."
+      "observation": "Required JS and native lanes passed locally on macOS arm64 with Node 22 and the locked SpiceyPy oracle at ebe2b110db04905133c17057425c55c6944291b2. The native-required lane executed 9298 live comparisons across both backends with zero unexpected skips. The local run logs and exit codes are retained with the checkpoint records.",
+      "historical": true
     },
     {
       "backend": "wasm",
@@ -2846,7 +2849,8 @@
       "kind": "ci",
       "commit": "d9cf6197938def5e0747455ea82ccd09c3e18132",
       "url": "https://github.com/rybosome/tspice/actions/runs/46953246169/job/143720229327",
-      "observation": "The canonical job check-native (ubuntu-latest, 20) / run tested the source revision tree and exercised 9298 live comparisons without unexpected skips."
+      "observation": "The canonical job check-native (ubuntu-latest, 20) / run tested the source revision tree and exercised 9298 live comparisons without unexpected skips.",
+      "historical": true
     }
   ],
   "routines": [
@@ -2945,7 +2949,8 @@
             "reviewed",
             "verified",
             "reviewed",
-            "verified"
+            "verified",
+            "reviewed"
           ],
           "route": "direct",
           "trace": "raw.cmprss -> typed Node domain -> registered native addon under global SPICE mutex -> shared tspice_cmprss -> canonical cmprss_c. Independent sidecar uses typed independent ctypes cmprss_c from the locked library, checked SPICE status and byte-exact output.",
@@ -2971,7 +2976,8 @@
             "reviewed",
             "verified",
             "reviewed",
-            "verified"
+            "verified",
+            "reviewed"
           ],
           "route": "direct",
           "trace": "raw.cmprss -> typed WASM domain -> checked transactional buffers -> exported _tspice_cmprss -> shared tspice_cmprss -> canonical cmprss_c. Independent sidecar uses typed independent ctypes cmprss_c from the locked library, checked SPICE status and byte-exact output.",
@@ -3043,7 +3049,8 @@
             "reviewed",
             "verified",
             "reviewed",
-            "verified"
+            "verified",
+            "reviewed"
           ],
           "route": "direct",
           "trace": "raw.eqstr -> typed Node domain -> registered native addon under global SPICE mutex -> shared tspice_eqstr -> canonical eqstr_c. Independent sidecar uses locked SpiceyPy eqstr wrapper calling canonical eqstr_c with exact scalar output.",
@@ -3068,7 +3075,8 @@
             "reviewed",
             "verified",
             "reviewed",
-            "verified"
+            "verified",
+            "reviewed"
           ],
           "route": "direct",
           "trace": "raw.eqstr -> typed WASM domain -> checked transactional buffers -> exported _tspice_eqstr -> shared tspice_eqstr -> canonical eqstr_c. Independent sidecar uses locked SpiceyPy eqstr wrapper calling canonical eqstr_c with exact scalar output.",
@@ -3130,7 +3138,8 @@
             "reviewed",
             "verified",
             "reviewed",
-            "verified"
+            "verified",
+            "reviewed"
           ],
           "route": "direct",
           "trace": "raw.iswhsp -> typed Node domain -> registered native addon under global SPICE mutex -> shared tspice_iswhsp -> canonical iswhsp_c. Independent sidecar uses locked SpiceyPy iswhsp wrapper calling canonical iswhsp_c with exact scalar output.",
@@ -3155,7 +3164,8 @@
             "reviewed",
             "verified",
             "reviewed",
-            "verified"
+            "verified",
+            "reviewed"
           ],
           "route": "direct",
           "trace": "raw.iswhsp -> typed WASM domain -> checked transactional buffers -> exported _tspice_iswhsp -> shared tspice_iswhsp -> canonical iswhsp_c. Independent sidecar uses locked SpiceyPy iswhsp wrapper calling canonical iswhsp_c with exact scalar output.",
@@ -3217,7 +3227,8 @@
             "reviewed",
             "verified",
             "reviewed",
-            "verified"
+            "verified",
+            "reviewed"
           ],
           "route": "direct",
           "trace": "raw.lastnb -> typed Node domain -> registered native addon under global SPICE mutex -> shared tspice_lastnb -> canonical lastnb_c. Independent sidecar uses locked SpiceyPy lastnb wrapper calling canonical lastnb_c with exact scalar output.",
@@ -3242,7 +3253,8 @@
             "reviewed",
             "verified",
             "reviewed",
-            "verified"
+            "verified",
+            "reviewed"
           ],
           "route": "direct",
           "trace": "raw.lastnb -> typed WASM domain -> checked transactional buffers -> exported _tspice_lastnb -> shared tspice_lastnb -> canonical lastnb_c. Independent sidecar uses locked SpiceyPy lastnb wrapper calling canonical lastnb_c with exact scalar output.",
@@ -3351,7 +3363,8 @@
             "reviewed",
             "verified",
             "reviewed",
-            "verified"
+            "verified",
+            "reviewed"
           ],
           "route": "direct",
           "trace": "raw.lcase -> typed Node domain -> registered native addon under global SPICE mutex -> shared tspice_lcase -> canonical lcase_c. Independent sidecar uses typed independent ctypes lcase_c from the locked library, checked SPICE status and byte-exact output.",
@@ -3377,7 +3390,8 @@
             "reviewed",
             "verified",
             "reviewed",
-            "verified"
+            "verified",
+            "reviewed"
           ],
           "route": "direct",
           "trace": "raw.lcase -> typed WASM domain -> checked transactional buffers -> exported _tspice_lcase -> shared tspice_lcase -> canonical lcase_c. Independent sidecar uses typed independent ctypes lcase_c from the locked library, checked SPICE status and byte-exact output.",
@@ -3486,7 +3500,8 @@
             "reviewed",
             "verified",
             "reviewed",
-            "verified"
+            "verified",
+            "reviewed"
           ],
           "route": "direct",
           "trace": "raw.ucase -> typed Node domain -> registered native addon under global SPICE mutex -> shared tspice_ucase -> canonical ucase_c. Independent sidecar uses typed independent ctypes ucase_c from the locked library, checked SPICE status and byte-exact output.",
@@ -3512,7 +3527,8 @@
             "reviewed",
             "verified",
             "reviewed",
-            "verified"
+            "verified",
+            "reviewed"
           ],
           "route": "direct",
           "trace": "raw.ucase -> typed WASM domain -> checked transactional buffers -> exported _tspice_ucase -> shared tspice_ucase -> canonical ucase_c. Independent sidecar uses typed independent ctypes ucase_c from the locked library, checked SPICE status and byte-exact output.",
@@ -3604,7 +3620,8 @@
             "reviewed",
             "verified",
             "reviewed",
-            "verified"
+            "verified",
+            "reviewed"
           ],
           "route": "direct",
           "trace": "raw.matchi -> typed Node domain -> registered native addon under global SPICE mutex -> shared tspice_matchi -> canonical matchi_c. Independent sidecar uses locked SpiceyPy matchi wrapper calling canonical matchi_c with exact scalar output.",
@@ -3629,7 +3646,8 @@
             "reviewed",
             "verified",
             "reviewed",
-            "verified"
+            "verified",
+            "reviewed"
           ],
           "route": "direct",
           "trace": "raw.matchi -> typed WASM domain -> checked transactional buffers -> exported _tspice_matchi -> shared tspice_matchi -> canonical matchi_c. Independent sidecar uses locked SpiceyPy matchi wrapper calling canonical matchi_c with exact scalar output.",
@@ -3721,7 +3739,8 @@
             "reviewed",
             "verified",
             "reviewed",
-            "verified"
+            "verified",
+            "reviewed"
           ],
           "route": "direct",
           "trace": "raw.matchw -> typed Node domain -> registered native addon under global SPICE mutex -> shared tspice_matchw -> canonical matchw_c. Independent sidecar uses locked SpiceyPy matchw wrapper calling canonical matchw_c with exact scalar output.",
@@ -3746,7 +3765,8 @@
             "reviewed",
             "verified",
             "reviewed",
-            "verified"
+            "verified",
+            "reviewed"
           ],
           "route": "direct",
           "trace": "raw.matchw -> typed WASM domain -> checked transactional buffers -> exported _tspice_matchw -> shared tspice_matchw -> canonical matchw_c. Independent sidecar uses locked SpiceyPy matchw wrapper calling canonical matchw_c with exact scalar output.",

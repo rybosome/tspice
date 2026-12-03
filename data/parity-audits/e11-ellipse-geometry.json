@@ -96,7 +96,8 @@
             "reviewed",
             "verified",
             "reviewed",
-            "verified"
+            "verified",
+            "reviewed"
           ],
           "route": "direct",
           "trace": "raw.cgv2el -> typed Node adapter, checked flat buffers, registered native method and mutex-serialized call -> tspice_cgv2el -> cgv2el_c. Independent sidecar calls installed SpiceyPy sp.cgv2el on original finite vectors or exact stored components.",
@@ -113,7 +114,8 @@
             "reviewed",
             "verified",
             "reviewed",
-            "verified"
+            "verified",
+            "reviewed"
           ],
           "route": "direct",
           "trace": "raw.cgv2el -> typed WASM adapter, transactional fixed-size allocations and compiled module export -> tspice_cgv2el -> cgv2el_c. Independent sidecar calls installed SpiceyPy sp.cgv2el on original finite vectors or exact stored components.",
@@ -162,7 +164,8 @@
             "reviewed",
             "verified",
             "reviewed",
-            "verified"
+            "verified",
+            "reviewed"
           ],
           "route": "direct",
           "trace": "raw.el2cgv -> typed Node adapter, checked flat buffers, registered native method and mutex-serialized call -> tspice_el2cgv -> el2cgv_c. Independent sidecar calls installed SpiceyPy sp.el2cgv on original finite vectors or exact stored components.",
@@ -179,7 +182,8 @@
             "reviewed",
             "verified",
             "reviewed",
-            "verified"
+            "verified",
+            "reviewed"
           ],
           "route": "direct",
           "trace": "raw.el2cgv -> typed WASM adapter, transactional fixed-size allocations and compiled module export -> tspice_el2cgv -> el2cgv_c. Independent sidecar calls installed SpiceyPy sp.el2cgv on original finite vectors or exact stored components.",
@@ -238,7 +242,8 @@
             "reviewed",
             "verified",
             "reviewed",
-            "verified"
+            "verified",
+            "reviewed"
           ],
           "route": "direct",
           "trace": "raw.saelgv -> typed Node adapter, checked flat buffers, registered native method and mutex-serialized call -> tspice_saelgv -> saelgv_c. Independent sidecar calls installed SpiceyPy sp.saelgv on original finite vectors or exact stored components.",
@@ -255,7 +260,8 @@
             "reviewed",
             "verified",
             "reviewed",
-            "verified"
+            "verified",
+            "reviewed"
           ],
           "route": "direct",
           "trace": "raw.saelgv -> typed WASM adapter, transactional fixed-size allocations and compiled module export -> tspice_saelgv -> saelgv_c. Independent sidecar calls installed SpiceyPy sp.saelgv on original finite vectors or exact stored components.",
@@ -309,7 +315,8 @@
             "reviewed",
             "verified",
             "reviewed",
-            "verified"
+            "verified",
+            "reviewed"
           ],
           "route": "direct",
           "trace": "raw.pjelpl -> typed Node adapter, checked flat buffers, registered native method and mutex-serialized call -> tspice_pjelpl -> pjelpl_c. Independent sidecar calls installed SpiceyPy sp.pjelpl on original finite vectors or exact stored components.",
@@ -326,7 +333,8 @@
             "reviewed",
             "verified",
             "reviewed",
-            "verified"
+            "verified",
+            "reviewed"
           ],
           "route": "direct",
           "trace": "raw.pjelpl -> typed WASM adapter, transactional fixed-size allocations and compiled module export -> tspice_pjelpl -> pjelpl_c. Independent sidecar calls installed SpiceyPy sp.pjelpl on original finite vectors or exact stored components.",
@@ -419,7 +427,8 @@
             "reviewed",
             "verified",
             "reviewed",
-            "verified"
+            "verified",
+            "reviewed"
           ],
           "route": "direct",
           "trace": "raw.inedpl -> typed Node adapter, checked flat buffers, registered native method and mutex-serialized call -> tspice_inedpl -> inedpl_c. Independent sidecar calls installed SpiceyPy sp.inedpl on original finite vectors or exact stored components.",
@@ -437,7 +446,8 @@
             "reviewed",
             "verified",
             "reviewed",
-            "verified"
+            "verified",
+            "reviewed"
           ],
           "route": "direct",
           "trace": "raw.inedpl -> typed WASM adapter, transactional fixed-size allocations and compiled module export -> tspice_inedpl -> inedpl_c. Independent sidecar calls installed SpiceyPy sp.inedpl on original finite vectors or exact stored components.",
@@ -516,7 +526,8 @@
             "reviewed",
             "verified",
             "reviewed",
-            "verified"
+            "verified",
+            "reviewed"
           ],
           "route": "direct",
           "trace": "raw.inelpl -> typed Node adapter, checked flat buffers, registered native method and mutex-serialized call -> tspice_inelpl -> inelpl_c. Independent sidecar calls installed SpiceyPy sp.inelpl on original finite vectors or exact stored components.",
@@ -533,7 +544,8 @@
             "reviewed",
             "verified",
             "reviewed",
-            "verified"
+            "verified",
+            "reviewed"
           ],
           "route": "direct",
           "trace": "raw.inelpl -> typed WASM adapter, transactional fixed-size allocations and compiled module export -> tspice_inelpl -> inelpl_c. Independent sidecar calls installed SpiceyPy sp.inelpl on original finite vectors or exact stored components.",
@@ -592,7 +604,8 @@
             "reviewed",
             "verified",
             "reviewed",
-            "verified"
+            "verified",
+            "reviewed"
           ],
           "route": "direct",
           "trace": "raw.npelpt -> typed Node adapter, checked flat buffers, registered native method and mutex-serialized call -> tspice_npelpt -> npelpt_c. Independent sidecar calls installed SpiceyPy sp.npelpt on original finite vectors or exact stored components.",
@@ -609,7 +622,8 @@
             "reviewed",
             "verified",
             "reviewed",
-            "verified"
+            "verified",
+            "reviewed"
           ],
           "route": "direct",
           "trace": "raw.npelpt -> typed WASM adapter, transactional fixed-size allocations and compiled module export -> tspice_npelpt -> npelpt_c. Independent sidecar calls installed SpiceyPy sp.npelpt on original finite vectors or exact stored components.",
@@ -1095,7 +1109,8 @@
       ],
       "id": "local-cp05-ebe2b110db04-node",
       "kind": "local",
-      "observation": "Required JS and native lanes passed locally on macOS arm64 with Node 22 and the locked SpiceyPy oracle at ebe2b110db04905133c17057425c55c6944291b2. The native-required lane executed 9298 live comparisons across both backends with zero unexpected skips. The local run logs and exit codes are retained with the checkpoint records."
+      "observation": "Required JS and native lanes passed locally on macOS arm64 with Node 22 and the locked SpiceyPy oracle at ebe2b110db04905133c17057425c55c6944291b2. The native-required lane executed 9298 live comparisons across both backends with zero unexpected skips. The local run logs and exit codes are retained with the checkpoint records.",
+      "historical": true
     },
     {
       "backend": "node",
@@ -1148,7 +1163,8 @@
       "kind": "ci",
       "commit": "d9cf6197938def5e0747455ea82ccd09c3e18132",
       "url": "https://github.com/rybosome/tspice/actions/runs/46953246169/job/143720229327",
-      "observation": "The canonical job check-native (ubuntu-latest, 20) / run tested the source revision tree and exercised 9298 live comparisons without unexpected skips."
+      "observation": "The canonical job check-native (ubuntu-latest, 20) / run tested the source revision tree and exercised 9298 live comparisons without unexpected skips.",
+      "historical": true
     },
     {
       "backend": "wasm",
@@ -1199,7 +1215,8 @@
       ],
       "id": "local-cp05-ebe2b110db04-wasm",
       "kind": "local",
-      "observation": "Required JS and native lanes passed locally on macOS arm64 with Node 22 and the locked SpiceyPy oracle at ebe2b110db04905133c17057425c55c6944291b2. The native-required lane executed 9298 live comparisons across both backends with zero unexpected skips. The local run logs and exit codes are retained with the checkpoint records."
+      "observation": "Required JS and native lanes passed locally on macOS arm64 with Node 22 and the locked SpiceyPy oracle at ebe2b110db04905133c17057425c55c6944291b2. The native-required lane executed 9298 live comparisons across both backends with zero unexpected skips. The local run logs and exit codes are retained with the checkpoint records.",
+      "historical": true
     },
     {
       "backend": "wasm",
@@ -1252,7 +1269,8 @@
       "kind": "ci",
       "commit": "d9cf6197938def5e0747455ea82ccd09c3e18132",
       "url": "https://github.com/rybosome/tspice/actions/runs/46953246169/job/143720229327",
-      "observation": "The canonical job check-native (ubuntu-latest, 20) / run tested the source revision tree and exercised 9298 live comparisons without unexpected skips."
+      "observation": "The canonical job check-native (ubuntu-latest, 20) / run tested the source revision tree and exercised 9298 live comparisons without unexpected skips.",
+      "historical": true
     }
   ],
   "verificationNote": "Current source fingerprint has both complete required local lanes and inspected successful canonical Linux Node 22 native-required execution, covering every reviewed scenario on actual Node and WASM. Full PR matrix/readiness is recorded separately; prior source/job observations remain historical."

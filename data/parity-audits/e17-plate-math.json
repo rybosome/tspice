@@ -327,7 +327,8 @@
       ],
       "id": "local-cp05-ebe2b110db04-node",
       "kind": "local",
-      "observation": "Required JS and native lanes passed locally on macOS arm64 with Node 22 and the locked SpiceyPy oracle at ebe2b110db04905133c17057425c55c6944291b2. The native-required lane executed 9298 live comparisons across both backends with zero unexpected skips. The local run logs and exit codes are retained with the checkpoint records."
+      "observation": "Required JS and native lanes passed locally on macOS arm64 with Node 22 and the locked SpiceyPy oracle at ebe2b110db04905133c17057425c55c6944291b2. The native-required lane executed 9298 live comparisons across both backends with zero unexpected skips. The local run logs and exit codes are retained with the checkpoint records.",
+      "historical": true
     },
     {
       "backend": "node",
@@ -386,7 +387,8 @@
       "kind": "ci",
       "commit": "d9cf6197938def5e0747455ea82ccd09c3e18132",
       "url": "https://github.com/rybosome/tspice/actions/runs/46953246169/job/143720229327",
-      "observation": "The canonical job check-native (ubuntu-latest, 20) / run tested the source revision tree and exercised 9298 live comparisons without unexpected skips."
+      "observation": "The canonical job check-native (ubuntu-latest, 20) / run tested the source revision tree and exercised 9298 live comparisons without unexpected skips.",
+      "historical": true
     },
     {
       "backend": "wasm",
@@ -443,7 +445,8 @@
       ],
       "id": "local-cp05-ebe2b110db04-wasm",
       "kind": "local",
-      "observation": "Required JS and native lanes passed locally on macOS arm64 with Node 22 and the locked SpiceyPy oracle at ebe2b110db04905133c17057425c55c6944291b2. The native-required lane executed 9298 live comparisons across both backends with zero unexpected skips. The local run logs and exit codes are retained with the checkpoint records."
+      "observation": "Required JS and native lanes passed locally on macOS arm64 with Node 22 and the locked SpiceyPy oracle at ebe2b110db04905133c17057425c55c6944291b2. The native-required lane executed 9298 live comparisons across both backends with zero unexpected skips. The local run logs and exit codes are retained with the checkpoint records.",
+      "historical": true
     },
     {
       "backend": "wasm",
@@ -502,7 +505,8 @@
       "kind": "ci",
       "commit": "d9cf6197938def5e0747455ea82ccd09c3e18132",
       "url": "https://github.com/rybosome/tspice/actions/runs/46953246169/job/143720229327",
-      "observation": "The canonical job check-native (ubuntu-latest, 20) / run tested the source revision tree and exercised 9298 live comparisons without unexpected skips."
+      "observation": "The canonical job check-native (ubuntu-latest, 20) / run tested the source revision tree and exercised 9298 live comparisons without unexpected skips.",
+      "historical": true
     }
   ],
   "routines": [
@@ -567,7 +571,8 @@
             "reviewed",
             "verified",
             "reviewed",
-            "verified"
+            "verified",
+            "reviewed"
           ],
           "route": "direct",
           "trace": "raw.pltar -> native domain and C++ addon under the process mutex -> tspice_pltar -> pltar_c. Full observable results and applicable errors compared with independent SpiceyPy plus a typed canonical binding for zero logical mesh dimensions.",
@@ -582,7 +587,8 @@
             "reviewed",
             "verified",
             "reviewed",
-            "verified"
+            "verified",
+            "reviewed"
           ],
           "route": "direct",
           "trace": "raw.pltar -> WASM domain, checked allocations and compiled Emscripten export -> tspice_pltar -> pltar_c. Full observable results and applicable errors compared with independent SpiceyPy plus a typed canonical binding for zero logical mesh dimensions.",
@@ -644,7 +650,8 @@
             "reviewed",
             "verified",
             "reviewed",
-            "verified"
+            "verified",
+            "reviewed"
           ],
           "route": "direct",
           "trace": "raw.pltexp -> native domain and C++ addon under the process mutex -> tspice_pltexp -> pltexp_c. Full observable results and applicable errors compared with independent locked SpiceyPy wrapper.",
@@ -659,7 +666,8 @@
             "reviewed",
             "verified",
             "reviewed",
-            "verified"
+            "verified",
+            "reviewed"
           ],
           "route": "direct",
           "trace": "raw.pltexp -> WASM domain, checked allocations and compiled Emscripten export -> tspice_pltexp -> pltexp_c. Full observable results and applicable errors compared with independent locked SpiceyPy wrapper.",
@@ -726,7 +734,8 @@
             "reviewed",
             "verified",
             "reviewed",
-            "verified"
+            "verified",
+            "reviewed"
           ],
           "route": "direct",
           "trace": "raw.pltnp -> native domain and C++ addon under the process mutex -> tspice_pltnp -> pltnp_c. Full observable results and applicable errors compared with independent locked SpiceyPy wrapper.",
@@ -741,7 +750,8 @@
             "reviewed",
             "verified",
             "reviewed",
-            "verified"
+            "verified",
+            "reviewed"
           ],
           "route": "direct",
           "trace": "raw.pltnp -> WASM domain, checked allocations and compiled Emscripten export -> tspice_pltnp -> pltnp_c. Full observable results and applicable errors compared with independent locked SpiceyPy wrapper.",
@@ -811,7 +821,8 @@
             "reviewed",
             "verified",
             "reviewed",
-            "verified"
+            "verified",
+            "reviewed"
           ],
           "route": "direct",
           "trace": "raw.pltnrm -> native domain and C++ addon under the process mutex -> tspice_pltnrm -> pltnrm_c. Full observable results and applicable errors compared with independent locked SpiceyPy wrapper.",
@@ -827,7 +838,8 @@
             "reviewed",
             "verified",
             "reviewed",
-            "verified"
+            "verified",
+            "reviewed"
           ],
           "route": "direct",
           "trace": "raw.pltnrm -> WASM domain, checked allocations and compiled Emscripten export -> tspice_pltnrm -> pltnrm_c. Full observable results and applicable errors compared with independent locked SpiceyPy wrapper.",
@@ -899,7 +911,8 @@
             "reviewed",
             "verified",
             "reviewed",
-            "verified"
+            "verified",
+            "reviewed"
           ],
           "route": "direct",
           "trace": "raw.pltvol -> native domain and C++ addon under the process mutex -> tspice_pltvol -> pltvol_c. Full observable results and applicable errors compared with independent SpiceyPy plus a typed canonical binding for zero logical mesh dimensions.",
@@ -914,7 +927,8 @@
             "reviewed",
             "verified",
             "reviewed",
-            "verified"
+            "verified",
+            "reviewed"
           ],
           "route": "direct",
           "trace": "raw.pltvol -> WASM domain, checked allocations and compiled Emscripten export -> tspice_pltvol -> pltvol_c. Full observable results and applicable errors compared with independent SpiceyPy plus a typed canonical binding for zero logical mesh dimensions.",
@@ -1021,7 +1035,8 @@
             "reviewed",
             "verified",
             "reviewed",
-            "verified"
+            "verified",
+            "reviewed"
           ],
           "route": "direct",
           "trace": "raw.dskrb2 -> native domain and C++ addon under the process mutex -> tspice_dskrb2 -> dskrb2_c. Full observable results and applicable errors compared with independent SpiceyPy plus a typed canonical binding for zero logical mesh dimensions.",
@@ -1037,7 +1052,8 @@
             "reviewed",
             "verified",
             "reviewed",
-            "verified"
+            "verified",
+            "reviewed"
           ],
           "route": "direct",
           "trace": "raw.dskrb2 -> WASM domain, checked allocations and compiled Emscripten export -> tspice_dskrb2 -> dskrb2_c. Full observable results and applicable errors compared with independent SpiceyPy plus a typed canonical binding for zero logical mesh dimensions.",

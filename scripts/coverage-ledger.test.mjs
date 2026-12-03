@@ -29,7 +29,8 @@ const inputs = [
   "data/parity-audits",
   "packages/py-parity-checking/fixtures/kernels/kplfrm-minimal.tf",
   "packages/py-parity-checking/src/case-types.ts",
-  "packages/py-parity-checking/test/parity.test.ts",
+  "packages/py-parity-checking/test/parity",
+  "packages/py-parity-checking/vitest.config.ts",
   "packages/py-parity-checking/src/parity-assert.ts",
   "packages/py-parity-checking/src/run-tspice/index.ts",
   "packages/py-parity-checking/src/run-tspice/context.ts",
@@ -1047,6 +1048,18 @@ test("verified status accepts explicit source-bound local and observed CI eviden
   fs.appendFileSync(repairEvidence, "// assertion changed\n");
   assert.throws(f.build, /stale execution source digest/);
   fs.writeFileSync(repairEvidence, "// maintained assertion fixture\n");
+  for (const input of [
+    "test/parity/cases-01.test.ts",
+    "test/parity/register.ts",
+    "test/parity/partitions.ts",
+    "vitest.config.ts",
+  ]) {
+    const file = path.join(f.root, "packages/py-parity-checking", input);
+    const original = fs.readFileSync(file, "utf8");
+    fs.appendFileSync(file, "// harness changed\n");
+    assert.throws(f.build, /stale execution source digest/, input);
+    fs.writeFileSync(file, original);
+  }
   f.edit(
     "packages/py-parity-checking/src/parity-assert.ts",
     "const ABSOLUTE_NUMERIC_TOLERANCE = 1e-12;",

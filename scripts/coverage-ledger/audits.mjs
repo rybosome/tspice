@@ -3,6 +3,8 @@ import path from "node:path";
 import { createHash } from "node:crypto";
 
 const directory = "data/parity-audits";
+const parityPackage = "packages/py-parity-checking";
+const parityTests = `${parityPackage}/test/parity`;
 const backends = ["node", "wasm"];
 const transitions = {
   unreviewed: ["reviewed", "needs-repair"],
@@ -42,7 +44,11 @@ export function auditSourceDigest(root, record, routines) {
     ...record.traceFiles,
     "packages/backend-wasm/emscripten/tspice_backend_wasm.wasm",
     "packages/py-parity-checking/src/parity-assert.ts",
-    "packages/py-parity-checking/test/parity.test.ts",
+    `${parityPackage}/vitest.config.ts`,
+    ...fs
+      .readdirSync(path.join(root, parityTests))
+      .filter((file) => file.endsWith(".ts"))
+      .map((file) => `${parityTests}/${file}`),
     "packages/py-parity-checking/sidecars/spiceypy/uv.lock",
   ]);
   for (const review of record.routines) {

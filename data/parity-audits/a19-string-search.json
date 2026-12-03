@@ -1229,7 +1229,8 @@
       ],
       "id": "local-cp05-ebe2b110db04-node",
       "kind": "local",
-      "observation": "Required JS and native lanes passed locally on macOS arm64 with Node 22 and the locked SpiceyPy oracle at ebe2b110db04905133c17057425c55c6944291b2. The native-required lane executed 9298 live comparisons across both backends with zero unexpected skips. The local run logs and exit codes are retained with the checkpoint records."
+      "observation": "Required JS and native lanes passed locally on macOS arm64 with Node 22 and the locked SpiceyPy oracle at ebe2b110db04905133c17057425c55c6944291b2. The native-required lane executed 9298 live comparisons across both backends with zero unexpected skips. The local run logs and exit codes are retained with the checkpoint records.",
+      "historical": true
     },
     {
       "backend": "node",
@@ -1299,7 +1300,8 @@
       "kind": "ci",
       "commit": "d9cf6197938def5e0747455ea82ccd09c3e18132",
       "url": "https://github.com/rybosome/tspice/actions/runs/46953246169/job/143720229327",
-      "observation": "The canonical job check-native (ubuntu-latest, 20) / run tested the source revision tree and exercised 9298 live comparisons without unexpected skips."
+      "observation": "The canonical job check-native (ubuntu-latest, 20) / run tested the source revision tree and exercised 9298 live comparisons without unexpected skips.",
+      "historical": true
     },
     {
       "backend": "wasm",
@@ -1367,7 +1369,8 @@
       ],
       "id": "local-cp05-ebe2b110db04-wasm",
       "kind": "local",
-      "observation": "Required JS and native lanes passed locally on macOS arm64 with Node 22 and the locked SpiceyPy oracle at ebe2b110db04905133c17057425c55c6944291b2. The native-required lane executed 9298 live comparisons across both backends with zero unexpected skips. The local run logs and exit codes are retained with the checkpoint records."
+      "observation": "Required JS and native lanes passed locally on macOS arm64 with Node 22 and the locked SpiceyPy oracle at ebe2b110db04905133c17057425c55c6944291b2. The native-required lane executed 9298 live comparisons across both backends with zero unexpected skips. The local run logs and exit codes are retained with the checkpoint records.",
+      "historical": true
     },
     {
       "backend": "wasm",
@@ -1437,7 +1440,8 @@
       "kind": "ci",
       "commit": "d9cf6197938def5e0747455ea82ccd09c3e18132",
       "url": "https://github.com/rybosome/tspice/actions/runs/46953246169/job/143720229327",
-      "observation": "The canonical job check-native (ubuntu-latest, 20) / run tested the source revision tree and exercised 9298 live comparisons without unexpected skips."
+      "observation": "The canonical job check-native (ubuntu-latest, 20) / run tested the source revision tree and exercised 9298 live comparisons without unexpected skips.",
+      "historical": true
     }
   ],
   "routines": [
@@ -1525,7 +1529,8 @@
             "reviewed",
             "verified",
             "reviewed",
-            "verified"
+            "verified",
+            "reviewed"
           ],
           "route": "direct",
           "trace": "raw.cpos -> validated Node adapter and mutex-serialized native handler -> tspice_cpos -> cpos_c. Oracle: independent locked SpiceyPy cpos, calling the canonical entrypoint only with representable one-based starts.",
@@ -1547,7 +1552,8 @@
             "reviewed",
             "verified",
             "reviewed",
-            "verified"
+            "verified",
+            "reviewed"
           ],
           "route": "direct",
           "trace": "raw.cpos -> WASM adapter, transactional allocations and typed module export -> tspice_cpos -> cpos_c. Oracle: independent locked SpiceyPy cpos, calling the canonical entrypoint only with representable one-based starts.",
@@ -1642,7 +1648,8 @@
             "reviewed",
             "verified",
             "reviewed",
-            "verified"
+            "verified",
+            "reviewed"
           ],
           "route": "direct",
           "trace": "raw.cposr -> validated Node adapter and mutex-serialized native handler -> tspice_cposr -> cposr_c. Oracle: independent locked SpiceyPy cposr, calling the canonical entrypoint only with representable one-based starts.",
@@ -1664,7 +1671,8 @@
             "reviewed",
             "verified",
             "reviewed",
-            "verified"
+            "verified",
+            "reviewed"
           ],
           "route": "direct",
           "trace": "raw.cposr -> WASM adapter, transactional allocations and typed module export -> tspice_cposr -> cposr_c. Oracle: independent locked SpiceyPy cposr, calling the canonical entrypoint only with representable one-based starts.",
@@ -1759,7 +1767,8 @@
             "reviewed",
             "verified",
             "reviewed",
-            "verified"
+            "verified",
+            "reviewed"
           ],
           "route": "direct",
           "trace": "raw.ncpos -> validated Node adapter and mutex-serialized native handler -> tspice_ncpos -> ncpos_c. Oracle: independent locked SpiceyPy ncpos, calling the canonical entrypoint only with representable one-based starts.",
@@ -1781,7 +1790,8 @@
             "reviewed",
             "verified",
             "reviewed",
-            "verified"
+            "verified",
+            "reviewed"
           ],
           "route": "direct",
           "trace": "raw.ncpos -> WASM adapter, transactional allocations and typed module export -> tspice_ncpos -> ncpos_c. Oracle: independent locked SpiceyPy ncpos, calling the canonical entrypoint only with representable one-based starts.",
@@ -1876,7 +1886,8 @@
             "reviewed",
             "verified",
             "reviewed",
-            "verified"
+            "verified",
+            "reviewed"
           ],
           "route": "direct",
           "trace": "raw.ncposr -> validated Node adapter and mutex-serialized native handler -> tspice_ncposr -> ncposr_c. Oracle: independent locked SpiceyPy ncposr, calling the canonical entrypoint only with representable one-based starts.",
@@ -1898,7 +1909,8 @@
             "reviewed",
             "verified",
             "reviewed",
-            "verified"
+            "verified",
+            "reviewed"
           ],
           "route": "direct",
           "trace": "raw.ncposr -> WASM adapter, transactional allocations and typed module export -> tspice_ncposr -> ncposr_c. Oracle: independent locked SpiceyPy ncposr, calling the canonical entrypoint only with representable one-based starts.",
@@ -1993,7 +2005,8 @@
             "reviewed",
             "verified",
             "reviewed",
-            "verified"
+            "verified",
+            "reviewed"
           ],
           "route": "direct",
           "trace": "raw.pos -> validated Node adapter and mutex-serialized native handler -> tspice_pos -> pos_c. Oracle: independent locked SpiceyPy pos, calling the canonical entrypoint only with representable one-based starts.",
@@ -2015,7 +2028,8 @@
             "reviewed",
             "verified",
             "reviewed",
-            "verified"
+            "verified",
+            "reviewed"
           ],
           "route": "direct",
           "trace": "raw.pos -> WASM adapter, transactional allocations and typed module export -> tspice_pos -> pos_c. Oracle: independent locked SpiceyPy pos, calling the canonical entrypoint only with representable one-based starts.",
@@ -2110,7 +2124,8 @@
             "reviewed",
             "verified",
             "reviewed",
-            "verified"
+            "verified",
+            "reviewed"
           ],
           "route": "direct",
           "trace": "raw.posr -> validated Node adapter and mutex-serialized native handler -> tspice_posr -> posr_c. Oracle: independent locked SpiceyPy posr, calling the canonical entrypoint only with representable one-based starts.",
@@ -2132,7 +2147,8 @@
             "reviewed",
             "verified",
             "reviewed",
-            "verified"
+            "verified",
+            "reviewed"
           ],
           "route": "direct",
           "trace": "raw.posr -> WASM adapter, transactional allocations and typed module export -> tspice_posr -> posr_c. Oracle: independent locked SpiceyPy posr, calling the canonical entrypoint only with representable one-based starts.",
@@ -2231,7 +2247,8 @@
             "reviewed",
             "verified",
             "reviewed",
-            "verified"
+            "verified",
+            "reviewed"
           ],
           "route": "direct",
           "trace": "raw.esrchc -> validated Node adapter and mutex-serialized native handler -> tspice_esrchc -> esrchc_c. Oracle: independent pinned esrchc_c with typed NUL-terminated row table; eligible nonempty ASCII rows also cross-checked with SpiceyPy esrchc.",
@@ -2253,7 +2270,8 @@
             "reviewed",
             "verified",
             "reviewed",
-            "verified"
+            "verified",
+            "reviewed"
           ],
           "route": "direct",
           "trace": "raw.esrchc -> WASM adapter, transactional allocations and typed module export -> tspice_esrchc -> esrchc_c. Oracle: independent pinned esrchc_c with typed NUL-terminated row table; eligible nonempty ASCII rows also cross-checked with SpiceyPy esrchc.",

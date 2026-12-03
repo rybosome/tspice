@@ -1192,7 +1192,8 @@
       ],
       "id": "local-cp05-ebe2b110db04-node",
       "kind": "local",
-      "observation": "Required JS and native lanes passed locally on macOS arm64 with Node 22 and the locked SpiceyPy oracle at ebe2b110db04905133c17057425c55c6944291b2. The native-required lane executed 9298 live comparisons across both backends with zero unexpected skips. The local run logs and exit codes are retained with the checkpoint records."
+      "observation": "Required JS and native lanes passed locally on macOS arm64 with Node 22 and the locked SpiceyPy oracle at ebe2b110db04905133c17057425c55c6944291b2. The native-required lane executed 9298 live comparisons across both backends with zero unexpected skips. The local run logs and exit codes are retained with the checkpoint records.",
+      "historical": true
     },
     {
       "backend": "node",
@@ -1247,7 +1248,8 @@
       "kind": "ci",
       "commit": "d9cf6197938def5e0747455ea82ccd09c3e18132",
       "url": "https://github.com/rybosome/tspice/actions/runs/46953246169/job/143720229327",
-      "observation": "The canonical job check-native (ubuntu-latest, 20) / run tested the source revision tree and exercised 9298 live comparisons without unexpected skips."
+      "observation": "The canonical job check-native (ubuntu-latest, 20) / run tested the source revision tree and exercised 9298 live comparisons without unexpected skips.",
+      "historical": true
     },
     {
       "backend": "wasm",
@@ -1300,7 +1302,8 @@
       ],
       "id": "local-cp05-ebe2b110db04-wasm",
       "kind": "local",
-      "observation": "Required JS and native lanes passed locally on macOS arm64 with Node 22 and the locked SpiceyPy oracle at ebe2b110db04905133c17057425c55c6944291b2. The native-required lane executed 9298 live comparisons across both backends with zero unexpected skips. The local run logs and exit codes are retained with the checkpoint records."
+      "observation": "Required JS and native lanes passed locally on macOS arm64 with Node 22 and the locked SpiceyPy oracle at ebe2b110db04905133c17057425c55c6944291b2. The native-required lane executed 9298 live comparisons across both backends with zero unexpected skips. The local run logs and exit codes are retained with the checkpoint records.",
+      "historical": true
     },
     {
       "backend": "wasm",
@@ -1355,7 +1358,8 @@
       "kind": "ci",
       "commit": "d9cf6197938def5e0747455ea82ccd09c3e18132",
       "url": "https://github.com/rybosome/tspice/actions/runs/46953246169/job/143720229327",
-      "observation": "The canonical job check-native (ubuntu-latest, 20) / run tested the source revision tree and exercised 9298 live comparisons without unexpected skips."
+      "observation": "The canonical job check-native (ubuntu-latest, 20) / run tested the source revision tree and exercised 9298 live comparisons without unexpected skips.",
+      "historical": true
     }
   ],
   "routines": [
@@ -1444,7 +1448,8 @@
             "reviewed",
             "verified",
             "reviewed",
-            "verified"
+            "verified",
+            "reviewed"
           ],
           "route": "alias",
           "trace": "raw.eul2m -> Node wrapper -> native addon -> shared tspice_eul2m -> trace frame plus external eul2m_ via declared SpiceZfc.h ABI, initialized oriented matrix and success-only transpose; independent locked SPICELIB error path and ordinary public success comparisons.",
@@ -1468,7 +1473,8 @@
             "reviewed",
             "verified",
             "reviewed",
-            "verified"
+            "verified",
+            "reviewed"
           ],
           "route": "alias",
           "trace": "raw.eul2m -> WASM wrapper -> exported bounded shim -> shared tspice_eul2m -> trace frame plus external eul2m_ via declared SpiceZfc.h ABI, initialized oriented matrix and success-only transpose; independent locked SPICELIB error path and ordinary public success comparisons.",
@@ -1543,7 +1549,8 @@
             "reviewed",
             "verified",
             "reviewed",
-            "verified"
+            "verified",
+            "reviewed"
           ],
           "route": "direct",
           "trace": "raw.m2eul -> Node wrapper -> native addon -> shared tspice_m2eul -> m2eul_c; independent locked SpiceyPy m2eul wrapper.",
@@ -1566,7 +1573,8 @@
             "reviewed",
             "verified",
             "reviewed",
-            "verified"
+            "verified",
+            "reviewed"
           ],
           "route": "direct",
           "trace": "raw.m2eul -> WASM wrapper -> exported bounded shim -> shared tspice_m2eul -> m2eul_c; independent locked SpiceyPy m2eul wrapper.",
@@ -1636,7 +1644,8 @@
             "reviewed",
             "verified",
             "reviewed",
-            "verified"
+            "verified",
+            "reviewed"
           ],
           "route": "direct",
           "trace": "raw.m2q -> Node wrapper -> native addon -> shared tspice_m2q -> m2q_c; independent locked SpiceyPy m2q wrapper.",
@@ -1659,7 +1668,8 @@
             "reviewed",
             "verified",
             "reviewed",
-            "verified"
+            "verified",
+            "reviewed"
           ],
           "route": "direct",
           "trace": "raw.m2q -> WASM wrapper -> exported bounded shim -> shared tspice_m2q -> m2q_c; independent locked SpiceyPy m2q wrapper.",
@@ -1740,7 +1750,8 @@
             "reviewed",
             "verified",
             "reviewed",
-            "verified"
+            "verified",
+            "reviewed"
           ],
           "route": "direct",
           "trace": "raw.q2m -> Node wrapper -> native addon -> shared tspice_q2m -> q2m_c; independent locked SpiceyPy q2m wrapper.",
@@ -1764,7 +1775,8 @@
             "reviewed",
             "verified",
             "reviewed",
-            "verified"
+            "verified",
+            "reviewed"
           ],
           "route": "direct",
           "trace": "raw.q2m -> WASM wrapper -> exported bounded shim -> shared tspice_q2m -> q2m_c; independent locked SpiceyPy q2m wrapper.",
@@ -1829,7 +1841,8 @@
             "reviewed",
             "verified",
             "reviewed",
-            "verified"
+            "verified",
+            "reviewed"
           ],
           "route": "direct",
           "trace": "raw.qxq -> Node wrapper -> native addon -> shared tspice_qxq -> qxq_c; independent locked SpiceyPy qxq wrapper.",
@@ -1852,7 +1865,8 @@
             "reviewed",
             "verified",
             "reviewed",
-            "verified"
+            "verified",
+            "reviewed"
           ],
           "route": "direct",
           "trace": "raw.qxq -> WASM wrapper -> exported bounded shim -> shared tspice_qxq -> qxq_c; independent locked SpiceyPy qxq wrapper.",
@@ -1917,7 +1931,8 @@
             "reviewed",
             "verified",
             "reviewed",
-            "verified"
+            "verified",
+            "reviewed"
           ],
           "route": "direct",
           "trace": "raw.qdq2av -> Node wrapper -> native addon -> shared tspice_qdq2av -> qdq2av_c; independent locked SpiceyPy qdq2av wrapper.",
@@ -1940,7 +1955,8 @@
             "reviewed",
             "verified",
             "reviewed",
-            "verified"
+            "verified",
+            "reviewed"
           ],
           "route": "direct",
           "trace": "raw.qdq2av -> WASM wrapper -> exported bounded shim -> shared tspice_qdq2av -> qdq2av_c; independent locked SpiceyPy qdq2av wrapper.",
@@ -2010,7 +2026,8 @@
             "reviewed",
             "verified",
             "reviewed",
-            "verified"
+            "verified",
+            "reviewed"
           ],
           "route": "direct",
           "trace": "raw.raxisa -> Node wrapper -> native addon -> shared tspice_raxisa -> raxisa_c; independent locked SpiceyPy raxisa wrapper.",
@@ -2033,7 +2050,8 @@
             "reviewed",
             "verified",
             "reviewed",
-            "verified"
+            "verified",
+            "reviewed"
           ],
           "route": "direct",
           "trace": "raw.raxisa -> WASM wrapper -> exported bounded shim -> shared tspice_raxisa -> raxisa_c; independent locked SpiceyPy raxisa wrapper.",

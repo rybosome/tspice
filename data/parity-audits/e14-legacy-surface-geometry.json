@@ -484,7 +484,8 @@
       ],
       "id": "local-cp05-ebe2b110db04-node",
       "kind": "local",
-      "observation": "Required JS and native lanes passed locally on macOS arm64 with Node 22 and the locked SpiceyPy oracle at ebe2b110db04905133c17057425c55c6944291b2. The native-required lane executed 9298 live comparisons across both backends with zero unexpected skips. The local run logs and exit codes are retained with the checkpoint records."
+      "observation": "Required JS and native lanes passed locally on macOS arm64 with Node 22 and the locked SpiceyPy oracle at ebe2b110db04905133c17057425c55c6944291b2. The native-required lane executed 9298 live comparisons across both backends with zero unexpected skips. The local run logs and exit codes are retained with the checkpoint records.",
+      "historical": true
     },
     {
       "backend": "node",
@@ -572,7 +573,8 @@
       "kind": "ci",
       "commit": "d9cf6197938def5e0747455ea82ccd09c3e18132",
       "url": "https://github.com/rybosome/tspice/actions/runs/46953246169/job/143720229327",
-      "observation": "The canonical job check-native (ubuntu-latest, 20) / run tested the source revision tree and exercised 9298 live comparisons without unexpected skips."
+      "observation": "The canonical job check-native (ubuntu-latest, 20) / run tested the source revision tree and exercised 9298 live comparisons without unexpected skips.",
+      "historical": true
     },
     {
       "backend": "wasm",
@@ -658,7 +660,8 @@
       ],
       "id": "local-cp05-ebe2b110db04-wasm",
       "kind": "local",
-      "observation": "Required JS and native lanes passed locally on macOS arm64 with Node 22 and the locked SpiceyPy oracle at ebe2b110db04905133c17057425c55c6944291b2. The native-required lane executed 9298 live comparisons across both backends with zero unexpected skips. The local run logs and exit codes are retained with the checkpoint records."
+      "observation": "Required JS and native lanes passed locally on macOS arm64 with Node 22 and the locked SpiceyPy oracle at ebe2b110db04905133c17057425c55c6944291b2. The native-required lane executed 9298 live comparisons across both backends with zero unexpected skips. The local run logs and exit codes are retained with the checkpoint records.",
+      "historical": true
     },
     {
       "backend": "wasm",
@@ -746,7 +749,8 @@
       "kind": "ci",
       "commit": "d9cf6197938def5e0747455ea82ccd09c3e18132",
       "url": "https://github.com/rybosome/tspice/actions/runs/46953246169/job/143720229327",
-      "observation": "The canonical job check-native (ubuntu-latest, 20) / run tested the source revision tree and exercised 9298 live comparisons without unexpected skips."
+      "observation": "The canonical job check-native (ubuntu-latest, 20) / run tested the source revision tree and exercised 9298 live comparisons without unexpected skips.",
+      "historical": true
     }
   ],
   "routines": [
@@ -874,7 +878,8 @@
             "reviewed",
             "verified",
             "reviewed",
-            "verified"
+            "verified",
+            "reviewed"
           ],
           "route": "direct",
           "trace": "GeometryApi.illum -> validated native adapter and mutex-protected N-API handler -> tspice_illum -> illum_c; original public C routine linked with the staged N0067 error checks in its internal translation.",
@@ -890,7 +895,8 @@
             "reviewed",
             "verified",
             "reviewed",
-            "verified"
+            "verified",
+            "reviewed"
           ],
           "route": "direct",
           "trace": "GeometryApi.illum -> typed heap adapter and mandatory WASM export -> tspice_illum -> illum_c; original public C routine linked with the staged N0067 error checks in its internal translation.",
@@ -1045,7 +1051,8 @@
             "reviewed",
             "verified",
             "reviewed",
-            "verified"
+            "verified",
+            "reviewed"
           ],
           "route": "direct",
           "trace": "GeometryApi.srfxpt -> validated native adapter and mutex-protected N-API handler -> tspice_srfxpt -> srfxpt_c; original public C routine linked with the staged N0067 error checks in its internal translation.",
@@ -1061,7 +1068,8 @@
             "reviewed",
             "verified",
             "reviewed",
-            "verified"
+            "verified",
+            "reviewed"
           ],
           "route": "direct",
           "trace": "GeometryApi.srfxpt -> typed heap adapter and mandatory WASM export -> tspice_srfxpt -> srfxpt_c; original public C routine linked with the staged N0067 error checks in its internal translation.",
@@ -1201,7 +1209,8 @@
             "reviewed",
             "verified",
             "reviewed",
-            "verified"
+            "verified",
+            "reviewed"
           ],
           "route": "direct",
           "trace": "GeometryApi.subpt -> validated native adapter and mutex-protected N-API handler -> tspice_subpt -> subpt_c; original public C routine linked with the staged N0067 error checks in its internal translation.",
@@ -1217,7 +1226,8 @@
             "reviewed",
             "verified",
             "reviewed",
-            "verified"
+            "verified",
+            "reviewed"
           ],
           "route": "direct",
           "trace": "GeometryApi.subpt -> typed heap adapter and mandatory WASM export -> tspice_subpt -> subpt_c; original public C routine linked with the staged N0067 error checks in its internal translation.",
@@ -1352,7 +1362,8 @@
             "reviewed",
             "verified",
             "reviewed",
-            "verified"
+            "verified",
+            "reviewed"
           ],
           "route": "direct",
           "trace": "GeometryApi.subsol -> validated native adapter and mutex-protected N-API handler -> tspice_subsol -> subsol_c; original public C routine linked with the staged N0067 error checks in its internal translation.",
@@ -1368,7 +1379,8 @@
             "reviewed",
             "verified",
             "reviewed",
-            "verified"
+            "verified",
+            "reviewed"
           ],
           "route": "direct",
           "trace": "GeometryApi.subsol -> typed heap adapter and mandatory WASM export -> tspice_subsol -> subsol_c; original public C routine linked with the staged N0067 error checks in its internal translation.",
@@ -1513,7 +1525,8 @@
             "reviewed",
             "verified",
             "reviewed",
-            "verified"
+            "verified",
+            "reviewed"
           ],
           "route": "direct",
           "trace": "GeometryApi.edterm -> validated native adapter and mutex-protected N-API handler -> tspice_edterm -> edterm_c; original unmodified toolkit with full output points.",
@@ -1529,7 +1542,8 @@
             "reviewed",
             "verified",
             "reviewed",
-            "verified"
+            "verified",
+            "reviewed"
           ],
           "route": "direct",
           "trace": "GeometryApi.edterm -> typed heap adapter and mandatory WASM export -> tspice_edterm -> edterm_c; original unmodified toolkit with full output points.",
