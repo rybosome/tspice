@@ -1,4 +1,5 @@
 #include "geometry.h"
+#include "geometry_text.h"
 
 #include <cmath>
 #include <cstdint>
@@ -18,37 +19,7 @@ using tspice_napi::MakeNumberArray;
 using tspice_napi::SetExportChecked;
 using tspice_napi::ThrowSpiceError;
 
-static bool ReadGeometryString(Napi::Env env, const Napi::Value& value, std::string* text) {
-  if (!value.IsString()) {
-    ThrowSpiceError(Napi::TypeError::New(env, "Expected a string"));
-    return false;
-  }
-  size_t bytes = 0;
-  if (napi_get_value_string_utf8(env, value, nullptr, 0, &bytes) != napi_ok || bytes >= std::numeric_limits<int>::max()) {
-    ThrowSpiceError(Napi::RangeError::New(env, "String exceeds its UTF-8 byte limit"));
-    return false;
-  }
-  const Napi::String input = value.As<Napi::String>();
-  // N-API replaces unpaired surrogates when encoding UTF-8. Validate the
-  // original UTF-16 units before making the C string.
-  const std::u16string units = input.Utf16Value();
-  for (size_t i = 0; i < units.size(); i++) {
-    const char16_t c = units[i];
-    if (c == 0) {
-      ThrowSpiceError(Napi::TypeError::New(env, "Input contains an embedded NUL"));
-      return false;
-    }
-    if (c >= 0xd800 && c <= 0xdfff) {
-      if (c > 0xdbff || i + 1 == units.size() || units[i+1] < 0xdc00 || units[i+1] > 0xdfff) {
-        ThrowSpiceError(Napi::TypeError::New(env, "Input contains an unpaired UTF-16 surrogate"));
-        return false;
-      }
-      i++;
-    }
-  }
-  *text = input.Utf8Value();
-  return true;
-}
+using tspice_napi::ReadGeometryString;
 
 static bool ReadInt(Napi::Env env, const Napi::Value& value, int* out) {
   if (value.IsNumber()) {
@@ -108,7 +79,7 @@ static Napi::Value ReadFov(const Napi::CallbackInfo& info, bool byName) {
   }
   double bore[3] = {};
   int n = 0;
-  std::lock_guard<std::mutex> lock(tspice_backend_node::g_cspice_mutex);
+  std::lock_guard lock(tspice_backend_node::g_cspice_mutex);
   const int status = byName ? tspice_getfvn(inst.c_str(), room, shapeLen, frameLen, shape, frame,
                                             bore, &n, bounds.get(), err, sizeof(err))
                             : tspice_getfov(id, room, shapeLen, frameLen, shape, frame, bore, &n,
@@ -154,7 +125,7 @@ static Napi::Value Fovray(const Napi::CallbackInfo& info) {
   const double et = info[5].As<Napi::Number>().DoubleValue();
   char err[tspice_backend_node::kErrMaxBytes] = {};
   int out = 0;
-  std::lock_guard<std::mutex> lock(tspice_backend_node::g_cspice_mutex);
+  std::lock_guard lock(tspice_backend_node::g_cspice_mutex);
   if (tspice_fovray(inst.c_str(), dir, rframe.c_str(), abcorr.c_str(), observer.c_str(), et, &out,
                     err, sizeof(err))) {
     ThrowSpiceError(env, "fovray", err);
@@ -185,7 +156,7 @@ static Napi::Value Fovtrg(const Napi::CallbackInfo& info) {
   const double et = info[6].As<Napi::Number>().DoubleValue();
   char err[tspice_backend_node::kErrMaxBytes] = {};
   int out = 0;
-  std::lock_guard<std::mutex> lock(tspice_backend_node::g_cspice_mutex);
+  std::lock_guard lock(tspice_backend_node::g_cspice_mutex);
   if (tspice_fovtrg(inst.c_str(), target.c_str(), tshape.c_str(), tframe.c_str(), abcorr.c_str(),
                     observer.c_str(), et, &out, err, sizeof(err))) {
     ThrowSpiceError(env, "fovtrg", err);
@@ -216,7 +187,7 @@ static Napi::Value Dnearp(const Napi::CallbackInfo& info) {
   double near_state[6] = {}, altitude[2] = {};
   int found = 0;
   char err[tspice_backend_node::kErrMaxBytes] = {};
-  std::lock_guard<std::mutex> lock(tspice_backend_node::g_cspice_mutex);
+  std::lock_guard<std::recursive_mutex> lock(tspice_backend_node::g_cspice_mutex);
   if (tspice_dnearp(state, a, b, c, near_state, altitude, &found, err, sizeof(err))) {
     ThrowSpiceError(env, "dnearp", err);
     return env.Undefined();
@@ -247,7 +218,7 @@ static Napi::Value Surfpv(const Napi::CallbackInfo& info) {
   double intercept[6] = {};
   int found = 0;
   char err[tspice_backend_node::kErrMaxBytes] = {};
-  std::lock_guard<std::mutex> lock(tspice_backend_node::g_cspice_mutex);
+  std::lock_guard<std::recursive_mutex> lock(tspice_backend_node::g_cspice_mutex);
   if (tspice_surfpv(vertex, direction, a, b, c, intercept, &found, err, sizeof(err))) {
     ThrowSpiceError(env, "surfpv", err);
     return env.Undefined();
@@ -274,7 +245,7 @@ static Napi::Value Tangpt(const Napi::CallbackInfo& info) {
     return env.Undefined();
   double tanpt[3] = {}, alt = 0, range = 0, srfpt[3] = {}, trgepc = 0, srfvec[3] = {};
   char err[tspice_backend_node::kErrMaxBytes] = {};
-  std::lock_guard<std::mutex> lock(tspice_backend_node::g_cspice_mutex);
+  std::lock_guard<std::recursive_mutex> lock(tspice_backend_node::g_cspice_mutex);
   if (tspice_tangpt(method.c_str(), target.c_str(), et, fixref.c_str(), abcorr.c_str(),
                     corloc.c_str(), observer.c_str(), dref.c_str(), dvec, tanpt, &alt, &range,
                     srfpt, &trgepc, srfvec, err, sizeof(err))) {
@@ -317,7 +288,7 @@ static Napi::Value Illum(const Napi::CallbackInfo& info) {
   if (!LegacyStorage(info[5], 3)) return LegacyInputError(env);
   double *out = info[5].As<Napi::Float64Array>().Data();
   char error[tspice_backend_node::kErrMaxBytes] = {};
-  std::lock_guard<std::mutex> lock(tspice_backend_node::g_cspice_mutex);
+  std::lock_guard<std::recursive_mutex> lock(tspice_backend_node::g_cspice_mutex);
   if (tspice_illum(
       target.c_str(), et, abcorr.c_str(), observer.c_str(), spoint, out, error, sizeof(error))) {
     ThrowSpiceError(env, "CSPICE failed while calling illum", error);
@@ -345,7 +316,7 @@ static Napi::Value Srfxpt(const Napi::CallbackInfo& info) {
   if (!LegacyStorage(info[7], 9)) return LegacyInputError(env);
   double *out = info[7].As<Napi::Float64Array>().Data();
   char error[tspice_backend_node::kErrMaxBytes] = {};
-  std::lock_guard<std::mutex> lock(tspice_backend_node::g_cspice_mutex);
+  std::lock_guard<std::recursive_mutex> lock(tspice_backend_node::g_cspice_mutex);
   if (tspice_srfxpt(
       method.c_str(), target.c_str(), et, abcorr.c_str(), observer.c_str(), dref.c_str(), dvec, out, error, sizeof(error))) {
     ThrowSpiceError(env, "CSPICE failed while calling srfxpt", error);
@@ -369,7 +340,7 @@ static Napi::Value Subpt(const Napi::CallbackInfo& info) {
   if (!LegacyStorage(info[5], 4)) return LegacyInputError(env);
   double *out = info[5].As<Napi::Float64Array>().Data();
   char error[tspice_backend_node::kErrMaxBytes] = {};
-  std::lock_guard<std::mutex> lock(tspice_backend_node::g_cspice_mutex);
+  std::lock_guard<std::recursive_mutex> lock(tspice_backend_node::g_cspice_mutex);
   if (tspice_subpt(
       method.c_str(), target.c_str(), et, abcorr.c_str(), observer.c_str(), out, error, sizeof(error))) {
     ThrowSpiceError(env, "CSPICE failed while calling subpt", error);
@@ -393,7 +364,7 @@ static Napi::Value Subsol(const Napi::CallbackInfo& info) {
   if (!LegacyStorage(info[5], 3)) return LegacyInputError(env);
   double *out = info[5].As<Napi::Float64Array>().Data();
   char error[tspice_backend_node::kErrMaxBytes] = {};
-  std::lock_guard<std::mutex> lock(tspice_backend_node::g_cspice_mutex);
+  std::lock_guard<std::recursive_mutex> lock(tspice_backend_node::g_cspice_mutex);
   if (tspice_subsol(
       method.c_str(), target.c_str(), et, abcorr.c_str(), observer.c_str(), out, error, sizeof(error))) {
     ThrowSpiceError(env, "CSPICE failed while calling subsol", error);
@@ -425,7 +396,7 @@ static Napi::Value Edterm(const Napi::CallbackInfo& info) {
   if (!LegacyStorage(info[8], 4 + 3 * static_cast<size_t>(npts > 0 ? npts : 1))) return LegacyInputError(env);
   double *out = info[8].As<Napi::Float64Array>().Data();
   char error[tspice_backend_node::kErrMaxBytes] = {};
-  std::lock_guard<std::mutex> lock(tspice_backend_node::g_cspice_mutex);
+  std::lock_guard<std::recursive_mutex> lock(tspice_backend_node::g_cspice_mutex);
   if (tspice_edterm(
       trmtyp.c_str(), source.c_str(), target.c_str(), et, fixref.c_str(), abcorr.c_str(), observer.c_str(), npts, out, error, sizeof(error))) {
     ThrowSpiceError(env, "CSPICE failed while calling edterm", error);
@@ -452,7 +423,7 @@ static Napi::Value Phaseq(const Napi::CallbackInfo& info) {
   if (!ReadGeometryString(env, info[3], &observer)) return env.Undefined();
   std::string abcorr;
   if (!ReadGeometryString(env, info[4], &abcorr)) return env.Undefined();
-  std::lock_guard<std::mutex> lock(tspice_backend_node::g_cspice_mutex);
+  std::lock_guard lock(tspice_backend_node::g_cspice_mutex);
   char err[tspice_backend_node::kErrMaxBytes];
   double out = 0;
   if (tspice_phaseq(et, target.c_str(), illmn.c_str(), observer.c_str(), abcorr.c_str(), &out, err, sizeof(err)) != 0) {
@@ -477,7 +448,7 @@ static Napi::Value Lspcn(const Napi::CallbackInfo& info) {
   if (!ReadGeometryString(env, info[0], &body)) return env.Undefined();
   std::string abcorr;
   if (!ReadGeometryString(env, info[2], &abcorr)) return env.Undefined();
-  std::lock_guard<std::mutex> lock(tspice_backend_node::g_cspice_mutex);
+  std::lock_guard lock(tspice_backend_node::g_cspice_mutex);
   char err[tspice_backend_node::kErrMaxBytes];
   double out = 0;
   if (tspice_lspcn(body.c_str(), et, abcorr.c_str(), &out, err, sizeof(err)) != 0) {
@@ -514,7 +485,7 @@ static Napi::Value Trgsep(const Napi::CallbackInfo& info) {
   if (!ReadGeometryString(env, info[7], &observer)) return env.Undefined();
   std::string abcorr;
   if (!ReadGeometryString(env, info[8], &abcorr)) return env.Undefined();
-  std::lock_guard<std::mutex> lock(tspice_backend_node::g_cspice_mutex);
+  std::lock_guard lock(tspice_backend_node::g_cspice_mutex);
   char err[tspice_backend_node::kErrMaxBytes];
   double out = 0;
   if (tspice_trgsep(et, targ1.c_str(), shape1.c_str(), frame1.c_str(), targ2.c_str(), shape2.c_str(), frame2.c_str(), observer.c_str(), abcorr.c_str(), &out, err, sizeof(err)) != 0) {
@@ -685,7 +656,7 @@ static Napi::Object Subpnt(const Napi::CallbackInfo& info) {
   const std::string abcorr = info[4].As<Napi::String>().Utf8Value();
   const std::string observer = info[5].As<Napi::String>().Utf8Value();
 
-  std::lock_guard<std::mutex> lock(tspice_backend_node::g_cspice_mutex);
+  std::lock_guard lock(tspice_backend_node::g_cspice_mutex);
   char err[tspice_backend_node::kErrMaxBytes];
   double spoint[3] = {0};
   double trgepc = 0.0;
@@ -732,7 +703,7 @@ static Napi::Object Subslr(const Napi::CallbackInfo& info) {
   const std::string abcorr = info[4].As<Napi::String>().Utf8Value();
   const std::string observer = info[5].As<Napi::String>().Utf8Value();
 
-  std::lock_guard<std::mutex> lock(tspice_backend_node::g_cspice_mutex);
+  std::lock_guard lock(tspice_backend_node::g_cspice_mutex);
   char err[tspice_backend_node::kErrMaxBytes];
   double spoint[3] = {0};
   double trgepc = 0.0;
@@ -786,7 +757,7 @@ static Napi::Object Sincpt(const Napi::CallbackInfo& info) {
     return Napi::Object::New(env);
   }
 
-  std::lock_guard<std::mutex> lock(tspice_backend_node::g_cspice_mutex);
+  std::lock_guard lock(tspice_backend_node::g_cspice_mutex);
   char err[tspice_backend_node::kErrMaxBytes];
   double spoint[3] = {0};
   double trgepc = 0.0;
@@ -847,7 +818,7 @@ static Napi::Object Ilumin(const Napi::CallbackInfo& info) {
     return Napi::Object::New(env);
   }
 
-  std::lock_guard<std::mutex> lock(tspice_backend_node::g_cspice_mutex);
+  std::lock_guard lock(tspice_backend_node::g_cspice_mutex);
   char err[tspice_backend_node::kErrMaxBytes];
   double trgepc = 0.0;
   double srfvec[3] = {0};
@@ -908,7 +879,7 @@ static Napi::Object Illumg(const Napi::CallbackInfo& info) {
     return Napi::Object::New(env);
   }
 
-  std::lock_guard<std::mutex> lock(tspice_backend_node::g_cspice_mutex);
+  std::lock_guard lock(tspice_backend_node::g_cspice_mutex);
   char err[tspice_backend_node::kErrMaxBytes];
   double trgepc = 0.0;
   double srfvec[3] = {0};
@@ -970,7 +941,7 @@ static Napi::Object Illumf(const Napi::CallbackInfo& info) {
     return Napi::Object::New(env);
   }
 
-  std::lock_guard<std::mutex> lock(tspice_backend_node::g_cspice_mutex);
+  std::lock_guard lock(tspice_backend_node::g_cspice_mutex);
   char err[tspice_backend_node::kErrMaxBytes];
   double trgepc = 0.0;
   double srfvec[3] = {0};
@@ -1047,7 +1018,7 @@ static Napi::Value Cgv2el(const Napi::CallbackInfo& info) {
   if (!ReadPlaneArgument(env, info[1], vec1, "cgv2el(vec1)")) return env.Undefined();
   double vec2[3];
   if (!ReadPlaneArgument(env, info[2], vec2, "cgv2el(vec2)")) return env.Undefined();
-  std::lock_guard<std::mutex> lock(tspice_backend_node::g_cspice_mutex);
+  std::lock_guard<std::recursive_mutex> lock(tspice_backend_node::g_cspice_mutex);
   char err[tspice_backend_node::kErrMaxBytes] = {};
   double ellipse[9] = {};
   if (tspice_cgv2el(center, vec1, vec2, ellipse, err, sizeof(err))) {
@@ -1065,7 +1036,7 @@ static Napi::Value El2cgv(const Napi::CallbackInfo& info) {
   }
   double ellipse[9];
   if (!ReadPlaneArgument(env, info[0], ellipse, "el2cgv(ellipse)")) return env.Undefined();
-  std::lock_guard<std::mutex> lock(tspice_backend_node::g_cspice_mutex);
+  std::lock_guard<std::recursive_mutex> lock(tspice_backend_node::g_cspice_mutex);
   char err[tspice_backend_node::kErrMaxBytes] = {};
   double center[3] = {};
   double smajor[3] = {};
@@ -1091,7 +1062,7 @@ static Napi::Value Saelgv(const Napi::CallbackInfo& info) {
   if (!ReadPlaneArgument(env, info[0], vec1, "saelgv(vec1)")) return env.Undefined();
   double vec2[3];
   if (!ReadPlaneArgument(env, info[1], vec2, "saelgv(vec2)")) return env.Undefined();
-  std::lock_guard<std::mutex> lock(tspice_backend_node::g_cspice_mutex);
+  std::lock_guard<std::recursive_mutex> lock(tspice_backend_node::g_cspice_mutex);
   char err[tspice_backend_node::kErrMaxBytes] = {};
   double smajor[3] = {};
   double sminor[3] = {};
@@ -1115,7 +1086,7 @@ static Napi::Value Pjelpl(const Napi::CallbackInfo& info) {
   if (!ReadPlaneArgument(env, info[0], ellipse, "pjelpl(ellipse)")) return env.Undefined();
   double plane[4];
   if (!ReadPlaneArgument(env, info[1], plane, "pjelpl(plane)")) return env.Undefined();
-  std::lock_guard<std::mutex> lock(tspice_backend_node::g_cspice_mutex);
+  std::lock_guard<std::recursive_mutex> lock(tspice_backend_node::g_cspice_mutex);
   char err[tspice_backend_node::kErrMaxBytes] = {};
   double projected[9] = {};
   if (tspice_pjelpl(ellipse, plane, projected, err, sizeof(err))) {
@@ -1139,7 +1110,7 @@ static Napi::Value Inedpl(const Napi::CallbackInfo& info) {
   if (!ReadEllipseScalar(env, info[2], &c)) return env.Undefined();
   double plane[4];
   if (!ReadPlaneArgument(env, info[3], plane, "inedpl(plane)")) return env.Undefined();
-  std::lock_guard<std::mutex> lock(tspice_backend_node::g_cspice_mutex);
+  std::lock_guard<std::recursive_mutex> lock(tspice_backend_node::g_cspice_mutex);
   char err[tspice_backend_node::kErrMaxBytes] = {};
   double ellipse[9] = {};
   int found = 0;
@@ -1164,7 +1135,7 @@ static Napi::Value Inelpl(const Napi::CallbackInfo& info) {
   if (!ReadPlaneArgument(env, info[0], ellipse, "inelpl(ellipse)")) return env.Undefined();
   double plane[4];
   if (!ReadPlaneArgument(env, info[1], plane, "inelpl(plane)")) return env.Undefined();
-  std::lock_guard<std::mutex> lock(tspice_backend_node::g_cspice_mutex);
+  std::lock_guard<std::recursive_mutex> lock(tspice_backend_node::g_cspice_mutex);
   char err[tspice_backend_node::kErrMaxBytes] = {};
   int nxpts = 0;
   double xpt1[3] = {};
@@ -1191,7 +1162,7 @@ static Napi::Value Npelpt(const Napi::CallbackInfo& info) {
   if (!ReadPlaneArgument(env, info[0], point, "npelpt(point)")) return env.Undefined();
   double ellipse[9];
   if (!ReadPlaneArgument(env, info[1], ellipse, "npelpt(ellipse)")) return env.Undefined();
-  std::lock_guard<std::mutex> lock(tspice_backend_node::g_cspice_mutex);
+  std::lock_guard<std::recursive_mutex> lock(tspice_backend_node::g_cspice_mutex);
   char err[tspice_backend_node::kErrMaxBytes] = {};
   double pnear[3] = {};
   double dist = 0;
@@ -1219,7 +1190,7 @@ static Napi::Value Nearpt(const Napi::CallbackInfo& info) {
   if (!ReadEllipseScalar(env, info[2], &b)) return env.Undefined();
   double c;
   if (!ReadEllipseScalar(env, info[3], &c)) return env.Undefined();
-  std::lock_guard<std::mutex> lock(tspice_backend_node::g_cspice_mutex);
+  std::lock_guard<std::recursive_mutex> lock(tspice_backend_node::g_cspice_mutex);
   char err[tspice_backend_node::kErrMaxBytes] = {};
   double npoint[3] = {};
   double alt = 0;
@@ -1249,7 +1220,7 @@ static Napi::Value Npedln(const Napi::CallbackInfo& info) {
   if (!ReadPlaneArgument(env, info[3], linept, "npedln(linept)")) return env.Undefined();
   double linedr[3];
   if (!ReadPlaneArgument(env, info[4], linedr, "npedln(linedr)")) return env.Undefined();
-  std::lock_guard<std::mutex> lock(tspice_backend_node::g_cspice_mutex);
+  std::lock_guard<std::recursive_mutex> lock(tspice_backend_node::g_cspice_mutex);
   char err[tspice_backend_node::kErrMaxBytes] = {};
   double pnear[3] = {};
   double dist = 0;
@@ -1277,7 +1248,7 @@ static Napi::Value Edlimb(const Napi::CallbackInfo& info) {
   if (!ReadEllipseScalar(env, info[2], &c)) return env.Undefined();
   double viewpt[3];
   if (!ReadPlaneArgument(env, info[3], viewpt, "edlimb(viewpt)")) return env.Undefined();
-  std::lock_guard<std::mutex> lock(tspice_backend_node::g_cspice_mutex);
+  std::lock_guard<std::recursive_mutex> lock(tspice_backend_node::g_cspice_mutex);
   char err[tspice_backend_node::kErrMaxBytes] = {};
   double limb[9] = {};
   if (tspice_edlimb(a, b, c, viewpt, limb, err, sizeof(err))) {
@@ -1301,7 +1272,7 @@ static Napi::Value Ednmpt(const Napi::CallbackInfo& info) {
   if (!ReadEllipseScalar(env, info[2], &c)) return env.Undefined();
   double normal[3];
   if (!ReadPlaneArgument(env, info[3], normal, "ednmpt(normal)")) return env.Undefined();
-  std::lock_guard<std::mutex> lock(tspice_backend_node::g_cspice_mutex);
+  std::lock_guard<std::recursive_mutex> lock(tspice_backend_node::g_cspice_mutex);
   char err[tspice_backend_node::kErrMaxBytes] = {};
   double point[3] = {};
   if (tspice_ednmpt(a, b, c, normal, point, err, sizeof(err))) {
@@ -1325,7 +1296,7 @@ static Napi::Value Edpnt(const Napi::CallbackInfo& info) {
   if (!ReadEllipseScalar(env, info[2], &b)) return env.Undefined();
   double c;
   if (!ReadEllipseScalar(env, info[3], &c)) return env.Undefined();
-  std::lock_guard<std::mutex> lock(tspice_backend_node::g_cspice_mutex);
+  std::lock_guard<std::recursive_mutex> lock(tspice_backend_node::g_cspice_mutex);
   char err[tspice_backend_node::kErrMaxBytes] = {};
   double surface[3] = {};
   if (tspice_edpnt(point, a, b, c, surface, err, sizeof(err))) {
@@ -1349,7 +1320,7 @@ static Napi::Value Surfnm(const Napi::CallbackInfo& info) {
   if (!ReadEllipseScalar(env, info[2], &c)) return env.Undefined();
   double point[3];
   if (!ReadPlaneArgument(env, info[3], point, "surfnm(point)")) return env.Undefined();
-  std::lock_guard<std::mutex> lock(tspice_backend_node::g_cspice_mutex);
+  std::lock_guard<std::recursive_mutex> lock(tspice_backend_node::g_cspice_mutex);
   char err[tspice_backend_node::kErrMaxBytes] = {};
   double normal[3] = {};
   if (tspice_surfnm(a, b, c, point, normal, err, sizeof(err))) {
@@ -1375,7 +1346,7 @@ static Napi::Value Surfpt(const Napi::CallbackInfo& info) {
   if (!ReadEllipseScalar(env, info[3], &b)) return env.Undefined();
   double c;
   if (!ReadEllipseScalar(env, info[4], &c)) return env.Undefined();
-  std::lock_guard<std::mutex> lock(tspice_backend_node::g_cspice_mutex);
+  std::lock_guard<std::recursive_mutex> lock(tspice_backend_node::g_cspice_mutex);
   char err[tspice_backend_node::kErrMaxBytes] = {};
   double point[3] = {};
   int found = 0;
@@ -1400,7 +1371,7 @@ static Napi::Value Nvp2pl(const Napi::CallbackInfo& info) {
   if (!ReadPlaneArgument(env, info[0], normal, "nvp2pl(normal)")) return env.Undefined();
   double point[3];
   if (!ReadPlaneArgument(env, info[1], point, "nvp2pl(point)")) return env.Undefined();
-  std::lock_guard<std::mutex> lock(tspice_backend_node::g_cspice_mutex);
+  std::lock_guard<std::recursive_mutex> lock(tspice_backend_node::g_cspice_mutex);
   char err[tspice_backend_node::kErrMaxBytes] = {};
   double result[4] = {};
   if (tspice_nvp2pl(normal, point, result, err, sizeof(err))) {
@@ -1418,7 +1389,7 @@ static Napi::Value Pl2nvp(const Napi::CallbackInfo& info) {
   }
   double plane[4];
   if (!ReadPlaneArgument(env, info[0], plane, "pl2nvp(plane)")) return env.Undefined();
-  std::lock_guard<std::mutex> lock(tspice_backend_node::g_cspice_mutex);
+  std::lock_guard<std::recursive_mutex> lock(tspice_backend_node::g_cspice_mutex);
   char err[tspice_backend_node::kErrMaxBytes] = {};
   double normal[3] = {};
   double point[3] = {};
@@ -1440,7 +1411,7 @@ static Napi::Value Pl2psv(const Napi::CallbackInfo& info) {
   }
   double plane[4];
   if (!ReadPlaneArgument(env, info[0], plane, "pl2psv(plane)")) return env.Undefined();
-  std::lock_guard<std::mutex> lock(tspice_backend_node::g_cspice_mutex);
+  std::lock_guard<std::recursive_mutex> lock(tspice_backend_node::g_cspice_mutex);
   char err[tspice_backend_node::kErrMaxBytes] = {};
   double point[3] = {};
   double span1[3] = {};
@@ -1468,7 +1439,7 @@ static Napi::Value Psv2pl(const Napi::CallbackInfo& info) {
   if (!ReadPlaneArgument(env, info[1], span1, "psv2pl(span1)")) return env.Undefined();
   double span2[3];
   if (!ReadPlaneArgument(env, info[2], span2, "psv2pl(span2)")) return env.Undefined();
-  std::lock_guard<std::mutex> lock(tspice_backend_node::g_cspice_mutex);
+  std::lock_guard<std::recursive_mutex> lock(tspice_backend_node::g_cspice_mutex);
   char err[tspice_backend_node::kErrMaxBytes] = {};
   double result[4] = {};
   if (tspice_psv2pl(point, span1, span2, result, err, sizeof(err))) {
@@ -1490,7 +1461,7 @@ static Napi::Value Inrypl(const Napi::CallbackInfo& info) {
   if (!ReadPlaneArgument(env, info[1], dir, "inrypl(dir)")) return env.Undefined();
   double plane[4];
   if (!ReadPlaneArgument(env, info[2], plane, "inrypl(plane)")) return env.Undefined();
-  std::lock_guard<std::mutex> lock(tspice_backend_node::g_cspice_mutex);
+  std::lock_guard<std::recursive_mutex> lock(tspice_backend_node::g_cspice_mutex);
   char err[tspice_backend_node::kErrMaxBytes] = {};
   int nxpts = 0;
   double xpt[3] = {};
@@ -1514,7 +1485,7 @@ static Napi::Value Vprjp(const Napi::CallbackInfo& info) {
   if (!ReadPlaneArgument(env, info[0], vin, "vprjp(vin)")) return env.Undefined();
   double plane[4];
   if (!ReadPlaneArgument(env, info[1], plane, "vprjp(plane)")) return env.Undefined();
-  std::lock_guard<std::mutex> lock(tspice_backend_node::g_cspice_mutex);
+  std::lock_guard<std::recursive_mutex> lock(tspice_backend_node::g_cspice_mutex);
   char err[tspice_backend_node::kErrMaxBytes] = {};
   double vout[3] = {};
   if (tspice_vprjp(vin, plane, vout, err, sizeof(err))) {
@@ -1536,7 +1507,7 @@ static Napi::Value Vprjpi(const Napi::CallbackInfo& info) {
   if (!ReadPlaneArgument(env, info[1], projpl, "vprjpi(projpl)")) return env.Undefined();
   double invpl[4];
   if (!ReadPlaneArgument(env, info[2], invpl, "vprjpi(invpl)")) return env.Undefined();
-  std::lock_guard<std::mutex> lock(tspice_backend_node::g_cspice_mutex);
+  std::lock_guard<std::recursive_mutex> lock(tspice_backend_node::g_cspice_mutex);
   char err[tspice_backend_node::kErrMaxBytes] = {};
   double vout[3] = {};
   int found = 0;
@@ -1563,7 +1534,7 @@ static Napi::Value Nplnpt(const Napi::CallbackInfo& info) {
   if (!ReadPlaneArgument(env, info[1], lindir, "nplnpt(lindir)")) return env.Undefined();
   double point[3];
   if (!ReadPlaneArgument(env, info[2], point, "nplnpt(point)")) return env.Undefined();
-  std::lock_guard<std::mutex> lock(tspice_backend_node::g_cspice_mutex);
+  std::lock_guard<std::recursive_mutex> lock(tspice_backend_node::g_cspice_mutex);
   char err[tspice_backend_node::kErrMaxBytes] = {};
   double pnear[3] = {};
   double dist = 0;
@@ -1591,7 +1562,7 @@ static Napi::Array Nvc2pl(const Napi::CallbackInfo& info) {
   }
   const double konst = info[1].As<Napi::Number>().DoubleValue();
 
-  std::lock_guard<std::mutex> lock(tspice_backend_node::g_cspice_mutex);
+  std::lock_guard lock(tspice_backend_node::g_cspice_mutex);
   char err[tspice_backend_node::kErrMaxBytes];
   double plane[4] = {0};
   const int code = tspice_nvc2pl(normal, konst, plane, err, (int)sizeof(err));
@@ -1616,7 +1587,7 @@ static Napi::Object Pl2nvc(const Napi::CallbackInfo& info) {
     return Napi::Object::New(env);
   }
 
-  std::lock_guard<std::mutex> lock(tspice_backend_node::g_cspice_mutex);
+  std::lock_guard lock(tspice_backend_node::g_cspice_mutex);
   char err[tspice_backend_node::kErrMaxBytes];
   double normal[3] = {0};
   double konst = 0.0;
@@ -1654,7 +1625,7 @@ static Napi::Number Occult(const Napi::CallbackInfo& info) {
   const std::string observer = info[7].As<Napi::String>().Utf8Value();
   const double et = info[8].As<Napi::Number>().DoubleValue();
 
-  std::lock_guard<std::mutex> lock(tspice_backend_node::g_cspice_mutex);
+  std::lock_guard lock(tspice_backend_node::g_cspice_mutex);
   char err[tspice_backend_node::kErrMaxBytes];
   int ocltid = 0;
   const int code = tspice_occult(

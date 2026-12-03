@@ -72,7 +72,7 @@ static int tspice_spice_int_to_int_checked(
 }
 
 int tspice_conics(const double *elts, double et, double *out, char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   if (err && errMaxBytes > 0) err[0] = '\0';
   if (!elts || !out) return tspice_ephemeris_invalid_arg(err, errMaxBytes, "Missing conics storage");
   SpiceDouble result[6] = {0};
@@ -86,7 +86,7 @@ int tspice_conics(const double *elts, double et, double *out, char *err, int err
 }
 
 int tspice_eqncpv(double et, double epoch, const double *eqel, double rapol, double decpol, double *out, char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   if (err && errMaxBytes > 0) err[0] = '\0';
   if (!eqel || !out) return tspice_ephemeris_invalid_arg(err, errMaxBytes, "Missing eqncpv storage");
   SpiceDouble result[6] = {0};
@@ -100,7 +100,7 @@ int tspice_eqncpv(double et, double epoch, const double *eqel, double rapol, dou
 }
 
 int tspice_oscelt(const double *state, double et, double mu, double *out, char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   if (err && errMaxBytes > 0) err[0] = '\0';
   if (!state || !out) return tspice_ephemeris_invalid_arg(err, errMaxBytes, "Missing oscelt storage");
   SpiceDouble result[8] = {0};
@@ -114,7 +114,7 @@ int tspice_oscelt(const double *state, double et, double mu, double *out, char *
 }
 
 int tspice_oscltx(const double *state, double et, double mu, double *out, char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   if (err && errMaxBytes > 0) err[0] = '\0';
   if (!state || !out) return tspice_ephemeris_invalid_arg(err, errMaxBytes, "Missing oscltx storage");
   // N0067 clears all reserved words, although only the first eleven have defined meanings.
@@ -129,7 +129,7 @@ int tspice_oscltx(const double *state, double et, double mu, double *out, char *
 }
 
 int tspice_prop2b(double gm, const double *pvinit, double dt, double *out, char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   if (err && errMaxBytes > 0) err[0] = '\0';
   if (!pvinit || !out) return tspice_ephemeris_invalid_arg(err, errMaxBytes, "Missing prop2b storage");
   SpiceDouble result[6] = {0};
@@ -146,7 +146,7 @@ int tspice_prop2b(double gm, const double *pvinit, double dt, double *out, char 
 // still gets the toolkit's own syntax and kernel diagnostics on a safe surrogate.
 int tspice_getelm(int firstYear, int stride, const char *lines, double *epoch, double *elems, char *err,
                   int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   if (!lines || !epoch || !elems || stride < 8 || stride > 134217728)
     return tspice_ephemeris_invalid_arg(err, errMaxBytes, "Invalid TLE row storage");
   const char *row2 = lines + stride;
@@ -189,7 +189,7 @@ int tspice_getelm(int firstYear, int stride, const char *lines, double *epoch, d
 
 int tspice_evsgp4(double et, const double *geophs, const double *elems, double *state, char *err,
                   int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   if (!geophs || !elems || !state || !isfinite(et))
     return tspice_ephemeris_invalid_arg(err, errMaxBytes, "Invalid SGP4 arguments");
   for (int i = 0; i < 8; i++)
@@ -452,7 +452,7 @@ static void preflight_azimuth(const char *method, const char *target, double et,
 }
 
 int tspice_spkcpo(const char *target, double et, const char *outref, const char *refloc, const char *abcorr, const double *obspos, const char *obsctr, const char *obsref, double *out, char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   if (err && errMaxBytes > 0) err[0] = '\0';
   if (!target || !outref || !refloc || !abcorr || !obspos || !obsctr || !obsref || !out) return tspice_ephemeris_invalid_arg(err, errMaxBytes, "Missing spkcpo storage");
   if (strlen(target) > INT_MAX || strlen(outref) > INT_MAX || strlen(refloc) > INT_MAX || strlen(abcorr) > INT_MAX || strlen(obsctr) > INT_MAX || strlen(obsref) > INT_MAX) return tspice_ephemeris_invalid_arg(err,errMaxBytes,"String exceeds CSPICE width");
@@ -472,7 +472,7 @@ int tspice_spkcpo(const char *target, double et, const char *outref, const char 
 }
 
 int tspice_spkcpt(const double *trgpos, const char *trgctr, const char *trgref, double et, const char *outref, const char *refloc, const char *abcorr, const char *obsrvr, double *out, char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   if (err && errMaxBytes > 0) err[0] = '\0';
   if (!trgpos || !trgctr || !trgref || !outref || !refloc || !abcorr || !obsrvr || !out) return tspice_ephemeris_invalid_arg(err, errMaxBytes, "Missing spkcpt storage");
   if (strlen(trgctr) > INT_MAX || strlen(trgref) > INT_MAX || strlen(outref) > INT_MAX || strlen(refloc) > INT_MAX || strlen(abcorr) > INT_MAX || strlen(obsrvr) > INT_MAX) return tspice_ephemeris_invalid_arg(err,errMaxBytes,"String exceeds CSPICE width");
@@ -492,7 +492,7 @@ int tspice_spkcpt(const double *trgpos, const char *trgctr, const char *trgref, 
 }
 
 int tspice_spkcvo(const char *target, double et, const char *outref, const char *refloc, const char *abcorr, const double *obssta, double obsepc, const char *obsctr, const char *obsref, double *out, char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   if (err && errMaxBytes > 0) err[0] = '\0';
   if (!target || !outref || !refloc || !abcorr || !obssta || !obsctr || !obsref || !out) return tspice_ephemeris_invalid_arg(err, errMaxBytes, "Missing spkcvo storage");
   if (strlen(target) > INT_MAX || strlen(outref) > INT_MAX || strlen(refloc) > INT_MAX || strlen(abcorr) > INT_MAX || strlen(obsctr) > INT_MAX || strlen(obsref) > INT_MAX) return tspice_ephemeris_invalid_arg(err,errMaxBytes,"String exceeds CSPICE width");
@@ -512,7 +512,7 @@ int tspice_spkcvo(const char *target, double et, const char *outref, const char 
 }
 
 int tspice_spkcvt(const double *trgsta, double trgepc, const char *trgctr, const char *trgref, double et, const char *outref, const char *refloc, const char *abcorr, const char *obsrvr, double *out, char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   if (err && errMaxBytes > 0) err[0] = '\0';
   if (!trgsta || !trgctr || !trgref || !outref || !refloc || !abcorr || !obsrvr || !out) return tspice_ephemeris_invalid_arg(err, errMaxBytes, "Missing spkcvt storage");
   if (strlen(trgctr) > INT_MAX || strlen(trgref) > INT_MAX || strlen(outref) > INT_MAX || strlen(refloc) > INT_MAX || strlen(abcorr) > INT_MAX || strlen(obsrvr) > INT_MAX) return tspice_ephemeris_invalid_arg(err,errMaxBytes,"String exceeds CSPICE width");
@@ -532,7 +532,7 @@ int tspice_spkcvt(const double *trgsta, double trgepc, const char *trgctr, const
 }
 
 int tspice_azlcpo(const char *method, const char *target, double et, const char *abcorr, int azccw, int elplsz, const double *obspos, const char *obsctr, const char *obsref, double *out, char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   if (err && errMaxBytes > 0) err[0] = '\0';
   if (!method || !target || !abcorr || !obspos || !obsctr || !obsref || !out) return tspice_ephemeris_invalid_arg(err, errMaxBytes, "Missing azlcpo storage");
   if (strlen(method) > INT_MAX || strlen(target) > INT_MAX || strlen(abcorr) > INT_MAX || strlen(obsctr) > INT_MAX || strlen(obsref) > INT_MAX) return tspice_ephemeris_invalid_arg(err,errMaxBytes,"String exceeds CSPICE width");
@@ -552,7 +552,7 @@ int tspice_azlcpo(const char *method, const char *target, double et, const char 
 }
 
 int tspice_spkacs(int target, double et, const char *ref, const char *abcorr, int observer, double *out, char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   if (err && errMaxBytes > 0) err[0] = '\0';
   if (!ref || !abcorr || !out) return tspice_ephemeris_invalid_arg(err, errMaxBytes, "Missing spkacs storage");
   double result[8] = {0};
@@ -569,7 +569,7 @@ int tspice_spkacs(int target, double et, const char *ref, const char *abcorr, in
 }
 
 int tspice_spkapo(int target, double et, const char *ref, const double *observerState, const char *abcorr, double *out, char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   if (err && errMaxBytes > 0) err[0] = '\0';
   if (!ref || !observerState || !abcorr || !out) return tspice_ephemeris_invalid_arg(err, errMaxBytes, "Missing spkapo storage");
   double result[4] = {0};
@@ -585,7 +585,7 @@ int tspice_spkapo(int target, double et, const char *ref, const double *observer
 }
 
 int tspice_spkapp(int target, double et, const char *ref, const double *observerState, const char *abcorr, double *out, char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   if (err && errMaxBytes > 0) err[0] = '\0';
   if (!ref || !observerState || !abcorr || !out) return tspice_ephemeris_invalid_arg(err, errMaxBytes, "Missing spkapp storage");
   double result[7] = {0};
@@ -602,7 +602,7 @@ int tspice_spkapp(int target, double et, const char *ref, const double *observer
 }
 
 int tspice_spkaps(int target, double et, const char *ref, const char *abcorr, const double *observerState, const double *observerAcceleration, double *out, char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   if (err && errMaxBytes > 0) err[0] = '\0';
   if (!ref || !abcorr || !observerState || !observerAcceleration || !out) return tspice_ephemeris_invalid_arg(err, errMaxBytes, "Missing spkaps storage");
   double result[8] = {0};
@@ -619,7 +619,7 @@ int tspice_spkaps(int target, double et, const char *ref, const char *abcorr, co
 }
 
 int tspice_spkltc(int target, double et, const char *ref, const char *abcorr, const double *observerState, double *out, char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   if (err && errMaxBytes > 0) err[0] = '\0';
   if (!ref || !abcorr || !observerState || !out) return tspice_ephemeris_invalid_arg(err, errMaxBytes, "Missing spkltc storage");
   double result[8] = {0};
@@ -635,7 +635,7 @@ int tspice_spkltc(int target, double et, const char *ref, const char *abcorr, co
 }
 
 int tspice_stelab(const double *position, const double *observerVelocity, double *out, char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   if (err && errMaxBytes > 0) err[0] = '\0';
   if (!position || !observerVelocity || !out) return tspice_ephemeris_invalid_arg(err, errMaxBytes, "Missing stelab storage");
   double result[3] = {0};
@@ -649,7 +649,7 @@ int tspice_stelab(const double *position, const double *observerVelocity, double
 }
 
 int tspice_stlabx(const double *position, const double *observerVelocity, double *out, char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   if (err && errMaxBytes > 0) err[0] = '\0';
   if (!position || !observerVelocity || !out) return tspice_ephemeris_invalid_arg(err, errMaxBytes, "Missing stlabx storage");
   double result[3] = {0};
@@ -663,7 +663,7 @@ int tspice_stlabx(const double *position, const double *observerVelocity, double
 }
 
 int tspice_ltime(double etobs, int observer, const char *dir, int target, double *out, char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   if (err && errMaxBytes > 0) err[0] = '\0';
   if (!dir || !out) return tspice_ephemeris_invalid_arg(err, errMaxBytes, "Missing ltime storage");
   double result[2] = {0};
@@ -688,7 +688,7 @@ int tspice_spkezr(
     double *outLt,
     char *err,
     int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
 
   if (errMaxBytes > 0) {
     err[0] = '\0';
@@ -727,7 +727,7 @@ int tspice_spkpos(
     double *outLt,
     char *err,
     int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
 
   if (errMaxBytes > 0) {
     err[0] = '\0';
@@ -763,7 +763,7 @@ int tspice_spkez(
     double *outLt,
     char *err,
     int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
 
   if (errMaxBytes > 0) {
     err[0] = '\0';
@@ -807,7 +807,7 @@ int tspice_spkezp(
     double *outLt,
     char *err,
     int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
 
   if (errMaxBytes > 0) {
     err[0] = '\0';
@@ -847,7 +847,7 @@ int tspice_spkgeo(
     double *outLt,
     char *err,
     int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
 
   if (errMaxBytes > 0) {
     err[0] = '\0';
@@ -890,7 +890,7 @@ int tspice_spkgps(
     double *outLt,
     char *err,
     int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
 
   if (errMaxBytes > 0) {
     err[0] = '\0';
@@ -928,7 +928,7 @@ int tspice_spkssb(
     double *outState6,
     char *err,
     int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
 
   if (errMaxBytes > 0) {
     err[0] = '\0';
@@ -962,7 +962,7 @@ int tspice_spkcov(
     uintptr_t coverWindowHandle,
     char *err,
     int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
 
   if (errMaxBytes > 0) {
     err[0] = '\0';
@@ -993,7 +993,7 @@ int tspice_spkobj(
     uintptr_t idsCellHandle,
     char *err,
     int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
 
   if (errMaxBytes > 0) {
     err[0] = '\0';
@@ -1087,7 +1087,7 @@ static SpkRegistration *spk_registration(int generation) {
 }
 
 int tspice_spklef(const char *path, int *generation, char *err, int cap) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, cap)) return 1;
   if (!path || !generation || next_spk_generation == INT_MAX)
     return tspice_ephemeris_invalid_arg(err,cap,"Invalid SPK load path, generation or result");
   SpiceInt handle = 0;
@@ -1161,7 +1161,7 @@ static int spk_file_descriptor(int handle, const void *input, int size, double w
 
 int tspice_spkpvn(int source, int isRegistration, const void *descr, int size, double et,
                   int *ref, double *state6, int *center, char *err, int cap) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, cap)) return 1;
   int handle, fields[6];
   double words[5];
   if (!ref || !state6 || !center || !isfinite(et))
@@ -1242,7 +1242,7 @@ int tspice_spkpvn(int source, int isRegistration, const void *descr, int size, d
 
 int tspice_spksub(int source, int isRegistration, const void *descr, int size, const char *ident,
                   double begin, double end, int writer, char *err, int cap) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, cap)) return 1;
   int handle, fields[6];
   double words[5];
   if (!ident || !isfinite(begin) || !isfinite(end))
@@ -1275,7 +1275,7 @@ int tspice_spksfs(
     int *outFound,
     char *err,
     int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
 
   if (errMaxBytes > 0) {
     err[0] = '\0';
@@ -1362,7 +1362,7 @@ int tspice_spkpds(
     double *outDescr5,
     char *err,
     int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
 
   if (errMaxBytes > 0) {
     err[0] = '\0';
@@ -1410,7 +1410,7 @@ int tspice_spkuds(
     int *outEaddr,
     char *err,
     int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
 
   if (errMaxBytes > 0) {
     err[0] = '\0';
@@ -1472,7 +1472,7 @@ int tspice_spkopn(
     int *outHandle,
     char *err,
     int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
 
   if (errMaxBytes > 0) {
     err[0] = '\0';
@@ -1506,7 +1506,7 @@ int tspice_spkopn(
 }
 
 int tspice_spkopa(const char *path, int *outHandle, char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
 
   if (errMaxBytes > 0) {
     err[0] = '\0';
@@ -1664,7 +1664,7 @@ int tspice_spkw08_v2(
     char *err,
     int errMaxBytes) {
   if(spk14_unfinished(handle,err,errMaxBytes))return 1;
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
 
   if (errMaxBytes > 0) {
     err[0] = '\0';
@@ -1749,7 +1749,7 @@ int tspice_spkw02(int handle, int body, int center, const char* frame, double fi
                   const char* segid, double intlen, int n, int degree, const double* cdata,
                   int words, double btime, char* err, int cap) {
   if(spk14_unfinished(handle,err,cap))return 1;
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, cap)) return 1;
   if (check_chebyshev_buffer(2, n, degree, cdata, words, frame, segid, err, cap)) return 1;
   spkw02_c(handle, body, center, frame, first, last, segid, intlen, n, degree, cdata, btime);
   if (failed_c()) {
@@ -1763,7 +1763,7 @@ int tspice_spkw03(int handle, int body, int center, const char* frame, double fi
                   const char* segid, double intlen, int n, int degree, const double* cdata,
                   int words, double btime, char* err, int cap) {
   if(spk14_unfinished(handle,err,cap))return 1;
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, cap)) return 1;
   if (check_chebyshev_buffer(3, n, degree, cdata, words, frame, segid, err, cap)) return 1;
   spkw03_c(handle, body, center, frame, first, last, segid, intlen, n, degree, cdata, btime);
   if (failed_c()) {
@@ -1778,7 +1778,7 @@ int tspice_spkw20(int handle, int body, int center, const char* frame, double fi
                   int words, double dscale, double tscale, double initjd, double initfr, char* err,
                   int cap) {
   if(spk14_unfinished(handle,err,cap))return 1;
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, cap)) return 1;
   if (check_chebyshev_buffer(20, n, degree, cdata, words, frame, segid, err, cap)) return 1;
   spkw20_c(handle, body, center, frame, first, last, segid, intlen, n, degree, cdata, dscale,
            tscale, initjd, initfr);
@@ -1814,7 +1814,7 @@ static int check_interpolation_storage(int type, int subtype, int degree, int n,
 int tspice_spkw09(int handle, int body, int center, const char* frame, double first, double last,
                   const char* segid, int degree, int n, const double* samples, int sampleWords,
                   const double* epochs, int epochCount, char* err, int cap) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, cap)) return 1;
   if (!frame || !segid || !isfinite(first) || !isfinite(last))
     return tspice_ephemeris_invalid_arg(err, cap, "Invalid SPK interpolation arguments");
   if (check_interpolation_storage(9, 1, degree, n, samples, sampleWords, epochs, epochCount, err,
@@ -1832,7 +1832,7 @@ int tspice_spkw09(int handle, int body, int center, const char* frame, double fi
 int tspice_spkw12(int handle, int body, int center, const char* frame, double first, double last,
                   const char* segid, int degree, int n, const double* samples, int sampleWords,
                   double epoch0, double step, char* err, int cap) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, cap)) return 1;
   if (!frame || !segid || !isfinite(first) || !isfinite(last) || !isfinite(epoch0) ||
       !isfinite(step))
     return tspice_ephemeris_invalid_arg(err, cap, "Invalid SPK interpolation arguments");
@@ -1850,7 +1850,7 @@ int tspice_spkw12(int handle, int body, int center, const char* frame, double fi
 int tspice_spkw13(int handle, int body, int center, const char* frame, double first, double last,
                   const char* segid, int degree, int n, const double* samples, int sampleWords,
                   const double* epochs, int epochCount, char* err, int cap) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, cap)) return 1;
   if (!frame || !segid || !isfinite(first) || !isfinite(last))
     return tspice_ephemeris_invalid_arg(err, cap, "Invalid SPK interpolation arguments");
   if (check_interpolation_storage(13, 1, degree, n, samples, sampleWords, epochs, epochCount, err,
@@ -1868,7 +1868,7 @@ int tspice_spkw13(int handle, int body, int center, const char* frame, double fi
 int tspice_spkw18(int handle, int subtype, int body, int center, const char* frame, double first,
                   double last, const char* segid, int degree, int n, const double* samples,
                   int sampleWords, const double* epochs, int epochCount, char* err, int cap) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, cap)) return 1;
   if (!frame || !segid || !isfinite(first) || !isfinite(last))
     return tspice_ephemeris_invalid_arg(err, cap, "Invalid SPK interpolation arguments");
   if (check_interpolation_storage(18, subtype, degree, n, samples, sampleWords, epochs, epochCount,
@@ -1912,7 +1912,7 @@ static int check_analytic_spk(int type, int n, const double* data, int words, ch
 int tspice_spkw05(int handle, int body, int center, const char* frame, double first, double last,
                   const char* segid, int n, const double* data, int words, char* err, int cap) {
   if(spk14_unfinished(handle,err,cap))return 1;
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, cap)) return 1;
   if (!frame || !segid || !isfinite(first) || !isfinite(last))
     return tspice_ephemeris_invalid_arg(err, cap, "Invalid analytic SPK descriptor");
   if (check_analytic_spk(5, n, data, words, err, cap)) return 1;
@@ -1927,7 +1927,7 @@ int tspice_spkw05(int handle, int body, int center, const char* frame, double fi
 
 int tspice_spkw10(int handle, int body, int center, const char* frame, double first, double last,
                   const char* segid, int n, const double* data, int words, char* err, int cap) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, cap)) return 1;
   if (!frame || !segid || !isfinite(first) || !isfinite(last))
     return tspice_ephemeris_invalid_arg(err, cap, "Invalid analytic SPK descriptor");
   if (check_analytic_spk(10, n, data, words, err, cap)) return 1;
@@ -1946,7 +1946,7 @@ int tspice_spkw10(int handle, int body, int center, const char* frame, double fi
 int tspice_spkw15(int handle, int body, int center, const char* frame, double first, double last,
                   const char* segid, int n, const double* data, int words, char* err, int cap) {
   if(spk14_unfinished(handle,err,cap))return 1;
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, cap)) return 1;
   if (!frame || !segid || !isfinite(first) || !isfinite(last))
     return tspice_ephemeris_invalid_arg(err, cap, "Invalid analytic SPK descriptor");
   if (check_analytic_spk(15, n, data, words, err, cap)) return 1;
@@ -1962,7 +1962,7 @@ int tspice_spkw15(int handle, int body, int center, const char* frame, double fi
 int tspice_spkw17(int handle, int body, int center, const char* frame, double first, double last,
                   const char* segid, int n, const double* data, int words, char* err, int cap) {
   if(spk14_unfinished(handle,err,cap))return 1;
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, cap)) return 1;
   if (!frame || !segid || !isfinite(first) || !isfinite(last))
     return tspice_ephemeris_invalid_arg(err, cap, "Invalid analytic SPK descriptor");
   if (check_analytic_spk(17, n, data, words, err, cap)) return 1;
@@ -1976,7 +1976,7 @@ int tspice_spkw17(int handle, int body, int center, const char* frame, double fi
 
 int tspice_spk14b(int handle, const char* segid, int body, int center, const char* frame,
                   double first, double last, int degree, char* err, int cap) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, cap)) return 1;
   if (!segid || !frame || !isfinite(first) || !isfinite(last) || degree > 357913939)
     return tspice_ephemeris_invalid_arg(err, cap, "Invalid type 14 descriptor or record width");
   if (generic_begin_guard(handle, segid, 1, err, cap)) return 1;
@@ -2001,7 +2001,7 @@ int tspice_spk14b(int handle, const char* segid, int body, int center, const cha
 
 int tspice_spk14a(int handle, int count, const double* records, int words, const double* epochs,
                   int nEpochs, char* err, int cap) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, cap)) return 1;
   if (!records || !epochs || words < 0 || nEpochs < 0 || (int64_t)words + nEpochs > 33554432)
     return tspice_ephemeris_invalid_arg(err, cap, "Invalid type 14 packet buffers");
   Spk14Stream* stream = spk14_slot(handle);

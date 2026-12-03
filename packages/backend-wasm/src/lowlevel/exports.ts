@@ -1,8 +1,23 @@
-// Typed subset of Emscripten module exports used by tspice.
-//
-// NOTE: The `FS` member is intentionally `any` because Emscripten's FS typing is
-// not stable across toolchains.
+// Typed subset of the generated Emscripten module used by tspice.
+type EmscriptenStream = {
+  stream_ops: {
+    fsync?(stream: EmscriptenStream): void;
+  };
+};
+
 export type EmscriptenModule = {
+  tspiceInvokeGf?: (
+    id: number,
+    slot: number,
+    ...args: unknown[]
+  ) => number | Promise<number>;
+  ccall(
+    name: string,
+    result: "number",
+    types: "number"[],
+    args: number[],
+    opts: { async: true },
+  ): number | Promise<number>;
   _malloc(size: number): number;
   _free(ptr: number): void;
   UTF8ToString(ptr: number, maxBytesToRead?: number): string;
@@ -158,6 +173,14 @@ export type EmscriptenModule = {
   _tspice_get_last_error_long(outPtr: number, outMaxBytes: number): number;
   _tspice_get_last_error_trace(outPtr: number, outMaxBytes: number): number;
 
+  _tspice_erract(
+    op: number,
+    value: number,
+    capacity: number,
+    out: number,
+    err: number,
+    errMaxBytes: number,
+  ): number;
   _tspice_errdev(
     op: number,
     value: number,
@@ -2850,7 +2873,211 @@ export type EmscriptenModule = {
     errPtr: number,
     errMaxBytes: number,
   ): number;
+  _tspice_gfbail(flagPtr: number, errPtr: number, errMaxBytes: number): number;
+  _tspice_gfclrh(errPtr: number, errMaxBytes: number): number;
+  _tspice_gfinth(sigcode: number, errPtr: number, errMaxBytes: number): number;
+  _tspice_gfrepu(
+    ivbeg: number,
+    ivend: number,
+    time: number,
+    errPtr: number,
+    errMaxBytes: number,
+  ): number;
   _tspice_gfrepf(errPtr: number, errMaxBytes: number): number;
+  _tspice_gfoclt(
+    occtyp: number,
+    front: number,
+    fshape: number,
+    fframe: number,
+    back: number,
+    bshape: number,
+    bframe: number,
+    abcorr: number,
+    obsrvr: number,
+    step: number,
+    cnfine: number,
+    result: number,
+    err: number,
+    cap: number,
+  ): number;
+  _tspice_gfrfov(
+    inst: number,
+    raydir: number,
+    rframe: number,
+    abcorr: number,
+    obsrvr: number,
+    step: number,
+    cnfine: number,
+    result: number,
+    err: number,
+    cap: number,
+  ): number;
+  _tspice_gftfov(
+    inst: number,
+    target: number,
+    tshape: number,
+    tframe: number,
+    abcorr: number,
+    obsrvr: number,
+    step: number,
+    cnfine: number,
+    result: number,
+    err: number,
+    cap: number,
+  ): number;
+  _tspice_gfpa(
+    target: number,
+    illmn: number,
+    abcorr: number,
+    obsrvr: number,
+    relate: number,
+    refval: number,
+    adjust: number,
+    step: number,
+    nintvls: number,
+    cnfine: number,
+    result: number,
+    err: number,
+    cap: number,
+  ): number;
+  _tspice_gfposc(
+    target: number,
+    frame: number,
+    abcorr: number,
+    obsrvr: number,
+    crdsys: number,
+    coord: number,
+    relate: number,
+    refval: number,
+    adjust: number,
+    step: number,
+    nintvls: number,
+    cnfine: number,
+    result: number,
+    err: number,
+    cap: number,
+  ): number;
+  _tspice_gfrr(
+    target: number,
+    abcorr: number,
+    obsrvr: number,
+    relate: number,
+    refval: number,
+    adjust: number,
+    step: number,
+    nintvls: number,
+    cnfine: number,
+    result: number,
+    err: number,
+    cap: number,
+  ): number;
+  _tspice_gfsntc(
+    target: number,
+    fixref: number,
+    method: number,
+    abcorr: number,
+    obsrvr: number,
+    dref: number,
+    dvec: number,
+    crdsys: number,
+    coord: number,
+    relate: number,
+    refval: number,
+    adjust: number,
+    step: number,
+    nintvls: number,
+    cnfine: number,
+    result: number,
+    err: number,
+    cap: number,
+  ): number;
+  _tspice_gfsubc(
+    target: number,
+    fixref: number,
+    method: number,
+    abcorr: number,
+    obsrvr: number,
+    crdsys: number,
+    coord: number,
+    relate: number,
+    refval: number,
+    adjust: number,
+    step: number,
+    nintvls: number,
+    cnfine: number,
+    result: number,
+    err: number,
+    cap: number,
+  ): number;
+  _tspice_gfilum(
+    method: number,
+    angtyp: number,
+    target: number,
+    illmn: number,
+    fixref: number,
+    abcorr: number,
+    obsrvr: number,
+    spoint: number,
+    relate: number,
+    refval: number,
+    adjust: number,
+    step: number,
+    nintvls: number,
+    cnfine: number,
+    result: number,
+    err: number,
+    cap: number,
+  ): number;
+  _tspice_udf(
+    et: number,
+    initial: number,
+    out: number,
+    err: number,
+    cap: number,
+  ): number;
+  _tspice_uddf(
+    callback: number,
+    id: number,
+    x: number,
+    dx: number,
+    out: number,
+    err: number,
+    cap: number,
+  ): number;
+  _tspice_uddc(
+    callback: number,
+    id: number,
+    x: number,
+    dx: number,
+    out: number,
+    err: number,
+    cap: number,
+  ): number;
+  _tspice_gfevnt(...args: number[]): number;
+  _tspice_gffove(...args: number[]): number;
+  _tspice_gfocce(...args: number[]): number;
+  _tspice_gfudb(
+    callback: number,
+    id: number,
+    step: number,
+    input: number,
+    output: number,
+    err: number,
+    cap: number,
+  ): number;
+  _tspice_gfuds(
+    callback: number,
+    id: number,
+    relate: number,
+    refval: number,
+    adjust: number,
+    step: number,
+    nintvls: number,
+    input: number,
+    output: number,
+    err: number,
+    cap: number,
+  ): number;
   _tspice_gfsep(
     targ1Ptr: number,
     shape1Ptr: number,
@@ -7860,6 +8087,7 @@ export type EmscriptenModule = {
 
   FS: {
     create(path: string, mode: number): unknown;
+    getStream(fd: number): EmscriptenStream | null;
     mkdirTree(path: string): void;
     writeFile(path: string, data: Uint8Array): void;
     readFile(path: string, options: { encoding: "binary" }): Uint8Array;
@@ -7874,6 +8102,7 @@ const REQUIRED_FUNCTION_EXPORTS = [
   "_tspice_get_last_error_short",
   "_tspice_get_last_error_long",
   "_tspice_get_last_error_trace",
+  "_tspice_erract",
   "_tspice_errdev",
   "_tspice_errprt",
   "_tspice_trcoff",
@@ -8172,7 +8401,28 @@ const REQUIRED_FUNCTION_EXPORTS = [
   "_tspice_gfstol",
   "_tspice_gfrefn",
   "_tspice_gfrepi",
+  "_tspice_gfbail",
+  "_tspice_gfclrh",
+  "_tspice_gfinth",
+  "_tspice_gfrepu",
   "_tspice_gfrepf",
+  "_tspice_gfoclt",
+  "_tspice_gfrfov",
+  "_tspice_gftfov",
+  "_tspice_gfpa",
+  "_tspice_gfposc",
+  "_tspice_gfrr",
+  "_tspice_gfsntc",
+  "_tspice_gfsubc",
+  "_tspice_gfilum",
+  "_tspice_udf",
+  "_tspice_uddf",
+  "_tspice_uddc",
+  "_tspice_gfevnt",
+  "_tspice_gffove",
+  "_tspice_gfocce",
+  "_tspice_gfudb",
+  "_tspice_gfuds",
   "_tspice_gfsep",
   "_tspice_gfdist",
   "_tspice_vlcom",

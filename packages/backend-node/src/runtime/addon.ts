@@ -1,3 +1,8 @@
+import type {
+  GfEventSearch,
+  GfFovSearch,
+  GfOccultationSearch,
+} from "@rybosome/tspice-backend-contract";
 import fs from "node:fs";
 import path from "node:path";
 import { createRequire } from "node:module";
@@ -41,6 +46,7 @@ export type NativeAddon = {
   tyear(): number;
 
   // --- error/status utilities ---
+  erract(op: string, value: string, capacity: number): string;
   errdev(op: string, value: string, capacity: number): string;
   errprt(op: string, value: string, capacity: number): string;
   trcoff(): void;
@@ -1576,12 +1582,182 @@ export type NativeAddon = {
   // --- GF (Geometry Finder) ---
 
   gfsstp(step: number): void;
+  udf(et: number, initialValue: number): number;
+  uddf(scalar: (et: number) => number, x: number, dx: number): number;
+  uddc(scalar: (et: number) => number, x: number, dx: number): boolean;
+  gfevnt(
+    search: GfEventSearch,
+    cnfine: number,
+    result: number,
+    control: (slot: number, args: readonly unknown[]) => number,
+  ): void;
+  gffove(
+    search: GfFovSearch,
+    cnfine: number,
+    result: number,
+    control: (slot: number, args: readonly unknown[]) => number,
+  ): void;
+  gfocce(
+    search: GfOccultationSearch,
+    cnfine: number,
+    result: number,
+    control: (slot: number, args: readonly unknown[]) => number,
+  ): void;
+  gfudb(
+    scalar: (et: number) => number,
+    predicate: (scalar: (et: number) => number, et: number) => boolean,
+    step: number,
+    cnfine: SpiceWindow,
+    result: SpiceWindow,
+  ): void;
+  gfuds(
+    scalar: (et: number) => number,
+    isDecreasing: (scalar: (et: number) => number, et: number) => boolean,
+    relate: string,
+    refval: number,
+    adjust: number,
+    step: number,
+    nintvls: number,
+    cnfine: SpiceWindow,
+    result: SpiceWindow,
+  ): void;
   gfstep(time: number): number;
   gfstol(value: number): void;
   gfrefn(t1: number, t2: number, s1: boolean, s2: boolean): number;
   gfrepi(window: SpiceWindow, begmss: string, endmss: string): void;
+  gfbail(): boolean;
+  gfclrh(): void;
+  gfinth(sigcode: number, claim: boolean): void;
+  gfrepu(ivbeg: number, ivend: number, time: number): void;
+  releaseGfInterrupt(): void;
   gfrepf(): void;
 
+  gfpa(
+    target: string,
+    illmn: string,
+    abcorr: string,
+    obsrvr: string,
+    relate: string,
+    refval: number,
+    adjust: number,
+    step: number,
+    nintvls: number,
+    cnfine: number,
+    result: number,
+  ): void;
+  gfposc(
+    target: string,
+    frame: string,
+    abcorr: string,
+    obsrvr: string,
+    crdsys: string,
+    coord: string,
+    relate: string,
+    refval: number,
+    adjust: number,
+    step: number,
+    nintvls: number,
+    cnfine: number,
+    result: number,
+  ): void;
+  gfrr(
+    target: string,
+    abcorr: string,
+    obsrvr: string,
+    relate: string,
+    refval: number,
+    adjust: number,
+    step: number,
+    nintvls: number,
+    cnfine: number,
+    result: number,
+  ): void;
+  gfsntc(
+    target: string,
+    fixref: string,
+    method: string,
+    abcorr: string,
+    obsrvr: string,
+    dref: string,
+    dvec: readonly [number, number, number],
+    crdsys: string,
+    coord: string,
+    relate: string,
+    refval: number,
+    adjust: number,
+    step: number,
+    nintvls: number,
+    cnfine: number,
+    result: number,
+  ): void;
+  gfsubc(
+    target: string,
+    fixref: string,
+    method: string,
+    abcorr: string,
+    obsrvr: string,
+    crdsys: string,
+    coord: string,
+    relate: string,
+    refval: number,
+    adjust: number,
+    step: number,
+    nintvls: number,
+    cnfine: number,
+    result: number,
+  ): void;
+  gfilum(
+    method: string,
+    angtyp: string,
+    target: string,
+    illmn: string,
+    fixref: string,
+    abcorr: string,
+    obsrvr: string,
+    spoint: readonly [number, number, number],
+    relate: string,
+    refval: number,
+    adjust: number,
+    step: number,
+    nintvls: number,
+    cnfine: number,
+    result: number,
+  ): void;
+  gfoclt(
+    occtyp: string,
+    front: string,
+    fshape: string,
+    fframe: string,
+    back: string,
+    bshape: string,
+    bframe: string,
+    abcorr: string,
+    obsrvr: string,
+    step: number,
+    cnfine: number,
+    result: number,
+  ): void;
+  gfrfov(
+    inst: string,
+    raydir: readonly [number, number, number],
+    rframe: string,
+    abcorr: string,
+    obsrvr: string,
+    step: number,
+    cnfine: number,
+    result: number,
+  ): void;
+  gftfov(
+    inst: string,
+    target: string,
+    tshape: string,
+    tframe: string,
+    abcorr: string,
+    obsrvr: string,
+    step: number,
+    cnfine: number,
+    result: number,
+  ): void;
   gfsep(
     targ1: string,
     shape1: string,

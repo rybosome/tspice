@@ -71,7 +71,7 @@ static int unsafe_word_integer(const char *input, const char *marker, int value,
 }
 
 int tspice_dp2hx(double value, int lenout, char *text, int *size, char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   if (err && errMaxBytes > 0) err[0] = 0;
   if (!isfinite(value) || !text || !size) return tspice_string_invalid_arg(err, errMaxBytes);
   dp2hx_c(value, lenout, text, size);
@@ -83,7 +83,7 @@ int tspice_dp2hx(double value, int lenout, char *text, int *size, char *err, int
 }
 
 int tspice_hx2dp(const char *input, int lenout, double *number, int *error, char *text, char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   if (err && errMaxBytes > 0) err[0] = 0;
   if (!tspice_string_valid(input) || !number || !error || !text) return tspice_string_invalid_arg(err, errMaxBytes);
   char bounded[40];
@@ -96,7 +96,7 @@ int tspice_hx2dp(const char *input, int lenout, double *number, int *error, char
 }
 
 int tspice_prsdp(const char *input, double *number, char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   if (err && errMaxBytes > 0) err[0] = 0;
   if (!tspice_string_valid(input) || !number) return tspice_string_invalid_arg(err, errMaxBytes);
   prsdp_c(input, number);
@@ -108,7 +108,7 @@ int tspice_prsdp(const char *input, double *number, char *err, int errMaxBytes) 
 }
 
 int tspice_prsint(const char *input, int *number, char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   if (err && errMaxBytes > 0) err[0] = 0;
   if (!tspice_string_valid(input) || !number) return tspice_string_invalid_arg(err, errMaxBytes);
   prsint_c(input, number);
@@ -120,7 +120,7 @@ int tspice_prsint(const char *input, int *number, char *err, int errMaxBytes) {
 }
 
 int tspice_repmc(const char *input, const char *marker, const char *value, int lenout, char *text, char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   if (err && errMaxBytes > 0) err[0] = 0;
   if (!tspice_string_valid(input) || !tspice_string_valid(marker) || !tspice_string_valid(value) || !text) return tspice_string_invalid_arg(err, errMaxBytes);
   const size_t extra = strlen(value) ? strlen(value) : 1;
@@ -134,7 +134,7 @@ int tspice_repmc(const char *input, const char *marker, const char *value, int l
 }
 
 int tspice_repmct(const char *input, const char *marker, int value, int rtcase, int lenout, char *text, char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   if (err && errMaxBytes > 0) err[0] = 0;
   if (!tspice_string_valid(input) || !tspice_string_valid(marker) || (rtcase < 0 || rtcase > 127) || !text) return tspice_string_invalid_arg(err, errMaxBytes);
   if (unsafe_word_integer(input, marker, value, rtcase, lenout)) {
@@ -153,7 +153,7 @@ int tspice_repmct(const char *input, const char *marker, int value, int rtcase, 
 }
 
 int tspice_repmd(const char *input, const char *marker, double value, int sigdig, int lenout, char *text, char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   if (err && errMaxBytes > 0) err[0] = 0;
   if (!tspice_string_valid(input) || !tspice_string_valid(marker) || !isfinite(value) || !text) return tspice_string_invalid_arg(err, errMaxBytes);
   const size_t extra = 23;
@@ -167,7 +167,7 @@ int tspice_repmd(const char *input, const char *marker, double value, int sigdig
 }
 
 int tspice_repmf(const char *input, const char *marker, double value, int sigdig, int format, int lenout, char *text, char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   if (err && errMaxBytes > 0) err[0] = 0;
   if (!tspice_string_valid(input) || !tspice_string_valid(marker) || !isfinite(value) || (format < 0 || format > 127) || !text) return tspice_string_invalid_arg(err, errMaxBytes);
   const size_t extra = 56;
@@ -181,7 +181,7 @@ int tspice_repmf(const char *input, const char *marker, double value, int sigdig
 }
 
 int tspice_repmi(const char *input, const char *marker, int value, int lenout, char *text, char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   if (err && errMaxBytes > 0) err[0] = 0;
   if (!tspice_string_valid(input) || !tspice_string_valid(marker) || !text) return tspice_string_invalid_arg(err, errMaxBytes);
   const size_t extra = 11;
@@ -195,7 +195,7 @@ int tspice_repmi(const char *input, const char *marker, int value, int lenout, c
 }
 
 int tspice_repml(const char *input, const char *marker, int value, int rtcase, int lenout, char *text, char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   if (err && errMaxBytes > 0) err[0] = 0;
   if (!tspice_string_valid(input) || !tspice_string_valid(marker) || (value != 0 && value != 1) || (rtcase < 0 || rtcase > 127) || !text) return tspice_string_invalid_arg(err, errMaxBytes);
   const size_t extra = 5;
@@ -209,7 +209,7 @@ int tspice_repml(const char *input, const char *marker, int value, int rtcase, i
 }
 
 int tspice_repmot(const char *input, const char *marker, int value, int rtcase, int lenout, char *text, char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   if (err && errMaxBytes > 0) err[0] = 0;
   if (!tspice_string_valid(input) || !tspice_string_valid(marker) || (rtcase < 0 || rtcase > 127) || !text) return tspice_string_invalid_arg(err, errMaxBytes);
   if (unsafe_word_integer(input, marker, value, rtcase, lenout)) {
@@ -228,7 +228,7 @@ int tspice_repmot(const char *input, const char *marker, int value, int rtcase, 
 }
 
 int tspice_cmprss(int delim, int n, const char *input, int lenout, char *out, char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   if (err && errMaxBytes > 0) err[0] = '\0';
   if (!out || !tspice_string_valid(input) || delim < 0 || delim > 127) return tspice_string_invalid_arg(err, errMaxBytes);
   cmprss_c((SpiceChar)delim, (SpiceInt)n, input, (SpiceInt)lenout, out);
@@ -240,7 +240,7 @@ int tspice_cmprss(int delim, int n, const char *input, int lenout, char *out, ch
 }
 
 int tspice_eqstr(const char *a, const char *b, int *out, char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   if (err && errMaxBytes > 0) err[0] = '\0';
   if (!out || !tspice_string_valid(a) || !tspice_string_valid(b)) return tspice_string_invalid_arg(err, errMaxBytes);
   *out = eqstr_c(a, b) ? 1 : 0;
@@ -252,7 +252,7 @@ int tspice_eqstr(const char *a, const char *b, int *out, char *err, int errMaxBy
 }
 
 int tspice_iswhsp(const char *input, int *out, char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   if (err && errMaxBytes > 0) err[0] = '\0';
   if (!out || !tspice_string_valid(input)) return tspice_string_invalid_arg(err, errMaxBytes);
   *out = iswhsp_c(input) ? 1 : 0;
@@ -264,7 +264,7 @@ int tspice_iswhsp(const char *input, int *out, char *err, int errMaxBytes) {
 }
 
 int tspice_lastnb(const char *input, int *out, char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   if (err && errMaxBytes > 0) err[0] = '\0';
   if (!out || !tspice_string_valid(input)) return tspice_string_invalid_arg(err, errMaxBytes);
   *out = lastnb_c(input);
@@ -276,7 +276,7 @@ int tspice_lastnb(const char *input, int *out, char *err, int errMaxBytes) {
 }
 
 int tspice_lcase(char *input, int lenout, char *out, char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   if (err && errMaxBytes > 0) err[0] = '\0';
   if (!out || !tspice_string_valid(input)) return tspice_string_invalid_arg(err, errMaxBytes);
   lcase_c(input, (SpiceInt)lenout, out);
@@ -288,7 +288,7 @@ int tspice_lcase(char *input, int lenout, char *out, char *err, int errMaxBytes)
 }
 
 int tspice_ucase(char *input, int lenout, char *out, char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   if (err && errMaxBytes > 0) err[0] = '\0';
   if (!out || !tspice_string_valid(input)) return tspice_string_invalid_arg(err, errMaxBytes);
   ucase_c(input, (SpiceInt)lenout, out);
@@ -300,7 +300,7 @@ int tspice_ucase(char *input, int lenout, char *out, char *err, int errMaxBytes)
 }
 
 int tspice_matchi(const char *input, const char *templ, int wstr, int wchr, int *out, char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   if (err && errMaxBytes > 0) err[0] = '\0';
   if (!out || !tspice_string_valid(input) || !tspice_string_valid(templ) || wstr < 0 || wstr > 127 || wchr < 0 || wchr > 127) return tspice_string_invalid_arg(err, errMaxBytes);
   *out = matchi_c(input, templ, (SpiceChar)wstr, (SpiceChar)wchr) ? 1 : 0;
@@ -312,7 +312,7 @@ int tspice_matchi(const char *input, const char *templ, int wstr, int wchr, int 
 }
 
 int tspice_matchw(const char *input, const char *templ, int wstr, int wchr, int *out, char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   if (err && errMaxBytes > 0) err[0] = '\0';
   if (!out || !tspice_string_valid(input) || !tspice_string_valid(templ) || wstr < 0 || wstr > 127 || wchr < 0 || wchr > 127) return tspice_string_invalid_arg(err, errMaxBytes);
   *out = matchw_c(input, templ, (SpiceChar)wstr, (SpiceChar)wchr) ? 1 : 0;
@@ -341,7 +341,7 @@ static int search_result(int result, int *out, char *err, int errMaxBytes) {
 }
 
 int tspice_cpos(const char *text, const char *chars, int start, int *out, char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   if (err && errMaxBytes > 0) err[0] = 0;
   if (!out || !tspice_string_valid(text) || !tspice_string_valid(chars))
     return tspice_string_invalid_arg(err, errMaxBytes);
@@ -350,7 +350,7 @@ int tspice_cpos(const char *text, const char *chars, int start, int *out, char *
 }
 
 int tspice_cposr(const char *text, const char *chars, int start, int *out, char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   if (err && errMaxBytes > 0) err[0] = 0;
   if (!out || !tspice_string_valid(text) || !tspice_string_valid(chars))
     return tspice_string_invalid_arg(err, errMaxBytes);
@@ -359,7 +359,7 @@ int tspice_cposr(const char *text, const char *chars, int start, int *out, char 
 }
 
 int tspice_ncpos(const char *text, const char *chars, int start, int *out, char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   if (err && errMaxBytes > 0) err[0] = 0;
   if (!out || !tspice_string_valid(text) || !tspice_string_valid(chars))
     return tspice_string_invalid_arg(err, errMaxBytes);
@@ -368,7 +368,7 @@ int tspice_ncpos(const char *text, const char *chars, int start, int *out, char 
 }
 
 int tspice_ncposr(const char *text, const char *chars, int start, int *out, char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   if (err && errMaxBytes > 0) err[0] = 0;
   if (!out || !tspice_string_valid(text) || !tspice_string_valid(chars))
     return tspice_string_invalid_arg(err, errMaxBytes);
@@ -377,7 +377,7 @@ int tspice_ncposr(const char *text, const char *chars, int start, int *out, char
 }
 
 int tspice_pos(const char *text, const char *substr, int start, int *out, char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   if (err && errMaxBytes > 0) err[0] = 0;
   if (!out || !tspice_string_valid(text) || !tspice_string_valid(substr))
     return tspice_string_invalid_arg(err, errMaxBytes);
@@ -386,7 +386,7 @@ int tspice_pos(const char *text, const char *substr, int start, int *out, char *
 }
 
 int tspice_posr(const char *text, const char *substr, int start, int *out, char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   if (err && errMaxBytes > 0) err[0] = 0;
   if (!out || !tspice_string_valid(text) || !tspice_string_valid(substr))
     return tspice_string_invalid_arg(err, errMaxBytes);
@@ -395,7 +395,7 @@ int tspice_posr(const char *text, const char *substr, int start, int *out, char 
 }
 
 int tspice_esrchc(const char *value, int count, int width, const char *rows, int *out, char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   if (err && errMaxBytes > 0) err[0] = 0;
   if (!out || !tspice_string_valid(value) || !rows || count < 0 || width < 2 || count > INT_MAX / width)
     return tspice_string_invalid_arg(err, errMaxBytes);
@@ -420,7 +420,7 @@ static int finish_token_call(char *err, int errMaxBytes) {
 }
 
 int tspice_nextwd(const char *input, int nexlen, int reslen, char *next, char *rest, char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   if (err && errMaxBytes > 0) err[0] = 0;
   if (!token_input_valid(input) || !next || !rest) return tspice_string_invalid_arg(err, errMaxBytes);
   nextwd_c(input, nexlen, reslen, next, rest);
@@ -428,7 +428,7 @@ int tspice_nextwd(const char *input, int nexlen, int reslen, char *next, char *r
 }
 
 int tspice_nthwd(const char *input, int nth, int worlen, char *word, int *loc, char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   if (err && errMaxBytes > 0) err[0] = 0;
   if (!token_input_valid(input) || !word || !loc) return tspice_string_invalid_arg(err, errMaxBytes);
   // Every accepted byte string has fewer than INT_MAX words.
@@ -437,7 +437,7 @@ int tspice_nthwd(const char *input, int nth, int worlen, char *word, int *loc, c
 }
 
 int tspice_lparse(const char *list, const char *delim, int nmax, int itemln, int *n, char *items, char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   if (err && errMaxBytes > 0) err[0] = 0;
   if (!token_input_valid(list) || !tspice_string_valid(delim) || !n || !items ||
       (nmax > 0 && itemln >= 2 && nmax > INT_MAX / itemln)) return tspice_string_invalid_arg(err, errMaxBytes);
@@ -446,7 +446,7 @@ int tspice_lparse(const char *list, const char *delim, int nmax, int itemln, int
 }
 
 int tspice_lparsm(const char *list, const char *delims, int nmax, int itemln, int *n, char *items, char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   if (err && errMaxBytes > 0) err[0] = 0;
   if (!token_input_valid(list) || !tspice_string_valid(delims) || !n || !items ||
       (nmax > 0 && itemln >= 2 && nmax > INT_MAX / itemln)) return tspice_string_invalid_arg(err, errMaxBytes);
@@ -455,7 +455,7 @@ int tspice_lparsm(const char *list, const char *delims, int nmax, int itemln, in
 }
 
 int tspice_lx4dec(const char *input, int first, double *last, int *nchar, char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   if (err && errMaxBytes > 0) err[0] = 0;
   if (!token_input_valid(input) || !last || !nchar) return tspice_string_invalid_arg(err, errMaxBytes);
   // Map out-of-bounds starts before N0067's signed one-based conversion.
@@ -469,7 +469,7 @@ int tspice_lx4dec(const char *input, int first, double *last, int *nchar, char *
 }
 
 int tspice_lx4num(const char *input, int first, double *last, int *nchar, char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   if (err && errMaxBytes > 0) err[0] = 0;
   if (!token_input_valid(input) || !last || !nchar) return tspice_string_invalid_arg(err, errMaxBytes);
   // Map out-of-bounds starts before N0067's signed one-based conversion.
@@ -483,7 +483,7 @@ int tspice_lx4num(const char *input, int first, double *last, int *nchar, char *
 }
 
 int tspice_lx4sgn(const char *input, int first, double *last, int *nchar, char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   if (err && errMaxBytes > 0) err[0] = 0;
   if (!token_input_valid(input) || !last || !nchar) return tspice_string_invalid_arg(err, errMaxBytes);
   // Map out-of-bounds starts before N0067's signed one-based conversion.
@@ -497,7 +497,7 @@ int tspice_lx4sgn(const char *input, int first, double *last, int *nchar, char *
 }
 
 int tspice_lx4uns(const char *input, int first, double *last, int *nchar, char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   if (err && errMaxBytes > 0) err[0] = 0;
   if (!token_input_valid(input) || !last || !nchar) return tspice_string_invalid_arg(err, errMaxBytes);
   // Map out-of-bounds starts before N0067's signed one-based conversion.
@@ -512,7 +512,7 @@ int tspice_lx4uns(const char *input, int first, double *last, int *nchar, char *
 }
 
 int tspice_lxqstr(const char *input, int qchar, int first, double *last, int *nchar, char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   if (err && errMaxBytes > 0) err[0] = 0;
   if (!token_input_valid(input) || !last || !nchar || qchar < 0 || qchar > 127) return tspice_string_invalid_arg(err, errMaxBytes);
   // Map out-of-bounds starts before N0067's signed one-based conversion.

@@ -1983,3 +1983,320 @@ export function extendedSurfaceTypes(raw: SpiceSync["raw"]) {
     raw.termpt("UMBRAL/TANGENT/ELLIPSOID", "100103", ...cut).trmvcs,
   ];
 }
+
+async function gfInterruptAndProgressTypes() {
+  const { spice, dispose } = await spiceClients.toSync({ backend: "wasm" });
+  try {
+    const interrupted: boolean = spice.raw.gfbail();
+    if (!interrupted) spice.raw.gfinth(2);
+    spice.raw.gfclrh();
+    spice.raw.gfrepu(1, 2, 1.5);
+  } finally {
+    await dispose();
+  }
+}
+void gfInterruptAndProgressTypes;
+
+/** Consume all visibility searches through synchronous and asynchronous public raw clients. */
+export async function visibilitySearchConsumer(
+  spice: Spice,
+  asyncSpice: SpiceAsync,
+): Promise<void> {
+  const c = spice.kit.newWindow(2),
+    r = spice.kit.newWindow(2);
+  try {
+    spice.raw.gfpa("100101", "SUN", "NONE", "100103", ">", 0, 0, 1, 24, c, r);
+    spice.raw.gfrr("100101", "NONE", "100103", ">", 0, 0, 1, 24, c, r);
+    spice.raw.gfposc(
+      "100101",
+      "J2000",
+      "NONE",
+      "100103",
+      "RECTANGULAR",
+      "Y",
+      ">",
+      0,
+      0,
+      1,
+      24,
+      c,
+      r,
+    );
+    spice.raw.gfsntc(
+      "100101",
+      "AUDIT_GEOMETRY_FIXED",
+      "ELLIPSOID",
+      "NONE",
+      "100103",
+      "J2000",
+      [1, 0, 0],
+      "RECTANGULAR",
+      "Y",
+      ">",
+      0,
+      0,
+      1,
+      24,
+      c,
+      r,
+    );
+    spice.raw.gfsubc(
+      "100101",
+      "AUDIT_GEOMETRY_FIXED",
+      "Intercept: ellipsoid",
+      "NONE",
+      "100103",
+      "RECTANGULAR",
+      "Y",
+      ">",
+      0,
+      0,
+      1,
+      24,
+      c,
+      r,
+    );
+    spice.raw.gfilum(
+      "ELLIPSOID",
+      "EMISSION",
+      "100101",
+      "SUN",
+      "AUDIT_GEOMETRY_FIXED",
+      "NONE",
+      "100103",
+      [-3, 0, 0],
+      ">",
+      0,
+      0,
+      1,
+      24,
+      c,
+      r,
+    );
+    spice.raw.gfrfov("CAMERA", [1, 0, 0], "J2000", "NONE", "EARTH", 2, c, r);
+    spice.raw.gftfov("CAMERA", "SUN", "POINT", "", "NONE", "EARTH", 2, c, r);
+    spice.raw.gfoclt(
+      "ANY",
+      "MOON",
+      "ELLIPSOID",
+      "IAU_MOON",
+      "SUN",
+      "POINT",
+      "",
+      "NONE",
+      "EARTH",
+      2,
+      c,
+      r,
+    );
+  } finally {
+    spice.kit.freeWindow(r);
+    spice.kit.freeWindow(c);
+  }
+  const input = await asyncSpice.kit.newWindow(2),
+    output = await asyncSpice.kit.newWindow(2);
+  try {
+    await asyncSpice.raw.gfpa(
+      "100101",
+      "SUN",
+      "NONE",
+      "100103",
+      ">",
+      0,
+      0,
+      1,
+      24,
+      input,
+      output,
+    );
+    await asyncSpice.raw.gfrr(
+      "100101",
+      "NONE",
+      "100103",
+      ">",
+      0,
+      0,
+      1,
+      24,
+      input,
+      output,
+    );
+    await asyncSpice.raw.gfposc(
+      "100101",
+      "J2000",
+      "NONE",
+      "100103",
+      "RECTANGULAR",
+      "Y",
+      ">",
+      0,
+      0,
+      1,
+      24,
+      input,
+      output,
+    );
+    await asyncSpice.raw.gfsntc(
+      "100101",
+      "AUDIT_GEOMETRY_FIXED",
+      "ELLIPSOID",
+      "NONE",
+      "100103",
+      "J2000",
+      [1, 0, 0],
+      "RECTANGULAR",
+      "Y",
+      ">",
+      0,
+      0,
+      1,
+      24,
+      input,
+      output,
+    );
+    await asyncSpice.raw.gfsubc(
+      "100101",
+      "AUDIT_GEOMETRY_FIXED",
+      "Intercept: ellipsoid",
+      "NONE",
+      "100103",
+      "RECTANGULAR",
+      "Y",
+      ">",
+      0,
+      0,
+      1,
+      24,
+      input,
+      output,
+    );
+    await asyncSpice.raw.gfilum(
+      "ELLIPSOID",
+      "EMISSION",
+      "100101",
+      "SUN",
+      "AUDIT_GEOMETRY_FIXED",
+      "NONE",
+      "100103",
+      [-3, 0, 0],
+      ">",
+      0,
+      0,
+      1,
+      24,
+      input,
+      output,
+    );
+    await asyncSpice.raw.gfrfov(
+      "CAMERA",
+      [1, 0, 0],
+      "J2000",
+      "NONE",
+      "EARTH",
+      2,
+      input,
+      output,
+    );
+    await asyncSpice.raw.gftfov(
+      "CAMERA",
+      "SUN",
+      "POINT",
+      "",
+      "NONE",
+      "EARTH",
+      2,
+      input,
+      output,
+    );
+    await asyncSpice.raw.gfoclt(
+      "ANY",
+      "MOON",
+      "ELLIPSOID",
+      "IAU_MOON",
+      "SUN",
+      "POINT",
+      "",
+      "NONE",
+      "EARTH",
+      2,
+      input,
+      output,
+    );
+  } finally {
+    await asyncSpice.kit.freeWindow(output);
+    await asyncSpice.kit.freeWindow(input);
+  }
+}
+
+/** Callback searches and finite-difference utilities remain usable without DOM library types. */
+export async function userSearchTypes(spice: Spice, asyncSpice: SpiceAsync) {
+  const square = (et: number) => et * et,
+    decreasing = (_f: typeof square, et: number) => et < 0;
+  const c = spice.kit.newWindow(4),
+    r = spice.kit.newWindow(4);
+  try {
+    spice.raw.gfudb(square, (f, t) => f(t) < 4, 0.25, c, r);
+    spice.raw.gfuds(square, decreasing, "LOCMIN", 0, 0, 0.25, 16, c, r);
+    const derivative: number = spice.raw.uddf(square, 1, 0.25),
+      flag: boolean = spice.raw.uddc(square, -1, 0.125),
+      dummy: number = spice.raw.udf(1, 2);
+    void [derivative, flag, dummy];
+  } finally {
+    spice.kit.freeWindow(r);
+    spice.kit.freeWindow(c);
+  }
+  const a = await asyncSpice.kit.newWindow(3),
+    b = await asyncSpice.kit.newWindow(3);
+  try {
+    await asyncSpice.raw.gfudb(square, (f, t) => f(t) > 1, 0.25, a, b);
+    await asyncSpice.raw.gfuds(square, decreasing, "=", 1, 0, 0.25, 16, a, b);
+    const derivative: number = await asyncSpice.raw.uddf(square, 2, 0.125);
+    const flag: boolean = await asyncSpice.raw.uddc(square, 0, 0.125);
+    const dummy: number = await asyncSpice.raw.udf(1);
+    void [derivative, flag, dummy];
+  } finally {
+    await asyncSpice.kit.freeWindow(b);
+    await asyncSpice.kit.freeWindow(a);
+  }
+}
+
+/** User functions can await a real non-callback measurement on the same Web Worker. */
+export async function workerCallbackTypes() {
+  const client = await spiceClients.toWebWorker();
+  const { raw, kit } = client.spice;
+  try {
+    await raw.uddf(
+      async (t) => t * (await raw.gfrefn(2, 4, true, false)),
+      2,
+      0.125,
+    );
+    const c = await kit.newWindow(3),
+      r = await kit.newWindow(3);
+    try {
+      await raw.wninsd(-2, 3, c);
+      await raw.gfudb(
+        async (t) => t * t,
+        async (f, t) => (await f(t)) > 1,
+        0.25,
+        c,
+        r,
+      );
+      await raw.gfuds(
+        (t) => t * t,
+        async (f, t) => f(t - 0.125) > f(t + 0.125),
+        "<",
+        1,
+        0,
+        0.25,
+        16,
+        c,
+        r,
+      );
+    } finally {
+      await kit.freeWindow(r);
+      await kit.freeWindow(c);
+    }
+  } finally {
+    await client.dispose();
+  }
+}

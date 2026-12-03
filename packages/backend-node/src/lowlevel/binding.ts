@@ -359,6 +359,10 @@ export function getNodeBinding(): NativeAddon {
     "Expected native addon to export timdefSet(item, value)",
   );
   invariant(
+    typeof native.erract === "function",
+    "Expected native addon to export erract()",
+  );
+  invariant(
     typeof native.errdev === "function",
     "Expected native addon to export errdev()",
   );
@@ -2056,9 +2060,55 @@ export function getNodeBinding(): NativeAddon {
     "Expected native addon to export gfrepi(window, begmss, endmss)",
   );
   invariant(
+    typeof native.gfbail === "function",
+    "Expected native addon to export gfbail",
+  );
+  invariant(
+    typeof native.gfclrh === "function",
+    "Expected native addon to export gfclrh",
+  );
+  invariant(
+    typeof native.gfinth === "function",
+    "Expected native addon to export gfinth",
+  );
+  invariant(
+    typeof native.gfrepu === "function",
+    "Expected native addon to export gfrepu",
+  );
+  invariant(
+    typeof native.releaseGfInterrupt === "function",
+    "Expected native addon to export releaseGfInterrupt",
+  );
+  invariant(
     typeof native.gfrepf === "function",
     "Expected native addon to export gfrepf()",
   );
+  invariant(typeof native.gfoclt === "function", "Expected gfoclt export");
+  invariant(typeof native.gfrfov === "function", "Expected gfrfov export");
+  invariant(typeof native.gftfov === "function", "Expected gftfov export");
+  invariant(typeof native.gfpa === "function", "Expected native gfpa export");
+  invariant(
+    typeof native.gfposc === "function",
+    "Expected native gfposc export",
+  );
+  invariant(typeof native.gfrr === "function", "Expected native gfrr export");
+  invariant(
+    typeof native.gfsntc === "function",
+    "Expected native gfsntc export",
+  );
+  invariant(
+    typeof native.gfsubc === "function",
+    "Expected native gfsubc export",
+  );
+  invariant(
+    typeof native.gfilum === "function",
+    "Expected native gfilum export",
+  );
+  invariant(typeof native.udf === "function", "Expected native udf export");
+  invariant(typeof native.uddf === "function", "Expected native uddf export");
+  invariant(typeof native.uddc === "function", "Expected native uddc export");
+  invariant(typeof native.gfudb === "function", "Expected native gfudb export");
+  invariant(typeof native.gfuds === "function", "Expected native gfuds export");
   invariant(
     typeof native.gfsep === "function",
     "Expected native addon to export gfsep(targ1, shape1, frame1, targ2, shape2, frame2, abcorr, obsrvr, relate, refval, adjust, step, nintvls, cnfine, result)",

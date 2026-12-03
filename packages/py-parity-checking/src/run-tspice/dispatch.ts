@@ -421,6 +421,7 @@ export function dispatchStep(
     case "file-io.dskw02":
       return runFileIoStep(context, step);
 
+    case "error.erract":
     case "error.errdev":
     case "error.errprt":
     case "error.trcoff":
@@ -681,8 +682,29 @@ export function dispatchStep(
     case "geometry-gf.gfstol":
     case "geometry-gf.gfrefn":
     case "geometry-gf.gfrepi":
+    case "geometry-gf.gfbail":
+    case "geometry-gf.gfclrh":
+    case "geometry-gf.gfinth":
+    case "geometry-gf.gfrepu":
     case "geometry-gf.gfrepf":
+    case "geometry-gf.gfevnt":
+    case "geometry-gf.gffove":
+    case "geometry-gf.gfocce":
+    case "geometry-gf.gfoclt":
+    case "geometry-gf.gfrfov":
+    case "geometry-gf.gftfov":
+    case "geometry-gf.gfpa":
+    case "geometry-gf.gfposc":
+    case "geometry-gf.gfrr":
+    case "geometry-gf.gfsntc":
+    case "geometry-gf.gfsubc":
+    case "geometry-gf.gfilum":
     case "geometry-gf.gfsep":
+    case "geometry-gf.udf":
+    case "geometry-gf.uddc":
+    case "geometry-gf.uddf":
+    case "geometry-gf.gfudb":
+    case "geometry-gf.gfuds":
     case "geometry-gf.gfdist":
       return runGeometryGfStep(context, step);
 

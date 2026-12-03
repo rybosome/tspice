@@ -1123,6 +1123,9 @@ export function createFakeBackend(
     j2100: () => 2488070,
     jyear: () => 31557600,
     tyear: () => 31556925.9747,
+    erract: () => {
+      throw new Error("Fake backend: erract is not implemented");
+    },
     errdev: () => {
       throw new Error("Fake backend: errdev is not implemented");
     },
@@ -2649,8 +2652,71 @@ export function createFakeBackend(
     gfrepi: (_window: SpiceWindow, _begmss: string, _endmss: string) => {
       throw new Error("Fake backend: gfrepi() is not implemented");
     },
+    gfbail: () => {
+      throw new Error("Fake backend: gfbail() is not implemented");
+    },
+    gfclrh: () => {
+      throw new Error("Fake backend: gfclrh() is not implemented");
+    },
+    gfinth: () => {
+      throw new Error("Fake backend: gfinth() is not implemented");
+    },
+    gfrepu: () => {
+      throw new Error("Fake backend: gfrepu() is not implemented");
+    },
     gfrepf: () => {
       throw new Error("Fake backend: gfrepf() is not implemented");
+    },
+    gfoclt: () => {
+      throw new Error("Fake backend: gfoclt requires a scientific backend");
+    },
+    gfrfov: () => {
+      throw new Error("Fake backend: gfrfov requires a scientific backend");
+    },
+    gftfov: () => {
+      throw new Error("Fake backend: gftfov requires a scientific backend");
+    },
+    gfpa: () => {
+      throw new Error("Fake backend: gfpa requires a scientific backend");
+    },
+    gfposc: () => {
+      throw new Error("Fake backend: gfposc requires a scientific backend");
+    },
+    gfrr: () => {
+      throw new Error("Fake backend: gfrr requires a scientific backend");
+    },
+    gfsntc: () => {
+      throw new Error("Fake backend: gfsntc requires a scientific backend");
+    },
+    gfsubc: () => {
+      throw new Error("Fake backend: gfsubc requires a scientific backend");
+    },
+    gfilum: () => {
+      throw new Error("Fake backend: gfilum requires a scientific backend");
+    },
+    udf: () => {
+      throw new Error("Fake backend: udf requires a scientific backend");
+    },
+    uddf: () => {
+      throw new Error("Fake backend: uddf requires a scientific backend");
+    },
+    uddc: () => {
+      throw new Error("Fake backend: uddc requires a scientific backend");
+    },
+    gfevnt: () => {
+      throw new Error("Fake backend: gfevnt is not implemented");
+    },
+    gffove: () => {
+      throw new Error("Fake backend: gffove is not implemented");
+    },
+    gfocce: () => {
+      throw new Error("Fake backend: gfocce is not implemented");
+    },
+    gfudb: () => {
+      throw new Error("Fake backend: gfudb requires a scientific backend");
+    },
+    gfuds: () => {
+      throw new Error("Fake backend: gfuds requires a scientific backend");
     },
     gfsep: (
       _targ1: string,

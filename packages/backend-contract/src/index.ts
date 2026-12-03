@@ -82,9 +82,18 @@ import type { EphemerisApi } from "./domains/ephemeris.js";
 export type { FieldOfView } from "./domains/geometry.js";
 export type { NearPointDerivative, TangentPoint } from "./domains/geometry.js";
 import type { GeometryApi } from "./domains/geometry.js";
+export type {
+  GfControl,
+  GfControlEvent,
+  GfEventSearch,
+  GfFovSearch,
+  GfOccultationSearch,
+  GfQuantityParameter,
+} from "./domains/geometry-gf.js";
 import type { GeometryGfApi } from "./domains/geometry-gf.js";
 import type { CoordsVectorsApi } from "./domains/coords-vectors.js";
 import type { FileIoApi, FileIoKitApi } from "./domains/file-io.js";
+export type { SpiceErrorAction } from "./domains/error.js";
 import type { ErrorApi } from "./domains/error.js";
 import type {
   CellsWindowsApi,
@@ -122,6 +131,14 @@ export interface SpiceBackend {
   /** Release resources owned by this backend instance when a client that created it is disposed. */
   disposeAll?(): void;
 
+  /** Asynchronous entry points for backends that suspend a live call while awaiting a worker callback. */
+  asyncRaw?: Partial<{
+    [
+      K in "uddc" | "uddf" | "gfudb" | "gfuds" | "gfevnt" | "gffove" | "gfocce"
+    ]: (
+      ...args: Parameters<GeometryGfApi[K]>
+    ) => Promise<ReturnType<GeometryGfApi[K]>>;
+  }>;
   /** Low-level, CSPICE-analogous functions. */
   raw: SpiceRawBackend;
 

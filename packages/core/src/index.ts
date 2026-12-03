@@ -344,6 +344,7 @@ export {
 } from "./spice-runtime/domains/plate-math.js";
 
 export {
+  finiteGeometryVector,
   fovRayDirection,
   fovWorkspace,
 } from "./spice-runtime/domains/field-of-view.js";
@@ -378,3 +379,9 @@ export {
   dskPoint,
   dskRaySource,
 } from "./spice-runtime/domains/dsk-rays.js";
+
+export { bindConfiguredGfControl } from "./spice-runtime/domains/configured-gf.js";
+export type {
+  GfControl,
+  GfControlEvent,
+} from "./spice-runtime/domains/configured-gf.js";

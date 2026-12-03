@@ -51,7 +51,7 @@ int tspice_namfrm(
     int *outFound,
     char *err,
     int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
 
   if (errMaxBytes > 0) {
     err[0] = '\0';
@@ -87,7 +87,7 @@ int tspice_frmnam(
     int *outFound,
     char *err,
     int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
 
   if (errMaxBytes > 0) {
     err[0] = '\0';
@@ -127,7 +127,7 @@ int tspice_cidfrm(
     int *outFound,
     char *err,
     int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
 
   if (errMaxBytes > 0) {
     err[0] = '\0';
@@ -176,7 +176,7 @@ int tspice_cnmfrm(
     int *outFound,
     char *err,
     int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
 
   if (errMaxBytes > 0) {
     err[0] = '\0';
@@ -225,7 +225,7 @@ int tspice_frinfo(
     int *outFound,
     char *err,
     int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
 
   if (errMaxBytes > 0) {
     err[0] = '\0';
@@ -280,7 +280,7 @@ int tspice_ccifrm(
     int *outFound,
     char *err,
     int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
 
   if (errMaxBytes > 0) {
     err[0] = '\0';
@@ -366,7 +366,7 @@ int tspice_pxform(
     double *outMatrix3x3,
     char *err,
     int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
 
   if (errMaxBytes > 0) {
     err[0] = '\0';
@@ -447,7 +447,7 @@ static int check_eul2xf_axes(double angles[6], int a, int b, int c,
 
 int tspice_frame(
     const double *x, double *outX, double *outY, double *outZ, char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   if (err && errMaxBytes > 0) err[0] = '\0';
   if (frame_algebra_status(err, errMaxBytes)) return 1;
   if (!x || !outX || !outY || !outZ)
@@ -466,7 +466,7 @@ int tspice_frame(
 
 int tspice_twovec(
     const double *axdef, int indexa, const double *plndef, int indexp, double *outRotation, char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   if (err && errMaxBytes > 0) err[0] = '\0';
   if (frame_algebra_status(err, errMaxBytes)) return 1;
   if (!axdef || !plndef || !outRotation)
@@ -480,7 +480,7 @@ int tspice_twovec(
 
 int tspice_twovxf(
     const double *axdef, int indexa, const double *plndef, int indexp, double *outXform, char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   if (err && errMaxBytes > 0) err[0] = '\0';
   if (frame_algebra_status(err, errMaxBytes)) return 1;
   if (!axdef || !plndef || !outXform)
@@ -499,7 +499,7 @@ int tspice_twovxf(
 
 int tspice_eul2xf(
     const double *eulang, int axisa, int axisb, int axisc, double *outXform, char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   if (err && errMaxBytes > 0) err[0] = '\0';
   if (frame_algebra_status(err, errMaxBytes)) return 1;
   if (!eulang || !outXform)
@@ -516,7 +516,7 @@ int tspice_eul2xf(
 
 int tspice_xf2eul(
     const double *xform, int axisa, int axisb, int axisc, double *outEulang, int *outUnique, char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   if (err && errMaxBytes > 0) err[0] = '\0';
   if (frame_algebra_status(err, errMaxBytes)) return 1;
   if (!xform || !outEulang || !outUnique)
@@ -535,7 +535,7 @@ int tspice_xf2eul(
 
 int tspice_xf2rav(
     const double *xform, double *outRot, double *outAv, char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   if (err && errMaxBytes > 0) err[0] = '\0';
   if (frame_algebra_status(err, errMaxBytes)) return 1;
   if (!xform || !outRot || !outAv)
@@ -553,7 +553,7 @@ int tspice_xf2rav(
 
 int tspice_rav2xf(
     const double *rot, const double *av, double *outXform, char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   if (err && errMaxBytes > 0) err[0] = '\0';
   if (frame_algebra_status(err, errMaxBytes)) return 1;
   if (!rot || !av || !outXform)
@@ -569,7 +569,7 @@ int tspice_rav2xf(
 
 int tspice_invstm(
     const double *mat, double *outInvmat, char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   if (err && errMaxBytes > 0) err[0] = '\0';
   if (frame_algebra_status(err, errMaxBytes)) return 1;
   if (!mat || !outInvmat)
@@ -585,7 +585,7 @@ int tspice_invstm(
 
 int tspice_xpose6(
     const double *m1, double *outMout, char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   if (err && errMaxBytes > 0) err[0] = '\0';
   if (frame_algebra_status(err, errMaxBytes)) return 1;
   if (!m1 || !outMout)
@@ -606,7 +606,7 @@ int tspice_sxform(
     double *outMatrix6x6,
     char *err,
     int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
 
   if (errMaxBytes > 0) {
     err[0] = '\0';
@@ -642,7 +642,7 @@ int tspice_ckgp(
     int *outFound,
     char *err,
     int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
 
   if (errMaxBytes > 0) {
     err[0] = '\0';
@@ -707,7 +707,7 @@ int tspice_ckgpav(
     int *outFound,
     char *err,
     int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
 
   if (errMaxBytes > 0) {
     err[0] = '\0';
@@ -876,7 +876,7 @@ int tspice_pckcls(int handle, char *err, int errMaxBytes) {
 }
 
 int tspice_pckcov(const char *path, int classId, uintptr_t dest, char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   if (!path) return tspice_frames_invalid_arg(err, errMaxBytes, "Expected a PCK path");
   SpiceCell *window = tspice_validate_input_window(dest, err, errMaxBytes);
   if (!window) return 1;
@@ -892,7 +892,7 @@ int tspice_pckcov(const char *path, int classId, uintptr_t dest, char *err, int 
 }
 
 int tspice_pckfrm(const char *path, uintptr_t dest, char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   if (!path) return tspice_frames_invalid_arg(err, errMaxBytes, "Expected a PCK path");
   SpiceCell *ids = tspice_validate_handle(dest, "cell", "pckfrm", err, errMaxBytes);
   if (!ids) return 1;
@@ -919,7 +919,7 @@ static int pck_load_count = 0;
 static int pck_generation = 0;
 
 int tspice_pcklof(const char *path, int *out, char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   if (!out || !path) return tspice_frames_invalid_arg(err, errMaxBytes, "Invalid PCK load argument");
   *out = 0;
   // PCKLOF registers any readable DAF. Only binary PCKs have the descriptor
@@ -949,7 +949,7 @@ int tspice_pcklof(const char *path, int *out, char *err, int errMaxBytes) {
 }
 
 int tspice_pckopn(const char *path, const char *ifname, int ncomch, int *out, char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   if (!out || !path || !ifname) return tspice_frames_invalid_arg(err, errMaxBytes, "Invalid PCK open argument");
   *out = 0;
   pckopn_c(path, ifname, ncomch, out);
@@ -972,7 +972,7 @@ int tspice_pckuof(int handle, char *err, int errMaxBytes) {
 }
 
 int tspice_pckw02(int handle, int classId, const char *frame, double first, double last, const char *segid, double intlen, int n, int degree, const double *coefficients, int count, double btime, char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   if (!frame || !segid || !coefficients || degree < 0 || degree > 41 || count < 0 ||
       count > 33554432 || (int64_t)(n > 0 ? n : 0) * 3 * (degree + 1) != count ||
       !isfinite(first) || !isfinite(last) || !isfinite(intlen) || !isfinite(btime))
@@ -1024,7 +1024,7 @@ static int ck_writer_data(int handle, const char *ref, const char *segid, double
 }
 
 int tspice_ckopn(const char *path, const char *ifname, int ncomch, int *out, char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   if (!path || !ifname || !out) return tspice_frames_invalid_arg(err, errMaxBytes, "Invalid CK open arguments");
   *out = 0;
   ckopn_c(path, ifname, ncomch, out);
@@ -1039,28 +1039,28 @@ int tspice_ckcls(int handle, char *err, int errMaxBytes) {
 }
 
 int tspice_ckw01(int handle, double beg, double end, int inst, const char *ref, int av, const char *segid, int n, const double *data, int count, char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   if (ck_writer_data(handle, ref, segid, beg, end, data, count, (int64_t)n*(av ? 8 : 5) + 0, n, 0, err, errMaxBytes)) return 1;
   ckw01_c(handle, beg, end, inst, ref, av, segid, n, data, (const double (*)[4])(data + n), (const double (*)[3])(av ? data + 5*n : data));
   return ck_writer_status(err, errMaxBytes);
 }
 
 int tspice_ckw02(int handle, double beg, double end, int inst, const char *ref, const char *segid, int n, const double *data, int count, char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   if (ck_writer_data(handle, ref, segid, beg, end, data, count, (int64_t)n*10 + 0, n, 0, err, errMaxBytes)) return 1;
   ckw02_c(handle, beg, end, inst, ref, segid, n, data, data + n, (const double (*)[4])(data + 2*n), (const double (*)[3])(data + 6*n), data + 9*n);
   return ck_writer_status(err, errMaxBytes);
 }
 
 int tspice_ckw03(int handle, double beg, double end, int inst, const char *ref, int av, const char *segid, int n, int nints, const double *data, int count, char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   if (ck_writer_data(handle, ref, segid, beg, end, data, count, (int64_t)n*(av ? 8 : 5) + nints, n, nints, err, errMaxBytes)) return 1;
   ckw03_c(handle, beg, end, inst, ref, av, segid, n, data, (const double (*)[4])(data + n), (const double (*)[3])(av ? data + 5*n : data), nints, data + n*(av ? 8 : 5));
   return ck_writer_status(err, errMaxBytes);
 }
 
 int tspice_ckw05(int handle, int subtype, int degree, double beg, double end, int inst, const char *ref, int av, const char *segid, int n, int nints, double rate, const double *data, int count, char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   static const int widths[4] = {8, 4, 14, 7};
   const int width = subtype >= 0 && subtype < 4 ? widths[subtype] : 0;
   if (degree == INT_MAX || !isfinite(rate)) return tspice_frames_invalid_arg(err, errMaxBytes, "Invalid CK type 5 degree or rate");
@@ -1171,7 +1171,7 @@ static int ck_record_layout(int handle, const double words[5], int freeAddr, int
 }
 
 int tspice_ckfrot(int inst, double et, double *out, int *ref, int *found, char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   if (ck_record_status(err,errMaxBytes)) return 1;
   if (!out || !ref || !found || !isfinite(et)) return tspice_frames_invalid_arg(err,errMaxBytes,"Invalid CK frame inputs");
   if (ck_frame_clock(inst,err,errMaxBytes)) return 1;
@@ -1185,7 +1185,7 @@ int tspice_ckfrot(int inst, double et, double *out, int *ref, int *found, char *
 }
 
 int tspice_ckfxfm(int inst, double et, double *out, int *ref, int *found, char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   if (ck_record_status(err,errMaxBytes)) return 1;
   if (!out || !ref || !found || !isfinite(et)) return tspice_frames_invalid_arg(err,errMaxBytes,"Invalid CK frame inputs");
   if (ck_frame_clock(inst,err,errMaxBytes)) return 1;
@@ -1199,7 +1199,7 @@ int tspice_ckfxfm(int inst, double et, double *out, int *ref, int *found, char *
 }
 
 int tspice_ckgr02(int handle, const unsigned char *bytes, int size, int recno, double *out, char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   if (ck_record_status(err,errMaxBytes)) return 1;
   if (!out) return tspice_frames_invalid_arg(err,errMaxBytes,"Missing CK record output");
   double words[5] = {0};
@@ -1211,7 +1211,7 @@ int tspice_ckgr02(int handle, const unsigned char *bytes, int size, int recno, d
 }
 
 int tspice_ckgr03(int handle, const unsigned char *bytes, int size, int recno, double *out, int *nwords, char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   if (ck_record_status(err,errMaxBytes)) return 1;
   if (!out || !nwords) return tspice_frames_invalid_arg(err,errMaxBytes,"Missing CK record output");
   double words[5] = {0};
@@ -1224,7 +1224,7 @@ int tspice_ckgr03(int handle, const unsigned char *bytes, int size, int recno, d
 }
 
 int tspice_ckmeta(int ckid, const char *meta, int *out, char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   if (ck_record_status(err,errMaxBytes)) return 1;
   if (!meta || !out) return tspice_frames_invalid_arg(err,errMaxBytes,"Invalid CKMETA inputs");
   ckmeta_c(ckid,meta,out);
@@ -1232,7 +1232,7 @@ int tspice_ckmeta(int ckid, const char *meta, int *out, char *err, int errMaxByt
 }
 
 int tspice_cknr02(int handle, const unsigned char *bytes, int size, int *out, char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   if (ck_record_status(err,errMaxBytes)) return 1;
   if (!out) return tspice_frames_invalid_arg(err,errMaxBytes,"Missing CK record output");
   double words[5] = {0};
@@ -1244,7 +1244,7 @@ int tspice_cknr02(int handle, const unsigned char *bytes, int size, int *out, ch
 }
 
 int tspice_cknr03(int handle, const unsigned char *bytes, int size, int *out, char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   if (ck_record_status(err,errMaxBytes)) return 1;
   if (!out) return tspice_frames_invalid_arg(err,errMaxBytes,"Missing CK record output");
   double words[5] = {0};
@@ -1256,7 +1256,7 @@ int tspice_cknr03(int handle, const unsigned char *bytes, int size, int *out, ch
 }
 
 int tspice_cklpf(const char *ck, int *outHandle, char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
 
   if (errMaxBytes > 0) {
     err[0] = '\0';
@@ -1284,7 +1284,7 @@ int tspice_cklpf(const char *ck, int *outHandle, char *err, int errMaxBytes) {
 }
 
 int tspice_ckupf(int handle, char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
 
   if (errMaxBytes > 0) {
     err[0] = '\0';
@@ -1300,7 +1300,7 @@ int tspice_ckupf(int handle, char *err, int errMaxBytes) {
 }
 
 int tspice_ckobj(const char *ck, uintptr_t idsCellHandle, char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
 
   if (errMaxBytes > 0) {
     err[0] = '\0';
@@ -1342,7 +1342,7 @@ int tspice_ckcov(
     uintptr_t coverWindowHandle,
     char *err,
     int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
 
   if (errMaxBytes > 0) {
     err[0] = '\0';
@@ -1461,7 +1461,7 @@ static int check_phase_degree(int body, char *err, int errMaxBytes) {
 }
 
 int tspice_bltfrm(int frameClass, uintptr_t handle, char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   if (err && errMaxBytes > 0) err[0] = '\0';
   if (failed_c()) return finish_frame_call(err, errMaxBytes);
   SpiceCell *ids = NULL;
@@ -1472,7 +1472,7 @@ int tspice_bltfrm(int frameClass, uintptr_t handle, char *err, int errMaxBytes) 
 }
 
 int tspice_pxfrm2(const char *from, const char *to, double etfrom, double etto, double *out, char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   if (err && errMaxBytes > 0) err[0] = '\0';
   if (failed_c()) return finish_frame_call(err, errMaxBytes);
   if (!out || !from || !to) return tspice_frames_invalid_arg(err, errMaxBytes, "Missing pxfrm2 argument storage");
@@ -1507,7 +1507,7 @@ int tspice_pxfrm2(const char *from, const char *to, double etfrom, double etto, 
 }
 
 int tspice_tipbod(const char *ref, int body, double et, double *out, char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   if (err && errMaxBytes > 0) err[0] = '\0';
   if (failed_c()) return finish_frame_call(err, errMaxBytes);
   if (!out || !ref) return tspice_frames_invalid_arg(err, errMaxBytes, "Missing tipbod argument storage");
@@ -1523,7 +1523,7 @@ int tspice_tipbod(const char *ref, int body, double et, double *out, char *err, 
 }
 
 int tspice_tisbod(const char *ref, int body, double et, double *out, char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   if (err && errMaxBytes > 0) err[0] = '\0';
   if (failed_c()) return finish_frame_call(err, errMaxBytes);
   if (!out || !ref) return tspice_frames_invalid_arg(err, errMaxBytes, "Missing tisbod argument storage");
@@ -1539,7 +1539,7 @@ int tspice_tisbod(const char *ref, int body, double et, double *out, char *err, 
 }
 
 int tspice_tkfram(int typeId, double *out, int *frame, int *found, char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   if (err && errMaxBytes > 0) err[0] = '\0';
   if (failed_c()) return finish_frame_call(err, errMaxBytes);
   if (!out || !frame || !found) return tspice_frames_invalid_arg(err, errMaxBytes, "Missing tkfram argument storage");
@@ -1559,7 +1559,7 @@ int tspice_tkfram(int typeId, double *out, int *frame, int *found, char *err, in
 }
 
 int tspice_xfmsta(const double *state, const char *from, const char *to, const char *body, double *out, char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   if (err && errMaxBytes > 0) err[0] = '\0';
   if (failed_c()) return finish_frame_call(err, errMaxBytes);
   if (!out || !state || !from || !to || !body) return tspice_frames_invalid_arg(err, errMaxBytes, "Missing xfmsta argument storage");

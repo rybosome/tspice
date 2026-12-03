@@ -373,10 +373,31 @@ import ephemerisSpk14eCasesRaw from "./ephemeris/spk14e.cases.json" with { type:
 import ephemerisSpkw08CasesRaw from "./ephemeris/spkw08.cases.json" with { type: "json" };
 import { errorCases } from "./error/index.js";
 import { framesCases } from "./frames/index.js";
+import configured_gfevnt from "./geometry-gf/gfevnt.cases.json" with { type: "json" };
+import configured_gffove from "./geometry-gf/gffove.cases.json" with { type: "json" };
+import configured_gfocce from "./geometry-gf/gfocce.cases.json" with { type: "json" };
+import userUdf from "./geometry-gf/udf.cases.json" with { type: "json" };
+import userUddc from "./geometry-gf/uddc.cases.json" with { type: "json" };
+import userUddf from "./geometry-gf/uddf.cases.json" with { type: "json" };
+import userGfudb from "./geometry-gf/gfudb.cases.json" with { type: "json" };
+import userGfuds from "./geometry-gf/gfuds.cases.json" with { type: "json" };
 import geometryGfGfdistCasesRaw from "./geometry-gf/gfdist.cases.json" with { type: "json" };
 import geometryGfGfrefnCasesRaw from "./geometry-gf/gfrefn.cases.json" with { type: "json" };
+import geometryGfGfbailCasesRaw from "./geometry-gf/gfbail.cases.json" with { type: "json" };
+import geometryGfGfclrhCasesRaw from "./geometry-gf/gfclrh.cases.json" with { type: "json" };
+import geometryGfGfinthCasesRaw from "./geometry-gf/gfinth.cases.json" with { type: "json" };
+import geometryGfGfrepuCasesRaw from "./geometry-gf/gfrepu.cases.json" with { type: "json" };
 import geometryGfGfrepfCasesRaw from "./geometry-gf/gfrepf.cases.json" with { type: "json" };
 import geometryGfGfrepiCasesRaw from "./geometry-gf/gfrepi.cases.json" with { type: "json" };
+import geometryGfGfocltCasesRaw from "./geometry-gf/gfoclt.cases.json" with { type: "json" };
+import geometryGfGfrfovCasesRaw from "./geometry-gf/gfrfov.cases.json" with { type: "json" };
+import geometryGfGftfovCasesRaw from "./geometry-gf/gftfov.cases.json" with { type: "json" };
+import geometryGfGfpaCasesRaw from "./geometry-gf/gfpa.cases.json" with { type: "json" };
+import geometryGfGfposcCasesRaw from "./geometry-gf/gfposc.cases.json" with { type: "json" };
+import geometryGfGfrrCasesRaw from "./geometry-gf/gfrr.cases.json" with { type: "json" };
+import geometryGfGfsntcCasesRaw from "./geometry-gf/gfsntc.cases.json" with { type: "json" };
+import geometryGfGfsubcCasesRaw from "./geometry-gf/gfsubc.cases.json" with { type: "json" };
+import geometryGfGfilumCasesRaw from "./geometry-gf/gfilum.cases.json" with { type: "json" };
 import geometryGfGfsepCasesRaw from "./geometry-gf/gfsep.cases.json" with { type: "json" };
 import geometryGfGfsstpCasesRaw from "./geometry-gf/gfsstp.cases.json" with { type: "json" };
 import geometryGfGfstepCasesRaw from "./geometry-gf/gfstep.cases.json" with { type: "json" };
@@ -1072,8 +1093,21 @@ export const geometryCases: ParityCase[] = [
 
 export const geometryGfGfdistCases = geometryGfGfdistCasesRaw as ParityCase[];
 export const geometryGfGfrefnCases = geometryGfGfrefnCasesRaw as ParityCase[];
+export const geometryGfGfbailCases = geometryGfGfbailCasesRaw as ParityCase[];
+export const geometryGfGfclrhCases = geometryGfGfclrhCasesRaw as ParityCase[];
+export const geometryGfGfinthCases = geometryGfGfinthCasesRaw as ParityCase[];
+export const geometryGfGfrepuCases = geometryGfGfrepuCasesRaw as ParityCase[];
 export const geometryGfGfrepfCases = geometryGfGfrepfCasesRaw as ParityCase[];
 export const geometryGfGfrepiCases = geometryGfGfrepiCasesRaw as ParityCase[];
+export const geometryGfGfocltCases = geometryGfGfocltCasesRaw as ParityCase[];
+export const geometryGfGfrfovCases = geometryGfGfrfovCasesRaw as ParityCase[];
+export const geometryGfGftfovCases = geometryGfGftfovCasesRaw as ParityCase[];
+export const geometryGfGfpaCases = geometryGfGfpaCasesRaw as ParityCase[];
+export const geometryGfGfposcCases = geometryGfGfposcCasesRaw as ParityCase[];
+export const geometryGfGfrrCases = geometryGfGfrrCasesRaw as ParityCase[];
+export const geometryGfGfsntcCases = geometryGfGfsntcCasesRaw as ParityCase[];
+export const geometryGfGfsubcCases = geometryGfGfsubcCasesRaw as ParityCase[];
+export const geometryGfGfilumCases = geometryGfGfilumCasesRaw as ParityCase[];
 export const geometryGfGfsepCases = geometryGfGfsepCasesRaw as ParityCase[];
 export const geometryGfGfsstpCases = geometryGfGfsstpCasesRaw as ParityCase[];
 export const geometryGfGfstepCases = geometryGfGfstepCasesRaw as ParityCase[];
@@ -1084,9 +1118,30 @@ export const geometryGfCases: ParityCase[] = [
   ...geometryGfGfsstpCases,
   ...geometryGfGfstolCases,
   ...geometryGfGfrefnCases,
+  ...geometryGfGfbailCases,
+  ...geometryGfGfclrhCases,
+  ...geometryGfGfinthCases,
+  ...geometryGfGfrepuCases,
   ...geometryGfGfrepfCases,
   ...geometryGfGfrepiCases,
+  ...geometryGfGfocltCases,
+  ...geometryGfGfrfovCases,
+  ...geometryGfGftfovCases,
+  ...geometryGfGfpaCases,
+  ...geometryGfGfposcCases,
+  ...geometryGfGfrrCases,
+  ...geometryGfGfsntcCases,
+  ...geometryGfGfsubcCases,
+  ...geometryGfGfilumCases,
   ...geometryGfGfsepCases,
+  ...(configured_gfevnt as ParityCase[]),
+  ...(configured_gffove as ParityCase[]),
+  ...(configured_gfocce as ParityCase[]),
+  ...(userUdf as ParityCase[]),
+  ...(userUddc as ParityCase[]),
+  ...(userUddf as ParityCase[]),
+  ...(userGfudb as ParityCase[]),
+  ...(userGfuds as ParityCase[]),
   ...geometryGfGfdistCases,
 ];
 

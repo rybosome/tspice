@@ -417,6 +417,7 @@ from .file_io import (
 from .error import (
     StepErrorChkin,
     StepErrorChkout,
+    StepErrorErract,
     StepErrorErrdev,
     StepErrorErrprt,
     StepErrorTrcoff,
@@ -486,10 +487,29 @@ from .geometry import (
     StepGeometrySubslr,
 )
 from .geometry_gf import (
+    StepGeometryGfUdf,
+    StepGeometryGfUddc,
+    StepGeometryGfUddf,
+    StepGeometryGfGfudb,
+    StepGeometryGfGfuds,
     StepGeometryGfGfdist,
     StepGeometryGfGfrefn,
+    StepGeometryGfGfbail,
+    StepGeometryGfGfclrh,
+    StepGeometryGfGfinth,
+    StepGeometryGfGfrepu,
     StepGeometryGfGfrepf,
     StepGeometryGfGfrepi,
+    StepGeometryGfConfigured,
+    StepGeometryGfGfoclt,
+    StepGeometryGfGfrfov,
+    StepGeometryGfGftfov,
+    StepGeometryGfGfpa,
+    StepGeometryGfGfposc,
+    StepGeometryGfGfrr,
+    StepGeometryGfGfsntc,
+    StepGeometryGfGfsubc,
+    StepGeometryGfGfilum,
     StepGeometryGfGfsep,
     StepGeometryGfGfsstp,
     StepGeometryGfGfstep,
@@ -1101,6 +1121,7 @@ WorkflowStep: TypeAlias = (
     | StepFileIoDskopn
     | StepFileIoDskmi2
     | StepFileIoDskw02
+    | StepErrorErract
     | StepErrorErrdev
     | StepErrorErrprt
     | StepErrorTrcoff
@@ -1295,7 +1316,26 @@ WorkflowStep: TypeAlias = (
     | StepGeometryGfGfstol
     | StepGeometryGfGfrefn
     | StepGeometryGfGfrepi
+    | StepGeometryGfGfbail
+    | StepGeometryGfGfclrh
+    | StepGeometryGfGfinth
+    | StepGeometryGfGfrepu
     | StepGeometryGfGfrepf
+    | StepGeometryGfConfigured
+    | StepGeometryGfGfoclt
+    | StepGeometryGfGfrfov
+    | StepGeometryGfGftfov
+    | StepGeometryGfGfpa
+    | StepGeometryGfGfposc
+    | StepGeometryGfGfrr
+    | StepGeometryGfGfsntc
+    | StepGeometryGfGfsubc
+    | StepGeometryGfGfilum
     | StepGeometryGfGfsep
+    | StepGeometryGfUdf
+    | StepGeometryGfUddc
+    | StepGeometryGfUddf
+    | StepGeometryGfGfudb
+    | StepGeometryGfGfuds
     | StepGeometryGfGfdist
 )

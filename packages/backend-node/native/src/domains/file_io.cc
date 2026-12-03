@@ -103,7 +103,7 @@ static Napi::Boolean Exists(const Napi::CallbackInfo& info) {
 
   const std::string path = info[0].As<Napi::String>().Utf8Value();
 
-  std::lock_guard<std::mutex> lock(tspice_backend_node::g_cspice_mutex);
+  std::lock_guard lock(tspice_backend_node::g_cspice_mutex);
   char err[tspice_backend_node::kErrMaxBytes];
   int exists = 0;
   const int code = tspice_exists(path.c_str(), &exists, err, (int)sizeof(err));
@@ -122,7 +122,7 @@ static Napi::Boolean Exists(const Napi::CallbackInfo& info) {
 static Napi::Value TextOwner(const Napi::CallbackInfo& info) {
   auto env=info.Env();
   if(info.Length()!=0){ThrowSpiceError(Napi::TypeError::New(env,"text_owner expects no arguments"));return env.Undefined();}
-  int owner=0;char err[kErrMaxBytes]={};std::lock_guard<std::mutex> lock(g_cspice_mutex);
+  int owner=0;char err[kErrMaxBytes]={};std::lock_guard<std::recursive_mutex> lock(g_cspice_mutex);
   if(tspice_text_owner(&owner,err,sizeof err)){ThrowSpiceError(env,"text_owner",err);return env.Undefined();}
   return Napi::Number::New(env,owner);
 }
@@ -130,7 +130,7 @@ static Napi::Value ReleaseTextOwner(const Napi::CallbackInfo& info) {
   auto env=info.Env();int owner=0;
   if(info.Length()!=1){ThrowSpiceError(Napi::TypeError::New(env,"release_text_owner expects one owner"));return env.Undefined();}
   if(!ReadInt32Checked(env,info[0],"owner",&owner))return env.Undefined();
-  char err[kErrMaxBytes]={};std::lock_guard<std::mutex> lock(g_cspice_mutex);
+  char err[kErrMaxBytes]={};std::lock_guard<std::recursive_mutex> lock(g_cspice_mutex);
   if(tspice_release_text_owner(owner,err,sizeof err))ThrowSpiceError(env,"release_text_owner",err);
   return env.Undefined();
 }
@@ -143,7 +143,7 @@ static Napi::Value Rdtext(const Napi::CallbackInfo& info) {
     ThrowSpiceError(Napi::RangeError::New(env,"Invalid text path or output width"));return env.Undefined();
   }
   std::vector<char> line(static_cast<size_t>(std::max(1,width)));
-  int eof=0;char err[kErrMaxBytes]={};std::lock_guard<std::mutex> lock(g_cspice_mutex);
+  int eof=0;char err[kErrMaxBytes]={};std::lock_guard<std::recursive_mutex> lock(g_cspice_mutex);
   if(tspice_rdtext(owner,path.c_str(),width,line.data(),&eof,err,sizeof err)){ThrowSpiceError(env,"rdtext",err,"rdtext");return env.Undefined();}
   const size_t n=std::strlen(line.data());auto bytes=Napi::Uint8Array::New(env,n);
   if(n)std::memcpy(bytes.Data(),line.data(),n);
@@ -156,7 +156,7 @@ static Napi::Value Putcml(const Napi::CallbackInfo& info) {
   auto input=info[1].As<Napi::Uint8Array>();
   if(input.ByteLength()>256*1024*1024){ThrowSpiceError(Napi::RangeError::New(env,"Command exceeds transfer limit"));return env.Undefined();}
   const int n=static_cast<int>(input.ByteLength());auto observed=Napi::Uint8Array::New(env,n);
-  char dummy=0,err[kErrMaxBytes]={};std::lock_guard<std::mutex> lock(g_cspice_mutex);
+  char dummy=0,err[kErrMaxBytes]={};std::lock_guard<std::recursive_mutex> lock(g_cspice_mutex);
   if(tspice_putcml(argc,n,n?reinterpret_cast<const char*>(input.Data()):&dummy,n?reinterpret_cast<char*>(observed.Data()):&dummy,err,sizeof err)){
     ThrowSpiceError(env,"putcml",err,"putcml");return env.Undefined();
   }
@@ -172,7 +172,7 @@ static Napi::Object Getfat(const Napi::CallbackInfo& info) {
 
   const std::string path = info[0].As<Napi::String>().Utf8Value();
 
-  std::lock_guard<std::mutex> lock(tspice_backend_node::g_cspice_mutex);
+  std::lock_guard lock(tspice_backend_node::g_cspice_mutex);
   char err[tspice_backend_node::kErrMaxBytes];
   char arch[tspice_backend_node::kOutMaxBytes];
   char type[tspice_backend_node::kOutMaxBytes];
@@ -262,7 +262,7 @@ static Napi::Value Dafac(const Napi::CallbackInfo &info) {
   }
   if (length)
     std::memcpy(data.get(), view.Data(), length);
-  std::lock_guard<std::mutex> lock(tspice_backend_node::g_cspice_mutex);
+  std::lock_guard<std::recursive_mutex> lock(tspice_backend_node::g_cspice_mutex);
   DafSuccess(env,
              tspice_dafac(handle, rows, width, length ? data.get() : &sentinel, static_cast<int>(length), err,
                           sizeof(err)),
@@ -276,7 +276,7 @@ static Napi::Value Dafdc(const Napi::CallbackInfo &info) {
   if (!DafArgs(info, 1) || !ReadInt32Checked(env, info[0], "handle", &handle))
     return env.Undefined();
   char err[tspice_backend_node::kErrMaxBytes] = {};
-  std::lock_guard<std::mutex> lock(tspice_backend_node::g_cspice_mutex);
+  std::lock_guard<std::recursive_mutex> lock(tspice_backend_node::g_cspice_mutex);
   DafSuccess(env, tspice_dafdc(handle, err, sizeof(err)), "dafdc", err);
   return env.Undefined();
 }
@@ -299,7 +299,7 @@ static Napi::Value Dafec(const Napi::CallbackInfo &info) {
   }
   int n = 0, done = 0;
   char err[tspice_backend_node::kErrMaxBytes] = {};
-  std::lock_guard<std::mutex> lock(tspice_backend_node::g_cspice_mutex);
+  std::lock_guard<std::recursive_mutex> lock(tspice_backend_node::g_cspice_mutex);
   if (!DafSuccess(
           env,
           tspice_dafec(handle, rows, width, data.get(), static_cast<int>(size), &n, &done, err, sizeof(err)),
@@ -324,7 +324,7 @@ static Napi::Value Dafrs(const Napi::CallbackInfo &info) {
   if (n)
     std::memcpy(bytes, view.Data(), n);
   char err[tspice_backend_node::kErrMaxBytes] = {};
-  std::lock_guard<std::mutex> lock(tspice_backend_node::g_cspice_mutex);
+  std::lock_guard<std::recursive_mutex> lock(tspice_backend_node::g_cspice_mutex);
   DafSuccess(env, tspice_dafrs(handle, bytes, static_cast<int>(n), err, sizeof(err)), "dafrs", err);
   return env.Undefined();
 }
@@ -357,7 +357,7 @@ static Napi::Value Dafps(const Napi::CallbackInfo &info) {
     if (!ReadInt32Checked(env, integers.Get(i), "DAFPS integer component", &ic[i]))
       return env.Undefined();
   char err[tspice_backend_node::kErrMaxBytes] = {};
-  std::lock_guard<std::mutex> lock(tspice_backend_node::g_cspice_mutex);
+  std::lock_guard<std::recursive_mutex> lock(tspice_backend_node::g_cspice_mutex);
   if (!DafSuccess(env, tspice_dafps(nd, ni, dc, n, ic, m, out, sizeof(out), err, sizeof(err)),
                   "dafps", err))
     return env.Undefined();
@@ -382,7 +382,7 @@ static Napi::Value Dafus(const Napi::CallbackInfo &info) {
   int ic[250] = {};
   if (size)
     std::memcpy(summary, info[0].As<Napi::Uint8Array>().Data(), size);
-  std::lock_guard<std::mutex> lock(tspice_backend_node::g_cspice_mutex);
+  std::lock_guard<std::recursive_mutex> lock(tspice_backend_node::g_cspice_mutex);
   char err[tspice_backend_node::kErrMaxBytes] = {};
   if (!DafSuccess(env, tspice_dafus(summary, size, nd, ni, dc, n, ic, m, err, sizeof(err)), "dafus",
                   err))
@@ -407,7 +407,7 @@ static Napi::Value Dafgsr(const Napi::CallbackInfo &info) {
   unsigned char data[1024] = {};
   int found = 0;
   char err[tspice_backend_node::kErrMaxBytes] = {};
-  std::lock_guard<std::mutex> lock(tspice_backend_node::g_cspice_mutex);
+  std::lock_guard<std::recursive_mutex> lock(tspice_backend_node::g_cspice_mutex);
   if (!DafSuccess(
           env,
           tspice_dafgsr(handle, recno, begin, end, data, sizeof(data), &found, err, sizeof(err)),
@@ -432,7 +432,7 @@ static Napi::Value Dafrfr(const Napi::CallbackInfo &info) {
   char name[61] = {};
   int values[5] = {};
   char err[tspice_backend_node::kErrMaxBytes] = {};
-  std::lock_guard<std::mutex> lock(tspice_backend_node::g_cspice_mutex);
+  std::lock_guard<std::recursive_mutex> lock(tspice_backend_node::g_cspice_mutex);
   if (!DafSuccess(env, tspice_dafrfr(handle, len, name, sizeof(name), values, err, sizeof(err)),
                   "dafrfr", err))
     return env.Undefined();
@@ -471,7 +471,7 @@ static Napi::Value Dafrda(const Napi::CallbackInfo &info) {
     return env.Undefined();
   auto storage = Napi::Float64Array::New(env, std::max(1, words));
   char err[tspice_backend_node::kErrMaxBytes] = {};
-  std::lock_guard<std::mutex> lock(tspice_backend_node::g_cspice_mutex);
+  std::lock_guard<std::recursive_mutex> lock(tspice_backend_node::g_cspice_mutex);
   if (!DafSuccess(env, tspice_dafrda(handle, begin, end, storage.Data(), words, err, sizeof(err)),
                   "dafrda", err))
     return env.Undefined();
@@ -486,7 +486,7 @@ static Napi::Value Dafgda(const Napi::CallbackInfo &info) {
     return env.Undefined();
   auto storage = Napi::Float64Array::New(env, std::max(1, words));
   char err[tspice_backend_node::kErrMaxBytes] = {};
-  std::lock_guard<std::mutex> lock(tspice_backend_node::g_cspice_mutex);
+  std::lock_guard<std::recursive_mutex> lock(tspice_backend_node::g_cspice_mutex);
   if (!DafSuccess(env, tspice_dafgda(handle, begin, end, storage.Data(), words, err, sizeof(err)),
                   "dafgda", err))
     return env.Undefined();
@@ -498,7 +498,7 @@ static Napi::Value Dafbbs(const Napi::CallbackInfo& info) {
   if (!DafArgs(info, 1)) return env.Undefined();
   int32_t handle = 0;
   if (!ReadInt32Checked(env, info[0], "DAF handle", &handle)) return env.Undefined();
-  std::lock_guard<std::mutex> lock(tspice_backend_node::g_cspice_mutex);
+  std::lock_guard<std::recursive_mutex> lock(tspice_backend_node::g_cspice_mutex);
   char err[tspice_backend_node::kErrMaxBytes] = {};
   if (!DafSuccess(env, tspice_dafbbs(handle, err, sizeof(err)), "dafbbs", err)) return env.Undefined();
   return env.Undefined();
@@ -509,7 +509,7 @@ static Napi::Value Dafcs(const Napi::CallbackInfo& info) {
   if (!DafArgs(info, 1)) return env.Undefined();
   int32_t handle = 0;
   if (!ReadInt32Checked(env, info[0], "DAF handle", &handle)) return env.Undefined();
-  std::lock_guard<std::mutex> lock(tspice_backend_node::g_cspice_mutex);
+  std::lock_guard<std::recursive_mutex> lock(tspice_backend_node::g_cspice_mutex);
   char err[tspice_backend_node::kErrMaxBytes] = {};
   if (!DafSuccess(env, tspice_dafcs(handle, err, sizeof(err)), "dafcs", err)) return env.Undefined();
   return env.Undefined();
@@ -520,7 +520,7 @@ static Napi::Value Daffpa(const Napi::CallbackInfo& info) {
   if (!DafArgs(info, 1)) return env.Undefined();
   int32_t handle = 0;
   if (!ReadInt32Checked(env, info[0], "DAF handle", &handle)) return env.Undefined();
-  std::lock_guard<std::mutex> lock(tspice_backend_node::g_cspice_mutex);
+  std::lock_guard<std::recursive_mutex> lock(tspice_backend_node::g_cspice_mutex);
   char err[tspice_backend_node::kErrMaxBytes] = {};
   int found = 0;
   if (!DafSuccess(env, tspice_daffpa(handle, &found, err, sizeof(err)), "daffpa", err)) return env.Undefined();
@@ -530,7 +530,7 @@ static Napi::Value Daffpa(const Napi::CallbackInfo& info) {
 static Napi::Value Dafgh(const Napi::CallbackInfo& info) {
   Napi::Env env = info.Env();
   if (!DafArgs(info, 0)) return env.Undefined();
-  std::lock_guard<std::mutex> lock(tspice_backend_node::g_cspice_mutex);
+  std::lock_guard<std::recursive_mutex> lock(tspice_backend_node::g_cspice_mutex);
   char err[tspice_backend_node::kErrMaxBytes] = {};
   int handle = 0;
   if (!DafSuccess(env, tspice_dafgh(&handle, err, sizeof(err)), "dafgh", err)) return env.Undefined();
@@ -545,7 +545,7 @@ static Napi::Value Dafgn(const Napi::CallbackInfo& info) {
   int32_t namlen = 0;
   if (!ReadInt32Checked(env, info[1], "namlen", &namlen)) return env.Undefined();
   namlen = std::min<int32_t>(namlen, TSPICE_DAF_NAME_BYTES);
-  std::lock_guard<std::mutex> lock(tspice_backend_node::g_cspice_mutex);
+  std::lock_guard<std::recursive_mutex> lock(tspice_backend_node::g_cspice_mutex);
   char err[tspice_backend_node::kErrMaxBytes] = {};
   char out[TSPICE_DAF_NAME_BYTES] = {};
   if (!DafSuccess(env, tspice_dafgn(handle, namlen, out, err, sizeof(err)), "dafgn", err)) return env.Undefined();
@@ -560,7 +560,7 @@ static Napi::Value Dafgs(const Napi::CallbackInfo& info) {
   if (!DafArgs(info, 1)) return env.Undefined();
   int32_t handle = 0;
   if (!ReadInt32Checked(env, info[0], "DAF handle", &handle)) return env.Undefined();
-  std::lock_guard<std::mutex> lock(tspice_backend_node::g_cspice_mutex);
+  std::lock_guard<std::recursive_mutex> lock(tspice_backend_node::g_cspice_mutex);
   char err[tspice_backend_node::kErrMaxBytes] = {};
   unsigned char out[TSPICE_DAF_SUMMARY_BYTES] = {};
   int length = 0;
@@ -575,7 +575,7 @@ static Napi::Value Dafhsf(const Napi::CallbackInfo& info) {
   if (!DafArgs(info, 1)) return env.Undefined();
   int32_t handle = 0;
   if (!ReadInt32Checked(env, info[0], "DAF handle", &handle)) return env.Undefined();
-  std::lock_guard<std::mutex> lock(tspice_backend_node::g_cspice_mutex);
+  std::lock_guard<std::recursive_mutex> lock(tspice_backend_node::g_cspice_mutex);
   char err[tspice_backend_node::kErrMaxBytes] = {};
   int nd = 0, ni = 0;
   if (!DafSuccess(env, tspice_dafhsf(handle, &nd, &ni, err, sizeof(err)), "dafhsf", err)) return env.Undefined();
@@ -608,7 +608,7 @@ static Napi::Value Dafopw(const Napi::CallbackInfo& info) {
     ThrowSpiceError(Napi::RangeError::New(env, "DAF path exceeds signed byte count"));
     return env.Undefined();
   }
-  std::lock_guard<std::mutex> lock(tspice_backend_node::g_cspice_mutex);
+  std::lock_guard<std::recursive_mutex> lock(tspice_backend_node::g_cspice_mutex);
   char err[tspice_backend_node::kErrMaxBytes] = {};
   int handle = 0;
   if (!DafSuccess(env, tspice_dafopw(path.c_str(), &handle, err, sizeof(err)), "dafopw", err)) return env.Undefined();
@@ -624,7 +624,7 @@ static Napi::Number Dafopr(const Napi::CallbackInfo& info) {
 
   const std::string path = info[0].As<Napi::String>().Utf8Value();
 
-  std::lock_guard<std::mutex> lock(tspice_backend_node::g_cspice_mutex);
+  std::lock_guard lock(tspice_backend_node::g_cspice_mutex);
   char err[tspice_backend_node::kErrMaxBytes];
   int handle = 0;
   const int code = tspice_dafopr(path.c_str(), &handle, err, (int)sizeof(err));
@@ -652,7 +652,7 @@ static void Dafcls(const Napi::CallbackInfo& info) {
     return;
   }
 
-  std::lock_guard<std::mutex> lock(tspice_backend_node::g_cspice_mutex);
+  std::lock_guard lock(tspice_backend_node::g_cspice_mutex);
   char err[tspice_backend_node::kErrMaxBytes];
   const int code = tspice_dafcls(handle, err, (int)sizeof(err));
   if (code != 0) {
@@ -673,7 +673,7 @@ static void Dafbfs(const Napi::CallbackInfo& info) {
     return;
   }
 
-  std::lock_guard<std::mutex> lock(tspice_backend_node::g_cspice_mutex);
+  std::lock_guard lock(tspice_backend_node::g_cspice_mutex);
   char err[tspice_backend_node::kErrMaxBytes];
   const int code = tspice_dafbfs(handle, err, (int)sizeof(err));
   if (code != 0) {
@@ -694,7 +694,7 @@ static Napi::Boolean Daffna(const Napi::CallbackInfo& info) {
     return Napi::Boolean::New(env, false);
   }
 
-  std::lock_guard<std::mutex> lock(tspice_backend_node::g_cspice_mutex);
+  std::lock_guard lock(tspice_backend_node::g_cspice_mutex);
   char err[tspice_backend_node::kErrMaxBytes];
   int found = 0;
   const int code = tspice_daffna(handle, &found, err, (int)sizeof(err));
@@ -793,7 +793,7 @@ static Napi::Value Dasac(const Napi::CallbackInfo &info) {
   }
   if (length)
     std::memcpy(data.get(), view.Data(), length);
-  std::lock_guard<std::mutex> lock(tspice_backend_node::g_cspice_mutex);
+  std::lock_guard<std::recursive_mutex> lock(tspice_backend_node::g_cspice_mutex);
   DasCommentSuccess(env,
                     tspice_dasac(handle, rows, width, length ? data.get() : &sentinel,
                                  static_cast<int>(length), err, sizeof(err)),
@@ -807,7 +807,7 @@ static Napi::Value Dasdc(const Napi::CallbackInfo &info) {
   if (!DasCommentArgs(info, 1) || !ReadInt32Checked(env, info[0], "handle", &handle))
     return env.Undefined();
   char err[tspice_backend_node::kErrMaxBytes] = {};
-  std::lock_guard<std::mutex> lock(tspice_backend_node::g_cspice_mutex);
+  std::lock_guard<std::recursive_mutex> lock(tspice_backend_node::g_cspice_mutex);
   DasCommentSuccess(env, tspice_dasdc(handle, err, sizeof(err)), "dasdc", err);
   return env.Undefined();
 }
@@ -830,7 +830,7 @@ static Napi::Value Dasec(const Napi::CallbackInfo &info) {
   }
   int n = 0, done = 0;
   char err[tspice_backend_node::kErrMaxBytes] = {};
-  std::lock_guard<std::mutex> lock(tspice_backend_node::g_cspice_mutex);
+  std::lock_guard<std::recursive_mutex> lock(tspice_backend_node::g_cspice_mutex);
   if (!DasCommentSuccess(
           env,
           tspice_dasec(handle, rows, width, data.get(), static_cast<int>(size), &n, &done, err, sizeof(err)),
@@ -1354,7 +1354,7 @@ static Napi::Number Dasopr(const Napi::CallbackInfo& info) {
 
   const std::string path = info[0].As<Napi::String>().Utf8Value();
 
-  std::lock_guard<std::mutex> lock(tspice_backend_node::g_cspice_mutex);
+  std::lock_guard lock(tspice_backend_node::g_cspice_mutex);
   char err[tspice_backend_node::kErrMaxBytes];
   int handle = 0;
   const int code = tspice_dasopr(path.c_str(), &handle, err, (int)sizeof(err));
@@ -1382,7 +1382,7 @@ static void Dascls(const Napi::CallbackInfo& info) {
     return;
   }
 
-  std::lock_guard<std::mutex> lock(tspice_backend_node::g_cspice_mutex);
+  std::lock_guard lock(tspice_backend_node::g_cspice_mutex);
   char err[tspice_backend_node::kErrMaxBytes];
   const int code = tspice_dascls(handle, err, (int)sizeof(err));
   if (code != 0) {
@@ -1403,7 +1403,7 @@ static void Dlacls(const Napi::CallbackInfo& info) {
     return;
   }
 
-  std::lock_guard<std::mutex> lock(tspice_backend_node::g_cspice_mutex);
+  std::lock_guard lock(tspice_backend_node::g_cspice_mutex);
   char err[tspice_backend_node::kErrMaxBytes];
   const int code = tspice_dlacls(handle, err, (int)sizeof(err));
   if (code != 0) {
@@ -1433,7 +1433,7 @@ static Napi::Number Dlaopn(const Napi::CallbackInfo& info) {
     return Napi::Number::New(env, 0);
   }
 
-  std::lock_guard<std::mutex> lock(tspice_backend_node::g_cspice_mutex);
+  std::lock_guard lock(tspice_backend_node::g_cspice_mutex);
   char err[tspice_backend_node::kErrMaxBytes];
   int handle = 0;
   const int code = tspice_dlaopn(
@@ -1475,7 +1475,7 @@ static Napi::Number Dskopn(const Napi::CallbackInfo& info) {
     return Napi::Number::New(env, 0);
   }
 
-  std::lock_guard<std::mutex> lock(tspice_backend_node::g_cspice_mutex);
+  std::lock_guard lock(tspice_backend_node::g_cspice_mutex);
   char err[tspice_backend_node::kErrMaxBytes];
   int handle = 0;
   const int code = tspice_dskopn(
@@ -1643,7 +1643,7 @@ static Napi::Object Dskmi2(const Napi::CallbackInfo& info) {
   std::vector<int32_t> spaixi;
   spaixi.resize((size_t)spxisz);
 
-  std::lock_guard<std::mutex> lock(tspice_backend_node::g_cspice_mutex);
+  std::lock_guard lock(tspice_backend_node::g_cspice_mutex);
   char err[tspice_backend_node::kErrMaxBytes];
 
   const int code = tspice_dskmi2(
@@ -1871,7 +1871,7 @@ static void Dskw02(const Napi::CallbackInfo& info) {
     }
   }
 
-  std::lock_guard<std::mutex> lock(tspice_backend_node::g_cspice_mutex);
+  std::lock_guard lock(tspice_backend_node::g_cspice_mutex);
   char err[tspice_backend_node::kErrMaxBytes];
 
   const int code = tspice_dskw02(
@@ -1918,7 +1918,7 @@ static Napi::Object Dlabbs(const Napi::CallbackInfo& info) {
     return Napi::Object::New(env);
   }
 
-  std::lock_guard<std::mutex> lock(tspice_backend_node::g_cspice_mutex);
+  std::lock_guard<std::recursive_mutex> lock(tspice_backend_node::g_cspice_mutex);
   char err[tspice_backend_node::kErrMaxBytes];
   int32_t descr8[8] = {0};
   int32_t found = 0;
@@ -1955,7 +1955,7 @@ static Napi::Object Dlafps(const Napi::CallbackInfo& info) {
     return Napi::Object::New(env);
   }
 
-  std::lock_guard<std::mutex> lock(tspice_backend_node::g_cspice_mutex);
+  std::lock_guard<std::recursive_mutex> lock(tspice_backend_node::g_cspice_mutex);
   char err[tspice_backend_node::kErrMaxBytes];
   int32_t previousDescr8[8] = {0};
   int32_t found = 0;
@@ -1983,7 +1983,7 @@ static void Dlabns(const Napi::CallbackInfo& info) {
   }
   int32_t handle = 0;
   if (!ReadInt32Checked(env, info[0], "handle", &handle)) return;
-  std::lock_guard<std::mutex> lock(tspice_backend_node::g_cspice_mutex);
+  std::lock_guard<std::recursive_mutex> lock(tspice_backend_node::g_cspice_mutex);
   char err[tspice_backend_node::kErrMaxBytes] = {0};
   if (tspice_dlabns(handle, err, sizeof(err))) ThrowSpiceError(env, "dlabns failed", err);
 }
@@ -1996,7 +1996,7 @@ static void Dlaens(const Napi::CallbackInfo& info) {
   }
   int32_t handle = 0;
   if (!ReadInt32Checked(env, info[0], "handle", &handle)) return;
-  std::lock_guard<std::mutex> lock(tspice_backend_node::g_cspice_mutex);
+  std::lock_guard<std::recursive_mutex> lock(tspice_backend_node::g_cspice_mutex);
   char err[tspice_backend_node::kErrMaxBytes] = {0};
   if (tspice_dlaens(handle, err, sizeof(err))) ThrowSpiceError(env, "dlaens failed", err);
 }
@@ -2014,7 +2014,7 @@ static Napi::Object Dlabfs(const Napi::CallbackInfo& info) {
     return Napi::Object::New(env);
   }
 
-  std::lock_guard<std::mutex> lock(tspice_backend_node::g_cspice_mutex);
+  std::lock_guard lock(tspice_backend_node::g_cspice_mutex);
   char err[tspice_backend_node::kErrMaxBytes];
   int32_t descr8[8] = {0};
   int32_t found = 0;
@@ -2051,7 +2051,7 @@ static Napi::Object Dlafns(const Napi::CallbackInfo& info) {
     return Napi::Object::New(env);
   }
 
-  std::lock_guard<std::mutex> lock(tspice_backend_node::g_cspice_mutex);
+  std::lock_guard lock(tspice_backend_node::g_cspice_mutex);
   char err[tspice_backend_node::kErrMaxBytes];
   int32_t nextDescr8[8] = {0};
   int32_t found = 0;

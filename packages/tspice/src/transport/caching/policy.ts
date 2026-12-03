@@ -5,6 +5,7 @@ const DEFAULT_UNSAFE_NO_STORE_OPS = Object.freeze([
   // binary payloads, and caching them can break correctness by skipping
   // side-effects.
   // Error policy, diagnostics, and traceback share mutable toolkit state.
+  "raw.erract",
   "raw.errdev",
   "raw.errprt",
   "raw.trcoff",
@@ -62,6 +63,13 @@ const DEFAULT_UNSAFE_NO_STORE_OPS = Object.freeze([
   "raw.edterm",
   "raw.furnsh",
   "raw.unload",
+  // GF interrupt state and progress reports are observable across calls.
+  "raw.gfbail",
+  "raw.gfclrh",
+  "raw.gfinth",
+  "raw.gfrepu",
+  "raw.gfrepi",
+  "raw.gfrepf",
   "raw.kclear",
   // Every streaming operation changes the state of the open DAF writer.
   "raw.spk14b",
@@ -98,6 +106,24 @@ const DEFAULT_UNSAFE_NO_STORE_OPS = Object.freeze([
   "raw.termpt",
   "raw.dskgtl",
   "raw.dskstl",
+  // Each visibility search overwrites a live result window.
+  "raw.gfpa",
+  "raw.gfposc",
+  "raw.gfrr",
+  "raw.gfsntc",
+  "raw.gfsubc",
+  "raw.gfilum",
+  "raw.udf",
+  "raw.uddf",
+  "raw.uddc",
+  "raw.gfudb",
+  "raw.gfuds",
+  "raw.gfevnt",
+  "raw.gffove",
+  "raw.gfocce",
+  "raw.gfoclt",
+  "raw.gfrfov",
+  "raw.gftfov",
 ]) satisfies readonly string[];
 
 const DEFAULT_UNSAFE_NO_STORE_OPS_LOOKUP: Readonly<Record<string, true>> =

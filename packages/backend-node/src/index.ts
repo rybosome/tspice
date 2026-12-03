@@ -53,6 +53,7 @@ export function createNodeBackend(): SpiceBackend & { kind: "node" } {
     windows: new Set<number>(),
   };
   const spk14Degrees = new Map<SpiceHandle, number>();
+  const interrupt = { claimed: false };
   const timeApi = createTimeApi(native);
   const fileIoApi = createFileIoApi(native, spiceHandles, stager, outputs);
 
@@ -79,7 +80,7 @@ export function createNodeBackend(): SpiceBackend & { kind: "node" } {
         spk14Degrees,
       ),
       ...createGeometryApi(native),
-      ...createGeometryGfApi(native),
+      ...createGeometryGfApi(native, interrupt),
       ...createStringsApi(native),
       ...createCoordsVectorsApi(native),
       ...fileIoApi,
@@ -197,6 +198,15 @@ export function createNodeBackend(): SpiceBackend & { kind: "node" } {
           }
         } catch (err) {
           errors.push(err);
+        }
+      }
+
+      if (interrupt.claimed) {
+        try {
+          native.releaseGfInterrupt();
+          interrupt.claimed = false;
+        } catch (error) {
+          errors.push(error);
         }
       }
 

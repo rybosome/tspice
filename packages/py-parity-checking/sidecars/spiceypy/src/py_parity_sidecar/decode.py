@@ -409,6 +409,7 @@ from .models import (
     StepFileIoGetfat,
     StepErrorChkin,
     StepErrorChkout,
+    StepErrorErract,
     StepErrorErrdev,
     StepErrorErrprt,
     StepErrorTrcoff,
@@ -523,10 +524,29 @@ from .models import (
     StepGeometrySincpt,
     StepGeometrySubpnt,
     StepGeometrySubslr,
+    StepGeometryGfUdf,
+    StepGeometryGfUddc,
+    StepGeometryGfUddf,
+    StepGeometryGfGfudb,
+    StepGeometryGfGfuds,
     StepGeometryGfGfdist,
     StepGeometryGfGfrefn,
+    StepGeometryGfGfbail,
+    StepGeometryGfGfclrh,
+    StepGeometryGfGfinth,
+    StepGeometryGfGfrepu,
     StepGeometryGfGfrepf,
     StepGeometryGfGfrepi,
+    StepGeometryGfConfigured,
+    StepGeometryGfGfoclt,
+    StepGeometryGfGfrfov,
+    StepGeometryGfGftfov,
+    StepGeometryGfGfpa,
+    StepGeometryGfGfposc,
+    StepGeometryGfGfrr,
+    StepGeometryGfGfsntc,
+    StepGeometryGfGfsubc,
+    StepGeometryGfGfilum,
     StepGeometryGfGfsep,
     StepGeometryGfGfsstp,
     StepGeometryGfGfstep,
@@ -4208,6 +4228,14 @@ def _decode_step(raw_step: Any) -> WorkflowStep:
                 plates=_expect_int_list(step.get("plates"), label="file-io.dskw02.plates"),
                 spaixId=_expect_string(step.get("spaixId"), label="file-io.dskw02.spaixId"),
             )
+        case "error.erract":
+            operation = _expect_string(step.get("operation"), label="erract.operation")
+            if operation == "GET":
+                capacity = step.get("capacity")
+                return StepErrorErract(op=op, operation=operation, capacity=None if capacity is None else _expect_int(capacity, label="erract.capacity"))
+            if operation == "SET":
+                return StepErrorErract(op=op, operation=operation, value=_expect_string(step.get("value"), label="erract.value"))
+            raise ValueError("Invalid erract operation")
         case "error.errdev":
             operation = _expect_string(step.get("operation"), label="errdev.operation")
             if operation == "GET":
@@ -5845,8 +5873,200 @@ def _decode_step(raw_step: Any) -> WorkflowStep:
                 endmss=_expect_string(step.get("endmss"), label="geometry-gf.gfrepi.endmss"),
             )
 
+        case "geometry-gf.gfbail":
+            return StepGeometryGfGfbail(op=op,
+            )
+        case "geometry-gf.gfclrh":
+            return StepGeometryGfGfclrh(op=op,
+            )
+        case "geometry-gf.gfinth":
+            return StepGeometryGfGfinth(op=op,
+                sigcode=_expect_int(step.get("sigcode"),label="geometry-gf.gfinth.sigcode"),
+            )
+        case "geometry-gf.gfrepu":
+            return StepGeometryGfGfrepu(op=op,
+                ivbeg=_expect_number(step.get("ivbeg"),label="geometry-gf.gfrepu.ivbeg"),
+                ivend=_expect_number(step.get("ivend"),label="geometry-gf.gfrepu.ivend"),
+                time=_expect_number(step.get("time"),label="geometry-gf.gfrepu.time"),
+            )
         case "geometry-gf.gfrepf":
             return StepGeometryGfGfrepf(op=op)
+
+        case "geometry-gf.gfevnt" | "geometry-gf.gffove" | "geometry-gf.gfocce":
+            search = step.get("search")
+            if not isinstance(search, dict):
+                raise ValueError("Expected a configured Geometry Finder search")
+            bail_after = step.get("bailAfter")
+            maximum = step.get("resultMaxIntervals")
+            return StepGeometryGfConfigured(
+                op=op, search=search,
+                stepSeconds=_expect_number(step.get("stepSeconds"), label="configured GF step"),
+                cnfineWindowId=_expect_string(step.get("cnfineWindowId"), label="configured GF confinement"),
+                resultWindowId=_expect_string(step.get("resultWindowId"), label="configured GF result"),
+                resultMaxIntervals=None if maximum is None else _expect_int(maximum, label="configured GF maximum"),
+                bailAfter=None if bail_after is None else _expect_int(bail_after, label="configured GF bail"),
+            )
+        case "geometry-gf.gfoclt":
+            return StepGeometryGfGfoclt(
+                op=op,
+                occtyp=_expect_string(step.get("occtyp"), label="geometry-gf.gfoclt.occtyp"),
+                front=_expect_string(step.get("front"), label="geometry-gf.gfoclt.front"),
+                fshape=_expect_string(step.get("fshape"), label="geometry-gf.gfoclt.fshape"),
+                fframe=_expect_string(step.get("fframe"), label="geometry-gf.gfoclt.fframe"),
+                back=_expect_string(step.get("back"), label="geometry-gf.gfoclt.back"),
+                bshape=_expect_string(step.get("bshape"), label="geometry-gf.gfoclt.bshape"),
+                bframe=_expect_string(step.get("bframe"), label="geometry-gf.gfoclt.bframe"),
+                abcorr=_expect_string(step.get("abcorr"), label="geometry-gf.gfoclt.abcorr"),
+                obsrvr=_expect_string(step.get("obsrvr"), label="geometry-gf.gfoclt.obsrvr"),
+                step=_expect_number(step.get("step"), label="geometry-gf.gfoclt.step"),
+                cnfineWindowId=_expect_string(step.get("cnfineWindowId"), label="geometry-gf.gfoclt.cnfineWindowId"),
+                resultWindowId=_expect_string(step.get("resultWindowId"), label="geometry-gf.gfoclt.resultWindowId"),
+                resultMaxIntervals=(_expect_int(step["resultMaxIntervals"], label="resultMaxIntervals") if step.get("resultMaxIntervals") is not None else None),
+            )
+
+        case "geometry-gf.gfrfov":
+            return StepGeometryGfGfrfov(
+                op=op,
+                inst=_expect_string(step.get("inst"), label="geometry-gf.gfrfov.inst"),
+                raydir=_expect_vec3(step.get("raydir"), label="geometry-gf.gfrfov.raydir"),
+                rframe=_expect_string(step.get("rframe"), label="geometry-gf.gfrfov.rframe"),
+                abcorr=_expect_string(step.get("abcorr"), label="geometry-gf.gfrfov.abcorr"),
+                obsrvr=_expect_string(step.get("obsrvr"), label="geometry-gf.gfrfov.obsrvr"),
+                step=_expect_number(step.get("step"), label="geometry-gf.gfrfov.step"),
+                cnfineWindowId=_expect_string(step.get("cnfineWindowId"), label="geometry-gf.gfrfov.cnfineWindowId"),
+                resultWindowId=_expect_string(step.get("resultWindowId"), label="geometry-gf.gfrfov.resultWindowId"),
+                resultMaxIntervals=(_expect_int(step["resultMaxIntervals"], label="resultMaxIntervals") if step.get("resultMaxIntervals") is not None else None),
+            )
+
+        case "geometry-gf.gftfov":
+            return StepGeometryGfGftfov(
+                op=op,
+                inst=_expect_string(step.get("inst"), label="geometry-gf.gftfov.inst"),
+                target=_expect_string(step.get("target"), label="geometry-gf.gftfov.target"),
+                tshape=_expect_string(step.get("tshape"), label="geometry-gf.gftfov.tshape"),
+                tframe=_expect_string(step.get("tframe"), label="geometry-gf.gftfov.tframe"),
+                abcorr=_expect_string(step.get("abcorr"), label="geometry-gf.gftfov.abcorr"),
+                obsrvr=_expect_string(step.get("obsrvr"), label="geometry-gf.gftfov.obsrvr"),
+                step=_expect_number(step.get("step"), label="geometry-gf.gftfov.step"),
+                cnfineWindowId=_expect_string(step.get("cnfineWindowId"), label="geometry-gf.gftfov.cnfineWindowId"),
+                resultWindowId=_expect_string(step.get("resultWindowId"), label="geometry-gf.gftfov.resultWindowId"),
+                resultMaxIntervals=(_expect_int(step["resultMaxIntervals"], label="resultMaxIntervals") if step.get("resultMaxIntervals") is not None else None),
+            )
+
+        case "geometry-gf.gfpa":
+            return StepGeometryGfGfpa(
+                op=op,
+                target=_expect_string(step.get("target"), label="geometry-gf.gfpa.target"),
+                illmn=_expect_string(step.get("illmn"), label="geometry-gf.gfpa.illmn"),
+                abcorr=_expect_string(step.get("abcorr"), label="geometry-gf.gfpa.abcorr"),
+                obsrvr=_expect_string(step.get("obsrvr"), label="geometry-gf.gfpa.obsrvr"),
+                relate=_expect_string(step.get("relate"), label="geometry-gf.gfpa.relate"),
+                refval=_expect_number(step.get("refval"), label="geometry-gf.gfpa.refval"),
+                adjust=_expect_number(step.get("adjust"), label="geometry-gf.gfpa.adjust"),
+                step=_expect_number(step.get("step"), label="geometry-gf.gfpa.step"),
+                nintvls=_expect_int(step.get("nintvls"), label="geometry-gf.gfpa.nintvls"),
+                cnfineWindowId=_expect_string(step.get("cnfineWindowId"), label="geometry-gf.gfpa.cnfineWindowId"),
+                resultWindowId=_expect_string(step.get("resultWindowId"), label="geometry-gf.gfpa.resultWindowId"),
+                resultMaxIntervals=(_expect_int(step["resultMaxIntervals"], label="resultMaxIntervals") if step.get("resultMaxIntervals") is not None else None),
+            )
+
+        case "geometry-gf.gfposc":
+            return StepGeometryGfGfposc(
+                op=op,
+                target=_expect_string(step.get("target"), label="geometry-gf.gfposc.target"),
+                frame=_expect_string(step.get("frame"), label="geometry-gf.gfposc.frame"),
+                abcorr=_expect_string(step.get("abcorr"), label="geometry-gf.gfposc.abcorr"),
+                obsrvr=_expect_string(step.get("obsrvr"), label="geometry-gf.gfposc.obsrvr"),
+                crdsys=_expect_string(step.get("crdsys"), label="geometry-gf.gfposc.crdsys"),
+                coord=_expect_string(step.get("coord"), label="geometry-gf.gfposc.coord"),
+                relate=_expect_string(step.get("relate"), label="geometry-gf.gfposc.relate"),
+                refval=_expect_number(step.get("refval"), label="geometry-gf.gfposc.refval"),
+                adjust=_expect_number(step.get("adjust"), label="geometry-gf.gfposc.adjust"),
+                step=_expect_number(step.get("step"), label="geometry-gf.gfposc.step"),
+                nintvls=_expect_int(step.get("nintvls"), label="geometry-gf.gfposc.nintvls"),
+                cnfineWindowId=_expect_string(step.get("cnfineWindowId"), label="geometry-gf.gfposc.cnfineWindowId"),
+                resultWindowId=_expect_string(step.get("resultWindowId"), label="geometry-gf.gfposc.resultWindowId"),
+                resultMaxIntervals=(_expect_int(step["resultMaxIntervals"], label="resultMaxIntervals") if step.get("resultMaxIntervals") is not None else None),
+            )
+
+        case "geometry-gf.gfrr":
+            return StepGeometryGfGfrr(
+                op=op,
+                target=_expect_string(step.get("target"), label="geometry-gf.gfrr.target"),
+                abcorr=_expect_string(step.get("abcorr"), label="geometry-gf.gfrr.abcorr"),
+                obsrvr=_expect_string(step.get("obsrvr"), label="geometry-gf.gfrr.obsrvr"),
+                relate=_expect_string(step.get("relate"), label="geometry-gf.gfrr.relate"),
+                refval=_expect_number(step.get("refval"), label="geometry-gf.gfrr.refval"),
+                adjust=_expect_number(step.get("adjust"), label="geometry-gf.gfrr.adjust"),
+                step=_expect_number(step.get("step"), label="geometry-gf.gfrr.step"),
+                nintvls=_expect_int(step.get("nintvls"), label="geometry-gf.gfrr.nintvls"),
+                cnfineWindowId=_expect_string(step.get("cnfineWindowId"), label="geometry-gf.gfrr.cnfineWindowId"),
+                resultWindowId=_expect_string(step.get("resultWindowId"), label="geometry-gf.gfrr.resultWindowId"),
+                resultMaxIntervals=(_expect_int(step["resultMaxIntervals"], label="resultMaxIntervals") if step.get("resultMaxIntervals") is not None else None),
+            )
+
+        case "geometry-gf.gfsntc":
+            return StepGeometryGfGfsntc(
+                op=op,
+                target=_expect_string(step.get("target"), label="geometry-gf.gfsntc.target"),
+                fixref=_expect_string(step.get("fixref"), label="geometry-gf.gfsntc.fixref"),
+                method=_expect_string(step.get("method"), label="geometry-gf.gfsntc.method"),
+                abcorr=_expect_string(step.get("abcorr"), label="geometry-gf.gfsntc.abcorr"),
+                obsrvr=_expect_string(step.get("obsrvr"), label="geometry-gf.gfsntc.obsrvr"),
+                dref=_expect_string(step.get("dref"), label="geometry-gf.gfsntc.dref"),
+                dvec=_expect_vec3(step.get("dvec"), label="geometry-gf.gfsntc.dvec"),
+                crdsys=_expect_string(step.get("crdsys"), label="geometry-gf.gfsntc.crdsys"),
+                coord=_expect_string(step.get("coord"), label="geometry-gf.gfsntc.coord"),
+                relate=_expect_string(step.get("relate"), label="geometry-gf.gfsntc.relate"),
+                refval=_expect_number(step.get("refval"), label="geometry-gf.gfsntc.refval"),
+                adjust=_expect_number(step.get("adjust"), label="geometry-gf.gfsntc.adjust"),
+                step=_expect_number(step.get("step"), label="geometry-gf.gfsntc.step"),
+                nintvls=_expect_int(step.get("nintvls"), label="geometry-gf.gfsntc.nintvls"),
+                cnfineWindowId=_expect_string(step.get("cnfineWindowId"), label="geometry-gf.gfsntc.cnfineWindowId"),
+                resultWindowId=_expect_string(step.get("resultWindowId"), label="geometry-gf.gfsntc.resultWindowId"),
+                resultMaxIntervals=(_expect_int(step["resultMaxIntervals"], label="resultMaxIntervals") if step.get("resultMaxIntervals") is not None else None),
+            )
+
+        case "geometry-gf.gfsubc":
+            return StepGeometryGfGfsubc(
+                op=op,
+                target=_expect_string(step.get("target"), label="geometry-gf.gfsubc.target"),
+                fixref=_expect_string(step.get("fixref"), label="geometry-gf.gfsubc.fixref"),
+                method=_expect_string(step.get("method"), label="geometry-gf.gfsubc.method"),
+                abcorr=_expect_string(step.get("abcorr"), label="geometry-gf.gfsubc.abcorr"),
+                obsrvr=_expect_string(step.get("obsrvr"), label="geometry-gf.gfsubc.obsrvr"),
+                crdsys=_expect_string(step.get("crdsys"), label="geometry-gf.gfsubc.crdsys"),
+                coord=_expect_string(step.get("coord"), label="geometry-gf.gfsubc.coord"),
+                relate=_expect_string(step.get("relate"), label="geometry-gf.gfsubc.relate"),
+                refval=_expect_number(step.get("refval"), label="geometry-gf.gfsubc.refval"),
+                adjust=_expect_number(step.get("adjust"), label="geometry-gf.gfsubc.adjust"),
+                step=_expect_number(step.get("step"), label="geometry-gf.gfsubc.step"),
+                nintvls=_expect_int(step.get("nintvls"), label="geometry-gf.gfsubc.nintvls"),
+                cnfineWindowId=_expect_string(step.get("cnfineWindowId"), label="geometry-gf.gfsubc.cnfineWindowId"),
+                resultWindowId=_expect_string(step.get("resultWindowId"), label="geometry-gf.gfsubc.resultWindowId"),
+                resultMaxIntervals=(_expect_int(step["resultMaxIntervals"], label="resultMaxIntervals") if step.get("resultMaxIntervals") is not None else None),
+            )
+
+        case "geometry-gf.gfilum":
+            return StepGeometryGfGfilum(
+                op=op,
+                method=_expect_string(step.get("method"), label="geometry-gf.gfilum.method"),
+                angtyp=_expect_string(step.get("angtyp"), label="geometry-gf.gfilum.angtyp"),
+                target=_expect_string(step.get("target"), label="geometry-gf.gfilum.target"),
+                illmn=_expect_string(step.get("illmn"), label="geometry-gf.gfilum.illmn"),
+                fixref=_expect_string(step.get("fixref"), label="geometry-gf.gfilum.fixref"),
+                abcorr=_expect_string(step.get("abcorr"), label="geometry-gf.gfilum.abcorr"),
+                obsrvr=_expect_string(step.get("obsrvr"), label="geometry-gf.gfilum.obsrvr"),
+                spoint=_expect_vec3(step.get("spoint"), label="geometry-gf.gfilum.spoint"),
+                relate=_expect_string(step.get("relate"), label="geometry-gf.gfilum.relate"),
+                refval=_expect_number(step.get("refval"), label="geometry-gf.gfilum.refval"),
+                adjust=_expect_number(step.get("adjust"), label="geometry-gf.gfilum.adjust"),
+                step=_expect_number(step.get("step"), label="geometry-gf.gfilum.step"),
+                nintvls=_expect_int(step.get("nintvls"), label="geometry-gf.gfilum.nintvls"),
+                cnfineWindowId=_expect_string(step.get("cnfineWindowId"), label="geometry-gf.gfilum.cnfineWindowId"),
+                resultWindowId=_expect_string(step.get("resultWindowId"), label="geometry-gf.gfilum.resultWindowId"),
+                resultMaxIntervals=(_expect_int(step["resultMaxIntervals"], label="resultMaxIntervals") if step.get("resultMaxIntervals") is not None else None),
+            )
 
         case "geometry-gf.gfsep":
             return StepGeometryGfGfsep(
@@ -5875,6 +6095,46 @@ def _decode_step(raw_step: Any) -> WorkflowStep:
                 ),
             )
 
+        case "geometry-gf.udf":
+            return StepGeometryGfUdf(op=op,
+                et=_expect_number(step.get("et"),label="geometry-gf.udf.et"),
+                initialValue=(_expect_number(step.get("initialValue"),label="geometry-gf.udf.initialValue") if step.get("initialValue") is not None else None),
+            )
+        case "geometry-gf.uddc":
+            return StepGeometryGfUddc(op=op,
+                scalar=_expect_string(step.get("scalar"),label="geometry-gf.uddc.scalar"),
+                x=_expect_number(step.get("x"),label="geometry-gf.uddc.x"),
+                dx=_expect_number(step.get("dx"),label="geometry-gf.uddc.dx"),
+            )
+        case "geometry-gf.uddf":
+            return StepGeometryGfUddf(op=op,
+                scalar=_expect_string(step.get("scalar"),label="geometry-gf.uddf.scalar"),
+                x=_expect_number(step.get("x"),label="geometry-gf.uddf.x"),
+                dx=_expect_number(step.get("dx"),label="geometry-gf.uddf.dx"),
+            )
+        case "geometry-gf.gfudb":
+            return StepGeometryGfGfudb(op=op,
+                scalar=_expect_string(step.get("scalar"),label="geometry-gf.gfudb.scalar"),
+                predicate=_expect_string(step.get("predicate"),label="geometry-gf.gfudb.predicate"),
+                threshold=_expect_number(step.get("threshold"),label="geometry-gf.gfudb.threshold"),
+                step=_expect_number(step.get("step"),label="geometry-gf.gfudb.step"),
+                cnfineWindowId=_expect_string(step.get("cnfineWindowId"),label="geometry-gf.gfudb.cnfineWindowId"),
+                resultWindowId=_expect_string(step.get("resultWindowId"),label="geometry-gf.gfudb.resultWindowId"),
+                resultMaxIntervals=(_expect_int(step.get("resultMaxIntervals"),label="geometry-gf.gfudb.resultMaxIntervals") if step.get("resultMaxIntervals") is not None else None),
+            )
+        case "geometry-gf.gfuds":
+            return StepGeometryGfGfuds(op=op,
+                scalar=_expect_string(step.get("scalar"),label="geometry-gf.gfuds.scalar"),
+                conditionDx=_expect_number(step.get("conditionDx"),label="geometry-gf.gfuds.conditionDx"),
+                relate=_expect_string(step.get("relate"),label="geometry-gf.gfuds.relate"),
+                refval=_expect_number(step.get("refval"),label="geometry-gf.gfuds.refval"),
+                adjust=_expect_number(step.get("adjust"),label="geometry-gf.gfuds.adjust"),
+                step=_expect_number(step.get("step"),label="geometry-gf.gfuds.step"),
+                nintvls=_expect_int(step.get("nintvls"),label="geometry-gf.gfuds.nintvls"),
+                cnfineWindowId=_expect_string(step.get("cnfineWindowId"),label="geometry-gf.gfuds.cnfineWindowId"),
+                resultWindowId=_expect_string(step.get("resultWindowId"),label="geometry-gf.gfuds.resultWindowId"),
+                resultMaxIntervals=(_expect_int(step.get("resultMaxIntervals"),label="geometry-gf.gfuds.resultMaxIntervals") if step.get("resultMaxIntervals") is not None else None),
+            )
         case "geometry-gf.gfdist":
             return StepGeometryGfGfdist(
                 op=op,

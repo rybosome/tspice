@@ -66,7 +66,7 @@ static int tspice_coordinate_invalid_arg(char *err, int errMaxBytes) {
 }
 
 int tspice_cyllat(double radius, double lon, double z, double *out3, char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   if (err && errMaxBytes > 0) err[0] = '\0';
   if (!out3) return tspice_coordinate_invalid_arg(err, errMaxBytes);
   out3[0] = out3[1] = out3[2] = 0.0;
@@ -83,7 +83,7 @@ int tspice_cyllat(double radius, double lon, double z, double *out3, char *err, 
 }
 
 int tspice_cylrec(double radius, double lon, double z, double *out3, char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   if (err && errMaxBytes > 0) err[0] = '\0';
   if (!out3) return tspice_coordinate_invalid_arg(err, errMaxBytes);
   out3[0] = out3[1] = out3[2] = 0.0;
@@ -100,7 +100,7 @@ int tspice_cylrec(double radius, double lon, double z, double *out3, char *err, 
 }
 
 int tspice_cylsph(double radius, double lon, double z, double *out3, char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   if (err && errMaxBytes > 0) err[0] = '\0';
   if (!out3) return tspice_coordinate_invalid_arg(err, errMaxBytes);
   out3[0] = out3[1] = out3[2] = 0.0;
@@ -117,7 +117,7 @@ int tspice_cylsph(double radius, double lon, double z, double *out3, char *err, 
 }
 
 int tspice_latcyl(double radius, double lon, double lat, double *out3, char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   if (err && errMaxBytes > 0) err[0] = '\0';
   if (!out3) return tspice_coordinate_invalid_arg(err, errMaxBytes);
   out3[0] = out3[1] = out3[2] = 0.0;
@@ -134,7 +134,7 @@ int tspice_latcyl(double radius, double lon, double lat, double *out3, char *err
 }
 
 int tspice_latsph(double radius, double lon, double lat, double *out3, char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   if (err && errMaxBytes > 0) err[0] = '\0';
   if (!out3) return tspice_coordinate_invalid_arg(err, errMaxBytes);
   out3[0] = out3[1] = out3[2] = 0.0;
@@ -151,7 +151,7 @@ int tspice_latsph(double radius, double lon, double lat, double *out3, char *err
 }
 
 int tspice_reccyl(const double *rect3, double *out3, char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   if (err && errMaxBytes > 0) err[0] = '\0';
   if (!out3 || !rect3) return tspice_coordinate_invalid_arg(err, errMaxBytes);
   out3[0] = out3[1] = out3[2] = 0.0;
@@ -168,7 +168,7 @@ int tspice_reccyl(const double *rect3, double *out3, char *err, int errMaxBytes)
 }
 
 int tspice_sphcyl(double radius, double colat, double lon, double *out3, char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   if (err && errMaxBytes > 0) err[0] = '\0';
   if (!out3) return tspice_coordinate_invalid_arg(err, errMaxBytes);
   out3[0] = out3[1] = out3[2] = 0.0;
@@ -185,7 +185,7 @@ int tspice_sphcyl(double radius, double colat, double lon, double *out3, char *e
 }
 
 int tspice_sphlat(double radius, double colat, double lon, double *out3, char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   if (err && errMaxBytes > 0) err[0] = '\0';
   if (!out3) return tspice_coordinate_invalid_arg(err, errMaxBytes);
   out3[0] = out3[1] = out3[2] = 0.0;
@@ -211,7 +211,7 @@ static int tspice_basic_vector_invalid_arg(char *err, int errMaxBytes) {
 }
 
 int tspice_vdist(const double *a, const double *b, double *out, char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   if (err && errMaxBytes > 0) err[0] = '\0';
   if (!a || !b || !out) return tspice_basic_vector_invalid_arg(err, errMaxBytes);
   *out = 0.0;
@@ -225,7 +225,7 @@ int tspice_vdist(const double *a, const double *b, double *out, char *err, int e
 }
 
 int tspice_vequ(const double *v, double *out, char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   if (err && errMaxBytes > 0) err[0] = '\0';
   if (!v || !out) return tspice_basic_vector_invalid_arg(err, errMaxBytes);
   out[0] = out[1] = out[2] = 0.0;
@@ -242,7 +242,7 @@ int tspice_vequ(const double *v, double *out, char *err, int errMaxBytes) {
 }
 
 int tspice_vpack(double x, double y, double z, double *out, char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   if (err && errMaxBytes > 0) err[0] = '\0';
   if (!out) return tspice_basic_vector_invalid_arg(err, errMaxBytes);
   out[0] = out[1] = out[2] = 0.0;
@@ -259,7 +259,7 @@ int tspice_vpack(double x, double y, double z, double *out, char *err, int errMa
 }
 
 int tspice_vupack(const double *v, double *out, char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   if (err && errMaxBytes > 0) err[0] = '\0';
   if (!v || !out) return tspice_basic_vector_invalid_arg(err, errMaxBytes);
   out[0] = out[1] = out[2] = 0.0;
@@ -276,7 +276,7 @@ int tspice_vupack(const double *v, double *out, char *err, int errMaxBytes) {
 }
 
 int tspice_vzero(const double *v, int *out, char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   if (err && errMaxBytes > 0) err[0] = '\0';
   if (!v || !out) return tspice_basic_vector_invalid_arg(err, errMaxBytes);
   *out = 0;
@@ -290,7 +290,7 @@ int tspice_vzero(const double *v, int *out, char *err, int errMaxBytes) {
 }
 
 int tspice_unorm(const double *v, double *outUnit3, double *outNorm, char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   if (err && errMaxBytes > 0) err[0] = '\0';
   if (!v || !outUnit3 || !outNorm) return tspice_basic_vector_invalid_arg(err, errMaxBytes);
   outUnit3[0] = outUnit3[1] = outUnit3[2] = 0.0;
@@ -310,7 +310,7 @@ int tspice_unorm(const double *v, double *outUnit3, double *outNorm, char *err, 
 }
 
 int tspice_ucrss(const double *a, const double *b, double *out, char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   if (err && errMaxBytes > 0) err[0] = '\0';
   if (!a || !b || !out) return tspice_basic_vector_invalid_arg(err, errMaxBytes);
   out[0] = out[1] = out[2] = 0.0;
@@ -327,7 +327,7 @@ int tspice_ucrss(const double *a, const double *b, double *out, char *err, int e
 }
 
 int tspice_vsep(const double *a, const double *b, double *out, char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   if (err && errMaxBytes > 0) err[0] = '\0';
   if (!a || !b || !out) return tspice_basic_vector_invalid_arg(err, errMaxBytes);
   *out = 0.0;
@@ -371,7 +371,7 @@ static int tspice_combination_invalid_arg(char *err, int errMaxBytes) {
 }
 
 int tspice_vlcom(double a, const double *v1, double b, const double *v2, double *out, char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   if (err && errMaxBytes > 0) err[0] = '\0';
   if (!v1 || !v2 || !out) return tspice_combination_invalid_arg(err, errMaxBytes);
   out[0] = out[1] = out[2] = 0.0;
@@ -388,7 +388,7 @@ int tspice_vlcom(double a, const double *v1, double b, const double *v2, double 
 }
 
 int tspice_vlcom3(double a, const double *v1, double b, const double *v2, double c, const double *v3, double *out, char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   if (err && errMaxBytes > 0) err[0] = '\0';
   if (!v1 || !v2 || !v3 || !out) return tspice_combination_invalid_arg(err, errMaxBytes);
   out[0] = out[1] = out[2] = 0.0;
@@ -405,7 +405,7 @@ int tspice_vlcom3(double a, const double *v1, double b, const double *v2, double
 }
 
 int tspice_vperp(const double *a, const double *b, double *out, char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   if (err && errMaxBytes > 0) err[0] = '\0';
   if (!a || !b || !out) return tspice_combination_invalid_arg(err, errMaxBytes);
   out[0] = out[1] = out[2] = 0.0;
@@ -422,7 +422,7 @@ int tspice_vperp(const double *a, const double *b, double *out, char *err, int e
 }
 
 int tspice_vproj(const double *a, const double *b, double *out, char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   if (err && errMaxBytes > 0) err[0] = '\0';
   if (!a || !b || !out) return tspice_combination_invalid_arg(err, errMaxBytes);
   out[0] = out[1] = out[2] = 0.0;
@@ -439,7 +439,7 @@ int tspice_vproj(const double *a, const double *b, double *out, char *err, int e
 }
 
 int tspice_vrel(const double *a, const double *b, double *out, char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   if (err && errMaxBytes > 0) err[0] = '\0';
   if (!a || !b || !out) return tspice_combination_invalid_arg(err, errMaxBytes);
   *out = 0.0;
@@ -453,7 +453,7 @@ int tspice_vrel(const double *a, const double *b, double *out, char *err, int er
 }
 
 int tspice_vrotv(const double *v, const double *axis, double theta, double *out, char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   if (err && errMaxBytes > 0) err[0] = '\0';
   if (!v || !axis || !out) return tspice_combination_invalid_arg(err, errMaxBytes);
   out[0] = out[1] = out[2] = 0.0;
@@ -470,7 +470,7 @@ int tspice_vrotv(const double *v, const double *axis, double theta, double *out,
 }
 
 int tspice_rotvec(const double *v, double angle, int axis, double *out, char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   if (err && errMaxBytes > 0) err[0] = '\0';
   if (!v || !out) return tspice_combination_invalid_arg(err, errMaxBytes);
   out[0] = out[1] = out[2] = 0.0;
@@ -487,7 +487,7 @@ int tspice_rotvec(const double *v, double angle, int axis, double *out, char *er
 }
 
 int tspice_vtmv(const double *v1, const double *matrix, const double *v2, double *out, char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   if (err && errMaxBytes > 0) err[0] = '\0';
   if (!v1 || !matrix || !v2 || !out) return tspice_combination_invalid_arg(err, errMaxBytes);
   *out = 0.0;
@@ -512,7 +512,7 @@ static int tspice_convention_invalid_arg(char *err, int errMaxBytes) {
 }
 
 int tspice_azlrec(double range, double az, double el, int azccw, int elplsz, double *out, char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   if (err && errMaxBytes > 0) err[0] = '\0';
   if (!out) return tspice_convention_invalid_arg(err, errMaxBytes);
   out[0] = out[1] = out[2] = 0.0;
@@ -529,7 +529,7 @@ int tspice_azlrec(double range, double az, double el, int azccw, int elplsz, dou
 }
 
 int tspice_recazl(const double *rect, int azccw, int elplsz, double *out, char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   if (err && errMaxBytes > 0) err[0] = '\0';
   if (!rect || !out) return tspice_convention_invalid_arg(err, errMaxBytes);
   out[0] = out[1] = out[2] = 0.0;
@@ -546,7 +546,7 @@ int tspice_recazl(const double *rect, int azccw, int elplsz, double *out, char *
 }
 
 int tspice_pgrrec(const char *body, double lon, double lat, double alt, double re, double f, double *out, char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   if (err && errMaxBytes > 0) err[0] = '\0';
   if (!body || !out) return tspice_convention_invalid_arg(err, errMaxBytes);
   out[0] = out[1] = out[2] = 0.0;
@@ -563,7 +563,7 @@ int tspice_pgrrec(const char *body, double lon, double lat, double alt, double r
 }
 
 int tspice_recpgr(const char *body, const double *rect, double re, double f, double *out, char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   if (err && errMaxBytes > 0) err[0] = '\0';
   if (!body || !rect || !out) return tspice_convention_invalid_arg(err, errMaxBytes);
   out[0] = out[1] = out[2] = 0.0;
@@ -581,7 +581,7 @@ int tspice_recpgr(const char *body, const double *rect, double re, double f, dou
 }
 
 int tspice_radrec(double range, double ra, double dec, double *out, char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   if (err && errMaxBytes > 0) err[0] = '\0';
   if (!out) return tspice_convention_invalid_arg(err, errMaxBytes);
   out[0] = out[1] = out[2] = 0.0;
@@ -598,7 +598,7 @@ int tspice_radrec(double range, double ra, double dec, double *out, char *err, i
 }
 
 int tspice_recrad(const double *rect, double *out, char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   if (err && errMaxBytes > 0) err[0] = '\0';
   if (!rect || !out) return tspice_convention_invalid_arg(err, errMaxBytes);
   out[0] = out[1] = out[2] = 0.0;
@@ -615,7 +615,7 @@ int tspice_recrad(const double *rect, double *out, char *err, int errMaxBytes) {
 }
 
 int tspice_srfrec(int body, double lon, double lat, double *out, char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   if (err && errMaxBytes > 0) err[0] = '\0';
   if (!out) return tspice_convention_invalid_arg(err, errMaxBytes);
   out[0] = out[1] = out[2] = 0.0;
@@ -641,7 +641,7 @@ static int tspice_scalar_math_invalid_arg(const char *message, char *err, int er
 }
 
 int tspice_brcktd(double value, double end1, double end2, double *out, char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   if (err && errMaxBytes > 0) err[0] = '\0';
   if (!out) return tspice_scalar_math_invalid_arg("brcktd() invalid buffer or count", err, errMaxBytes);
   *out = 0;
@@ -655,7 +655,7 @@ int tspice_brcktd(double value, double end1, double end2, double *out, char *err
 }
 
 int tspice_brckti(int value, int end1, int end2, int *out, char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   if (err && errMaxBytes > 0) err[0] = '\0';
   if (!out) return tspice_scalar_math_invalid_arg("brckti() invalid buffer or count", err, errMaxBytes);
   *out = 0;
@@ -669,7 +669,7 @@ int tspice_brckti(int value, int end1, int end2, int *out, char *err, int errMax
 }
 
 int tspice_convrt(double value, const char *inUnit, const char *outUnit, double *out, char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   if (err && errMaxBytes > 0) err[0] = '\0';
   if (!out || !inUnit || !outUnit) return tspice_scalar_math_invalid_arg("convrt() invalid buffer or count", err, errMaxBytes);
   *out = 0;
@@ -684,7 +684,7 @@ int tspice_convrt(double value, const char *inUnit, const char *outUnit, double 
 }
 
 int tspice_sumad(const double *values, int count, double *out, char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   if (err && errMaxBytes > 0) err[0] = '\0';
   if (!out || count < 0 || (count > 0 && !values)) return tspice_scalar_math_invalid_arg("sumad() invalid buffer or count", err, errMaxBytes);
   *out = 0;
@@ -698,7 +698,7 @@ int tspice_sumad(const double *values, int count, double *out, char *err, int er
 }
 
 int tspice_sumai(const int *values, int count, int *out, char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   if (err && errMaxBytes > 0) err[0] = '\0';
   if (!out || count < 0 || (count > 0 && !values)) return tspice_scalar_math_invalid_arg("sumai() invalid buffer or count", err, errMaxBytes);
   *out = 0;
@@ -720,7 +720,7 @@ int tspice_sumai(const int *values, int count, int *out, char *err, int errMaxBy
 }
 
 int tspice_maxd(const double *values, int count, double *out, char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   if (err && errMaxBytes > 0) err[0] = '\0';
   if (!out || count < 0 || (count > 0 && !values) || count > 30) return tspice_scalar_math_invalid_arg("maxd() invalid buffer or count", err, errMaxBytes);
   *out = 0;
@@ -769,7 +769,7 @@ int tspice_maxd(const double *values, int count, double *out, char *err, int err
 }
 
 int tspice_maxi(const int *values, int count, int *out, char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   if (err && errMaxBytes > 0) err[0] = '\0';
   if (!out || count < 0 || (count > 0 && !values) || count > 30) return tspice_scalar_math_invalid_arg("maxi() invalid buffer or count", err, errMaxBytes);
   *out = 0;
@@ -818,7 +818,7 @@ int tspice_maxi(const int *values, int count, int *out, char *err, int errMaxByt
 }
 
 int tspice_mind(const double *values, int count, double *out, char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   if (err && errMaxBytes > 0) err[0] = '\0';
   if (!out || count < 0 || (count > 0 && !values) || count > 30) return tspice_scalar_math_invalid_arg("mind() invalid buffer or count", err, errMaxBytes);
   *out = 0;
@@ -867,7 +867,7 @@ int tspice_mind(const double *values, int count, double *out, char *err, int err
 }
 
 int tspice_mini(const int *values, int count, int *out, char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   if (err && errMaxBytes > 0) err[0] = '\0';
   if (!out || count < 0 || (count > 0 && !values) || count > 30) return tspice_scalar_math_invalid_arg("mini() invalid buffer or count", err, errMaxBytes);
   *out = 0;
@@ -925,7 +925,7 @@ static int tspice_state_derivative_invalid_arg(char *err, int errMaxBytes) {
 }
 
 int tspice_ducrss(const double *a, const double *b, double *out, char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   if (err && errMaxBytes > 0) err[0] = '\0';
   if (!a || !b || !out) return tspice_state_derivative_invalid_arg(err, errMaxBytes);
   SpiceDouble value[6] = {0.0};
@@ -939,7 +939,7 @@ int tspice_ducrss(const double *a, const double *b, double *out, char *err, int 
 }
 
 int tspice_dvcrss(const double *a, const double *b, double *out, char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   if (err && errMaxBytes > 0) err[0] = '\0';
   if (!a || !b || !out) return tspice_state_derivative_invalid_arg(err, errMaxBytes);
   SpiceDouble value[6] = {0.0};
@@ -953,7 +953,7 @@ int tspice_dvcrss(const double *a, const double *b, double *out, char *err, int 
 }
 
 int tspice_dvdot(const double *a, const double *b, double *out, char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   if (err && errMaxBytes > 0) err[0] = '\0';
   if (!a || !b || !out) return tspice_state_derivative_invalid_arg(err, errMaxBytes);
   *out = 0.0;
@@ -967,7 +967,7 @@ int tspice_dvdot(const double *a, const double *b, double *out, char *err, int e
 }
 
 int tspice_dvhat(const double *state, double *out, char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   if (err && errMaxBytes > 0) err[0] = '\0';
   if (!state || !out) return tspice_state_derivative_invalid_arg(err, errMaxBytes);
   SpiceDouble value[6] = {0.0};
@@ -981,7 +981,7 @@ int tspice_dvhat(const double *state, double *out, char *err, int errMaxBytes) {
 }
 
 int tspice_dvnorm(const double *state, double *out, char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   if (err && errMaxBytes > 0) err[0] = '\0';
   if (!state || !out) return tspice_state_derivative_invalid_arg(err, errMaxBytes);
   *out = 0.0;
@@ -995,7 +995,7 @@ int tspice_dvnorm(const double *state, double *out, char *err, int errMaxBytes) 
 }
 
 int tspice_dvsep(const double *a, const double *b, double *out, char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   if (err && errMaxBytes > 0) err[0] = '\0';
   if (!a || !b || !out) return tspice_state_derivative_invalid_arg(err, errMaxBytes);
   *out = 0.0;
@@ -1018,7 +1018,7 @@ static int tspice_polynomial_invalid_arg(char *err, int errMaxBytes) {
 }
 
 int tspice_chbder(const double *cp, int ncoeff, const double x2s[2], double x, int nderiv, double *workspace, double *out, char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   if (err && errMaxBytes > 0) err[0] = '\0';
   if (!cp || !x2s || !workspace || !out || ncoeff <= 0 || nderiv < 0 || nderiv > 715827881 || (size_t)(nderiv + 1) > SIZE_MAX / (3 * sizeof(double)) || (size_t)ncoeff > SIZE_MAX / sizeof(double)) return tspice_polynomial_invalid_arg(err, errMaxBytes);
   double transform[2] = {x2s[0], x2s[1]};
@@ -1031,7 +1031,7 @@ int tspice_chbder(const double *cp, int ncoeff, const double x2s[2], double x, i
 }
 
 int tspice_chbigr(const double *cp, int ncoeff, const double x2s[2], double x, double *outP, double *outIntegral, char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   if (err && errMaxBytes > 0) err[0] = '\0';
   if (!cp || !x2s || !outP || !outIntegral || ncoeff < 0 || (size_t)ncoeff > SIZE_MAX / sizeof(double)) return tspice_polynomial_invalid_arg(err, errMaxBytes);
   chbigr_c((SpiceInt)(ncoeff - 1), cp, x2s, x, outP, outIntegral);
@@ -1043,7 +1043,7 @@ int tspice_chbigr(const double *cp, int ncoeff, const double x2s[2], double x, d
 }
 
 int tspice_chbint(const double *cp, int ncoeff, const double x2s[2], double x, double *outP, double *outDerivative, char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   if (err && errMaxBytes > 0) err[0] = '\0';
   if (!cp || !x2s || !outP || !outDerivative || ncoeff <= 0 || (size_t)ncoeff > SIZE_MAX / sizeof(double)) return tspice_polynomial_invalid_arg(err, errMaxBytes);
   chbint_c(cp, (SpiceInt)(ncoeff - 1), x2s, x, outP, outDerivative);
@@ -1055,7 +1055,7 @@ int tspice_chbint(const double *cp, int ncoeff, const double x2s[2], double x, d
 }
 
 int tspice_chbval(const double *cp, int ncoeff, const double x2s[2], double x, double *out, char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   if (err && errMaxBytes > 0) err[0] = '\0';
   if (!cp || !x2s || !out || ncoeff <= 0 || (size_t)ncoeff > SIZE_MAX / sizeof(double)) return tspice_polynomial_invalid_arg(err, errMaxBytes);
   chbval_c(cp, (SpiceInt)(ncoeff - 1), x2s, x, out);
@@ -1067,7 +1067,7 @@ int tspice_chbval(const double *cp, int ncoeff, const double x2s[2], double x, d
 }
 
 int tspice_polyds(const double *coeffs, int ncoeff, int nderiv, double t, double *out, char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   if (err && errMaxBytes > 0) err[0] = '\0';
   if (!coeffs || !out || ncoeff < 0 || nderiv > 2147483646 || (nderiv >= 0 && (size_t)(nderiv + 1) > SIZE_MAX / sizeof(double)) || (size_t)ncoeff > SIZE_MAX / sizeof(double)) return tspice_polynomial_invalid_arg(err, errMaxBytes);
   polyds_c(coeffs, (SpiceInt)(ncoeff - 1), (SpiceInt)nderiv, t, out);
@@ -1079,7 +1079,7 @@ int tspice_polyds(const double *coeffs, int ncoeff, int nderiv, double t, double
 }
 
 int tspice_rquad(double a, double b, double c, double root1[2], double root2[2], char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   if (err && errMaxBytes > 0) err[0] = '\0';
   if (!root1 || !root2) return tspice_polynomial_invalid_arg(err, errMaxBytes);
   rquad_c(a, b, c, root1, root2);
@@ -1100,7 +1100,7 @@ static int tspice_interpolation_invalid_arg(char *err, int errMaxBytes) {
 }
 
 int tspice_hrmesp(int n, double first, double step, const double *yvals, double x, double *outF, double *outDerivative, char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   if (err && errMaxBytes > 0) err[0] = '\0';
   // CSPICE allocates 32*n bytes through a signed32 byte count.
   if (!yvals || !outF || !outDerivative || n < 0 || n > 67108863 || (size_t)n > SIZE_MAX / (4 * sizeof(double))) return tspice_interpolation_invalid_arg(err, errMaxBytes);
@@ -1113,7 +1113,7 @@ int tspice_hrmesp(int n, double first, double step, const double *yvals, double 
 }
 
 int tspice_hrmint(int n, const double *xvals, const double *yvals, double x, double *work, double *outF, double *outDerivative, char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   if (err && errMaxBytes > 0) err[0] = '\0';
   // Keep unreduced translated index (2*n-1)+4*n within signed32.
   if (!xvals || !yvals || !work || !outF || !outDerivative || n < 0 || n > 357913941 || (size_t)n > SIZE_MAX / (4 * sizeof(double))) return tspice_interpolation_invalid_arg(err, errMaxBytes);
@@ -1126,7 +1126,7 @@ int tspice_hrmint(int n, const double *xvals, const double *yvals, double x, dou
 }
 
 int tspice_lgresp(int n, double first, double step, const double *yvals, double x, double *out, char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   if (err && errMaxBytes > 0) err[0] = '\0';
   // CSPICE allocates 8*n bytes through a signed32 byte count.
   if (!yvals || !out || n < 0 || n > 268435455 || (size_t)n > SIZE_MAX / (1 * sizeof(double))) return tspice_interpolation_invalid_arg(err, errMaxBytes);
@@ -1139,7 +1139,7 @@ int tspice_lgresp(int n, double first, double step, const double *yvals, double 
 }
 
 int tspice_lgrind(int n, const double *xvals, const double *yvals, double *work, double x, double *outP, double *outDerivative, char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   if (err && errMaxBytes > 0) err[0] = '\0';
   // Keep unreduced translated index i+2*n (i<=n) within signed32.
   if (!xvals || !yvals || !work || !outP || !outDerivative || n < 0 || n > 715827882 || (size_t)n > SIZE_MAX / (2 * sizeof(double))) return tspice_interpolation_invalid_arg(err, errMaxBytes);
@@ -1152,7 +1152,7 @@ int tspice_lgrind(int n, const double *xvals, const double *yvals, double *work,
 }
 
 int tspice_lgrint(int n, const double *xvals, const double *yvals, double x, double *out, char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   if (err && errMaxBytes > 0) err[0] = '\0';
   // CSPICE allocates 8*n bytes through a signed32 byte count.
   if (!xvals || !yvals || !out || n < 0 || n > 268435455 || (size_t)n > SIZE_MAX / (1 * sizeof(double))) return tspice_interpolation_invalid_arg(err, errMaxBytes);
@@ -1165,7 +1165,7 @@ int tspice_lgrint(int n, const double *xvals, const double *yvals, double x, dou
 }
 
 int tspice_qderiv(int n, const double *f0, const double *f2, double delta, double *out, char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   if (err && errMaxBytes > 0) err[0] = '\0';
   // Avoid overflow of the translated vlcomg inclusive loop counter.
   if (!f0 || !f2 || !out || n < 1 || n > 2147483646 || (size_t)n > SIZE_MAX / (1 * sizeof(double))) return tspice_interpolation_invalid_arg(err, errMaxBytes);
@@ -1188,7 +1188,7 @@ static int InvalidStorageBuffer(char *err, int errMaxBytes) {
 
 int tspice_clearc(
     int ndim, int arrlen, unsigned char *bytes, int length, char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   if (err && errMaxBytes > 0) err[0] = '\0';
   // With positive count, CSPICE diagnoses widths below two before writing.
   if (!bytes || length < 0 || (ndim > 0 && arrlen >= 2 && ndim > length / arrlen)) {
@@ -1204,7 +1204,7 @@ int tspice_clearc(
 
 int tspice_cleard(
     int ndim, double *values, int length, char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   if (err && errMaxBytes > 0) err[0] = '\0';
   if (!values || length < 0 || ndim > length || (size_t)length > SIZE_MAX / sizeof(double)) {
     return InvalidStorageBuffer(err, errMaxBytes);
@@ -1219,7 +1219,7 @@ int tspice_cleard(
 
 int tspice_cleari(
     int ndim, int *values, int length, char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   if (err && errMaxBytes > 0) err[0] = '\0';
   if (!values || length < 0 || ndim > length || (size_t)length > SIZE_MAX / sizeof(int)) {
     return InvalidStorageBuffer(err, errMaxBytes);
@@ -1234,7 +1234,7 @@ int tspice_cleari(
 
 int tspice_filld(
     double value, int ndim, double *values, int length, char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   if (err && errMaxBytes > 0) err[0] = '\0';
   if (!values || length < 0 || ndim > length || (size_t)length > SIZE_MAX / sizeof(double)) {
     return InvalidStorageBuffer(err, errMaxBytes);
@@ -1249,7 +1249,7 @@ int tspice_filld(
 
 int tspice_filli(
     int value, int ndim, int *values, int length, char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   if (err && errMaxBytes > 0) err[0] = '\0';
   if (!values || length < 0 || ndim > length || (size_t)length > SIZE_MAX / sizeof(int)) {
     return InvalidStorageBuffer(err, errMaxBytes);
@@ -1264,7 +1264,7 @@ int tspice_filli(
 
 int tspice_moved(
     const double *source, int sourceLength, int ndim, double *destination, int destinationLength, char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   if (err && errMaxBytes > 0) err[0] = '\0';
   // The pinned MOVED macro converts ndim to an unsigned memmove byte count.
   if (!source || !destination || ndim < 0 || ndim > sourceLength || ndim > destinationLength ||
@@ -1289,7 +1289,7 @@ static int tspice_fixed_matrix_invalid_arg(char *err, int errMaxBytes) {
 }
 
 int tspice_eul2m(double angle3, double angle2, double angle1, int axis3, int axis2, int axis1, double *r, char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   if (err && errMaxBytes > 0) err[0] = 0;
   if (!r) return tspice_fixed_matrix_invalid_arg(err, errMaxBytes);
   /* N0067 eul2m_c transposes a private matrix even when EUL2M fails
@@ -1307,7 +1307,7 @@ int tspice_eul2m(double angle3, double angle2, double angle1, int axis3, int axi
 }
 
 int tspice_m2eul(const double * m, int axis3, int axis2, int axis1, double *angle3, double *angle2, double *angle1, char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   if (err && errMaxBytes > 0) err[0] = 0;
   if (!m || !angle3 || !angle2 || !angle1) return tspice_fixed_matrix_invalid_arg(err, errMaxBytes);
   SpiceDouble matrix[3][3];
@@ -1318,7 +1318,7 @@ int tspice_m2eul(const double * m, int axis3, int axis2, int axis1, double *angl
 }
 
 int tspice_m2q(const double * m, double *q, char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   if (err && errMaxBytes > 0) err[0] = 0;
   if (!m || !q) return tspice_fixed_matrix_invalid_arg(err, errMaxBytes);
   SpiceDouble matrix[3][3];
@@ -1329,7 +1329,7 @@ int tspice_m2q(const double * m, double *q, char *err, int errMaxBytes) {
 }
 
 int tspice_q2m(const double * q, double *r, char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   if (err && errMaxBytes > 0) err[0] = 0;
   if (!q || !r) return tspice_fixed_matrix_invalid_arg(err, errMaxBytes);
   SpiceDouble result[3][3] = {{0}};
@@ -1340,7 +1340,7 @@ int tspice_q2m(const double * q, double *r, char *err, int errMaxBytes) {
 }
 
 int tspice_qxq(const double * q1, const double * q2, double *qout, char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   if (err && errMaxBytes > 0) err[0] = 0;
   if (!q1 || !q2 || !qout) return tspice_fixed_matrix_invalid_arg(err, errMaxBytes);
   qxq_c(q1, q2, qout);
@@ -1349,7 +1349,7 @@ int tspice_qxq(const double * q1, const double * q2, double *qout, char *err, in
 }
 
 int tspice_qdq2av(const double * q, const double * dq, double *av, char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   if (err && errMaxBytes > 0) err[0] = 0;
   if (!q || !dq || !av) return tspice_fixed_matrix_invalid_arg(err, errMaxBytes);
   qdq2av_c(q, dq, av);
@@ -1358,7 +1358,7 @@ int tspice_qdq2av(const double * q, const double * dq, double *av, char *err, in
 }
 
 int tspice_raxisa(const double * m, double *axis, double *angle, char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   if (err && errMaxBytes > 0) err[0] = 0;
   if (!m || !axis || !angle) return tspice_fixed_matrix_invalid_arg(err, errMaxBytes);
   SpiceDouble matrix[3][3];
@@ -1470,7 +1470,7 @@ static int check_geodetic_surface(double x, double y, double z, double re, doubl
 }
 
 int tspice_dazldr(double x, double y, double z, int azccw, int elplsz, double *out, char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   tspice_clear_error(err, errMaxBytes);
   if (jacobian_status(err, errMaxBytes)) return 1;
   if (!out) return jacobian_invalid(err, errMaxBytes, "Missing Jacobian storage");
@@ -1482,7 +1482,7 @@ int tspice_dazldr(double x, double y, double z, int azccw, int elplsz, double *o
 }
 
 int tspice_dcyldr(double x, double y, double z, double *out, char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   tspice_clear_error(err, errMaxBytes);
   if (jacobian_status(err, errMaxBytes)) return 1;
   if (!out) return jacobian_invalid(err, errMaxBytes, "Missing Jacobian storage");
@@ -1494,7 +1494,7 @@ int tspice_dcyldr(double x, double y, double z, double *out, char *err, int errM
 }
 
 int tspice_dgeodr(double x, double y, double z, double re, double f, double *out, char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   tspice_clear_error(err, errMaxBytes);
   if (jacobian_status(err, errMaxBytes)) return 1;
   if (!out) return jacobian_invalid(err, errMaxBytes, "Missing Jacobian storage");
@@ -1507,7 +1507,7 @@ int tspice_dgeodr(double x, double y, double z, double re, double f, double *out
 }
 
 int tspice_dlatdr(double x, double y, double z, double *out, char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   tspice_clear_error(err, errMaxBytes);
   if (jacobian_status(err, errMaxBytes)) return 1;
   if (!out) return jacobian_invalid(err, errMaxBytes, "Missing Jacobian storage");
@@ -1519,7 +1519,7 @@ int tspice_dlatdr(double x, double y, double z, double *out, char *err, int errM
 }
 
 int tspice_dpgrdr(const char *body, double x, double y, double z, double re, double f, double *out, char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   tspice_clear_error(err, errMaxBytes);
   if (jacobian_status(err, errMaxBytes)) return 1;
   if (!out || !body) return jacobian_invalid(err, errMaxBytes, "Missing Jacobian storage");
@@ -1540,7 +1540,7 @@ int tspice_dpgrdr(const char *body, double x, double y, double z, double re, dou
 }
 
 int tspice_drdazl(double range, double az, double el, int azccw, int elplsz, double *out, char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   tspice_clear_error(err, errMaxBytes);
   if (jacobian_status(err, errMaxBytes)) return 1;
   if (!out) return jacobian_invalid(err, errMaxBytes, "Missing Jacobian storage");
@@ -1552,7 +1552,7 @@ int tspice_drdazl(double range, double az, double el, int azccw, int elplsz, dou
 }
 
 int tspice_drdcyl(double radius, double lon, double z, double *out, char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   tspice_clear_error(err, errMaxBytes);
   if (jacobian_status(err, errMaxBytes)) return 1;
   if (!out) return jacobian_invalid(err, errMaxBytes, "Missing Jacobian storage");
@@ -1564,7 +1564,7 @@ int tspice_drdcyl(double radius, double lon, double z, double *out, char *err, i
 }
 
 int tspice_drdgeo(double lon, double lat, double alt, double re, double f, double *out, char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   tspice_clear_error(err, errMaxBytes);
   if (jacobian_status(err, errMaxBytes)) return 1;
   if (!out) return jacobian_invalid(err, errMaxBytes, "Missing Jacobian storage");
@@ -1576,7 +1576,7 @@ int tspice_drdgeo(double lon, double lat, double alt, double re, double f, doubl
 }
 
 int tspice_drdlat(double radius, double lon, double lat, double *out, char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   tspice_clear_error(err, errMaxBytes);
   if (jacobian_status(err, errMaxBytes)) return 1;
   if (!out) return jacobian_invalid(err, errMaxBytes, "Missing Jacobian storage");
@@ -1588,7 +1588,7 @@ int tspice_drdlat(double radius, double lon, double lat, double *out, char *err,
 }
 
 int tspice_drdpgr(const char *body, double lon, double lat, double alt, double re, double f, double *out, char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   tspice_clear_error(err, errMaxBytes);
   if (jacobian_status(err, errMaxBytes)) return 1;
   if (!out || !body) return jacobian_invalid(err, errMaxBytes, "Missing Jacobian storage");
@@ -1601,7 +1601,7 @@ int tspice_drdpgr(const char *body, double lon, double lat, double alt, double r
 }
 
 int tspice_drdsph(double radius, double colat, double lon, double *out, char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   tspice_clear_error(err, errMaxBytes);
   if (jacobian_status(err, errMaxBytes)) return 1;
   if (!out) return jacobian_invalid(err, errMaxBytes, "Missing Jacobian storage");
@@ -1613,7 +1613,7 @@ int tspice_drdsph(double radius, double colat, double lon, double *out, char *er
 }
 
 int tspice_dsphdr(double x, double y, double z, double *out, char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   tspice_clear_error(err, errMaxBytes);
   if (jacobian_status(err, errMaxBytes)) return 1;
   if (!out) return jacobian_invalid(err, errMaxBytes, "Missing Jacobian storage");
@@ -1625,7 +1625,7 @@ int tspice_dsphdr(double x, double y, double z, double *out, char *err, int errM
 }
 
 int tspice_det(const double *m, double *out, char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   if (err && errMaxBytes > 0) err[0] = '\0';
   if (!m || !out) return tspice_fixed_matrix_invalid_arg(err, errMaxBytes);
   SpiceDouble mLocal[3][3];
@@ -1640,7 +1640,7 @@ int tspice_det(const double *m, double *out, char *err, int errMaxBytes) {
 }
 
 int tspice_diags2(const double *symmat, double *diag, double *rotate, char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   if (err && errMaxBytes > 0) err[0] = '\0';
   if (!symmat || !diag || !rotate) return tspice_fixed_matrix_invalid_arg(err, errMaxBytes);
   SpiceDouble symmatLocal[2][2] = {{symmat[0], symmat[1]}, {symmat[2], symmat[3]}};
@@ -1661,7 +1661,7 @@ int tspice_diags2(const double *symmat, double *diag, double *rotate, char *err,
 }
 
 int tspice_ident(double *out, char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   if (err && errMaxBytes > 0) err[0] = '\0';
   if (!out) return tspice_fixed_matrix_invalid_arg(err, errMaxBytes);
   SpiceDouble value[3][3] = {{0.0}};
@@ -1677,7 +1677,7 @@ int tspice_ident(double *out, char *err, int errMaxBytes) {
 }
 
 int tspice_invert(const double *m, double *out, char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   if (err && errMaxBytes > 0) err[0] = '\0';
   if (!m || !out) return tspice_fixed_matrix_invalid_arg(err, errMaxBytes);
   SpiceDouble mLocal[3][3];
@@ -1695,7 +1695,7 @@ int tspice_invert(const double *m, double *out, char *err, int errMaxBytes) {
 }
 
 int tspice_invort(const double *m, double *out, char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   if (err && errMaxBytes > 0) err[0] = '\0';
   if (!m || !out) return tspice_fixed_matrix_invalid_arg(err, errMaxBytes);
   SpiceDouble mLocal[3][3];
@@ -1713,7 +1713,7 @@ int tspice_invort(const double *m, double *out, char *err, int errMaxBytes) {
 }
 
 int tspice_isrot(const double *m, double ntol, double dtol, int *out, char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   if (err && errMaxBytes > 0) err[0] = '\0';
   if (!m || !out) return tspice_fixed_matrix_invalid_arg(err, errMaxBytes);
   SpiceDouble mLocal[3][3];
@@ -1728,7 +1728,7 @@ int tspice_isrot(const double *m, double ntol, double dtol, int *out, char *err,
 }
 
 int tspice_mequ(const double *m, double *out, char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   if (err && errMaxBytes > 0) err[0] = '\0';
   if (!m || !out) return tspice_fixed_matrix_invalid_arg(err, errMaxBytes);
   SpiceDouble mLocal[3][3];
@@ -1746,7 +1746,7 @@ int tspice_mequ(const double *m, double *out, char *err, int errMaxBytes) {
 }
 
 int tspice_mtxm(const double *a, const double *b, double *out, char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   if (err && errMaxBytes > 0) err[0] = '\0';
   if (!a || !b || !out) return tspice_fixed_matrix_invalid_arg(err, errMaxBytes);
   SpiceDouble aLocal[3][3];
@@ -1766,7 +1766,7 @@ int tspice_mtxm(const double *a, const double *b, double *out, char *err, int er
 }
 
 int tspice_mxmt(const double *a, const double *b, double *out, char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   if (err && errMaxBytes > 0) err[0] = '\0';
   if (!a || !b || !out) return tspice_fixed_matrix_invalid_arg(err, errMaxBytes);
   SpiceDouble aLocal[3][3];
@@ -1786,7 +1786,7 @@ int tspice_mxmt(const double *a, const double *b, double *out, char *err, int er
 }
 
 int tspice_trace(const double *m, double *out, char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   if (err && errMaxBytes > 0) err[0] = '\0';
   if (!m || !out) return tspice_fixed_matrix_invalid_arg(err, errMaxBytes);
   SpiceDouble mLocal[3][3];
@@ -1801,7 +1801,7 @@ int tspice_trace(const double *m, double *out, char *err, int errMaxBytes) {
 }
 
 int tspice_xpose(const double *m, double *out, char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   if (err && errMaxBytes > 0) err[0] = '\0';
   if (!m || !out) return tspice_fixed_matrix_invalid_arg(err, errMaxBytes);
   SpiceDouble mLocal[3][3];
@@ -1834,7 +1834,7 @@ int tspice_mequg(
     double *out,
     char *err,
     int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   tspice_clear_error(err, errMaxBytes);
   int count;
   if (!m1 || !out ||
@@ -1853,7 +1853,7 @@ int tspice_mtxmg(
     double *out,
     char *err,
     int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   tspice_clear_error(err, errMaxBytes);
   int count;
   const int k = nr1r2 < 0 ? 0 : nr1r2;
@@ -1875,7 +1875,7 @@ int tspice_mtxvg(
     double *out,
     char *err,
     int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   tspice_clear_error(err, errMaxBytes);
   int count;
   if (!m1 || !v2 || !out ||
@@ -1896,7 +1896,7 @@ int tspice_mxmg(
     double *out,
     char *err,
     int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   tspice_clear_error(err, errMaxBytes);
   int count;
   const int k = nc1r2 < 0 ? 0 : nc1r2;
@@ -1919,7 +1919,7 @@ int tspice_mxmtg(
     double *out,
     char *err,
     int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   tspice_clear_error(err, errMaxBytes);
   int count;
   if (!m1 || !m2 || !out ||
@@ -1940,7 +1940,7 @@ int tspice_mxvg(
     double *out,
     char *err,
     int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   tspice_clear_error(err, errMaxBytes);
   int count;
   if (!m1 || !v2 || !out ||
@@ -1961,7 +1961,7 @@ int tspice_vtmvg(
     double *out,
     char *err,
     int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   tspice_clear_error(err, errMaxBytes);
   int count;
   if (!v1 || !matrix || !v2 || !out ||
@@ -1981,7 +1981,7 @@ int tspice_xposeg(
     double *out,
     char *err,
     int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   tspice_clear_error(err, errMaxBytes);
   int count;
   const int r = nrow <= 0 || ncol <= 0 ? 0 : nrow;
@@ -1994,7 +1994,7 @@ int tspice_xposeg(
 }
 
 int tspice_vaddg(const double *a, const double *b, int ndim, double *out, char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   if (err && errMaxBytes > 0) err[0] = '\0';
   if (!a || !b || !out || ndim < 0 || (size_t)ndim > SIZE_MAX / sizeof(double)) return tspice_general_vector_invalid_arg(err, errMaxBytes);
   vaddg_c(a, b, (SpiceInt)ndim, out);
@@ -2006,7 +2006,7 @@ int tspice_vaddg(const double *a, const double *b, int ndim, double *out, char *
 }
 
 int tspice_vdistg(const double *a, const double *b, int ndim, double *out, char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   if (err && errMaxBytes > 0) err[0] = '\0';
   if (!a || !b || !out || ndim < 0 || (size_t)ndim > SIZE_MAX / sizeof(double)) return tspice_general_vector_invalid_arg(err, errMaxBytes);
   *out = 0;
@@ -2020,7 +2020,7 @@ int tspice_vdistg(const double *a, const double *b, int ndim, double *out, char 
 }
 
 int tspice_vdotg(const double *a, const double *b, int ndim, double *out, char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   if (err && errMaxBytes > 0) err[0] = '\0';
   if (!a || !b || !out || ndim < 0 || (size_t)ndim > SIZE_MAX / sizeof(double)) return tspice_general_vector_invalid_arg(err, errMaxBytes);
   *out = 0;
@@ -2034,7 +2034,7 @@ int tspice_vdotg(const double *a, const double *b, int ndim, double *out, char *
 }
 
 int tspice_vequg(const double *v, int ndim, double *out, char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   if (err && errMaxBytes > 0) err[0] = '\0';
   if (!v || !out || ndim < 0 || (size_t)ndim > SIZE_MAX / sizeof(double)) return tspice_general_vector_invalid_arg(err, errMaxBytes);
   vequg_c(v, (SpiceInt)ndim, out);
@@ -2046,7 +2046,7 @@ int tspice_vequg(const double *v, int ndim, double *out, char *err, int errMaxBy
 }
 
 int tspice_vhatg(const double *v, int ndim, double *out, char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   if (err && errMaxBytes > 0) err[0] = '\0';
   if (!v || !out || ndim < 0 || (size_t)ndim > SIZE_MAX / sizeof(double)) return tspice_general_vector_invalid_arg(err, errMaxBytes);
   vhatg_c(v, (SpiceInt)ndim, out);
@@ -2058,7 +2058,7 @@ int tspice_vhatg(const double *v, int ndim, double *out, char *err, int errMaxBy
 }
 
 int tspice_vlcomg(double a, const double *v1, double b, const double *v2, int ndim, double *out, char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   if (err && errMaxBytes > 0) err[0] = '\0';
   if (!v1 || !v2 || !out || ndim < 0 || (size_t)ndim > SIZE_MAX / sizeof(double)) return tspice_general_vector_invalid_arg(err, errMaxBytes);
   vlcomg_c((SpiceInt)ndim, a, v1, b, v2, out);
@@ -2070,7 +2070,7 @@ int tspice_vlcomg(double a, const double *v1, double b, const double *v2, int nd
 }
 
 int tspice_vminug(const double *v, int ndim, double *out, char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   if (err && errMaxBytes > 0) err[0] = '\0';
   if (!v || !out || ndim < 0 || (size_t)ndim > SIZE_MAX / sizeof(double)) return tspice_general_vector_invalid_arg(err, errMaxBytes);
   vminug_c(v, (SpiceInt)ndim, out);
@@ -2082,7 +2082,7 @@ int tspice_vminug(const double *v, int ndim, double *out, char *err, int errMaxB
 }
 
 int tspice_vnormg(const double *v, int ndim, double *out, char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   if (err && errMaxBytes > 0) err[0] = '\0';
   if (!v || !out || ndim < 0 || (size_t)ndim > SIZE_MAX / sizeof(double)) return tspice_general_vector_invalid_arg(err, errMaxBytes);
   *out = 0;
@@ -2096,7 +2096,7 @@ int tspice_vnormg(const double *v, int ndim, double *out, char *err, int errMaxB
 }
 
 int tspice_vprojg(const double *a, const double *b, int ndim, double *out, char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   if (err && errMaxBytes > 0) err[0] = '\0';
   if (!a || !b || !out || ndim < 0 || ndim > 2147483646 || (size_t)ndim > SIZE_MAX / sizeof(double)) return tspice_general_vector_invalid_arg(err, errMaxBytes);
   // Keep f2c one-based loop counters below their signed32 overflow limit.
@@ -2109,7 +2109,7 @@ int tspice_vprojg(const double *a, const double *b, int ndim, double *out, char 
 }
 
 int tspice_vrelg(const double *a, const double *b, int ndim, double *out, char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   if (err && errMaxBytes > 0) err[0] = '\0';
   if (!a || !b || !out || ndim < 0 || (size_t)ndim > SIZE_MAX / sizeof(double)) return tspice_general_vector_invalid_arg(err, errMaxBytes);
   *out = 0;
@@ -2123,7 +2123,7 @@ int tspice_vrelg(const double *a, const double *b, int ndim, double *out, char *
 }
 
 int tspice_vsclg(double s, const double *v, int ndim, double *out, char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   if (err && errMaxBytes > 0) err[0] = '\0';
   if (!v || !out || ndim < 0 || (size_t)ndim > SIZE_MAX / sizeof(double)) return tspice_general_vector_invalid_arg(err, errMaxBytes);
   vsclg_c(s, v, (SpiceInt)ndim, out);
@@ -2135,7 +2135,7 @@ int tspice_vsclg(double s, const double *v, int ndim, double *out, char *err, in
 }
 
 int tspice_vsepg(const double *a, const double *b, int ndim, double *out, char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   if (err && errMaxBytes > 0) err[0] = '\0';
   if (!a || !b || !out || ndim < 0 || (size_t)ndim > SIZE_MAX / sizeof(double)) return tspice_general_vector_invalid_arg(err, errMaxBytes);
   *out = 0;
@@ -2149,7 +2149,7 @@ int tspice_vsepg(const double *a, const double *b, int ndim, double *out, char *
 }
 
 int tspice_vsubg(const double *a, const double *b, int ndim, double *out, char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   if (err && errMaxBytes > 0) err[0] = '\0';
   if (!a || !b || !out || ndim < 0 || (size_t)ndim > SIZE_MAX / sizeof(double)) return tspice_general_vector_invalid_arg(err, errMaxBytes);
   vsubg_c(a, b, (SpiceInt)ndim, out);
@@ -2161,7 +2161,7 @@ int tspice_vsubg(const double *a, const double *b, int ndim, double *out, char *
 }
 
 int tspice_vzerog(const double *v, int ndim, int *out, char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   if (err && errMaxBytes > 0) err[0] = '\0';
   if (!v || !out || ndim < 0 || (size_t)ndim > SIZE_MAX / sizeof(double)) return tspice_general_vector_invalid_arg(err, errMaxBytes);
   *out = 0;
@@ -2175,7 +2175,7 @@ int tspice_vzerog(const double *v, int ndim, int *out, char *err, int errMaxByte
 }
 
 int tspice_unormg(const double *v, int ndim, double *outUnit, double *outNorm, char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   if (err && errMaxBytes > 0) err[0] = '\0';
   if (!v || !outUnit || !outNorm || ndim < 0 || ndim > 2147483646 || (size_t)ndim > SIZE_MAX / sizeof(double)) return tspice_general_vector_invalid_arg(err, errMaxBytes);
   // Keep f2c one-based loop counters below their signed32 overflow limit.
@@ -2224,7 +2224,7 @@ static int CheckSearchOrder(const int *order, int n, char *err, int errMaxBytes)
 
 int tspice_bschoc(
     const char *key, int n, int width, const char *rows, const int *order, int *out, char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   if (err && errMaxBytes > 0) err[0] = '\0';
   if (!key || !rows || !out || width < 2 || n < 0 || n > INT32_MAX / width)
     return InvalidSortedBound(err, errMaxBytes);
@@ -2240,7 +2240,7 @@ int tspice_bschoc(
 
 int tspice_bschoi(
     int key, int n, const int *values, const int *order, int *out, char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   if (err && errMaxBytes > 0) err[0] = '\0';
   if (!values || !out || n < 0 || n > INT32_MAX / (int)sizeof(SpiceInt) || (size_t)n > SIZE_MAX / sizeof(int))
     return InvalidSortedBound(err, errMaxBytes);
@@ -2256,7 +2256,7 @@ int tspice_bschoi(
 
 int tspice_bsrchc(
     const char *key, int n, int width, const char *rows, int *out, char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   if (err && errMaxBytes > 0) err[0] = '\0';
   if (!key || !rows || !out || width < 2 || n < 0 || n > INT32_MAX / width)
     return InvalidSortedBound(err, errMaxBytes);
@@ -2271,7 +2271,7 @@ int tspice_bsrchc(
 
 int tspice_bsrchd(
     double key, int n, const double *values, int *out, char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   if (err && errMaxBytes > 0) err[0] = '\0';
   if (!values || !out || n < 0 || n > INT32_MAX / 2 || (size_t)n > SIZE_MAX / sizeof(double))
     return InvalidSortedBound(err, errMaxBytes);
@@ -2286,7 +2286,7 @@ int tspice_bsrchd(
 
 int tspice_bsrchi(
     int key, int n, const int *values, int *out, char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   if (err && errMaxBytes > 0) err[0] = '\0';
   if (!values || !out || n < 0 || n > INT32_MAX / 2 || (size_t)n > SIZE_MAX / sizeof(int))
     return InvalidSortedBound(err, errMaxBytes);
@@ -2301,7 +2301,7 @@ int tspice_bsrchi(
 
 int tspice_isrchc(
     const char *key, int n, int width, const char *rows, int *out, char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   if (err && errMaxBytes > 0) err[0] = '\0';
   if (!key || !rows || !out || width < 2 || n < 0 || n > INT32_MAX / width)
     return InvalidSortedBound(err, errMaxBytes);
@@ -2316,7 +2316,7 @@ int tspice_isrchc(
 
 int tspice_isrchd(
     double key, int n, const double *values, int *out, char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   if (err && errMaxBytes > 0) err[0] = '\0';
   if (!values || !out || n < 0 || n > INT32_MAX - 1 || (size_t)n > SIZE_MAX / sizeof(double))
     return InvalidSortedBound(err, errMaxBytes);
@@ -2331,7 +2331,7 @@ int tspice_isrchd(
 
 int tspice_isrchi(
     int key, int n, const int *values, int *out, char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   if (err && errMaxBytes > 0) err[0] = '\0';
   if (!values || !out || n < 0 || n > INT32_MAX - 1 || (size_t)n > SIZE_MAX / sizeof(int))
     return InvalidSortedBound(err, errMaxBytes);
@@ -2346,7 +2346,7 @@ int tspice_isrchi(
 
 int tspice_lstlec(
     const char *key, int n, int width, const char *rows, int *out, char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   if (err && errMaxBytes > 0) err[0] = '\0';
   if (!key || !rows || !out || n < 0 || width < 2 || n > INT32_MAX / width) {
     return InvalidSortedBound(err, errMaxBytes);
@@ -2361,7 +2361,7 @@ int tspice_lstlec(
 
 int tspice_lstled(
     double key, int n, const double *values, int *out, char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   if (err && errMaxBytes > 0) err[0] = '\0';
   if (!values || !out || n < 0 || (size_t)n > SIZE_MAX / sizeof(double)) {
     return InvalidSortedBound(err, errMaxBytes);
@@ -2376,7 +2376,7 @@ int tspice_lstled(
 
 int tspice_lstlei(
     int key, int n, const int *values, int *out, char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   if (err && errMaxBytes > 0) err[0] = '\0';
   if (!values || !out || n < 0 || (size_t)n > SIZE_MAX / sizeof(int)) {
     return InvalidSortedBound(err, errMaxBytes);
@@ -2391,7 +2391,7 @@ int tspice_lstlei(
 
 int tspice_lstltc(
     const char *key, int n, int width, const char *rows, int *out, char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   if (err && errMaxBytes > 0) err[0] = '\0';
   if (!key || !rows || !out || n < 0 || width < 2 || n > INT32_MAX / width) {
     return InvalidSortedBound(err, errMaxBytes);
@@ -2406,7 +2406,7 @@ int tspice_lstltc(
 
 int tspice_lstltd(
     double key, int n, const double *values, int *out, char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   if (err && errMaxBytes > 0) err[0] = '\0';
   if (!values || !out || n < 0 || (size_t)n > SIZE_MAX / sizeof(double)) {
     return InvalidSortedBound(err, errMaxBytes);
@@ -2421,7 +2421,7 @@ int tspice_lstltd(
 
 int tspice_lstlti(
     int key, int n, const int *values, int *out, char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   if (err && errMaxBytes > 0) err[0] = '\0';
   if (!values || !out || n < 0 || (size_t)n > SIZE_MAX / sizeof(int)) {
     return InvalidSortedBound(err, errMaxBytes);
@@ -2441,7 +2441,7 @@ int tspice_reclat(
     double *outLat,
     char *err,
     int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
 
   if (errMaxBytes > 0) {
     err[0] = '\0';
@@ -2492,7 +2492,7 @@ int tspice_latrec(
     double *outRect3,
     char *err,
     int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
 
   if (errMaxBytes > 0) {
     err[0] = '\0';
@@ -2521,7 +2521,7 @@ int tspice_recsph(
     double *outLon,
     char *err,
     int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
 
   if (errMaxBytes > 0) {
     err[0] = '\0';
@@ -2572,7 +2572,7 @@ int tspice_sphrec(
     double *outRect3,
     char *err,
     int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
 
   if (errMaxBytes > 0) {
     err[0] = '\0';
@@ -2595,7 +2595,7 @@ int tspice_sphrec(
 }
 
 int tspice_vnorm(const double *v3, double *outNorm, char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
 
   if (errMaxBytes > 0) {
     err[0] = '\0';
@@ -2625,7 +2625,7 @@ int tspice_vnorm(const double *v3, double *outNorm, char *err, int errMaxBytes) 
 }
 
 int tspice_vhat(const double *v3, double *outVhat3, char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
 
   if (errMaxBytes > 0) {
     err[0] = '\0';
@@ -2666,7 +2666,7 @@ int tspice_vhat(const double *v3, double *outVhat3, char *err, int errMaxBytes) 
 }
 
 int tspice_vdot(const double *a3, const double *b3, double *outDot, char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
 
   if (errMaxBytes > 0) {
     err[0] = '\0';
@@ -2707,7 +2707,7 @@ int tspice_vcrss(
     double *outCross3,
     char *err,
     int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
 
   if (errMaxBytes > 0) {
     err[0] = '\0';
@@ -2743,7 +2743,7 @@ int tspice_vcrss(
 }
 
 int tspice_mxv(const double *m3x3, const double *v3, double *outV3, char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
 
   if (errMaxBytes > 0) {
     err[0] = '\0';
@@ -2776,7 +2776,7 @@ int tspice_mxv(const double *m3x3, const double *v3, double *outV3, char *err, i
 }
 
 int tspice_mtxv(const double *m3x3, const double *v3, double *outV3, char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
 
   if (errMaxBytes > 0) {
     err[0] = '\0';
@@ -2815,7 +2815,7 @@ int tspice_mxm(
     double *outM3x3,
     char *err,
     int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
 
   if (errMaxBytes > 0) {
     err[0] = '\0';
@@ -2861,7 +2861,7 @@ int tspice_vadd(
     double *out3,
     char *err,
     int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
 
   if (errMaxBytes > 0) {
     err[0] = '\0';
@@ -2907,7 +2907,7 @@ int tspice_vsub(
     double *out3,
     char *err,
     int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
 
   if (errMaxBytes > 0) {
     err[0] = '\0';
@@ -2948,7 +2948,7 @@ int tspice_vsub(
 }
 
 int tspice_vminus(const double *v3, double *out3, char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
 
   if (errMaxBytes > 0) {
     err[0] = '\0';
@@ -2988,7 +2988,7 @@ int tspice_vscl(
     double *out3,
     char *err,
     int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
 
   if (errMaxBytes > 0) {
     err[0] = '\0';
@@ -3023,7 +3023,7 @@ int tspice_vscl(
 }
 
 int tspice_rotate(double angle, int axis, double *outM3x3, char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
 
   if (errMaxBytes > 0) {
     err[0] = '\0';
@@ -3065,7 +3065,7 @@ int tspice_rotmat(
     double *outM3x3,
     char *err,
     int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
 
   if (errMaxBytes > 0) {
     err[0] = '\0';
@@ -3109,7 +3109,7 @@ int tspice_axisar(
     double *outM3x3,
     char *err,
     int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
 
   if (errMaxBytes > 0) {
     err[0] = '\0';
@@ -3160,7 +3160,7 @@ int tspice_georec(
     double *outRect3,
     char *err,
     int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
 
   if (errMaxBytes > 0) {
     err[0] = '\0';
@@ -3196,7 +3196,7 @@ int tspice_recgeo(
     double *outAlt,
     char *err,
     int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
 
   if (errMaxBytes > 0) {
     err[0] = '\0';
@@ -3292,7 +3292,7 @@ static int array_order_rows(int n, int width, const char *data) {
 }
 
 int tspice_isordv(int n, int *values, int *out, char *err, int cap) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, cap)) return 1;
   if (failed_c())
     return array_order_status(err, cap);
   if (n < 0 || n > INT32_MAX / (int)sizeof(int) || !values || !out)
@@ -3303,7 +3303,7 @@ int tspice_isordv(int n, int *values, int *out, char *err, int cap) {
 }
 
 int tspice_orderc(int n, int width, char *values, int *out, char *err, int cap) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, cap)) return 1;
   if (failed_c())
     return array_order_status(err, cap);
   if (n < 0 || n > INT32_MAX / (int)sizeof(int) || !values || !out)
@@ -3315,7 +3315,7 @@ int tspice_orderc(int n, int width, char *values, int *out, char *err, int cap) 
 }
 
 int tspice_orderd(int n, double *values, int *out, char *err, int cap) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, cap)) return 1;
   if (failed_c())
     return array_order_status(err, cap);
   if (n < 0 || n > INT32_MAX / (int)sizeof(double) || !values || !out)
@@ -3325,7 +3325,7 @@ int tspice_orderd(int n, double *values, int *out, char *err, int cap) {
 }
 
 int tspice_orderi(int n, int *values, int *out, char *err, int cap) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, cap)) return 1;
   if (failed_c())
     return array_order_status(err, cap);
   if (n < 0 || n > INT32_MAX / (int)sizeof(int) || !values || !out)
@@ -3335,7 +3335,7 @@ int tspice_orderi(int n, int *values, int *out, char *err, int cap) {
 }
 
 int tspice_reordc(int n, int *order, int width, char *values, char *err, int cap) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, cap)) return 1;
   if (failed_c())
     return array_order_status(err, cap);
   if (n < 0 || n > INT32_MAX / (int)sizeof(int) || !values || !order)
@@ -3349,7 +3349,7 @@ int tspice_reordc(int n, int *order, int width, char *values, char *err, int cap
 }
 
 int tspice_reordd(int n, int *order, double *values, char *err, int cap) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, cap)) return 1;
   if (failed_c())
     return array_order_status(err, cap);
   if (n < 0 || n > INT32_MAX / (int)sizeof(double) || !values || !order)
@@ -3361,7 +3361,7 @@ int tspice_reordd(int n, int *order, double *values, char *err, int cap) {
 }
 
 int tspice_reordi(int n, int *order, int *values, char *err, int cap) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, cap)) return 1;
   if (failed_c())
     return array_order_status(err, cap);
   if (n < 0 || n > INT32_MAX / (int)sizeof(int) || !values || !order)
@@ -3373,7 +3373,7 @@ int tspice_reordi(int n, int *order, int *values, char *err, int cap) {
 }
 
 int tspice_reordl(int n, int *order, int *values, char *err, int cap) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, cap)) return 1;
   if (failed_c())
     return array_order_status(err, cap);
   if (n < 0 || n > INT32_MAX / (int)sizeof(int) || !values || !order)
@@ -3385,7 +3385,7 @@ int tspice_reordl(int n, int *order, int *values, char *err, int cap) {
 }
 
 int tspice_shellc(int n, int width, char *values, char *err, int cap) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, cap)) return 1;
   if (failed_c())
     return array_order_status(err, cap);
   if (n < 0 || n > INT32_MAX / (int)sizeof(int) || !values)
@@ -3397,7 +3397,7 @@ int tspice_shellc(int n, int width, char *values, char *err, int cap) {
 }
 
 int tspice_shelld(int n, double *values, char *err, int cap) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, cap)) return 1;
   if (failed_c())
     return array_order_status(err, cap);
   if (n < 0 || n > INT32_MAX / (int)sizeof(double) || !values)
@@ -3407,7 +3407,7 @@ int tspice_shelld(int n, double *values, char *err, int cap) {
 }
 
 int tspice_shelli(int n, int *values, char *err, int cap) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, cap)) return 1;
   if (failed_c())
     return array_order_status(err, cap);
   if (n < 0 || n > INT32_MAX / (int)sizeof(int) || !values)

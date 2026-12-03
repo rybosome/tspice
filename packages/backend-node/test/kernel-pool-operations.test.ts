@@ -27,7 +27,7 @@ describe("kernel-pool operation boundaries", () => {
       expect(start, name).toBeGreaterThanOrEqual(0);
       const body = source.slice(start, source.indexOf("\n}", start));
       const lock = body.indexOf(
-        "\n  std::lock_guard<std::mutex> lock(tspice_backend_node::g_cspice_mutex);",
+        "\n  std::lock_guard<std::recursive_mutex> lock(tspice_backend_node::g_cspice_mutex);",
       );
       const call = body.indexOf("tspice_" + name + "(");
       const capture = body.indexOf("ThrowSpiceError(env,", call);

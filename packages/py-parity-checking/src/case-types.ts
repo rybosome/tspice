@@ -13,7 +13,12 @@ import type {
   NearPointDerivative,
   TangentPoint,
   FoundDlaDescriptor,
+  GfControlEvent,
+  GfEventSearch,
+  GfFovSearch,
+  GfOccultationSearch,
   KernelKindInput,
+  SpiceErrorAction,
 } from "@rybosome/tspice-backend-contract";
 
 export type TimdefItem = string;
@@ -3012,6 +3017,11 @@ export type StepFileIoDskw02 = {
   spaixId: string;
 };
 
+export type StepErrorErract = { op: "error.erract" } & (
+  | { operation: "GET"; capacity?: number }
+  | { operation: "SET"; value: SpiceErrorAction }
+);
+
 export type StepErrorErrdev = { op: "error.errdev" } & (
   { operation: "GET"; capacity?: number } | { operation: "SET"; value: string }
 );
@@ -3723,8 +3733,188 @@ export type StepGeometryGfGfrepi = {
   endmss: string;
 };
 
+export type StepGeometryGfGfbail = { op: "geometry-gf.gfbail" };
+export type StepGeometryGfGfclrh = { op: "geometry-gf.gfclrh" };
+export type StepGeometryGfGfinth = {
+  op: "geometry-gf.gfinth";
+  sigcode: number;
+};
+export type StepGeometryGfGfrepu = {
+  op: "geometry-gf.gfrepu";
+  ivbeg: number;
+  ivend: number;
+  time: number;
+};
 export type StepGeometryGfGfrepf = {
   op: "geometry-gf.gfrepf";
+};
+
+type ConfiguredGfFixture = {
+  stepSeconds: number;
+  bailAfter?: number;
+  cnfineWindowId: string;
+  resultWindowId: string;
+  resultMaxIntervals?: number;
+};
+
+export type StepGeometryGfConfigured = ConfiguredGfFixture &
+  (
+    | { op: "geometry-gf.gfevnt"; search: GfEventSearch }
+    | { op: "geometry-gf.gffove"; search: GfFovSearch }
+    | { op: "geometry-gf.gfocce"; search: GfOccultationSearch }
+  );
+
+export type StepGeometryGfGfoclt = {
+  op: "geometry-gf.gfoclt";
+  occtyp: string;
+  front: string;
+  fshape: string;
+  fframe: string;
+  back: string;
+  bshape: string;
+  bframe: string;
+  abcorr: string;
+  obsrvr: string;
+  step: number;
+  cnfineWindowId: string;
+  resultWindowId: string;
+  resultMaxIntervals?: number;
+};
+
+export type StepGeometryGfGfrfov = {
+  op: "geometry-gf.gfrfov";
+  inst: string;
+  raydir: [number, number, number];
+  rframe: string;
+  abcorr: string;
+  obsrvr: string;
+  step: number;
+  cnfineWindowId: string;
+  resultWindowId: string;
+  resultMaxIntervals?: number;
+};
+
+export type StepGeometryGfGftfov = {
+  op: "geometry-gf.gftfov";
+  inst: string;
+  target: string;
+  tshape: string;
+  tframe: string;
+  abcorr: string;
+  obsrvr: string;
+  step: number;
+  cnfineWindowId: string;
+  resultWindowId: string;
+  resultMaxIntervals?: number;
+};
+
+export type StepGeometryGfGfpa = {
+  op: "geometry-gf.gfpa";
+  target: string;
+  illmn: string;
+  abcorr: string;
+  obsrvr: string;
+  relate: string;
+  refval: number;
+  adjust: number;
+  step: number;
+  nintvls: number;
+  cnfineWindowId: string;
+  resultWindowId: string;
+  resultMaxIntervals?: number;
+};
+
+export type StepGeometryGfGfposc = {
+  op: "geometry-gf.gfposc";
+  target: string;
+  frame: string;
+  abcorr: string;
+  obsrvr: string;
+  crdsys: string;
+  coord: string;
+  relate: string;
+  refval: number;
+  adjust: number;
+  step: number;
+  nintvls: number;
+  cnfineWindowId: string;
+  resultWindowId: string;
+  resultMaxIntervals?: number;
+};
+
+export type StepGeometryGfGfrr = {
+  op: "geometry-gf.gfrr";
+  target: string;
+  abcorr: string;
+  obsrvr: string;
+  relate: string;
+  refval: number;
+  adjust: number;
+  step: number;
+  nintvls: number;
+  cnfineWindowId: string;
+  resultWindowId: string;
+  resultMaxIntervals?: number;
+};
+
+export type StepGeometryGfGfsntc = {
+  op: "geometry-gf.gfsntc";
+  target: string;
+  fixref: string;
+  method: string;
+  abcorr: string;
+  obsrvr: string;
+  dref: string;
+  dvec: [number, number, number];
+  crdsys: string;
+  coord: string;
+  relate: string;
+  refval: number;
+  adjust: number;
+  step: number;
+  nintvls: number;
+  cnfineWindowId: string;
+  resultWindowId: string;
+  resultMaxIntervals?: number;
+};
+
+export type StepGeometryGfGfsubc = {
+  op: "geometry-gf.gfsubc";
+  target: string;
+  fixref: string;
+  method: string;
+  abcorr: string;
+  obsrvr: string;
+  crdsys: string;
+  coord: string;
+  relate: string;
+  refval: number;
+  adjust: number;
+  step: number;
+  nintvls: number;
+  cnfineWindowId: string;
+  resultWindowId: string;
+  resultMaxIntervals?: number;
+};
+
+export type StepGeometryGfGfilum = {
+  op: "geometry-gf.gfilum";
+  method: string;
+  angtyp: string;
+  target: string;
+  illmn: string;
+  fixref: string;
+  abcorr: string;
+  obsrvr: string;
+  spoint: [number, number, number];
+  relate: string;
+  refval: number;
+  adjust: number;
+  step: number;
+  nintvls: number;
+  cnfineWindowId: string;
+  resultWindowId: string;
+  resultMaxIntervals?: number;
 };
 
 export type StepGeometryGfGfsep = {
@@ -3748,6 +3938,46 @@ export type StepGeometryGfGfsep = {
   resultMaxIntervals?: number;
 };
 
+export type StepGeometryGfUdf = {
+  op: "geometry-gf.udf";
+  et: number;
+  initialValue?: number;
+};
+export type StepGeometryGfUddc = {
+  op: "geometry-gf.uddc";
+  scalar: string;
+  x: number;
+  dx: number;
+};
+export type StepGeometryGfUddf = {
+  op: "geometry-gf.uddf";
+  scalar: string;
+  x: number;
+  dx: number;
+};
+export type StepGeometryGfGfudb = {
+  op: "geometry-gf.gfudb";
+  scalar: string;
+  predicate: string;
+  threshold: number;
+  step: number;
+  cnfineWindowId: string;
+  resultWindowId: string;
+  resultMaxIntervals?: number;
+};
+export type StepGeometryGfGfuds = {
+  op: "geometry-gf.gfuds";
+  scalar: string;
+  conditionDx: number;
+  relate: string;
+  refval: number;
+  adjust: number;
+  step: number;
+  nintvls: number;
+  cnfineWindowId: string;
+  resultWindowId: string;
+  resultMaxIntervals?: number;
+};
 export type StepGeometryGfGfdist = {
   op: "geometry-gf.gfdist";
   target: string;
@@ -4886,6 +5116,7 @@ export type WorkflowStep =
   | StepFileIoDskopn
   | StepFileIoDskmi2
   | StepFileIoDskw02
+  | StepErrorErract
   | StepErrorErrdev
   | StepErrorErrprt
   | StepErrorTrcoff
@@ -5044,8 +5275,27 @@ export type WorkflowStep =
   | StepGeometryGfGfstol
   | StepGeometryGfGfrefn
   | StepGeometryGfGfrepi
+  | StepGeometryGfGfbail
+  | StepGeometryGfGfclrh
+  | StepGeometryGfGfinth
+  | StepGeometryGfGfrepu
   | StepGeometryGfGfrepf
+  | StepGeometryGfConfigured
+  | StepGeometryGfGfoclt
+  | StepGeometryGfGfrfov
+  | StepGeometryGfGftfov
+  | StepGeometryGfGfpa
+  | StepGeometryGfGfposc
+  | StepGeometryGfGfrr
+  | StepGeometryGfGfsntc
+  | StepGeometryGfGfsubc
+  | StepGeometryGfGfilum
   | StepGeometryGfGfsep
+  | StepGeometryGfUdf
+  | StepGeometryGfUddc
+  | StepGeometryGfUddf
+  | StepGeometryGfGfudb
+  | StepGeometryGfGfuds
   | StepGeometryGfGfdist
   | StepDskDskobj
   | StepDskDsksrf
@@ -5102,6 +5352,11 @@ export type EkGetNumberResult =
   | { found: true; isNull: false; value: number };
 
 /** Complete observable windows after an actual GF search. */
+/** Epoch/value pairs recorded by the user-supplied scalar and epoch/result pairs from its condition. */
+export type GfCallbackTrace = {
+  scalarSamples: [number, number][];
+  conditionSamples: [number, boolean][];
+};
 export type GfSearchWindowPayload = {
   intervals: [number, number][];
   confinementIntervals: [number, number][];
@@ -5746,6 +6001,7 @@ export type StepOutput =
   | { op: "error.return"; value: boolean }
   | { op: "error.trcdep"; value: number }
   | { op: "error.trcnam"; value: string }
+  | { op: "error.erract"; value: string | null }
   | { op: "error.errdev"; value: string | null }
   | { op: "error.errprt"; value: string | null }
   | { op: "error.trcoff"; value: null }
@@ -6136,8 +6392,38 @@ export type StepOutput =
   | { op: "geometry-gf.gfstol"; value: null }
   | { op: "geometry-gf.gfrefn"; value: number }
   | { op: "geometry-gf.gfrepi"; value: null }
+  | { op: "geometry-gf.gfbail"; value: boolean }
+  | { op: "geometry-gf.gfclrh"; value: null }
+  | { op: "geometry-gf.gfinth"; value: null }
+  | { op: "geometry-gf.gfrepu"; value: null }
   | { op: "geometry-gf.gfrepf"; value: null }
+  | {
+      op: "geometry-gf.gfevnt" | "geometry-gf.gffove" | "geometry-gf.gfocce";
+      value: GfSearchWindowPayload & { callbacks: GfControlEvent[] };
+    }
+  | { op: "geometry-gf.gfoclt"; value: GfSearchWindowPayload }
+  | { op: "geometry-gf.gfrfov"; value: GfSearchWindowPayload }
+  | { op: "geometry-gf.gftfov"; value: GfSearchWindowPayload }
+  | { op: "geometry-gf.gfpa"; value: GfSearchWindowPayload }
+  | { op: "geometry-gf.gfposc"; value: GfSearchWindowPayload }
+  | { op: "geometry-gf.gfrr"; value: GfSearchWindowPayload }
+  | { op: "geometry-gf.gfsntc"; value: GfSearchWindowPayload }
+  | { op: "geometry-gf.gfsubc"; value: GfSearchWindowPayload }
+  | { op: "geometry-gf.gfilum"; value: GfSearchWindowPayload }
   | { op: "geometry-gf.gfsep"; value: GfSearchWindowPayload }
+  | { op: "geometry-gf.udf"; value: number }
+  | {
+      op: "geometry-gf.uddc";
+      value: { decreasing: boolean; scalarSamples: [number, number][] };
+    }
+  | {
+      op: "geometry-gf.uddf";
+      value: { derivative: number; scalarSamples: [number, number][] };
+    }
+  | {
+      op: "geometry-gf.gfudb" | "geometry-gf.gfuds";
+      value: GfSearchWindowPayload & GfCallbackTrace;
+    }
   | { op: "geometry-gf.gfdist"; value: GfSearchWindowPayload }
   | {
       op: "dsk.dskobj";

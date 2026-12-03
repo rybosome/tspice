@@ -21,6 +21,8 @@
         "generated/dskx02_c.c",
         "generated/inedpl_c.c",
         "generated/edlimb_c.c",
+        "generated/zzgfsavh_c.c",
+        "generated/uddf_c.c",
         "src/addon.cc",
         "generated/inedpl.c",
         "generated/npelpt.c",

@@ -1440,6 +1440,16 @@ small authored fixtures and generators are documented in the fixture README.
 
 ## Geometry Finder semantic audit
 
+[User callbacks, numerical derivative and search-window ownership](step8-gf-user.md)
+
+| Raw method | N0067 entry | Result                                                                                                                                                               |
+| ---------- | ----------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `udf`      | `udf_c`     | Add positive zero to the initialized scalar accumulator. The epoch itself does not supply the output.                                                                |
+| `uddc`     | `uddc_c`    | Test whether the numerical centered derivative is strictly negative, preserving the scalar callback and exact evaluation order.                                      |
+| `uddf`     | `uddf_c`    | Evaluate the scalar callback at x−dx then x+dx and compute the pinned QDERIV centered first derivative.                                                              |
+| `gfudb`    | `gfudb_c`   | Search a caller-owned confinement for all epochs where the supplied condition evaluates true; pass the original scalar function to the condition.                    |
+| `gfuds`    | `gfuds_c`   | Search a user measurement and its decreasing predicate for relational or extremum solutions, including adjusted absolute extrema, into a caller-owned result window. |
+
 The eight GF raw routines call actual CSPICE on both backends. Search epochs,
 step and convergence tolerance are TDB seconds; GFDIST reference/adjustment are
 km and GFSEP reference/adjustment are radians. Searches replace result contents
@@ -1525,3 +1535,15 @@ a prefix while leaving the descriptor cardinality unchanged. [Cardinality, width
 ### Surface derivatives and tangent geometry
 
 The raw geometry methods `dnearp`, `surfpv` and `tangpt` use their matching CSPICE entry points in the shared shim. DNEARP retains position and altitude when the derivative is undefined. SURFPV returns a state only for a defined moving intercept. TANGPT returns all six target-fixed geometric quantities. The locked-library oracle, initialized name and intercept checks, and checked native/WASM geometry subroutines are documented with the public semantics. [Surface derivatives and tangent geometry](step8-surface-derivatives.md)
+
+### GF signal receipt and progress
+
+`gfbail`, `gfclrh`, `gfinth` and `gfrepu` use their same-named public N0067 entry points on Node and WASM. Signals and reports are shared within a toolkit runtime. Native handler installation retains the previous host disposition for client disposal. [Interrupt flag, ownership and reporter output](step8-gf-progress.md)
+
+### Visibility search windows
+
+`gfoclt`, `gfrfov` and `gftfov` dispatch to their same-named CSPICE entry points on native Node and WASM. Each replaces a distinct result window with the complete intervals for the selected occultation, ray visibility or apparent target visibility. [Search semantics, limitations and evidence](step8-gf-visibility.md)
+
+### Scalar Geometry Finder searches
+
+`gfpa`, `gfposc`, `gfrr`, `gfsntc`, `gfsubc` and `gfilum` use the matching CSPICE entry point on each backend. They find phase, target coordinate, range rate, surface-intercept coordinate, sub-observer coordinate and surface illumination events in the complete confinement window. [Semantics, units and independent evidence](step8-gf-scalar.md)

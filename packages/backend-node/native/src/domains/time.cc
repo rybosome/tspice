@@ -25,7 +25,7 @@ static Napi::Number Spd(const Napi::CallbackInfo& info) {
     ThrowSpiceError(Napi::TypeError::New(env, "spd() expects no arguments"));
     return Napi::Number::New(env, 0);
   }
-  std::lock_guard<std::mutex> lock(tspice_backend_node::g_cspice_mutex);
+  std::lock_guard<std::recursive_mutex> lock(tspice_backend_node::g_cspice_mutex);
   return Napi::Number::New(env, tspice_spd());
 }
 
@@ -35,7 +35,7 @@ static Napi::Number J2000(const Napi::CallbackInfo& info) {
     ThrowSpiceError(Napi::TypeError::New(env, "j2000() expects no arguments"));
     return Napi::Number::New(env, 0);
   }
-  std::lock_guard<std::mutex> lock(tspice_backend_node::g_cspice_mutex);
+  std::lock_guard<std::recursive_mutex> lock(tspice_backend_node::g_cspice_mutex);
   return Napi::Number::New(env, tspice_j2000());
 }
 
@@ -45,7 +45,7 @@ static Napi::Number J1900(const Napi::CallbackInfo& info) {
     ThrowSpiceError(Napi::TypeError::New(env, "j1900() expects no arguments"));
     return Napi::Number::New(env, 0);
   }
-  std::lock_guard<std::mutex> lock(tspice_backend_node::g_cspice_mutex);
+  std::lock_guard<std::recursive_mutex> lock(tspice_backend_node::g_cspice_mutex);
   return Napi::Number::New(env, tspice_j1900());
 }
 
@@ -55,7 +55,7 @@ static Napi::Number B1950(const Napi::CallbackInfo& info) {
     ThrowSpiceError(Napi::TypeError::New(env, "b1950() expects no arguments"));
     return Napi::Number::New(env, 0);
   }
-  std::lock_guard<std::mutex> lock(tspice_backend_node::g_cspice_mutex);
+  std::lock_guard<std::recursive_mutex> lock(tspice_backend_node::g_cspice_mutex);
   return Napi::Number::New(env, tspice_b1950());
 }
 
@@ -65,7 +65,7 @@ static Napi::Number B1900(const Napi::CallbackInfo& info) {
     ThrowSpiceError(Napi::TypeError::New(env, "b1900() expects no arguments"));
     return Napi::Number::New(env, 0);
   }
-  std::lock_guard<std::mutex> lock(tspice_backend_node::g_cspice_mutex);
+  std::lock_guard<std::recursive_mutex> lock(tspice_backend_node::g_cspice_mutex);
   return Napi::Number::New(env, tspice_b1900());
 }
 
@@ -75,7 +75,7 @@ static Napi::Number J1950(const Napi::CallbackInfo& info) {
     ThrowSpiceError(Napi::TypeError::New(env, "j1950() expects no arguments"));
     return Napi::Number::New(env, 0);
   }
-  std::lock_guard<std::mutex> lock(tspice_backend_node::g_cspice_mutex);
+  std::lock_guard<std::recursive_mutex> lock(tspice_backend_node::g_cspice_mutex);
   return Napi::Number::New(env, tspice_j1950());
 }
 
@@ -85,7 +85,7 @@ static Napi::Number J2100(const Napi::CallbackInfo& info) {
     ThrowSpiceError(Napi::TypeError::New(env, "j2100() expects no arguments"));
     return Napi::Number::New(env, 0);
   }
-  std::lock_guard<std::mutex> lock(tspice_backend_node::g_cspice_mutex);
+  std::lock_guard<std::recursive_mutex> lock(tspice_backend_node::g_cspice_mutex);
   return Napi::Number::New(env, tspice_j2100());
 }
 
@@ -95,7 +95,7 @@ static Napi::Number Jyear(const Napi::CallbackInfo& info) {
     ThrowSpiceError(Napi::TypeError::New(env, "jyear() expects no arguments"));
     return Napi::Number::New(env, 0);
   }
-  std::lock_guard<std::mutex> lock(tspice_backend_node::g_cspice_mutex);
+  std::lock_guard<std::recursive_mutex> lock(tspice_backend_node::g_cspice_mutex);
   return Napi::Number::New(env, tspice_jyear());
 }
 
@@ -105,7 +105,7 @@ static Napi::Number Tyear(const Napi::CallbackInfo& info) {
     ThrowSpiceError(Napi::TypeError::New(env, "tyear() expects no arguments"));
     return Napi::Number::New(env, 0);
   }
-  std::lock_guard<std::mutex> lock(tspice_backend_node::g_cspice_mutex);
+  std::lock_guard<std::recursive_mutex> lock(tspice_backend_node::g_cspice_mutex);
   return Napi::Number::New(env, tspice_tyear());
 }
 
@@ -171,7 +171,7 @@ static Napi::Value Sce2t(const Napi::CallbackInfo& info) {
   }
   const double value = info[1].As<Napi::Number>().DoubleValue();
   double out = 0.0;
-  std::lock_guard<std::mutex> lock(tspice_backend_node::g_cspice_mutex);
+  std::lock_guard<std::recursive_mutex> lock(tspice_backend_node::g_cspice_mutex);
   char err[tspice_backend_node::kErrMaxBytes];
   if (tspice_sce2t(sc, value, &out, err, static_cast<int>(sizeof(err))) != 0) {
     ThrowSpiceError(env, "CSPICE failed while calling sce2t", err);
@@ -201,7 +201,7 @@ static Napi::Value Scfmt(const Napi::CallbackInfo& info) {
   if (!ReadClockInt(env, info[2], &clklen)) return env.Undefined();
   clklen = std::min(clklen, TSPICE_SCLK_FORMAT_MAX_BYTES);
   char out[TSPICE_SCLK_FORMAT_MAX_BYTES] = {};
-  std::lock_guard<std::mutex> lock(tspice_backend_node::g_cspice_mutex);
+  std::lock_guard<std::recursive_mutex> lock(tspice_backend_node::g_cspice_mutex);
   char err[tspice_backend_node::kErrMaxBytes];
   if (tspice_scfmt(sc, value, clklen, out, err, static_cast<int>(sizeof(err))) != 0) {
     ThrowSpiceError(env, "CSPICE failed while calling scfmt", err);
@@ -234,7 +234,7 @@ static Napi::Value Scpart(const Napi::CallbackInfo& info) {
     return env.Undefined();
   }
   int count = 0;
-  std::lock_guard<std::mutex> lock(tspice_backend_node::g_cspice_mutex);
+  std::lock_guard<std::recursive_mutex> lock(tspice_backend_node::g_cspice_mutex);
   char err[tspice_backend_node::kErrMaxBytes];
   if (tspice_scpart(sc, TSPICE_SCLK_MAX_PARTITIONS, &count, start.get(), stop.get(), err, static_cast<int>(sizeof(err))) != 0) {
     ThrowSpiceError(env, "CSPICE failed while calling scpart", err);
@@ -261,7 +261,7 @@ static Napi::Value Sctiks(const Napi::CallbackInfo& info) {
   std::string text;
   if (!ReadClockText(env, info[1], &text)) return env.Undefined();
   double out = 0.0;
-  std::lock_guard<std::mutex> lock(tspice_backend_node::g_cspice_mutex);
+  std::lock_guard<std::recursive_mutex> lock(tspice_backend_node::g_cspice_mutex);
   char err[tspice_backend_node::kErrMaxBytes];
   if (tspice_sctiks(sc, text.c_str(), &out, err, static_cast<int>(sizeof(err))) != 0) {
     ThrowSpiceError(env, "CSPICE failed while calling sctiks", err);
@@ -316,7 +316,7 @@ static Napi::Value Etcal(const Napi::CallbackInfo &info) {
   int len;
   if (info.Length() != 2 || !timeNumber(info[0], &et) || !timeInt(info[1], &len))
     return timeBadArgs(env, "etcal");
-  std::lock_guard<std::mutex> lock(tspice_backend_node::g_cspice_mutex);
+  std::lock_guard<std::recursive_mutex> lock(tspice_backend_node::g_cspice_mutex);
   char out[181] = {}, err[tspice_backend_node::kErrMaxBytes] = {};
   if (tspice_etcal(et, len, out, err, sizeof(err))) {
     ThrowSpiceError(env, "CSPICE failed while calling etcal", err);
@@ -330,7 +330,7 @@ static Napi::Value Utc2et(const Napi::CallbackInfo &info) {
   std::string text;
   if (info.Length() != 1 || !timeText(info[0], &text))
     return timeBadArgs(env, "utc2et");
-  std::lock_guard<std::mutex> lock(tspice_backend_node::g_cspice_mutex);
+  std::lock_guard<std::recursive_mutex> lock(tspice_backend_node::g_cspice_mutex);
   char err[tspice_backend_node::kErrMaxBytes] = {};
   double et = 0;
   if (tspice_utc2et(text.c_str(), &et, err, sizeof(err))) {
@@ -345,7 +345,7 @@ static Napi::Value Tparch(const Napi::CallbackInfo &info) {
   std::string text;
   if (info.Length() != 1 || !timeText(info[0], &text))
     return timeBadArgs(env, "tparch");
-  std::lock_guard<std::mutex> lock(tspice_backend_node::g_cspice_mutex);
+  std::lock_guard<std::recursive_mutex> lock(tspice_backend_node::g_cspice_mutex);
   char err[tspice_backend_node::kErrMaxBytes] = {};
   if (tspice_tparch(text.c_str(), err, sizeof(err)))
     ThrowSpiceError(env, "CSPICE failed while calling tparch", err);
@@ -357,7 +357,7 @@ static Napi::Value Tsetyr(const Napi::CallbackInfo &info) {
   int year;
   if (info.Length() != 1 || !timeInt(info[0], &year))
     return timeBadArgs(env, "tsetyr");
-  std::lock_guard<std::mutex> lock(tspice_backend_node::g_cspice_mutex);
+  std::lock_guard<std::recursive_mutex> lock(tspice_backend_node::g_cspice_mutex);
   char err[tspice_backend_node::kErrMaxBytes] = {};
   if (tspice_tsetyr(year, err, sizeof(err)))
     ThrowSpiceError(env, "CSPICE failed while calling tsetyr", err);
@@ -373,7 +373,7 @@ static Napi::Value Et2lst(const Napi::CallbackInfo &info) {
       !timeNumber(info[2], &lon) || !timeText(info[3], &type) || !timeInt(info[4], &timlen) ||
       !timeInt(info[5], &ampmlen))
     return timeBadArgs(env, "et2lst");
-  std::lock_guard<std::mutex> lock(tspice_backend_node::g_cspice_mutex);
+  std::lock_guard<std::recursive_mutex> lock(tspice_backend_node::g_cspice_mutex);
   char time[9] = {}, ampm[14] = {}, err[tspice_backend_node::kErrMaxBytes] = {};
   int hms[3] = {};
   if (tspice_et2lst(et, body, lon, type.c_str(), timlen, ampmlen, hms, time, ampm, err,
@@ -399,7 +399,7 @@ static Napi::Number Str2et(const Napi::CallbackInfo& info) {
   }
 
   const std::string time = info[0].As<Napi::String>().Utf8Value();
-  std::lock_guard<std::mutex> lock(tspice_backend_node::g_cspice_mutex);
+  std::lock_guard lock(tspice_backend_node::g_cspice_mutex);
 
   char err[tspice_backend_node::kErrMaxBytes];
   double et = 0.0;
@@ -429,7 +429,7 @@ static Napi::String Et2utc(const Napi::CallbackInfo& info) {
   const std::string format = info[1].As<Napi::String>().Utf8Value();
   const int prec = info[2].As<Napi::Number>().Int32Value();
 
-  std::lock_guard<std::mutex> lock(tspice_backend_node::g_cspice_mutex);
+  std::lock_guard lock(tspice_backend_node::g_cspice_mutex);
   char err[tspice_backend_node::kErrMaxBytes];
   char out[tspice_backend_node::kOutMaxBytes];
   const int code =
@@ -454,7 +454,7 @@ static Napi::String Timout(const Napi::CallbackInfo& info) {
   const double et = info[0].As<Napi::Number>().DoubleValue();
   const std::string picture = info[1].As<Napi::String>().Utf8Value();
 
-  std::lock_guard<std::mutex> lock(tspice_backend_node::g_cspice_mutex);
+  std::lock_guard lock(tspice_backend_node::g_cspice_mutex);
   char err[tspice_backend_node::kErrMaxBytes];
   char out[tspice_backend_node::kOutMaxBytes];
   const int code = tspice_timout(et, picture.c_str(), out, (int)sizeof(out), err, (int)sizeof(err));
@@ -479,7 +479,7 @@ static Napi::Number Deltet(const Napi::CallbackInfo& info) {
   const double epoch = info[0].As<Napi::Number>().DoubleValue();
   const std::string eptype = info[1].As<Napi::String>().Utf8Value();
 
-  std::lock_guard<std::mutex> lock(tspice_backend_node::g_cspice_mutex);
+  std::lock_guard lock(tspice_backend_node::g_cspice_mutex);
   char err[tspice_backend_node::kErrMaxBytes];
   double delta = 0.0;
   const int code = tspice_deltet(epoch, eptype.c_str(), &delta, err, (int)sizeof(err));
@@ -505,7 +505,7 @@ static Napi::Number Unitim(const Napi::CallbackInfo& info) {
   const std::string insys = info[1].As<Napi::String>().Utf8Value();
   const std::string outsys = info[2].As<Napi::String>().Utf8Value();
 
-  std::lock_guard<std::mutex> lock(tspice_backend_node::g_cspice_mutex);
+  std::lock_guard lock(tspice_backend_node::g_cspice_mutex);
   char err[tspice_backend_node::kErrMaxBytes];
   double outEpoch = 0.0;
   const int code =
@@ -528,7 +528,7 @@ static Napi::Number Tparse(const Napi::CallbackInfo& info) {
 
   const std::string timstr = info[0].As<Napi::String>().Utf8Value();
 
-  std::lock_guard<std::mutex> lock(tspice_backend_node::g_cspice_mutex);
+  std::lock_guard lock(tspice_backend_node::g_cspice_mutex);
   char err[tspice_backend_node::kErrMaxBytes];
   double et = 0.0;
   const int code = tspice_tparse(timstr.c_str(), &et, err, (int)sizeof(err));
@@ -555,7 +555,7 @@ static Napi::String Tpictr(const Napi::CallbackInfo& info) {
   const std::string sample = info[0].As<Napi::String>().Utf8Value();
   const std::string picturIn = info[1].As<Napi::String>().Utf8Value();
 
-  std::lock_guard<std::mutex> lock(tspice_backend_node::g_cspice_mutex);
+  std::lock_guard lock(tspice_backend_node::g_cspice_mutex);
   char err[tspice_backend_node::kErrMaxBytes];
   char out[tspice_backend_node::kOutMaxBytes];
   const int code =
@@ -578,7 +578,7 @@ static Napi::String TimdefGet(const Napi::CallbackInfo& info) {
 
   const std::string item = info[0].As<Napi::String>().Utf8Value();
 
-  std::lock_guard<std::mutex> lock(tspice_backend_node::g_cspice_mutex);
+  std::lock_guard lock(tspice_backend_node::g_cspice_mutex);
   char err[tspice_backend_node::kErrMaxBytes];
   char out[tspice_backend_node::kOutMaxBytes];
   const int code = tspice_timdef_get(item.c_str(), out, (int)sizeof(out), err, (int)sizeof(err));
@@ -603,7 +603,7 @@ static void TimdefSet(const Napi::CallbackInfo& info) {
   const std::string item = info[0].As<Napi::String>().Utf8Value();
   const std::string value = info[1].As<Napi::String>().Utf8Value();
 
-  std::lock_guard<std::mutex> lock(tspice_backend_node::g_cspice_mutex);
+  std::lock_guard lock(tspice_backend_node::g_cspice_mutex);
   char err[tspice_backend_node::kErrMaxBytes];
   const int code = tspice_timdef_set(item.c_str(), value.c_str(), err, (int)sizeof(err));
   if (code != 0) {
@@ -623,7 +623,7 @@ static Napi::Number Scs2e(const Napi::CallbackInfo& info) {
   const int sc = info[0].As<Napi::Number>().Int32Value();
   const std::string sclkch = info[1].As<Napi::String>().Utf8Value();
 
-  std::lock_guard<std::mutex> lock(tspice_backend_node::g_cspice_mutex);
+  std::lock_guard lock(tspice_backend_node::g_cspice_mutex);
   char err[tspice_backend_node::kErrMaxBytes];
   double et = 0.0;
   const int code = tspice_scs2e(sc, sclkch.c_str(), &et, err, (int)sizeof(err));
@@ -646,7 +646,7 @@ static Napi::String Sce2s(const Napi::CallbackInfo& info) {
   const int sc = info[0].As<Napi::Number>().Int32Value();
   const double et = info[1].As<Napi::Number>().DoubleValue();
 
-  std::lock_guard<std::mutex> lock(tspice_backend_node::g_cspice_mutex);
+  std::lock_guard lock(tspice_backend_node::g_cspice_mutex);
   char err[tspice_backend_node::kErrMaxBytes];
   char out[tspice_backend_node::kOutMaxBytes];
   const int code = tspice_sce2s(sc, et, out, (int)sizeof(out), err, (int)sizeof(err));
@@ -670,7 +670,7 @@ static Napi::Number Scencd(const Napi::CallbackInfo& info) {
   const int sc = info[0].As<Napi::Number>().Int32Value();
   const std::string sclkch = info[1].As<Napi::String>().Utf8Value();
 
-  std::lock_guard<std::mutex> lock(tspice_backend_node::g_cspice_mutex);
+  std::lock_guard lock(tspice_backend_node::g_cspice_mutex);
   char err[tspice_backend_node::kErrMaxBytes];
   double sclkdp = 0.0;
   const int code = tspice_scencd(sc, sclkch.c_str(), &sclkdp, err, (int)sizeof(err));
@@ -694,7 +694,7 @@ static Napi::String Scdecd(const Napi::CallbackInfo& info) {
   const int sc = info[0].As<Napi::Number>().Int32Value();
   const double sclkdp = info[1].As<Napi::Number>().DoubleValue();
 
-  std::lock_guard<std::mutex> lock(tspice_backend_node::g_cspice_mutex);
+  std::lock_guard lock(tspice_backend_node::g_cspice_mutex);
   char err[tspice_backend_node::kErrMaxBytes];
   char out[tspice_backend_node::kOutMaxBytes];
   const int code = tspice_scdecd(sc, sclkdp, out, (int)sizeof(out), err, (int)sizeof(err));
@@ -717,7 +717,7 @@ static Napi::Number Sct2e(const Napi::CallbackInfo& info) {
   const int sc = info[0].As<Napi::Number>().Int32Value();
   const double sclkdp = info[1].As<Napi::Number>().DoubleValue();
 
-  std::lock_guard<std::mutex> lock(tspice_backend_node::g_cspice_mutex);
+  std::lock_guard lock(tspice_backend_node::g_cspice_mutex);
   char err[tspice_backend_node::kErrMaxBytes];
   double et = 0.0;
   const int code = tspice_sct2e(sc, sclkdp, &et, err, (int)sizeof(err));
@@ -740,7 +740,7 @@ static Napi::Number Sce2c(const Napi::CallbackInfo& info) {
   const int sc = info[0].As<Napi::Number>().Int32Value();
   const double et = info[1].As<Napi::Number>().DoubleValue();
 
-  std::lock_guard<std::mutex> lock(tspice_backend_node::g_cspice_mutex);
+  std::lock_guard lock(tspice_backend_node::g_cspice_mutex);
   char err[tspice_backend_node::kErrMaxBytes];
   double sclkdp = 0.0;
   const int code = tspice_sce2c(sc, et, &sclkdp, err, (int)sizeof(err));

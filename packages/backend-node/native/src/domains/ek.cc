@@ -253,7 +253,7 @@ static Napi::Value Ekccnt(const Napi::CallbackInfo& info){
   if(s.find('\0')!=std::string::npos||s.size()>=kMaxEkBufferBytes){ThrowSpiceError(Napi::RangeError::New(env,"Invalid EK string bytes"));return env.Undefined();}
   int value=0;
   char err[kErrMaxBytes]={};
-  std::lock_guard<std::mutex> lock(g_cspice_mutex);
+  std::lock_guard<std::recursive_mutex> lock(g_cspice_mutex);
   if(tspice_ekccnt(s.c_str(),&value,err,sizeof err)){ThrowSpiceError(env,"ekccnt",err,"ekccnt");return env.Undefined();}
   return Napi::Number::New(env,value);
 }
@@ -266,7 +266,7 @@ static Napi::Value Eklef(const Napi::CallbackInfo& info){
   if(s.find('\0')!=std::string::npos||s.size()>=kMaxEkBufferBytes){ThrowSpiceError(Napi::RangeError::New(env,"Invalid EK string bytes"));return env.Undefined();}
   int value=0;
   char err[kErrMaxBytes]={};
-  std::lock_guard<std::mutex> lock(g_cspice_mutex);
+  std::lock_guard<std::recursive_mutex> lock(g_cspice_mutex);
   if(tspice_eklef(s.c_str(),&value,err,sizeof err)){ThrowSpiceError(env,"eklef",err,"eklef");return env.Undefined();}
   return Napi::Number::New(env,value);
 }
@@ -278,7 +278,7 @@ static Napi::Value Eknelt(const Napi::CallbackInfo& info){
   int j=0;if(!ReadInt32Checked(env,info[1],"eknelt argument",&j))return env.Undefined();
   int value=0;
   char err[kErrMaxBytes]={};
-  std::lock_guard<std::mutex> lock(g_cspice_mutex);
+  std::lock_guard<std::recursive_mutex> lock(g_cspice_mutex);
   if(tspice_eknelt(i,j,&value,err,sizeof err)){ThrowSpiceError(env,"eknelt",err,"eknelt");return env.Undefined();}
   return Napi::Number::New(env,value);
 }
@@ -288,7 +288,7 @@ static Napi::Value Ekuef(const Napi::CallbackInfo& info){
   if(info.Length()!=1){ThrowSpiceError(Napi::TypeError::New(env,"Invalid ekuef argument count"));return env.Undefined();}
   int i=0;if(!ReadInt32Checked(env,info[0],"ekuef argument",&i))return env.Undefined();
   char err[kErrMaxBytes]={};
-  std::lock_guard<std::mutex> lock(g_cspice_mutex);
+  std::lock_guard<std::recursive_mutex> lock(g_cspice_mutex);
   if(tspice_ekuef(i,err,sizeof err)){ThrowSpiceError(env,"ekuef",err,"ekuef");return env.Undefined();}
   return env.Undefined();
 }
@@ -299,7 +299,7 @@ static Napi::Value Ekload_nseg(const Napi::CallbackInfo& info){
   int i=0;if(!ReadInt32Checked(env,info[0],"ekload_nseg argument",&i))return env.Undefined();
   int value=0;
   char err[kErrMaxBytes]={};
-  std::lock_guard<std::mutex> lock(g_cspice_mutex);
+  std::lock_guard<std::recursive_mutex> lock(g_cspice_mutex);
   if(tspice_ekload_nseg(i,&value,err,sizeof err)){ThrowSpiceError(env,"ekload_nseg",err,"ekload_nseg");return env.Undefined();}
   return Napi::Number::New(env,value);
 }
@@ -314,7 +314,7 @@ static Napi::Value Ekcii(const Napi::CallbackInfo& info){
   int j=0;if(!ReadInt32Checked(env,info[2],"ekcii argument",&j))return env.Undefined();
   auto w=Napi::Int32Array::New(env,6);auto b=Napi::Uint8Array::New(env,33);
   char err[kErrMaxBytes]={};
-  std::lock_guard<std::mutex> lock(g_cspice_mutex);
+  std::lock_guard<std::recursive_mutex> lock(g_cspice_mutex);
   if(tspice_ekcii(s.c_str(),i,j,w.Data(),reinterpret_cast<char*>(b.Data()),err,sizeof err)){ThrowSpiceError(env,"ekcii",err,"ekcii");return env.Undefined();}
   auto result=Napi::Object::New(env);result.Set("words",w);result.Set("text",b);return result;
 }
@@ -327,7 +327,7 @@ static Napi::Value Ekpsel(const Napi::CallbackInfo& info){
   if(s.find('\0')!=std::string::npos||s.size()>=kMaxEkBufferBytes){ThrowSpiceError(Napi::RangeError::New(env,"Invalid EK string bytes"));return env.Undefined();}
   auto w=Napi::Int32Array::New(env,202);auto b=Napi::Uint8Array::New(env,6741);
   char err[kErrMaxBytes]={};
-  std::lock_guard<std::mutex> lock(g_cspice_mutex);
+  std::lock_guard<std::recursive_mutex> lock(g_cspice_mutex);
   if(tspice_ekpsel(s.c_str(),w.Data(),reinterpret_cast<char*>(b.Data()),err,sizeof err)){ThrowSpiceError(env,"ekpsel",err,"ekpsel");return env.Undefined();}
   auto result=Napi::Object::New(env);result.Set("words",w);result.Set("text",b);return result;
 }
@@ -340,7 +340,7 @@ static Napi::Value Ekssum(const Napi::CallbackInfo& info){
   int k=0;if(!ReadInt32Checked(env,info[2],"ekssum argument",&k))return env.Undefined();
   auto w=Napi::Int32Array::New(env,602);auto b=Napi::Uint8Array::New(env,3365);
   char err[kErrMaxBytes]={};
-  std::lock_guard<std::mutex> lock(g_cspice_mutex);
+  std::lock_guard<std::recursive_mutex> lock(g_cspice_mutex);
   if(tspice_ekssum(i,j,k,w.Data(),reinterpret_cast<char*>(b.Data()),err,sizeof err)){ThrowSpiceError(env,"ekssum",err,"ekssum");return env.Undefined();}
   auto result=Napi::Object::New(env);result.Set("words",w);result.Set("text",b);return result;
 }
@@ -355,7 +355,7 @@ static Napi::Number Ekopr(const Napi::CallbackInfo& info) {
 
   const std::string path = info[0].As<Napi::String>().Utf8Value();
 
-  std::lock_guard<std::mutex> lock(tspice_backend_node::g_cspice_mutex);
+  std::lock_guard lock(tspice_backend_node::g_cspice_mutex);
   char err[tspice_backend_node::kErrMaxBytes];
   int handle = 0;
   const int code = tspice_ekopr(path.c_str(), &handle, err, (int)sizeof(err));
@@ -382,7 +382,7 @@ static Napi::Number Ekopw(const Napi::CallbackInfo& info) {
 
   const std::string path = info[0].As<Napi::String>().Utf8Value();
 
-  std::lock_guard<std::mutex> lock(tspice_backend_node::g_cspice_mutex);
+  std::lock_guard lock(tspice_backend_node::g_cspice_mutex);
   char err[tspice_backend_node::kErrMaxBytes];
   int handle = 0;
   const int code = tspice_ekopw(path.c_str(), &handle, err, (int)sizeof(err));
@@ -422,7 +422,7 @@ static Napi::Number Ekopn(const Napi::CallbackInfo& info) {
   const std::string path = info[0].As<Napi::String>().Utf8Value();
   const std::string ifname = info[1].As<Napi::String>().Utf8Value();
 
-  std::lock_guard<std::mutex> lock(tspice_backend_node::g_cspice_mutex);
+  std::lock_guard lock(tspice_backend_node::g_cspice_mutex);
   char err[tspice_backend_node::kErrMaxBytes];
   int handle = 0;
   const int code = tspice_ekopn(path.c_str(), ifname.c_str(), ncomch, &handle, err, (int)sizeof(err));
@@ -456,7 +456,7 @@ static void Ekcls(const Napi::CallbackInfo& info) {
     return;
   }
 
-  std::lock_guard<std::mutex> lock(tspice_backend_node::g_cspice_mutex);
+  std::lock_guard lock(tspice_backend_node::g_cspice_mutex);
   char err[tspice_backend_node::kErrMaxBytes];
   const int code = tspice_ekcls(handle, err, (int)sizeof(err));
   if (code != 0) {
@@ -477,7 +477,7 @@ static Napi::Number Ekntab(const Napi::CallbackInfo& info) {
     return Napi::Number::New(env, 0);
   }
 
-  std::lock_guard<std::mutex> lock(tspice_backend_node::g_cspice_mutex);
+  std::lock_guard lock(tspice_backend_node::g_cspice_mutex);
   char err[tspice_backend_node::kErrMaxBytes];
   int n = 0;
   const int code = tspice_ekntab(&n, err, (int)sizeof(err));
@@ -507,7 +507,7 @@ static Napi::String Ektnam(const Napi::CallbackInfo& info) {
     return Napi::String::New(env, "");
   }
 
-  std::lock_guard<std::mutex> lock(tspice_backend_node::g_cspice_mutex);
+  std::lock_guard lock(tspice_backend_node::g_cspice_mutex);
   char err[tspice_backend_node::kErrMaxBytes];
   char out[tspice_backend_node::kOutMaxBytes];
 
@@ -538,7 +538,7 @@ static Napi::Number Eknseg(const Napi::CallbackInfo& info) {
     return Napi::Number::New(env, 0);
   }
 
-  std::lock_guard<std::mutex> lock(tspice_backend_node::g_cspice_mutex);
+  std::lock_guard lock(tspice_backend_node::g_cspice_mutex);
   char err[tspice_backend_node::kErrMaxBytes];
   int nseg = 0;
   const int code = tspice_eknseg(handle, &nseg, err, (int)sizeof(err));
@@ -568,7 +568,7 @@ static Napi::Object Ekfind(const Napi::CallbackInfo& info) {
     return Napi::Object::New(env);
   }
 
-  std::lock_guard<std::mutex> lock(tspice_backend_node::g_cspice_mutex);
+  std::lock_guard lock(tspice_backend_node::g_cspice_mutex);
   char err[tspice_backend_node::kErrMaxBytes];
   char errmsg[tspice_backend_node::kOutMaxBytes];
   int nmrows = 0;
@@ -627,7 +627,7 @@ static Napi::Object Ekgc(const Napi::CallbackInfo& info) {
     return Napi::Object::New(env);
   }
 
-  std::lock_guard<std::mutex> lock(tspice_backend_node::g_cspice_mutex);
+  std::lock_guard lock(tspice_backend_node::g_cspice_mutex);
   char err[tspice_backend_node::kErrMaxBytes];
   char out[tspice_backend_node::kOutMaxBytes];
   int isNull = 0;
@@ -696,7 +696,7 @@ static Napi::Object Ekgd(const Napi::CallbackInfo& info) {
     return Napi::Object::New(env);
   }
 
-  std::lock_guard<std::mutex> lock(tspice_backend_node::g_cspice_mutex);
+  std::lock_guard lock(tspice_backend_node::g_cspice_mutex);
   char err[tspice_backend_node::kErrMaxBytes];
   double out = 0;
   int isNull = 0;
@@ -755,7 +755,7 @@ static Napi::Object Ekgi(const Napi::CallbackInfo& info) {
     return Napi::Object::New(env);
   }
 
-  std::lock_guard<std::mutex> lock(tspice_backend_node::g_cspice_mutex);
+  std::lock_guard lock(tspice_backend_node::g_cspice_mutex);
   char err[tspice_backend_node::kErrMaxBytes];
   int out = 0;
   int isNull = 0;
@@ -1184,7 +1184,7 @@ static Napi::Object Ekifld(const Napi::CallbackInfo& info) {
   std::vector<int> rcptrs(static_cast<size_t>(nrows));
   int segno = 0;
 
-  std::lock_guard<std::mutex> lock(tspice_backend_node::g_cspice_mutex);
+  std::lock_guard lock(tspice_backend_node::g_cspice_mutex);
   char err[tspice_backend_node::kErrMaxBytes];
   const int code = tspice_ekifld(
       handle,
@@ -1261,7 +1261,7 @@ static void Ekacli(const Napi::CallbackInfo& info) {
     return;
   }
 
-  std::lock_guard<std::mutex> lock(tspice_backend_node::g_cspice_mutex);
+  std::lock_guard lock(tspice_backend_node::g_cspice_mutex);
   char err[tspice_backend_node::kErrMaxBytes];
   const int code = tspice_ekacli(
       handle,
@@ -1331,7 +1331,7 @@ static void Ekacld(const Napi::CallbackInfo& info) {
     return;
   }
 
-  std::lock_guard<std::mutex> lock(tspice_backend_node::g_cspice_mutex);
+  std::lock_guard lock(tspice_backend_node::g_cspice_mutex);
   char err[tspice_backend_node::kErrMaxBytes];
   const int code = tspice_ekacld(
       handle,
@@ -1450,7 +1450,7 @@ static void Ekaclc(const Napi::CallbackInfo& info) {
     cvalsBuf[i * vallen + std::min(s.size(), vallen - 1)] = '\0';
   }
 
-  std::lock_guard<std::mutex> lock(tspice_backend_node::g_cspice_mutex);
+  std::lock_guard lock(tspice_backend_node::g_cspice_mutex);
   char err[tspice_backend_node::kErrMaxBytes];
   const int code = tspice_ekaclc(
       handle,
@@ -1498,7 +1498,7 @@ static void Ekffld(const Napi::CallbackInfo& info) {
     return;
   }
 
-  std::lock_guard<std::mutex> lock(tspice_backend_node::g_cspice_mutex);
+  std::lock_guard lock(tspice_backend_node::g_cspice_mutex);
   char err[tspice_backend_node::kErrMaxBytes];
   const int code = tspice_ekffld(handle, segno, (int)rcptrs.size(), rcptrs.data(), err, (int)sizeof(err));
   if (code != 0) {

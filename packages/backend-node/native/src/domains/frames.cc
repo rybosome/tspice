@@ -28,7 +28,7 @@ static Napi::Object Namfrm(const Napi::CallbackInfo& info) {
   }
 
   const std::string name = info[0].As<Napi::String>().Utf8Value();
-  std::lock_guard<std::mutex> lock(tspice_backend_node::g_cspice_mutex);
+  std::lock_guard lock(tspice_backend_node::g_cspice_mutex);
 
   char err[tspice_backend_node::kErrMaxBytes];
   int codeOut = 0;
@@ -58,7 +58,7 @@ static Napi::Object Frmnam(const Napi::CallbackInfo& info) {
   }
 
   const int codeIn = info[0].As<Napi::Number>().Int32Value();
-  std::lock_guard<std::mutex> lock(tspice_backend_node::g_cspice_mutex);
+  std::lock_guard lock(tspice_backend_node::g_cspice_mutex);
 
   char err[tspice_backend_node::kErrMaxBytes];
   char nameOut[tspice_backend_node::kOutMaxBytes];
@@ -85,7 +85,7 @@ static Napi::Object Cidfrm(const Napi::CallbackInfo& info) {
   }
 
   const int center = info[0].As<Napi::Number>().Int32Value();
-  std::lock_guard<std::mutex> lock(tspice_backend_node::g_cspice_mutex);
+  std::lock_guard lock(tspice_backend_node::g_cspice_mutex);
 
   char err[tspice_backend_node::kErrMaxBytes];
   char frname[tspice_backend_node::kOutMaxBytes];
@@ -117,7 +117,7 @@ static Napi::Object Cnmfrm(const Napi::CallbackInfo& info) {
   }
 
   const std::string centerName = info[0].As<Napi::String>().Utf8Value();
-  std::lock_guard<std::mutex> lock(tspice_backend_node::g_cspice_mutex);
+  std::lock_guard lock(tspice_backend_node::g_cspice_mutex);
 
   char err[tspice_backend_node::kErrMaxBytes];
   char frname[tspice_backend_node::kOutMaxBytes];
@@ -159,7 +159,7 @@ static Napi::Object Frinfo(const Napi::CallbackInfo& info) {
   }
 
   const int frameId = info[0].As<Napi::Number>().Int32Value();
-  std::lock_guard<std::mutex> lock(tspice_backend_node::g_cspice_mutex);
+  std::lock_guard lock(tspice_backend_node::g_cspice_mutex);
 
   char err[tspice_backend_node::kErrMaxBytes];
   int center = 0;
@@ -195,7 +195,7 @@ static Napi::Object Ccifrm(const Napi::CallbackInfo& info) {
   const int frameClass = info[0].As<Napi::Number>().Int32Value();
   const int classId = info[1].As<Napi::Number>().Int32Value();
 
-  std::lock_guard<std::mutex> lock(tspice_backend_node::g_cspice_mutex);
+  std::lock_guard lock(tspice_backend_node::g_cspice_mutex);
 
   char err[tspice_backend_node::kErrMaxBytes];
   char frname[tspice_backend_node::kOutMaxBytes];
@@ -415,7 +415,7 @@ static Napi::Array Pxform(const Napi::CallbackInfo& info) {
   const std::string to = info[1].As<Napi::String>().Utf8Value();
   const double et = info[2].As<Napi::Number>().DoubleValue();
 
-  std::lock_guard<std::mutex> lock(tspice_backend_node::g_cspice_mutex);
+  std::lock_guard lock(tspice_backend_node::g_cspice_mutex);
   char err[tspice_backend_node::kErrMaxBytes];
   double m[9] = {0};
   const int code = tspice_pxform(from.c_str(), to.c_str(), et, m, err, (int)sizeof(err));
@@ -460,7 +460,7 @@ static Napi::Value Frame(const Napi::CallbackInfo& info) {
   }
   double x[3];
   if (!ReadFrameOperand(env, info[0], x, "frame(x)")) return env.Undefined();
-  std::lock_guard<std::mutex> lock(tspice_backend_node::g_cspice_mutex);
+  std::lock_guard<std::recursive_mutex> lock(tspice_backend_node::g_cspice_mutex);
   char err[tspice_backend_node::kErrMaxBytes] = {};
   double outX[3] = {};
   double outY[3] = {};
@@ -490,7 +490,7 @@ static Napi::Value Twovec(const Napi::CallbackInfo& info) {
   if (!ReadFrameOperand(env, info[2], plndef, "twovec(plndef)")) return env.Undefined();
   int indexp;
   if (!ReadFrameAxis(env, info[3], &indexp)) return env.Undefined();
-  std::lock_guard<std::mutex> lock(tspice_backend_node::g_cspice_mutex);
+  std::lock_guard<std::recursive_mutex> lock(tspice_backend_node::g_cspice_mutex);
   char err[tspice_backend_node::kErrMaxBytes] = {};
   double outRotation[9] = {};
   if (tspice_twovec(axdef, indexa, plndef, indexp, outRotation, err, sizeof(err))) {
@@ -514,7 +514,7 @@ static Napi::Value Twovxf(const Napi::CallbackInfo& info) {
   if (!ReadFrameOperand(env, info[2], plndef, "twovxf(plndef)")) return env.Undefined();
   int indexp;
   if (!ReadFrameAxis(env, info[3], &indexp)) return env.Undefined();
-  std::lock_guard<std::mutex> lock(tspice_backend_node::g_cspice_mutex);
+  std::lock_guard<std::recursive_mutex> lock(tspice_backend_node::g_cspice_mutex);
   char err[tspice_backend_node::kErrMaxBytes] = {};
   double outXform[36] = {};
   if (tspice_twovxf(axdef, indexa, plndef, indexp, outXform, err, sizeof(err))) {
@@ -538,7 +538,7 @@ static Napi::Value Eul2xf(const Napi::CallbackInfo& info) {
   if (!ReadFrameAxis(env, info[2], &axisb)) return env.Undefined();
   int axisc;
   if (!ReadFrameAxis(env, info[3], &axisc)) return env.Undefined();
-  std::lock_guard<std::mutex> lock(tspice_backend_node::g_cspice_mutex);
+  std::lock_guard<std::recursive_mutex> lock(tspice_backend_node::g_cspice_mutex);
   char err[tspice_backend_node::kErrMaxBytes] = {};
   double outXform[36] = {};
   if (tspice_eul2xf(eulang, axisa, axisb, axisc, outXform, err, sizeof(err))) {
@@ -562,7 +562,7 @@ static Napi::Value Xf2eul(const Napi::CallbackInfo& info) {
   if (!ReadFrameAxis(env, info[2], &axisb)) return env.Undefined();
   int axisc;
   if (!ReadFrameAxis(env, info[3], &axisc)) return env.Undefined();
-  std::lock_guard<std::mutex> lock(tspice_backend_node::g_cspice_mutex);
+  std::lock_guard<std::recursive_mutex> lock(tspice_backend_node::g_cspice_mutex);
   char err[tspice_backend_node::kErrMaxBytes] = {};
   double outEulang[6] = {};
   int outUnique = 0;
@@ -584,7 +584,7 @@ static Napi::Value Xf2rav(const Napi::CallbackInfo& info) {
   }
   double xform[36];
   if (!ReadFrameOperand(env, info[0], xform, "xf2rav(xform)")) return env.Undefined();
-  std::lock_guard<std::mutex> lock(tspice_backend_node::g_cspice_mutex);
+  std::lock_guard<std::recursive_mutex> lock(tspice_backend_node::g_cspice_mutex);
   char err[tspice_backend_node::kErrMaxBytes] = {};
   double outRot[9] = {};
   double outAv[3] = {};
@@ -608,7 +608,7 @@ static Napi::Value Rav2xf(const Napi::CallbackInfo& info) {
   if (!ReadFrameOperand(env, info[0], rot, "rav2xf(rot)")) return env.Undefined();
   double av[3];
   if (!ReadFrameOperand(env, info[1], av, "rav2xf(av)")) return env.Undefined();
-  std::lock_guard<std::mutex> lock(tspice_backend_node::g_cspice_mutex);
+  std::lock_guard<std::recursive_mutex> lock(tspice_backend_node::g_cspice_mutex);
   char err[tspice_backend_node::kErrMaxBytes] = {};
   double outXform[36] = {};
   if (tspice_rav2xf(rot, av, outXform, err, sizeof(err))) {
@@ -626,7 +626,7 @@ static Napi::Value Invstm(const Napi::CallbackInfo& info) {
   }
   double mat[36];
   if (!ReadFrameOperand(env, info[0], mat, "invstm(mat)")) return env.Undefined();
-  std::lock_guard<std::mutex> lock(tspice_backend_node::g_cspice_mutex);
+  std::lock_guard<std::recursive_mutex> lock(tspice_backend_node::g_cspice_mutex);
   char err[tspice_backend_node::kErrMaxBytes] = {};
   double outInvmat[36] = {};
   if (tspice_invstm(mat, outInvmat, err, sizeof(err))) {
@@ -644,7 +644,7 @@ static Napi::Value Xpose6(const Napi::CallbackInfo& info) {
   }
   double m1[36];
   if (!ReadFrameOperand(env, info[0], m1, "xpose6(m1)")) return env.Undefined();
-  std::lock_guard<std::mutex> lock(tspice_backend_node::g_cspice_mutex);
+  std::lock_guard<std::recursive_mutex> lock(tspice_backend_node::g_cspice_mutex);
   char err[tspice_backend_node::kErrMaxBytes] = {};
   double outMout[36] = {};
   if (tspice_xpose6(m1, outMout, err, sizeof(err))) {
@@ -668,7 +668,7 @@ static Napi::Array Sxform(const Napi::CallbackInfo& info) {
   const std::string to = info[1].As<Napi::String>().Utf8Value();
   const double et = info[2].As<Napi::Number>().DoubleValue();
 
-  std::lock_guard<std::mutex> lock(tspice_backend_node::g_cspice_mutex);
+  std::lock_guard lock(tspice_backend_node::g_cspice_mutex);
   char err[tspice_backend_node::kErrMaxBytes];
   double m[36] = {0};
   const int code = tspice_sxform(from.c_str(), to.c_str(), et, m, err, (int)sizeof(err));

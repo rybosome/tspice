@@ -130,7 +130,7 @@ static int check_stpool_components(const char *item, int nth, const char *contin
 }
 
 int tspice_badkpv(const char *caller, const char *name, const char *comp, int size, int divby, int type, int *bad, char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   if (err && errMaxBytes > 0) err[0] = 0;
   if (!caller || !name || !comp || !bad || type < 0 || type > 127) return tspice_kernel_pool_invalid_arg(err, errMaxBytes, "Invalid badkpv storage or dimensions");
   *bad = badkpv_c(caller, name, comp, size, divby, (SpiceChar)type);
@@ -138,7 +138,7 @@ int tspice_badkpv(const char *caller, const char *name, const char *comp, int si
 }
 
 int tspice_bodvcd(int body, const char *item, int maxn, int *dim, double *values, char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   if (err && errMaxBytes > 0) err[0] = 0;
   if (!item || !dim || !values) return tspice_kernel_pool_invalid_arg(err, errMaxBytes, "Invalid bodvcd storage or dimensions");
   if (maxn > TSPICE_POOL_MAX_VALUES) maxn = TSPICE_POOL_MAX_VALUES;
@@ -147,7 +147,7 @@ int tspice_bodvcd(int body, const char *item, int maxn, int *dim, double *values
 }
 
 int tspice_bodvrd(const char *body, const char *item, int maxn, int *dim, double *values, char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   if (err && errMaxBytes > 0) err[0] = 0;
   if (!body || !item || !dim || !values) return tspice_kernel_pool_invalid_arg(err, errMaxBytes, "Invalid bodvrd storage or dimensions");
   if (*body && *item && check_body_mapping_codes(err, errMaxBytes)) return 1;
@@ -172,7 +172,7 @@ int tspice_dvpool(const char *name, char *err, int errMaxBytes) {
 }
 
 int tspice_ldpool(const char *path, char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   if (err && errMaxBytes > 0) err[0] = 0;
   if (!path) return tspice_kernel_pool_invalid_arg(err, errMaxBytes, "Invalid ldpool storage or dimensions");
   ldpool_c(path);
@@ -180,7 +180,7 @@ int tspice_ldpool(const char *path, char *err, int errMaxBytes) {
 }
 
 int tspice_lmpool(const char *rows, int stride, int count, char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   if (err && errMaxBytes > 0) err[0] = 0;
   if (!rows || count < 0 || stride < 2 || count > INT_MAX / stride) return tspice_kernel_pool_invalid_arg(err, errMaxBytes, "Invalid lmpool storage or dimensions");
   for (int i = 0; i < count; ++i) {
@@ -192,7 +192,7 @@ int tspice_lmpool(const char *rows, int stride, int count, char *err, int errMax
 }
 
 int tspice_stpool(const char *item, int nth, const char *contin, int lenout, char *text, int *size, int *found, char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   // The public C adapter reads its local Fortran found output after return.
   if (failed_c()) return finish_pool_call(err, errMaxBytes);
   if (err && errMaxBytes > 0) err[0] = 0;
@@ -206,7 +206,7 @@ int tspice_stpool(const char *item, int nth, const char *contin, int lenout, cha
 }
 
 int tspice_szpool(const char *name, int *n, int *found, char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   // The public C adapter reads its local Fortran found output after return.
   if (failed_c()) return finish_pool_call(err, errMaxBytes);
   if (err && errMaxBytes > 0) err[0] = 0;
@@ -224,7 +224,7 @@ int tspice_gdpool(
     int *outFound,
     char *err,
     int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
 
   if (errMaxBytes > 0 && err) {
     err[0] = '\0';
@@ -280,7 +280,7 @@ int tspice_gipool(
     int *outFound,
     char *err,
     int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
 
   if (errMaxBytes > 0 && err) {
     err[0] = '\0';
@@ -337,7 +337,7 @@ int tspice_gcpool(
     int *outFound,
     char *err,
     int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
 
   if (errMaxBytes > 0 && err) {
     err[0] = '\0';
@@ -405,7 +405,7 @@ int tspice_gnpool(
     int *outFound,
     char *err,
     int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
 
   if (errMaxBytes > 0 && err) {
     err[0] = '\0';
@@ -475,7 +475,7 @@ int tspice_dtpool(
     int outTypeMaxBytes,
     char *err,
     int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
 
   if (errMaxBytes > 0 && err) {
     err[0] = '\0';
@@ -533,7 +533,7 @@ int tspice_pdpool(
     const double *values,
     char *err,
     int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
 
   if (errMaxBytes > 0 && err) {
     err[0] = '\0';
@@ -565,7 +565,7 @@ int tspice_pipool(
     const int *ivals,
     char *err,
     int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
 
   if (errMaxBytes > 0 && err) {
     err[0] = '\0';
@@ -598,7 +598,7 @@ int tspice_pcpool(
     const void *cvals,
     char *err,
     int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
 
   if (errMaxBytes > 0 && err) {
     err[0] = '\0';
@@ -634,7 +634,7 @@ int tspice_swpool(
     const void *names,
     char *err,
     int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
 
   if (errMaxBytes > 0 && err) {
     err[0] = '\0';
@@ -678,7 +678,7 @@ int tspice_cvpool(
     int *outUpdate,
     char *err,
     int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
 
   if (errMaxBytes > 0 && err) {
     err[0] = '\0';
@@ -711,7 +711,7 @@ int tspice_expool(
     int *outFound,
     char *err,
     int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
 
   if (errMaxBytes > 0 && err) {
     err[0] = '\0';

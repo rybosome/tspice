@@ -58,6 +58,7 @@ int tspice_vsep(const double *a, const double *b, double *out, char *err, int er
 //
 // These helpers are a stable ABI surface. Callers should treat them as part of
 // the public C shim contract.
+int tspice_begin_scientific_call(char *err, int errMaxBytes);
 void tspice_init_cspice_error_handling_once(void);
 
 // Writes the current CSPICE error message (if any) into `err` (up to
@@ -81,6 +82,7 @@ int tspice_get_last_error_trace(char *out, int outMaxBytes);
 void tspice_clear_last_error_buffers(void);
 
 // --- CSPICE error/status utilities ---
+int tspice_erract(const char *op, char *value, int length, char *out, char *err, int errMaxBytes);
 int tspice_errdev(const char *op, char *value, int length, char *out, char *err, int errMaxBytes);
 int tspice_errprt(const char *op, char *value, int length, char *out, char *err, int errMaxBytes);
 int tspice_trcoff(char *err, int errMaxBytes);
@@ -1462,8 +1464,48 @@ int tspice_gfrefn(double t1, double t2, int s1, int s2, double *outT, char *err,
 int tspice_gfrepi(uintptr_t windowHandle, const char *begmss, const char *endmss, char *err, int errMaxBytes);
 
 // gfrepf_c: progress report finalize.
+int tspice_gfbail(int *flag, char *err, int errMaxBytes);
+int tspice_gfclrh(char *err, int errMaxBytes);
+int tspice_gfinth(int sigcode, char *err, int errMaxBytes);
+int tspice_gfrepu(double ivbeg, double ivend, double time, char *err, int errMaxBytes);
 int tspice_gfrepf(char *err, int errMaxBytes);
 
+int tspice_gfoclt(const char *occtyp, const char *front, const char *fshape, const char *fframe, const char *back, const char *bshape, const char *bframe, const char *abcorr, const char *obsrvr, double step, uintptr_t input, uintptr_t output, char *err, int cap);
+
+int tspice_gfrfov(const char *inst, const double raydir[3], const char *rframe, const char *abcorr, const char *obsrvr, double step, uintptr_t input, uintptr_t output, char *err, int cap);
+
+int tspice_gftfov(const char *inst, const char *target, const char *tshape, const char *tframe, const char *abcorr, const char *obsrvr, double step, uintptr_t input, uintptr_t output, char *err, int cap);
+
+int tspice_gfpa(const char *target, const char *illmn, const char *abcorr, const char *obsrvr, const char *relate, double refval, double adjust, double step, int nintvls, uintptr_t input, uintptr_t output, char *err, int cap);
+int tspice_gfposc(const char *target, const char *frame, const char *abcorr, const char *obsrvr, const char *crdsys, const char *coord, const char *relate, double refval, double adjust, double step, int nintvls, uintptr_t input, uintptr_t output, char *err, int cap);
+int tspice_gfrr(const char *target, const char *abcorr, const char *obsrvr, const char *relate, double refval, double adjust, double step, int nintvls, uintptr_t input, uintptr_t output, char *err, int cap);
+int tspice_gfsntc(const char *target, const char *fixref, const char *method, const char *abcorr, const char *obsrvr, const char *dref, const double dvec[3], const char *crdsys, const char *coord, const char *relate, double refval, double adjust, double step, int nintvls, uintptr_t input, uintptr_t output, char *err, int cap);
+int tspice_gfsubc(const char *target, const char *fixref, const char *method, const char *abcorr, const char *obsrvr, const char *crdsys, const char *coord, const char *relate, double refval, double adjust, double step, int nintvls, uintptr_t input, uintptr_t output, char *err, int cap);
+int tspice_gfilum(const char *method, const char *angtyp, const char *target, const char *illmn, const char *fixref, const char *abcorr, const char *obsrvr, const double spoint[3], const char *relate, double refval, double adjust, double step, int nintvls, uintptr_t input, uintptr_t output, char *err, int cap);
+// The host callback returns zero on success and writes a finite scalar or a boolean.
+typedef int (*TspiceGfCallback)(void *context, int predicate, double et, double *value);
+int tspice_udf(double et, double initial, double *out, char *err, int cap);
+int tspice_uddc(TspiceGfCallback callback, void *context, double x, double dx, int *out, char *err, int cap);
+int tspice_uddf(TspiceGfCallback callback, void *context, double x, double dx, double *out, char *err, int cap);
+typedef int (*TspiceGfControlCallback)(void *context, int slot, const double *values,
+    int count, const char *prefix, const char *suffix, double *out);
+int tspice_gfevnt(TspiceGfControlCallback callback, void *context,
+    const char *quantity, int parameter_count, int row_bytes, const char *names,
+    const char *texts, const double *reals, const int *integers, const int *flags,
+    const char *relation, double reference, double tolerance, double adjustment, int count,
+    int report, int bail, uintptr_t input, uintptr_t output, char *err, int cap);
+int tspice_gffove(TspiceGfControlCallback callback, void *context,
+    const char *instrument, const char *shape, const double ray[3], const char *target,
+    const char *frame, const char *aberration, const char *observer, double tolerance,
+    int report, int bail, uintptr_t input, uintptr_t output, char *err, int cap);
+int tspice_gfocce(TspiceGfControlCallback callback, void *context,
+    const char *occultation, const char *front, const char *front_shape, const char *front_frame,
+    const char *back, const char *back_shape, const char *back_frame,
+    const char *aberration, const char *observer, double tolerance, int report, int bail,
+    uintptr_t input, uintptr_t output, char *err, int cap);
+
+int tspice_gfudb(TspiceGfCallback callback, void *context, double step, uintptr_t input, uintptr_t output, char *err, int cap);
+int tspice_gfuds(TspiceGfCallback callback, void *context, const char *relate, double refval, double adjust, double step, int count, uintptr_t input, uintptr_t output, char *err, int cap);
 // gfsep_c: angular separation search.
 int tspice_gfsep(
     const char *targ1,

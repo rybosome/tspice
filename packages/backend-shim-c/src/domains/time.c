@@ -126,7 +126,7 @@ int tspice_tkvrsn_toolkit(char *out, int outMaxBytes, char *err, int errMaxBytes
 }
 
 int tspice_str2et(const char *time, double *outEt, char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
 
   if (err && errMaxBytes > 0) {
     err[0] = '\0';
@@ -162,7 +162,7 @@ int tspice_et2utc(
     int outMaxBytes,
     char *err,
     int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
 
   if (out && outMaxBytes > 0) {
     out[0] = '\0';
@@ -200,7 +200,7 @@ int tspice_timout(
     int outMaxBytes,
     char *err,
     int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
 
   if (out && outMaxBytes > 0) {
     out[0] = '\0';
@@ -232,7 +232,7 @@ int tspice_timout(
 }
 
 int tspice_deltet(double epoch, const char *eptype, double *outDelta, char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
 
   if (err && errMaxBytes > 0) {
     err[0] = '\0';
@@ -266,7 +266,7 @@ int tspice_unitim(
     double *outEpoch,
     char *err,
     int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
 
   if (err && errMaxBytes > 0) {
     err[0] = '\0';
@@ -296,7 +296,7 @@ int tspice_unitim(
 }
 
 int tspice_tparse(const char *timstr, double *outEt, char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
 
   if (err && errMaxBytes > 0) {
     err[0] = '\0';
@@ -351,7 +351,7 @@ int tspice_tpictr(
     int outMaxBytes,
     char *err,
     int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
 
   if (outPictur && outMaxBytes > 0) {
     outPictur[0] = '\0';
@@ -416,7 +416,7 @@ int tspice_timdef_get(
     int outMaxBytes,
     char *err,
     int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
 
   if (out && outMaxBytes > 0) {
     out[0] = '\0';
@@ -454,7 +454,7 @@ int tspice_timdef_get(
 
 
 int tspice_timdef_set(const char *item, const char *value, char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
 
   if (err && errMaxBytes > 0) {
     err[0] = '\0';
@@ -498,7 +498,7 @@ int tspice_scs2e(
     double *outEt,
     char *err,
     int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
 
   if (err && errMaxBytes > 0) {
     err[0] = '\0';
@@ -604,7 +604,7 @@ static int CheckClockFormat(int sc, double ticks, int clklen, char *err, int err
 }
 
 int tspice_sce2t(int sc, double et, double *out, char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   if (err && errMaxBytes > 0) err[0] = 0;
   if (sc == INT32_MIN || !out || !isfinite(et))
     return tspice_time_invalid_arg(err, errMaxBytes, "Invalid sce2t scalar or output storage");
@@ -621,7 +621,7 @@ int tspice_sce2t(int sc, double et, double *out, char *err, int errMaxBytes) {
 }
 
 int tspice_scfmt(int sc, double ticks, int clklen, char *out, char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   if (err && errMaxBytes > 0) err[0] = 0;
   if (sc == INT32_MIN || !out || !isfinite(ticks) || clklen > TSPICE_SCLK_FORMAT_MAX_BYTES)
     return tspice_time_invalid_arg(err, errMaxBytes, "Invalid scfmt scalar or output storage");
@@ -632,7 +632,7 @@ int tspice_scfmt(int sc, double ticks, int clklen, char *out, char *err, int err
 }
 
 int tspice_scpart(int sc, int room, int *count, double *pstart, double *pstop, char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   if (err && errMaxBytes > 0) err[0] = 0;
   if (sc == INT32_MIN || !count || !pstart || !pstop || room < SPICE_SCLK_MXPART)
     return tspice_time_invalid_arg(err, errMaxBytes, "Invalid scpart scalar or output storage");
@@ -646,7 +646,7 @@ int tspice_scpart(int sc, int room, int *count, double *pstart, double *pstop, c
 }
 
 int tspice_sctiks(int sc, const char *clkstr, double *out, char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   if (err && errMaxBytes > 0) err[0] = 0;
   if (sc == INT32_MIN || !out || !clkstr || strlen(clkstr) >= INT32_MAX)
     return tspice_time_invalid_arg(err, errMaxBytes, "Invalid sctiks scalar or output storage");
@@ -664,7 +664,7 @@ int tspice_sce2s(
     int outMaxBytes,
     char *err,
     int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
 
   if (err && errMaxBytes > 0) {
     err[0] = '\0';
@@ -698,7 +698,7 @@ int tspice_scencd(
     double *outSclkdp,
     char *err,
     int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
 
   if (err && errMaxBytes > 0) {
     err[0] = '\0';
@@ -732,7 +732,7 @@ int tspice_scdecd(
     int outMaxBytes,
     char *err,
     int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
 
   if (err && errMaxBytes > 0) {
     err[0] = '\0';
@@ -761,7 +761,7 @@ int tspice_scdecd(
 }
 
 int tspice_sct2e(int sc, double sclkdp, double *outEt, char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
 
   if (err && errMaxBytes > 0) {
     err[0] = '\0';
@@ -785,7 +785,7 @@ int tspice_sct2e(int sc, double sclkdp, double *outEt, char *err, int errMaxByte
 }
 
 int tspice_sce2c(int sc, double et, double *outSclkdp, char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
 
   if (err && errMaxBytes > 0) {
     err[0] = '\0';
@@ -817,7 +817,7 @@ static int time_result(char *err, int errMaxBytes) {
 }
 
 int tspice_etcal(double et, int callen, char *out, char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   if (!isfinite(et) || !out)
     return tspice_time_invalid_arg(err, errMaxBytes, "etcal requires finite ET and output storage");
   const int capacity = callen > 181 ? 181 : callen;
@@ -827,7 +827,7 @@ int tspice_etcal(double et, int callen, char *out, char *err, int errMaxBytes) {
 }
 
 int tspice_tparch(const char *type, char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   if (!type || strlen(type) >= INT_MAX)
     return tspice_time_invalid_arg(err, errMaxBytes, "Invalid tparch string");
   tparch_c(type);
@@ -835,7 +835,7 @@ int tspice_tparch(const char *type, char *err, int errMaxBytes) {
 }
 
 int tspice_tsetyr(int year, char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   // All 100 possible expanded years must fit the year*367 intermediate of TPARSE.
   if (year > INT_MAX / 367 - 99)
     return tspice_time_invalid_arg(err, errMaxBytes,
@@ -984,7 +984,7 @@ static int utc_numbers_defined(const char *utc) {
 }
 
 int tspice_utc2et(const char *utc, double *et, char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   if (!utc || !et || strlen(utc) >= INT_MAX)
     return tspice_time_invalid_arg(err, errMaxBytes, "Invalid utc2et input or output");
   if (*utc && !failed_c()) {
@@ -1121,7 +1121,7 @@ static int local_time_defined(double et, integer body, double lon, const char *t
 
 int tspice_et2lst(double et, int body, double lon, const char *type, int timlen, int ampmlen,
                   int *hms, char *time, char *ampm, char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   if (!hms || !time || !ampm || !type || strlen(type) >= INT_MAX || !isfinite(et) || !isfinite(lon))
     return tspice_time_invalid_arg(err, errMaxBytes, "Invalid et2lst input or output");
   timlen = timlen > 9 ? 9 : timlen;
