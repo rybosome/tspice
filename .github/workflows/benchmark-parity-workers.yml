@@ -1,0 +1,33 @@
+name: Benchmark parity workers
+
+on:
+  push:
+    branches: [codex/benchmark-parity-workers]
+
+permissions:
+  contents: read
+
+jobs:
+  parity:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+        workers: [1, 2, 3]
+    name: Parity sample (${{ matrix.os }}, ${{ matrix.workers }} workers)
+    uses: ./.github/workflows/reusable-node-pnpm.yml
+    with:
+      runs_on: ${{ matrix.os }}
+      node_version: "22"
+      pre_install: ./scripts/ci/ensure-uncompress.sh
+      enable_cspice_cache: true
+      enable_uv: true
+      command: |
+        set -euo pipefail
+        pnpm -C packages/backend-node run build:native
+        pnpm run stage:native-platform
+        pnpm exec turbo run build --filter=@rybosome/tspice-py-parity-checking
+        pnpm -C packages/py-parity-checking run setup:sidecar
+        export TSPICE_EXPECT_NATIVE=true
+        pnpm -C packages/py-parity-checking exec vitest run --maxWorkers=${{ matrix.workers }} \
+          test/parity/cases-01.test.ts test/parity/cases-02.test.ts test/parity/cases-03.test.ts
