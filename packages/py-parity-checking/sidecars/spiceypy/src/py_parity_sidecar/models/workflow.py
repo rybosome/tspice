@@ -486,6 +486,11 @@ from .geometry import (
     StepGeometrySubslr,
 )
 from .geometry_gf import (
+    StepGeometryGfUdf,
+    StepGeometryGfUddc,
+    StepGeometryGfUddf,
+    StepGeometryGfGfudb,
+    StepGeometryGfGfuds,
     StepGeometryGfGfdist,
     StepGeometryGfGfrefn,
     StepGeometryGfGfbail,
@@ -494,6 +499,7 @@ from .geometry_gf import (
     StepGeometryGfGfrepu,
     StepGeometryGfGfrepf,
     StepGeometryGfGfrepi,
+    StepGeometryGfConfigured,
     StepGeometryGfGfoclt,
     StepGeometryGfGfrfov,
     StepGeometryGfGftfov,
@@ -1313,6 +1319,7 @@ WorkflowStep: TypeAlias = (
     | StepGeometryGfGfinth
     | StepGeometryGfGfrepu
     | StepGeometryGfGfrepf
+    | StepGeometryGfConfigured
     | StepGeometryGfGfoclt
     | StepGeometryGfGfrfov
     | StepGeometryGfGftfov
@@ -1323,5 +1330,10 @@ WorkflowStep: TypeAlias = (
     | StepGeometryGfGfsubc
     | StepGeometryGfGfilum
     | StepGeometryGfGfsep
+    | StepGeometryGfUdf
+    | StepGeometryGfUddc
+    | StepGeometryGfUddf
+    | StepGeometryGfGfudb
+    | StepGeometryGfGfuds
     | StepGeometryGfGfdist
 )

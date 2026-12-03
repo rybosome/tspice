@@ -379,3 +379,9 @@ export {
   dskPoint,
   dskRaySource,
 } from "./spice-runtime/domains/dsk-rays.js";
+
+export { bindConfiguredGfControl } from "./spice-runtime/domains/configured-gf.js";
+export type {
+  GfControl,
+  GfControlEvent,
+} from "./spice-runtime/domains/configured-gf.js";

@@ -85,7 +85,7 @@ static Napi::Value Getelm(const Napi::CallbackInfo& info) {
   }
   double epoch = 0, elems[10] = {};
   char err[tspice_backend_node::kErrMaxBytes] = {};
-  std::lock_guard<std::mutex> lock(tspice_backend_node::g_cspice_mutex);
+  std::lock_guard<std::recursive_mutex> lock(tspice_backend_node::g_cspice_mutex);
   if (tspice_getelm(year, static_cast<int>(stride), table.data(), &epoch, elems, err, sizeof(err))) {
     ThrowSpiceError(env, "CSPICE failed while calling getelm", err);
     return env.Undefined();
@@ -123,7 +123,7 @@ static Napi::Value Evsgp4(const Napi::CallbackInfo& info) {
   if (!ReadTleNumbers(env, info[1], 8, geophs) || !ReadTleNumbers(env, info[2], 10, elems))
     return env.Undefined();
   char err[tspice_backend_node::kErrMaxBytes] = {};
-  std::lock_guard<std::mutex> lock(tspice_backend_node::g_cspice_mutex);
+  std::lock_guard<std::recursive_mutex> lock(tspice_backend_node::g_cspice_mutex);
   if (tspice_evsgp4(et, geophs, elems, state, err, sizeof(err))) {
     ThrowSpiceError(env, "CSPICE failed while calling evsgp4", err);
     return env.Undefined();
@@ -147,7 +147,7 @@ static Napi::Object Ckgp(const Napi::CallbackInfo& info) {
   const double tol = info[2].As<Napi::Number>().DoubleValue();
   const std::string ref = info[3].As<Napi::String>().Utf8Value();
 
-  std::lock_guard<std::mutex> lock(tspice_backend_node::g_cspice_mutex);
+  std::lock_guard lock(tspice_backend_node::g_cspice_mutex);
   char err[tspice_backend_node::kErrMaxBytes];
   double cmat[9] = {0};
   double clkout = 0.0;
@@ -186,7 +186,7 @@ static Napi::Object Ckgpav(const Napi::CallbackInfo& info) {
   const double tol = info[2].As<Napi::Number>().DoubleValue();
   const std::string ref = info[3].As<Napi::String>().Utf8Value();
 
-  std::lock_guard<std::mutex> lock(tspice_backend_node::g_cspice_mutex);
+  std::lock_guard lock(tspice_backend_node::g_cspice_mutex);
   char err[tspice_backend_node::kErrMaxBytes];
   double cmat[9] = {0};
   double av[3] = {0};
@@ -772,7 +772,7 @@ static Napi::Object Spkezr(const Napi::CallbackInfo& info) {
   const std::string abcorr = info[3].As<Napi::String>().Utf8Value();
   const std::string observer = info[4].As<Napi::String>().Utf8Value();
 
-  std::lock_guard<std::mutex> lock(tspice_backend_node::g_cspice_mutex);
+  std::lock_guard lock(tspice_backend_node::g_cspice_mutex);
   char err[tspice_backend_node::kErrMaxBytes];
   double state[6] = {0};
   double lt = 0.0;
@@ -814,7 +814,7 @@ static Napi::Object Spkpos(const Napi::CallbackInfo& info) {
   const std::string abcorr = info[3].As<Napi::String>().Utf8Value();
   const std::string observer = info[4].As<Napi::String>().Utf8Value();
 
-  std::lock_guard<std::mutex> lock(tspice_backend_node::g_cspice_mutex);
+  std::lock_guard lock(tspice_backend_node::g_cspice_mutex);
   char err[tspice_backend_node::kErrMaxBytes];
   double pos[3] = {0};
   double lt = 0.0;
@@ -863,7 +863,7 @@ static Napi::Object Spkez(const Napi::CallbackInfo& info) {
     return Napi::Object::New(env);
   }
 
-  std::lock_guard<std::mutex> lock(tspice_backend_node::g_cspice_mutex);
+  std::lock_guard lock(tspice_backend_node::g_cspice_mutex);
   char err[tspice_backend_node::kErrMaxBytes];
   double state[6] = {0};
   double lt = 0.0;
@@ -904,7 +904,7 @@ static Napi::Object Spkezp(const Napi::CallbackInfo& info) {
     return Napi::Object::New(env);
   }
 
-  std::lock_guard<std::mutex> lock(tspice_backend_node::g_cspice_mutex);
+  std::lock_guard lock(tspice_backend_node::g_cspice_mutex);
   char err[tspice_backend_node::kErrMaxBytes];
   double pos[3] = {0};
   double lt = 0.0;
@@ -944,7 +944,7 @@ static Napi::Object Spkgeo(const Napi::CallbackInfo& info) {
     return Napi::Object::New(env);
   }
 
-  std::lock_guard<std::mutex> lock(tspice_backend_node::g_cspice_mutex);
+  std::lock_guard lock(tspice_backend_node::g_cspice_mutex);
   char err[tspice_backend_node::kErrMaxBytes];
   double state[6] = {0};
   double lt = 0.0;
@@ -984,7 +984,7 @@ static Napi::Object Spkgps(const Napi::CallbackInfo& info) {
     return Napi::Object::New(env);
   }
 
-  std::lock_guard<std::mutex> lock(tspice_backend_node::g_cspice_mutex);
+  std::lock_guard lock(tspice_backend_node::g_cspice_mutex);
   char err[tspice_backend_node::kErrMaxBytes];
   double pos[3] = {0};
   double lt = 0.0;
@@ -1017,7 +1017,7 @@ static Napi::Array Spkssb(const Napi::CallbackInfo& info) {
   const double et = info[1].As<Napi::Number>().DoubleValue();
   const std::string ref = info[2].As<Napi::String>().Utf8Value();
 
-  std::lock_guard<std::mutex> lock(tspice_backend_node::g_cspice_mutex);
+  std::lock_guard lock(tspice_backend_node::g_cspice_mutex);
   char err[tspice_backend_node::kErrMaxBytes];
   double state[6] = {0};
 
@@ -1112,14 +1112,14 @@ static Napi::Value Spklef(const Napi::CallbackInfo& info) {
   const std::string path=info[0].As<Napi::String>().Utf8Value();
   if (path.find('\0')!=std::string::npos) {ThrowSpiceError(Napi::TypeError::New(env,"Invalid SPK path")); return env.Undefined();}
   int generation=0;char err[tspice_backend_node::kErrMaxBytes]={};
-  std::lock_guard<std::mutex> lock(tspice_backend_node::g_cspice_mutex);
+  std::lock_guard<std::recursive_mutex> lock(tspice_backend_node::g_cspice_mutex);
   if (tspice_spklef(path.c_str(),&generation,err,sizeof err)) {ThrowSpiceError(env,"spklef",err);return env.Undefined();}
   return Napi::Number::New(env,generation);
 }
 static Napi::Value Spkuef(const Napi::CallbackInfo& info) {
   auto env=info.Env();int generation=0;
   if (!ReadInt32Checked(env,info[0],"SPK generation",&generation)) return env.Undefined();
-  char err[tspice_backend_node::kErrMaxBytes]={};std::lock_guard<std::mutex> lock(tspice_backend_node::g_cspice_mutex);
+  char err[tspice_backend_node::kErrMaxBytes]={};std::lock_guard<std::recursive_mutex> lock(tspice_backend_node::g_cspice_mutex);
   if(tspice_spkuef(generation,err,sizeof err))ThrowSpiceError(env,"spkuef",err);
   return env.Undefined();
 }
@@ -1139,7 +1139,7 @@ static Napi::Value Spkpvn(const Napi::CallbackInfo& info) {
   if(info.Length()!=4||!info[3].IsNumber()){ThrowSpiceError(Napi::TypeError::New(env,"Expected SPK source, descriptor and epoch"));return env.Undefined();}
   if(!ReadSpkSource(info,&source,&registered,words))return env.Undefined();
   const double et=info[3].As<Napi::Number>().DoubleValue();char err[tspice_backend_node::kErrMaxBytes]={};
-  std::lock_guard<std::mutex> lock(tspice_backend_node::g_cspice_mutex);
+  std::lock_guard<std::recursive_mutex> lock(tspice_backend_node::g_cspice_mutex);
   if(tspice_spkpvn(source,registered,words,40,et,&ref,state,&center,err,sizeof err)){
     ThrowSpiceError(env,"spkpvn",err);return env.Undefined();
   }
@@ -1152,7 +1152,7 @@ static Napi::Value Spksub(const Napi::CallbackInfo& info) {
   }
   if(!ReadSpkSource(info,&source,&registered,words)||!ReadInt32Checked(env,info[6],"writer",&writer))return env.Undefined();
   auto ident=info[3].As<Napi::String>().Utf8Value();if(ident.find('\0')!=std::string::npos){ThrowSpiceError(Napi::TypeError::New(env,"Invalid segment ID"));return env.Undefined();}
-  char err[tspice_backend_node::kErrMaxBytes]={};std::lock_guard<std::mutex> lock(tspice_backend_node::g_cspice_mutex);
+  char err[tspice_backend_node::kErrMaxBytes]={};std::lock_guard<std::recursive_mutex> lock(tspice_backend_node::g_cspice_mutex);
   if(tspice_spksub(source,registered,words,40,ident.c_str(),info[4].As<Napi::Number>().DoubleValue(),info[5].As<Napi::Number>().DoubleValue(),writer,err,sizeof err))ThrowSpiceError(env,"spksub",err);
   return env.Undefined();
 }
@@ -1172,7 +1172,7 @@ static Napi::Object Spksfs(const Napi::CallbackInfo& info) {
 
   const double et = info[1].As<Napi::Number>().DoubleValue();
 
-  std::lock_guard<std::mutex> lock(tspice_backend_node::g_cspice_mutex);
+  std::lock_guard lock(tspice_backend_node::g_cspice_mutex);
   char err[tspice_backend_node::kErrMaxBytes];
   int handle = 0;
   double descr[5] = {0};
@@ -1230,7 +1230,7 @@ static Napi::Float64Array Spkpds(const Napi::CallbackInfo& info) {
   const double first = info[4].As<Napi::Number>().DoubleValue();
   const double last = info[5].As<Napi::Number>().DoubleValue();
 
-  std::lock_guard<std::mutex> lock(tspice_backend_node::g_cspice_mutex);
+  std::lock_guard lock(tspice_backend_node::g_cspice_mutex);
   char err[tspice_backend_node::kErrMaxBytes];
   double descr[5] = {0};
 
@@ -1263,7 +1263,7 @@ static Napi::Object Spkuds(const Napi::CallbackInfo& info) {
     return Napi::Object::New(env);
   }
 
-  std::lock_guard<std::mutex> lock(tspice_backend_node::g_cspice_mutex);
+  std::lock_guard lock(tspice_backend_node::g_cspice_mutex);
   char err[tspice_backend_node::kErrMaxBytes];
 
   int body = 0;
@@ -1323,7 +1323,7 @@ static Napi::Number Spkopn(const Napi::CallbackInfo& info) {
     return Napi::Number::New(env, 0);
   }
 
-  std::lock_guard<std::mutex> lock(tspice_backend_node::g_cspice_mutex);
+  std::lock_guard lock(tspice_backend_node::g_cspice_mutex);
   char err[tspice_backend_node::kErrMaxBytes];
   int handle = 0;
   const int code = tspice_spkopn(path.c_str(), ifname.c_str(), ncomch, &handle, err, (int)sizeof(err));
@@ -1348,7 +1348,7 @@ static Napi::Number Spkopa(const Napi::CallbackInfo& info) {
 
   const std::string path = info[0].As<Napi::String>().Utf8Value();
 
-  std::lock_guard<std::mutex> lock(tspice_backend_node::g_cspice_mutex);
+  std::lock_guard lock(tspice_backend_node::g_cspice_mutex);
   char err[tspice_backend_node::kErrMaxBytes];
   int handle = 0;
   const int code = tspice_spkopa(path.c_str(), &handle, err, (int)sizeof(err));
@@ -1376,7 +1376,7 @@ static void Spkcls(const Napi::CallbackInfo& info) {
     return;
   }
 
-  std::lock_guard<std::mutex> lock(tspice_backend_node::g_cspice_mutex);
+  std::lock_guard lock(tspice_backend_node::g_cspice_mutex);
   char err[tspice_backend_node::kErrMaxBytes];
   const int code = tspice_spkcls(handle, err, (int)sizeof(err));
   if (code != 0) {
@@ -1477,7 +1477,7 @@ static void Spkw08(const Napi::CallbackInfo& info) {
     }
   }
 
-  std::lock_guard<std::mutex> lock(tspice_backend_node::g_cspice_mutex);
+  std::lock_guard lock(tspice_backend_node::g_cspice_mutex);
   char err[tspice_backend_node::kErrMaxBytes];
   const int code = tspice_spkw08_v2(
       handle,
@@ -1543,7 +1543,7 @@ static void SpkChebyshevWriter(const Napi::CallbackInfo& info) {
   const double sentinel = 0;
   const double* ptr = words ? coefficients.Data() : &sentinel;
   const double first = scalar[4], last = scalar[5], intlen = scalar[7];
-  std::lock_guard<std::mutex> lock(tspice_backend_node::g_cspice_mutex);
+  std::lock_guard<std::recursive_mutex> lock(tspice_backend_node::g_cspice_mutex);
   char err[tspice_backend_node::kErrMaxBytes] = {};
   int code;
   if constexpr (Type == 2)
@@ -1620,7 +1620,7 @@ static void SpkInterpolationWriter(const Napi::CallbackInfo& info) {
     if (!scalar(base + 9, epoch0) || !scalar(base + 10, step)) return;
   } else if (!SpkInputWords(env, info[base + 9], &sentinel, &epochs, &epochCount))
     return;
-  std::lock_guard<std::mutex> lock(tspice_backend_node::g_cspice_mutex);
+  std::lock_guard<std::recursive_mutex> lock(tspice_backend_node::g_cspice_mutex);
   char err[tspice_backend_node::kErrMaxBytes] = {};
   int code;
   if constexpr (Type == 9)
@@ -1668,7 +1668,7 @@ static void WriteAnalyticSpk(const Napi::CallbackInfo& info) {
                last = info[5].As<Napi::Number>().DoubleValue();
   const int words = static_cast<int>(buffer.ElementLength());
   const double sentinel = 0, *data = words ? buffer.Data() : &sentinel;
-  std::lock_guard<std::mutex> lock(tspice_backend_node::g_cspice_mutex);
+  std::lock_guard<std::recursive_mutex> lock(tspice_backend_node::g_cspice_mutex);
   char err[tspice_backend_node::kErrMaxBytes] = {};
   int status;
   if constexpr (Type == 5)
@@ -1704,7 +1704,7 @@ static void BeginSpk14(const Napi::CallbackInfo& info) {
     ThrowSpiceError(Napi::TypeError::New(env, "Embedded NUL in SPK14 string"));
     return;
   }
-  std::lock_guard<std::mutex> lock(tspice_backend_node::g_cspice_mutex);
+  std::lock_guard<std::recursive_mutex> lock(tspice_backend_node::g_cspice_mutex);
   char err[tspice_backend_node::kErrMaxBytes] = {};
   if (tspice_spk14b(h, id.c_str(), b, c, frame.c_str(), info[5].As<Napi::Number>().DoubleValue(),
                     info[6].As<Napi::Number>().DoubleValue(), d, err, sizeof(err)))
@@ -1731,7 +1731,7 @@ static void AddSpk14(const Napi::CallbackInfo& info) {
     return;
   }
   const double zero = 0;
-  std::lock_guard<std::mutex> lock(tspice_backend_node::g_cspice_mutex);
+  std::lock_guard<std::recursive_mutex> lock(tspice_backend_node::g_cspice_mutex);
   char err[tspice_backend_node::kErrMaxBytes] = {};
   if (tspice_spk14a(h, n, rows.ElementLength() ? rows.Data() : &zero, rows.ElementLength(),
                     epochs.ElementLength() ? epochs.Data() : &zero, epochs.ElementLength(), err,
@@ -1747,7 +1747,7 @@ static void EndSpk14(const Napi::CallbackInfo& info) {
     return;
   }
   if (!ReadInt32Checked(env, info[0], "handle", &h)) return;
-  std::lock_guard<std::mutex> lock(tspice_backend_node::g_cspice_mutex);
+  std::lock_guard<std::recursive_mutex> lock(tspice_backend_node::g_cspice_mutex);
   char err[tspice_backend_node::kErrMaxBytes] = {};
   int code = Dispose ? tspice_spk14_finish_if_active(h, err, sizeof(err))
                      : tspice_spk14e(h, err, sizeof(err));

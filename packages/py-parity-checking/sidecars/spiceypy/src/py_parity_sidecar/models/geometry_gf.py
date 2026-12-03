@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
-from typing import Literal
+from typing import Any, Literal
 
 
 @dataclass(frozen=True)
@@ -66,6 +66,17 @@ class StepGeometryGfGfrepu:
 @dataclass(frozen=True)
 class StepGeometryGfGfrepf:
     op: Literal["geometry-gf.gfrepf"]
+
+
+@dataclass(frozen=True)
+class StepGeometryGfConfigured:
+    op: Literal["geometry-gf.gfevnt", "geometry-gf.gffove", "geometry-gf.gfocce"]
+    search: dict[str, Any]
+    stepSeconds: float
+    cnfineWindowId: str
+    resultWindowId: str
+    resultMaxIntervals: int | None = None
+    bailAfter: int | None = None
 
 
 @dataclass(frozen=True)
@@ -241,6 +252,56 @@ class StepGeometryGfGfsep:
     frame2: str
     abcorr: str
     obsrvr: str
+    relate: str
+    refval: float
+    adjust: float
+    step: float
+    nintvls: int
+    cnfineWindowId: str
+    resultWindowId: str
+    resultMaxIntervals: int | None = None
+
+
+@dataclass(frozen=True)
+class StepGeometryGfUdf:
+    op: Literal["geometry-gf.udf"]
+    et: float
+    initialValue: float | None = None
+
+
+@dataclass(frozen=True)
+class StepGeometryGfUddc:
+    op: Literal["geometry-gf.uddc"]
+    scalar: str
+    x: float
+    dx: float
+
+
+@dataclass(frozen=True)
+class StepGeometryGfUddf:
+    op: Literal["geometry-gf.uddf"]
+    scalar: str
+    x: float
+    dx: float
+
+
+@dataclass(frozen=True)
+class StepGeometryGfGfudb:
+    op: Literal["geometry-gf.gfudb"]
+    scalar: str
+    predicate: str
+    threshold: float
+    step: float
+    cnfineWindowId: str
+    resultWindowId: str
+    resultMaxIntervals: int | None = None
+
+
+@dataclass(frozen=True)
+class StepGeometryGfGfuds:
+    op: Literal["geometry-gf.gfuds"]
+    scalar: str
+    conditionDx: float
     relate: str
     refval: float
     adjust: float

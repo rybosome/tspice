@@ -1363,3 +1363,41 @@ test("each visibility and scalar search has a compiled export and two same-named
     assert.ok(row.backends.wasm.shimSymbols.includes("tspice_" + method));
   }
 });
+
+test("user GF methods trace their own native and compiled WASM entrypoints", (t) => {
+  const fixtureData = fixture(t);
+  const { routines } = fixtureData.build();
+  const methods = ["udf", "uddc", "uddf", "gfudb", "gfuds"];
+  for (const method of methods) {
+    const routine = routines.find((entry) => entry.routine === method + "_c");
+    for (const backend of ["node", "wasm"]) {
+      const route = routine.backends[backend];
+      assert.deepEqual(
+        route.shimSymbols.filter((symbol) =>
+          methods.some((item) => symbol === "tspice_" + item),
+        ),
+        ["tspice_" + method],
+      );
+      assert.equal(
+        routine.mapping[backend].classification,
+        "same-named-cspice-entrypoint",
+      );
+      assert.ok(
+        routine.mapping[backend].cspiceEntrypoints.includes(method + "_c"),
+      );
+    }
+    assert.equal(
+      routine.backends.wasm.status,
+      "source-and-binary-route-present",
+    );
+  }
+  fixtureData.edit(
+    "packages/backend-shim-c/src/domains/geometry_gf.c",
+    "  gfudb_c(user_scalar,",
+    "  disconnected_gfudb(user_scalar,",
+  );
+  assert.throws(
+    fixtureData.build,
+    /Unexplained non-direct .* mapping for gfudb/,
+  );
+});

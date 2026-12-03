@@ -1,8 +1,23 @@
-// Typed subset of Emscripten module exports used by tspice.
-//
-// NOTE: The `FS` member is intentionally `any` because Emscripten's FS typing is
-// not stable across toolchains.
+// Typed subset of the generated Emscripten module used by tspice.
+type EmscriptenStream = {
+  stream_ops: {
+    fsync?(stream: EmscriptenStream): void;
+  };
+};
+
 export type EmscriptenModule = {
+  tspiceInvokeGf?: (
+    id: number,
+    slot: number,
+    ...args: unknown[]
+  ) => number | Promise<number>;
+  ccall(
+    name: string,
+    result: "number",
+    types: "number"[],
+    args: number[],
+    opts: { async: true },
+  ): number | Promise<number>;
   _malloc(size: number): number;
   _free(ptr: number): void;
   UTF8ToString(ptr: number, maxBytesToRead?: number): string;
@@ -3002,6 +3017,56 @@ export type EmscriptenModule = {
     nintvls: number,
     cnfine: number,
     result: number,
+    err: number,
+    cap: number,
+  ): number;
+  _tspice_udf(
+    et: number,
+    initial: number,
+    out: number,
+    err: number,
+    cap: number,
+  ): number;
+  _tspice_uddf(
+    callback: number,
+    id: number,
+    x: number,
+    dx: number,
+    out: number,
+    err: number,
+    cap: number,
+  ): number;
+  _tspice_uddc(
+    callback: number,
+    id: number,
+    x: number,
+    dx: number,
+    out: number,
+    err: number,
+    cap: number,
+  ): number;
+  _tspice_gfevnt(...args: number[]): number;
+  _tspice_gffove(...args: number[]): number;
+  _tspice_gfocce(...args: number[]): number;
+  _tspice_gfudb(
+    callback: number,
+    id: number,
+    step: number,
+    input: number,
+    output: number,
+    err: number,
+    cap: number,
+  ): number;
+  _tspice_gfuds(
+    callback: number,
+    id: number,
+    relate: number,
+    refval: number,
+    adjust: number,
+    step: number,
+    nintvls: number,
+    input: number,
+    output: number,
     err: number,
     cap: number,
   ): number;
@@ -8014,6 +8079,7 @@ export type EmscriptenModule = {
 
   FS: {
     create(path: string, mode: number): unknown;
+    getStream(fd: number): EmscriptenStream | null;
     mkdirTree(path: string): void;
     writeFile(path: string, data: Uint8Array): void;
     readFile(path: string, options: { encoding: "binary" }): Uint8Array;
@@ -8340,6 +8406,14 @@ const REQUIRED_FUNCTION_EXPORTS = [
   "_tspice_gfsntc",
   "_tspice_gfsubc",
   "_tspice_gfilum",
+  "_tspice_udf",
+  "_tspice_uddf",
+  "_tspice_uddc",
+  "_tspice_gfevnt",
+  "_tspice_gffove",
+  "_tspice_gfocce",
+  "_tspice_gfudb",
+  "_tspice_gfuds",
   "_tspice_gfsep",
   "_tspice_gfdist",
   "_tspice_vlcom",

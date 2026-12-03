@@ -1,9 +1,12 @@
+import type { GfControl } from "@rybosome/tspice-core";
+export type { GfControl, GfControlEvent } from "@rybosome/tspice-core";
 /**
  * GF (Geometry Finder) event finding.
  *
- * Tranche 1 scope:
+ * Search surfaces:
  * - "Plumbing" utilities (`gfsstp/gfstep`, `gfstol`, `gfrefn`, `gfrepi/gfrepf`).
- * - Callback-free distance, angular separation, occultation and field-of-view searches.
+ * - Distance, angular separation, occultation and field-of-view searches.
+ * - User-defined scalar and boolean searches with synchronous measurement callbacks.
  *
  * Notes:
  * - The CSPICE GF subsystem has some **global mutable state** (e.g. `gfsstp`,
@@ -17,6 +20,61 @@ import type { SpiceWindow } from "./cells-windows.js";
 /** Relation operators accepted by many high-level GF searches. */
 export type GfRelate =
   ">" | "<" | "=" | "ABSMAX" | "ABSMIN" | "LOCMAX" | "LOCMIN";
+
+/** Synchronous scalar measurement at epoch ET (TDB seconds). */
+export type GfScalar = (et: number) => number;
+/** Evaluate a boolean condition with access to the same scalar passed to the search. */
+export type GfCondition = (scalar: GfScalar, et: number) => boolean;
+
+/** Convergence and optional control events for configurable searches. */
+export type GfSearchOptions = {
+  tolerance: number;
+  report?: boolean;
+  bail?: boolean;
+};
+
+/** One row in N0067's quantity parameter table. Unused fields default to zero or an empty string. */
+export type GfQuantityParameter = {
+  name: string;
+  text?: string;
+  real?: number;
+  integer?: number;
+  logical?: boolean;
+};
+
+/** A named geometric quantity and the relation to find. */
+export type GfEventSearch = GfSearchOptions & {
+  quantity: string;
+  parameters: readonly GfQuantityParameter[];
+  relation: string;
+  reference: number;
+  adjustment: number;
+  workspaceIntervals: number;
+};
+
+/** Instrument, target or ray, and observer for a configurable FOV search. */
+export type GfFovSearch = GfSearchOptions & {
+  instrument: string;
+  shape: string;
+  ray: readonly [number, number, number];
+  target: string;
+  frame: string;
+  aberration: string;
+  observer: string;
+};
+
+/** Front and back targets and observer for a configurable occultation search. */
+export type GfOccultationSearch = GfSearchOptions & {
+  occultation: string;
+  front: string;
+  frontShape: string;
+  frontFrame: string;
+  back: string;
+  backShape: string;
+  backFrame: string;
+  aberration: string;
+  observer: string;
+};
 
 /** Backend contract for Geometry Finder (GF) event-finding routines. */
 export interface GeometryGfApi {
@@ -152,6 +210,75 @@ export interface GeometryGfApi {
     abcorr: string,
     obsrvr: string,
     spoint: readonly [number, number, number],
+    relate: GfRelate | string,
+    refval: number,
+    adjust: number,
+    step: number,
+    nintvls: number,
+    cnfine: SpiceWindow,
+    result: SpiceWindow,
+  ): void;
+
+  /** Find a configurable event over a named geometric quantity. An interrupted search keeps the original result window.
+   * @see https://naif.jpl.nasa.gov/pub/naif/toolkit_docs/C/cspice/gfevnt_c.html
+   */
+  gfevnt(
+    search: GfEventSearch,
+    cnfine: SpiceWindow,
+    result: SpiceWindow,
+    control: GfControl,
+  ): void;
+  /** Find field-of-view intersections using a caller-defined step and refinement. An interrupted search keeps the original result window.
+   * @see https://naif.jpl.nasa.gov/pub/naif/toolkit_docs/C/cspice/gffove_c.html
+   */
+  gffove(
+    search: GfFovSearch,
+    cnfine: SpiceWindow,
+    result: SpiceWindow,
+    control: GfControl,
+  ): void;
+  /** Find occultations using a caller-defined step and refinement. An interrupted search keeps the original result window.
+   * @see https://naif.jpl.nasa.gov/pub/naif/toolkit_docs/C/cspice/gfocce_c.html
+   */
+  gfocce(
+    search: GfOccultationSearch,
+    cnfine: SpiceWindow,
+    result: SpiceWindow,
+    control: GfControl,
+  ): void;
+
+  /** Return the initialized accumulator after the dummy scalar callback. Initial value defaults to zero.
+   * @see https://naif.jpl.nasa.gov/pub/naif/toolkit_docs/C/cspice/udf_c.html
+   */
+  udf(et: number, initialValue?: number): number;
+
+  /** Evaluate the symmetric first derivative of scalar at x using samples x−dx and x+dx.
+   * @see https://naif.jpl.nasa.gov/pub/naif/toolkit_docs/C/cspice/uddf_c.html
+   */
+  uddf(scalar: GfScalar, x: number, dx: number): number;
+
+  /** Test whether the numerical first derivative of scalar at x is negative.
+   * @see https://naif.jpl.nasa.gov/pub/naif/toolkit_docs/C/cspice/uddc_c.html
+   */
+  uddc(scalar: GfScalar, x: number, dx: number): boolean;
+
+  /** Find all intervals on which the supplied predicate is true. The predicate receives the original scalar function and the sampled epoch.
+   * @see https://naif.jpl.nasa.gov/pub/naif/toolkit_docs/C/cspice/gfudb_c.html
+   */
+  gfudb(
+    scalar: GfScalar,
+    predicate: GfCondition,
+    step: number,
+    cnfine: SpiceWindow,
+    result: SpiceWindow,
+  ): void;
+
+  /** Find intervals satisfying a scalar relation or extremum. The supplied condition tests whether the scalar is decreasing at the epoch.
+   * @see https://naif.jpl.nasa.gov/pub/naif/toolkit_docs/C/cspice/gfuds_c.html
+   */
+  gfuds(
+    scalar: GfScalar,
+    isDecreasing: GfCondition,
     relate: GfRelate | string,
     refval: number,
     adjust: number,

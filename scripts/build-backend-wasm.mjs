@@ -1,5 +1,6 @@
 import { stageLegacyGeometry } from "./stage-legacy-geometry.mjs";
 import { stageLegacyPlates } from "./stage-legacy-plates.mjs";
+import { stageUserDerivative } from "./stage-user-derivative.mjs";
 import { execFileSync } from "node:child_process";
 import { stageCheckedTextSources } from "./checked-text-sources.mjs";
 import fs from "node:fs";
@@ -123,6 +124,11 @@ fs.mkdirSync(wasmBuildDir, { recursive: true });
 // All CSPICE patching happens in this build tree; the downloaded sources remain untouched.
 const patchedCspiceSourceRoot = path.join(wasmBuildDir, "cspice");
 fs.cpSync(cspiceSourceRoot, patchedCspiceSourceRoot, { recursive: true });
+
+stageUserDerivative(
+  path.join(cspiceSourceRoot, "src/cspice"),
+  path.join(patchedCspiceSourceRoot, "src/cspice"),
+);
 
 const shimSources = [
   path.join(repoRoot, "packages", "backend-shim-c", "src", "errors.c"),
@@ -375,6 +381,7 @@ const includeDirs = [
 fs.mkdirSync(outputDir, { recursive: true });
 
 const exportedRuntimeMethods = [
+  "ccall",
   "UTF8ToString",
   "stringToUTF8",
   "lengthBytesUTF8",
@@ -823,6 +830,14 @@ const exportedFunctions = [
   "_tspice_gfsntc",
   "_tspice_gfsubc",
   "_tspice_gfilum",
+  "_tspice_udf",
+  "_tspice_uddf",
+  "_tspice_uddc",
+  "_tspice_gfevnt",
+  "_tspice_gffove",
+  "_tspice_gfocce",
+  "_tspice_gfudb",
+  "_tspice_gfuds",
   "_tspice_gfsep",
   "_tspice_gfdist",
 
@@ -1091,6 +1106,10 @@ const commonEmccArgs = [
   "-std=gnu11",
   "-Wno-implicit-int",
   "-O2",
+  "-s",
+  "ASYNCIFY=1",
+  "-s",
+  "ASYNCIFY_IMPORTS=['tspice_host_gf_callback','tspice_host_gf_control']",
   "-s",
   "MODULARIZE=1",
   "-s",

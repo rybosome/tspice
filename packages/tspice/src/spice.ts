@@ -40,6 +40,11 @@ const ownedSpkCleanup = new WeakMap<Spice | SpiceAsync, () => void>();
 export function releaseClientSpkLoads(spice: Spice | SpiceAsync): void {
   ownedSpkCleanup.get(spice)?.();
 }
+const asyncOverrides = new WeakMap<
+  Spice,
+  NonNullable<SpiceBackend["asyncRaw"]>
+>();
+
 export type CreateSpiceOptions = CreateBackendOptions & {
   /**
    * If provided, `createSpice()` will wrap this backend instead of creating a new one.
@@ -166,17 +171,24 @@ export async function createSpice(options: CreateSpiceOptions): Promise<Spice> {
     ownedSpkCleanup.set(spice, () =>
       Reflect.apply(releaseSpk, backend.raw, []),
     );
+  if (backend.asyncRaw) asyncOverrides.set(spice, backend.asyncRaw);
   return spice;
 }
 
-function promisifyApi<T extends object>(target: T): PromisifyObject<T> {
+function promisifyApi<T extends object>(
+  target: T,
+  overrides?: object,
+): PromisifyObject<T> {
   const wrappedByFn = new WeakMap<
     (...args: never[]) => unknown,
     (...args: never[]) => unknown
   >();
   const handler: ProxyHandler<T> = {
     get: (t, prop) => {
-      const value = Reflect.get(t, prop, t) as unknown;
+      const value: unknown =
+        overrides && Object.prototype.hasOwnProperty.call(overrides, prop)
+          ? Reflect.get(overrides, prop)
+          : Reflect.get(t, prop, t);
 
       if (typeof value === "function") {
         const fn = value as unknown as (...args: unknown[]) => unknown;
@@ -212,7 +224,7 @@ export async function createSpiceAsync(
 ): Promise<SpiceAsync> {
   const sync = await createSpice(options);
   const asyncSpice = {
-    raw: promisifyApi(sync.raw),
+    raw: promisifyApi(sync.raw, asyncOverrides.get(sync)),
     kit: promisifyApi(sync.kit),
   };
   ekDisposers.set(asyncSpice, () => releaseClientEkLoads(sync));

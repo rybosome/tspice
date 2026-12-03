@@ -2691,6 +2691,30 @@ export function createFakeBackend(
     gfilum: () => {
       throw new Error("Fake backend: gfilum requires a scientific backend");
     },
+    udf: () => {
+      throw new Error("Fake backend: udf requires a scientific backend");
+    },
+    uddf: () => {
+      throw new Error("Fake backend: uddf requires a scientific backend");
+    },
+    uddc: () => {
+      throw new Error("Fake backend: uddc requires a scientific backend");
+    },
+    gfevnt: () => {
+      throw new Error("Fake backend: gfevnt is not implemented");
+    },
+    gffove: () => {
+      throw new Error("Fake backend: gffove is not implemented");
+    },
+    gfocce: () => {
+      throw new Error("Fake backend: gfocce is not implemented");
+    },
+    gfudb: () => {
+      throw new Error("Fake backend: gfudb requires a scientific backend");
+    },
+    gfuds: () => {
+      throw new Error("Fake backend: gfuds requires a scientific backend");
+    },
     gfsep: (
       _targ1: string,
       _shape1: string,

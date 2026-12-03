@@ -686,6 +686,9 @@ export function dispatchStep(
     case "geometry-gf.gfinth":
     case "geometry-gf.gfrepu":
     case "geometry-gf.gfrepf":
+    case "geometry-gf.gfevnt":
+    case "geometry-gf.gffove":
+    case "geometry-gf.gfocce":
     case "geometry-gf.gfoclt":
     case "geometry-gf.gfrfov":
     case "geometry-gf.gftfov":
@@ -696,6 +699,11 @@ export function dispatchStep(
     case "geometry-gf.gfsubc":
     case "geometry-gf.gfilum":
     case "geometry-gf.gfsep":
+    case "geometry-gf.udf":
+    case "geometry-gf.uddc":
+    case "geometry-gf.uddf":
+    case "geometry-gf.gfudb":
+    case "geometry-gf.gfuds":
     case "geometry-gf.gfdist":
       return runGeometryGfStep(context, step);
 

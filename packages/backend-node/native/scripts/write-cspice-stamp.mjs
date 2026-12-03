@@ -2,6 +2,7 @@ import { execFileSync } from "node:child_process";
 import { stageCheckedTextSources } from "../../../../scripts/checked-text-sources.mjs";
 import { stageLegacyGeometry } from "../../../../scripts/stage-legacy-geometry.mjs";
 import { stageLegacyPlates } from "../../../../scripts/stage-legacy-plates.mjs";
+import { stageUserDerivative } from "../../../../scripts/stage-user-derivative.mjs";
 import crypto from "node:crypto";
 import fs from "node:fs";
 import { stageAberrationCache } from "../../../../scripts/stage-aberration-cache.mjs";
@@ -262,6 +263,7 @@ async function main() {
     "srfxpt.c",
     "limbpt.c",
     "zzgfsavh_c.c",
+    "uddf_c.c",
   ];
   if (
     requiredSources.some((file) => !fs.existsSync(path.join(sourceDir, file)))
@@ -285,6 +287,8 @@ async function main() {
   stageLegacyGeometry(sourceDir, generatedDir);
   stageLegacyPlates(sourceDir, generatedDir);
   stageGfSignalFlag(sourceDir, generatedDir);
+
+  stageUserDerivative(sourceDir, generatedDir);
 
   // Print the absolute generated directory path for consumption by binding.gyp via
   // the tspice_native_generated_dir variable.
