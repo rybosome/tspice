@@ -1,0 +1,27 @@
+name: Hosted kernel catalog
+
+on:
+  pull_request:
+    paths:
+      - "packages/tspice/src/kernels/**"
+      - "packages/tspice/test/kernel-pack-builder.test.ts"
+      - "scripts/check-hosted-kernels.mjs"
+      - ".github/workflows/check-hosted-kernels.yml"
+      - ".github/workflows/reusable-node-pnpm.yml"
+      - ".github/actions/setup-pnpm-node/**"
+  schedule:
+    - cron: "23 13 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  hosted-kernels:
+    uses: ./.github/workflows/reusable-node-pnpm.yml
+    with:
+      runs_on: ubuntu-latest
+      node_version: "22"
+      command: |
+        pnpm exec turbo run build --filter=@rybosome/tspice
+        node scripts/check-hosted-kernels.mjs
