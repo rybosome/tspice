@@ -3,8 +3,8 @@
 The [maintained queue](../data/expansion-queue.json) assigns every eligible routine
 absent from main at `73f3fec8788ed926351f891b459ac75d434f6446` to exactly one bounded
 implementation batch. That commit merged [Step 7 PR #706](https://github.com/rybosome/tspice/pull/706).
-The earlier audit owns the existing surface; Step 8 owns the new routines below.
-Its [semantic audit standard](parity-audit.md) remains the acceptance standard.
+The [historical parity audit](parity-audit.md) documents the earlier raw surface.
+Review new assertions and record live parity results in each PR.
 
 The snapshot is **652 canonical routines, 649 eligible, 162 already present,
 487 absent, and 3 excluded**. There are **162 registered case files and 1,109
@@ -43,20 +43,20 @@ The fourth uses `/private/tmp/tspice-step8-vector-basics`, branch
 coordinating Step 7 was notified of the first exact routine list after its merged
 completion was inspected. No open Step 7 PR was found when this work began.
 
-| Batch                       | Exact canonical routines                                                                                        | Public placement                                                                                          | Next action                                                                                                                                                          |
-| --------------------------- | --------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| A01-constants               | `pi_c`, `twopi_c`, `halfpi_c`, `dpr_c`, `rpd_c`, `spd_c`, `j2000_c`, `j1900_c`, `b1950_c`                       | Angular constants in `CoordsVectorsApi`; day/epoch constants in `TimeApi`. All remain flat `raw` methods. | [Draft PR #707](https://github.com/rybosome/tspice/pull/707) is open; required CI pending. Inspect results and record source-bound evidence before marking PR-ready. |
-| A02-remaining-constants     | `b1900_c`, `j1950_c`, `j2100_c`, `jyear_c`, `tyear_c`, `clight_c`, `dpmax_c`, `dpmin_c`, `intmax_c`, `intmin_c` | Epoch/year constants in `TimeApi`; scalar limits and light speed in `CoordsVectorsApi`.                   | [Draft PR #708](https://github.com/rybosome/tspice/pull/708) is open; required CI pending. Inspect results and record source-bound evidence before marking PR-ready. |
-| A05-cylindrical-coordinates | `cyllat_c`, `cylrec_c`, `cylsph_c`, `latcyl_c`, `latsph_c`, `reccyl_c`, `sphcyl_c`, `sphlat_c`                  | Existing `CoordsVectorsApi` scalar and Vec3 conventions.                                                  | Compiled implementation; focused 80 live comparisons and 6 public tests passed locally. Full required lanes and CI pending; no verified claim.                       |
-| A08-vector-basics           | `vdist_c`, `vequ_c`, `vpack_c`, `vupack_c`, `vzero_c`, `unorm_c`, `ucrss_c`, `vsep_c`                           | Existing `CoordsVectorsApi` scalar and Vec3 conventions, with explicit multi-output results where needed. | Source implementation active; complete both backend paths, live parity, wrapper checks and required local/CI validation.                                             |
+| Batch                       | Exact canonical routines                                                                                        | Public placement                                                                                          | Next action                                                                                                                                     |
+| --------------------------- | --------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
+| A01-constants               | `pi_c`, `twopi_c`, `halfpi_c`, `dpr_c`, `rpd_c`, `spd_c`, `j2000_c`, `j1900_c`, `b1950_c`                       | Angular constants in `CoordsVectorsApi`; day/epoch constants in `TimeApi`. All remain flat `raw` methods. | [Draft PR #707](https://github.com/rybosome/tspice/pull/707) is open; required CI pending. Record CI results in the PR before marking it ready. |
+| A02-remaining-constants     | `b1900_c`, `j1950_c`, `j2100_c`, `jyear_c`, `tyear_c`, `clight_c`, `dpmax_c`, `dpmin_c`, `intmax_c`, `intmin_c` | Epoch/year constants in `TimeApi`; scalar limits and light speed in `CoordsVectorsApi`.                   | [Draft PR #708](https://github.com/rybosome/tspice/pull/708) is open; required CI pending. Record CI results in the PR before marking it ready. |
+| A05-cylindrical-coordinates | `cyllat_c`, `cylrec_c`, `cylsph_c`, `latcyl_c`, `latsph_c`, `reccyl_c`, `sphcyl_c`, `sphlat_c`                  | Existing `CoordsVectorsApi` scalar and Vec3 conventions.                                                  | Compiled implementation; focused 80 live comparisons and 6 public tests passed locally. Full required lanes and CI pending; no verified claim.  |
+| A08-vector-basics           | `vdist_c`, `vequ_c`, `vpack_c`, `vupack_c`, `vzero_c`, `unorm_c`, `ucrss_c`, `vsep_c`                           | Existing `CoordsVectorsApi` scalar and Vec3 conventions, with explicit multi-output results where needed. | Source implementation active; complete both backend paths, live parity, wrapper checks and required local/CI validation.                        |
 
 The two constant batches are kernel-free and have source wrappers in locked SpiceyPy 6.0.3. The epoch
 constants return Julian dates, not seconds past J2000. Zero-argument constants
 need real value comparisons and public-path tests, but no fabricated invalid
 input or resource-lifecycle scenarios. No kernel/data fixture is introduced.
 
-The focused A05 results above are an integration-owner progress observation,
-not source-bound audit certification; its full lanes remain pending. All four
+The focused A05 results above are an integration progress observation. Its full
+lanes were pending at this checkpoint. All four
 active batches remain in progress, and open draft PRs are not PR-ready or landed
 coverage.
 
@@ -107,10 +107,9 @@ Use these status meanings consistently:
 
 Keep `prs` and `validationEvidence` empty until actual evidence exists. For each
 observation record the exact command, backend/native-required setting, result,
-tested commit/source digest and CI job URL where applicable. Record source-bound
-per-routine semantic evidence with the existing audit machinery. Generated
-inventory/ledger files belong to their generators; queue status must not override
-their derived implementation or audit judgments.
+tested commit and CI job URL where applicable. Record assertion rationale, fixture
+provenance, and coverage gaps in the PR or alongside the tests. The inventory
+and coverage ledger derive implementation status independently of the queue.
 
 One integrator owns each compiled WASM revision. When source changes combine,
 preserve all declarations/registrations, regenerate both Node/web artifacts with

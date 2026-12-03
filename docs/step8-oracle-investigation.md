@@ -9,7 +9,7 @@ an exclusion or a substitute implementation.
 
 These are availability and ABI findings, not verified tspice coverage. No
 production path, registry, acceptance threshold or exclusion was changed.
-Batches remain subject to the shared [audit standard](parity-audit.md).
+The [historical audit](parity-audit.md) preserves the review evidence from this investigation. Current batches document live parity results in their PRs.
 
 ## Evidence inspected
 

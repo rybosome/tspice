@@ -25,6 +25,8 @@ Case runners clear kernel state and reset SPICE errors before each workflow, the
 
 ## Local commands
 
+The generated parity cases are assigned to 12 Vitest files by case ID. Vitest runs the files in isolated processes with up to three workers. The steps in each scenario run in order, with the same backend checks and live oracle in every partition. To measure a different worker count locally, run `pnpm test --maxWorkers=2` from this package.
+
 The test command provisions the locked Python environment and imports SpiceyPy before Vitest starts. Downloads and environment setup therefore happen outside each parity case's timeout. To prepare the sidecar separately, run `pnpm -C packages/py-parity-checking setup:sidecar`.
 
 ```bash
@@ -32,6 +34,6 @@ pnpm -C packages/py-parity-checking typecheck
 pnpm -C packages/py-parity-checking test
 ```
 
-## Semantic audit progress
+## Parity evidence
 
-[Step 7's maintained audit records](../../docs/parity-audit.md) distinguish source registration, reviewed assertions, repairs, and source-bound local/CI verification per backend. The generated ledger includes all baseline routine assignments; an unreviewed routine is never promoted solely because its existing scenarios pass.
+The [coverage ledger](../../docs/coverage-ledger.md) lists registered scenarios and backend routes. GitHub Actions records execution results. The [historical audit](../../docs/parity-audit.md) preserves the earlier per-routine reviews and findings.
