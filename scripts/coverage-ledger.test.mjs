@@ -1327,3 +1327,16 @@ test("authenticating a descriptor does not establish scientific evaluation or su
     );
   }
 });
+
+test("interrupt and progress methods trace to their source and compiled WASM exports", (t) => {
+  const ledger = fixture(t).build();
+  for (const name of ["gfbail", "gfclrh", "gfinth", "gfrepu"]) {
+    const row = ledger.routines.find((r) => r.routine === name + "_c");
+    assert.equal(
+      row.mapping.node.classification,
+      "same-named-cspice-entrypoint",
+    );
+    assert.equal(row.backends.wasm.status, "source-and-binary-route-present");
+    assert.ok(row.backends.wasm.shimSymbols.includes("tspice_" + name));
+  }
+});

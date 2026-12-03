@@ -1983,3 +1983,16 @@ export function extendedSurfaceTypes(raw: SpiceSync["raw"]) {
     raw.termpt("UMBRAL/TANGENT/ELLIPSOID", "100103", ...cut).trmvcs,
   ];
 }
+
+async function gfInterruptAndProgressTypes() {
+  const { spice, dispose } = await spiceClients.toSync({ backend: "wasm" });
+  try {
+    const interrupted: boolean = spice.raw.gfbail();
+    if (!interrupted) spice.raw.gfinth(2);
+    spice.raw.gfclrh();
+    spice.raw.gfrepu(1, 2, 1.5);
+  } finally {
+    await dispose();
+  }
+}
+void gfInterruptAndProgressTypes;

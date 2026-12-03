@@ -62,6 +62,13 @@ const DEFAULT_UNSAFE_NO_STORE_OPS = Object.freeze([
   "raw.edterm",
   "raw.furnsh",
   "raw.unload",
+  // GF interrupt state and progress reports are observable across calls.
+  "raw.gfbail",
+  "raw.gfclrh",
+  "raw.gfinth",
+  "raw.gfrepu",
+  "raw.gfrepi",
+  "raw.gfrepf",
   "raw.kclear",
   // Every streaming operation changes the state of the open DAF writer.
   "raw.spk14b",

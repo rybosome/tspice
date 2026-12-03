@@ -6,6 +6,7 @@ import crypto from "node:crypto";
 import fs from "node:fs";
 import { stageAberrationCache } from "../../../../scripts/stage-aberration-cache.mjs";
 import { stageCheckedGeometrySources } from "../../../../scripts/checked-geometry-sources.mjs";
+import { stageGfSignalFlag } from "../../../../scripts/stage-gf-signal-flag.mjs";
 import path from "node:path";
 import { pipeline } from "node:stream/promises";
 import { fileURLToPath } from "node:url";
@@ -260,6 +261,7 @@ async function main() {
     "npedln.c",
     "srfxpt.c",
     "limbpt.c",
+    "zzgfsavh_c.c",
   ];
   if (
     requiredSources.some((file) => !fs.existsSync(path.join(sourceDir, file)))
@@ -282,6 +284,7 @@ async function main() {
   stageCheckedGeometrySources(sourceDir, generatedDir);
   stageLegacyGeometry(sourceDir, generatedDir);
   stageLegacyPlates(sourceDir, generatedDir);
+  stageGfSignalFlag(sourceDir, generatedDir);
 
   // Print the absolute generated directory path for consumption by binding.gyp via
   // the tspice_native_generated_dir variable.

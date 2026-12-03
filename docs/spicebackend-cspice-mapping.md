@@ -1525,3 +1525,7 @@ a prefix while leaving the descriptor cardinality unchanged. [Cardinality, width
 ### Surface derivatives and tangent geometry
 
 The raw geometry methods `dnearp`, `surfpv` and `tangpt` use their matching CSPICE entry points in the shared shim. DNEARP retains position and altitude when the derivative is undefined. SURFPV returns a state only for a defined moving intercept. TANGPT returns all six target-fixed geometric quantities. The locked-library oracle, initialized name and intercept checks, and checked native/WASM geometry subroutines are documented with the public semantics. [Surface derivatives and tangent geometry](step8-surface-derivatives.md)
+
+### GF signal receipt and progress
+
+`gfbail`, `gfclrh`, `gfinth` and `gfrepu` use their same-named public N0067 entry points on Node and WASM. Signals and reports are shared within a toolkit runtime. Native handler installation retains the previous host disposition for client disposal. [Interrupt flag, ownership and reporter output](step8-gf-progress.md)
