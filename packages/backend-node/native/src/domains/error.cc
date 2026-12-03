@@ -96,7 +96,7 @@ static Napi::Value Erract(const Napi::CallbackInfo& info) {
   if (!ReadPolicyArgs(info, &args)) return info.Env().Undefined();
   char out[8] = {};
   char err[tspice_backend_node::kErrMaxBytes];
-  std::lock_guard<std::mutex> lock(tspice_backend_node::g_cspice_mutex);
+  tspice_backend_node::CspiceLock lock;
   if (tspice_erract(args.op.c_str(), args.value.data(), std::min(args.length, 8), out, err, sizeof(err)) != 0) {
     ThrowSpiceError(info.Env(), "erract", err, "erract");
     return info.Env().Undefined();
