@@ -182,8 +182,12 @@
   },
   {
     "caseId": "frames-ckgpav-audit-unknown-reference",
-    "description": "Actual invalid reference signals KERNELVARNOTFOUND in pinned N0067; do not coerce the error into a miss.",
+    "description": "With a valid spacecraft clock, an unknown reference signals UNKNOWNFRAME.",
     "workflow": [
+      {
+        "op": "kernels.furnsh",
+        "file": "kernels/audit-ck-clock.tsc"
+      },
       {
         "op": "frames.cklpf",
         "ck": "kernels/audit-pointing.bc",
@@ -199,7 +203,7 @@
     ],
     "expectation": {
       "kind": "error",
-      "errorMessageIncludes": ["KERNELVARNOTFOUND"]
+      "errorMessageIncludes": ["UNKNOWNFRAME"]
     }
   },
   {

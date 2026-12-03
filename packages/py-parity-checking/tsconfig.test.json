@@ -5,6 +5,11 @@
     "types": ["node", "vitest/globals"],
     "resolveJsonModule": true
   },
-  "include": ["src/**/*.ts", "src/**/*.json", "test/**/*.ts"],
+  "include": [
+    "src/**/*.ts",
+    "src/**/*.json",
+    "test/**/*.ts",
+    "vitest.config.ts"
+  ],
   "references": [{ "path": "./tsconfig.json" }]
 }
