@@ -823,7 +823,7 @@ int tspice_gffove(TspiceGfControlCallback callback, void *context,
     const char *frame, const char *aberration, const char *observer, double tolerance,
     int report, int bail, uintptr_t input, uintptr_t output, char *err, int cap) {
   const char *text[] = {instrument, shape, target, frame, aberration, observer};
-  if (visibility_text(text, 6, err, cap)) return 1;
+  if (search_text(text, 6, err, cap)) return 1;
   if (!ray || !isfinite(ray[0]) || !isfinite(ray[1]) || !isfinite(ray[2]))
     return tspice_geometry_gf_invalid_arg(err, cap, "Invalid ray direction");
   UserSearchScope scope = {0};
@@ -842,7 +842,7 @@ int tspice_gfocce(TspiceGfControlCallback callback, void *context,
     uintptr_t input, uintptr_t output, char *err, int cap) {
   const char *text[] = {occultation, front, front_shape, front_frame, back, back_shape,
                         back_frame, aberration, observer};
-  if (visibility_text(text, 9, err, cap)) return 1;
+  if (search_text(text, 9, err, cap)) return 1;
   UserSearchScope scope = {0};
   if (begin_configurable_gf(callback, context, tolerance, input, output, &scope, err, cap)) return 1;
   gfocce_c(occultation, front, front_shape, front_frame, back, back_shape, back_frame,
