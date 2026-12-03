@@ -1,6 +1,6 @@
 # Event kernel metadata and query-file ownership
 
-C10 exposes `ekccnt`, `ekcii`, `eklef`, `eknelt`, `ekpsel`, `ekssum` and `ekuef` through the public raw facade. The Node addon holds the process CSPICE mutex. WASM calls the same shared shim in its own toolkit instance. The checked-in synthetic EK fixtures contain repeated logical table names, multiple physical segments, variable and fixed arrays, nulls and an indexed integer key. The generators and SHA-256 digests are recorded with the original fixture provenance. [Fixture inventory](../packages/py-parity-checking/fixtures/README.md) [Per-routine source and oracle evidence](../data/parity-audits/c10-ek-metadata.json)
+C10 exposes `ekccnt`, `ekcii`, `eklef`, `eknelt`, `ekpsel`, `ekssum` and `ekuef` through the public raw facade. The Node addon holds the process CSPICE mutex. WASM calls the same shared shim in its own toolkit instance. The checked-in synthetic EK fixtures contain repeated logical table names, multiple physical segments, variable and fixed arrays, nulls and an indexed integer key. The generators and SHA-256 digests are recorded with the original fixture provenance. [Fixture inventory](../packages/py-parity-checking/fixtures/README.md) [Per-routine source and oracle evidence](https://github.com/rybosome/tspice/blob/accb600748216dbd39398208a4e3379d32c71a5e/data/parity-audits/c10-ek-metadata.json)
 
 ## Physical files, query registrations and results
 

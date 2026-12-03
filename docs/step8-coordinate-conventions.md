@@ -3,7 +3,7 @@
 A06 adds `azlrec_c`, `recazl_c`, `pgrrec_c`, `recpgr_c`, `radrec_c`,
 `recrad_c` and `srfrec_c` through the existing flat `raw` coordinate API.
 Every path calls the actual routine in pinned CSPICE N0067. The
-[per-routine audit](../data/parity-audits/a06-coordinate-conventions.json)
+[per-routine audit](https://github.com/rybosome/tspice/blob/accb600748216dbd39398208a4e3379d32c71a5e/data/parity-audits/a06-coordinate-conventions.json)
 records exact registered cases, source traces, fixture and cleanup evidence.
 Review and independent oracle observations alone do not establish compiled
 backend or canonical CI verification.

@@ -32,6 +32,6 @@ pnpm -C packages/py-parity-checking typecheck
 pnpm -C packages/py-parity-checking test
 ```
 
-## Semantic audit progress
+## Parity evidence
 
-[Step 7's maintained audit records](../../docs/parity-audit.md) distinguish source registration, reviewed assertions, repairs, and source-bound local/CI verification per backend. The generated ledger includes all baseline routine assignments; an unreviewed routine is never promoted solely because its existing scenarios pass.
+The [coverage ledger](../../docs/coverage-ledger.md) lists registered scenarios and backend routes. GitHub Actions records execution results. The [historical audit](../../docs/parity-audit.md) preserves the earlier per-routine reviews and findings.

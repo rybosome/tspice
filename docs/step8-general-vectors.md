@@ -4,7 +4,7 @@ A10 adds fifteen general-dimensional CSPICE routines through the existing flat
 `raw` coordinate API. Each path calls its actual `_c` entrypoint; the general
 routines are not implemented by padding to three components, looping over a
 three-vector API, or replacing the mathematics in TypeScript. The
-[batch audit](../data/parity-audits/a10-general-vectors.json) records each routine's
+[batch audit](https://github.com/rybosome/tspice/blob/accb600748216dbd39398208a4e3379d32c71a5e/data/parity-audits/a10-general-vectors.json) records each routine's
 registered observations and source-bound execution status separately.
 
 ## Dimensions, empty vectors and ownership

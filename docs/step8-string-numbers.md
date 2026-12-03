@@ -1,6 +1,6 @@
 # Numeric parsing and marker replacement
 
-A21 extends the string domain introduced in A18. Its eleven methods each call the matching N0067 CSPICE routine on Node and WASM. No kernels are required. The contract specifies the output fields, signed caller capacities and strict UTF-8 boundary. [Public contract](../packages/backend-contract/src/domains/strings.ts) [Per-routine audit](../data/parity-audits/a21-string-numeric.json)
+A21 extends the string domain introduced in A18. Its eleven methods each call the matching N0067 CSPICE routine on Node and WASM. No kernels are required. The contract specifies the output fields, signed caller capacities and strict UTF-8 boundary. [Public contract](../packages/backend-contract/src/domains/strings.ts) [Per-routine audit](https://github.com/rybosome/tspice/blob/accb600748216dbd39398208a4e3379d32c71a5e/data/parity-audits/a21-string-numeric.json)
 
 | Method | Exact observation                                                                                                                                                                                                                              |
 | ------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
