@@ -27,7 +27,9 @@ The 76 pinned source PRs cover all 487 expansion routines and passed CI at their
 
 [Checkpoint 03](https://github.com/rybosome/tspice/pull/788) landed with 523 routines and 3,527 registered cases. The merge preserved the source history, and all 15 [post-merge CI jobs](https://github.com/rybosome/tspice/actions/runs/45312843169) passed.
 
-Checkpoint 04 assembles orbital elements, TLE propagation, and SPK reading, writing, streaming, and corrections. The combined source has 561 routines and 4,028 registered cases. Rebuild and combined validation are pending.
+[Checkpoint 04](https://github.com/rybosome/tspice/pull/789) landed orbital elements, TLE propagation, and SPK reading, writing, streaming, and corrections with 561 routines and 4,028 registered cases.
+
+[Checkpoint 05](https://github.com/rybosome/tspice/pull/790) landed with 627 routines and 4,649 registered cases. [Checkpoint 06](https://github.com/rybosome/tspice/pull/791) integrates Geometry Finder searches, callbacks, progress reporting and error actions, bringing the branch to 649 routines and 4,885 registered cases.
 
 ## Initial ownership and deliveries
 
@@ -73,8 +75,7 @@ A01 source `bfedb1098e738e821b831ba9d1f9d6f7bc24c637` passed all 15
 and both required local lanes. The inspected Linux Node 22 native-required job
 ran 2,254 live comparisons and all 2,471 parity-package tests without skips.
 GitHub explicitly reported this source rebaseable on main `73f3fec8`.
-PR #707 remains in progress until final verification metadata checks complete;
-no implementation is claimed landed.
+The source was included in [checkpoint 01](https://github.com/rybosome/tspice/pull/783).
 
 ## Reading and maintaining the queue
 
@@ -105,10 +106,9 @@ Use these status meanings consistently:
 - `blocked`: a concrete dependency or maintainer decision prevents this batch;
   record the reason and continue independent work.
 
-Keep `prs` and `validationEvidence` empty until actual evidence exists. For each
-observation record the exact command, backend/native-required setting, result,
-tested commit and CI job URL where applicable. Record assertion rationale, fixture
-provenance, and coverage gaps in the PR or alongside the tests. The inventory
+Use `prs` to link to the implementation. Record validation commands, backend
+settings, tested commits and CI links in the PR. Keep assertion rationale, fixture
+provenance and coverage gaps in the PR or alongside the tests. The inventory
 and coverage ledger derive implementation status independently of the queue.
 
 One integrator owns each compiled WASM revision. When source changes combine,
