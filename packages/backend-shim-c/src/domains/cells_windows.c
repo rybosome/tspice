@@ -298,7 +298,7 @@ static int tspice_alloc_and_init_char_cell(
 }
 
 int tspice_new_int_cell(int size, uintptr_t *outCell, char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   if (err && errMaxBytes > 0) {
     err[0] = '\0';
   }
@@ -327,7 +327,7 @@ int tspice_new_int_cell(int size, uintptr_t *outCell, char *err, int errMaxBytes
 }
 
 int tspice_new_double_cell(int size, uintptr_t *outCell, char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   if (err && errMaxBytes > 0) {
     err[0] = '\0';
   }
@@ -361,7 +361,7 @@ int tspice_new_char_cell(
     uintptr_t *outCell,
     char *err,
     int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   if (err && errMaxBytes > 0) {
     err[0] = '\0';
   }
@@ -395,7 +395,7 @@ int tspice_new_char_cell(
 }
 
 int tspice_new_window(int maxIntervals, uintptr_t *outWindow, char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   if (err && errMaxBytes > 0) {
     err[0] = '\0';
   }
@@ -484,7 +484,7 @@ int tspice_free_window(uintptr_t windowHandle, char *err, int errMaxBytes) {
 }
 
 int tspice_char_cell_length(uintptr_t cellHandle, int *outLength, char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   if (err && errMaxBytes > 0) {
     err[0] = '\0';
   }
@@ -515,7 +515,7 @@ int tspice_char_cell_length(uintptr_t cellHandle, int *outLength, char *err, int
 }
 
 int tspice_ssize(int size, uintptr_t cellHandle, char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   if (err && errMaxBytes > 0) {
     err[0] = '\0';
   }
@@ -541,7 +541,7 @@ int tspice_ssize(int size, uintptr_t cellHandle, char *err, int errMaxBytes) {
 }
 
 int tspice_scard(int card, uintptr_t cellHandle, char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   if (err && errMaxBytes > 0) {
     err[0] = '\0';
   }
@@ -566,7 +566,7 @@ int tspice_scard(int card, uintptr_t cellHandle, char *err, int errMaxBytes) {
 }
 
 int tspice_card(uintptr_t cellHandle, int *outCard, char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   if (err && errMaxBytes > 0) {
     err[0] = '\0';
   }
@@ -593,7 +593,7 @@ int tspice_card(uintptr_t cellHandle, int *outCard, char *err, int errMaxBytes) 
 }
 
 int tspice_size(uintptr_t cellHandle, int *outSize, char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   if (err && errMaxBytes > 0) {
     err[0] = '\0';
   }
@@ -620,7 +620,7 @@ int tspice_size(uintptr_t cellHandle, int *outSize, char *err, int errMaxBytes) 
 }
 
 int tspice_valid(int size, int n, uintptr_t cellHandle, char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   if (err && errMaxBytes > 0) {
     err[0] = '\0';
   }
@@ -646,7 +646,7 @@ int tspice_valid(int size, int n, uintptr_t cellHandle, char *err, int errMaxByt
 }
 
 int tspice_insrti(int item, uintptr_t cellHandle, char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   if (err && errMaxBytes > 0) {
     err[0] = '\0';
   }
@@ -675,7 +675,7 @@ int tspice_insrti(int item, uintptr_t cellHandle, char *err, int errMaxBytes) {
 }
 
 int tspice_insrtd(double item, uintptr_t cellHandle, char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   if (err && errMaxBytes > 0) {
     err[0] = '\0';
   }
@@ -700,7 +700,7 @@ int tspice_insrtd(double item, uintptr_t cellHandle, char *err, int errMaxBytes)
 }
 
 int tspice_lparss(const char *list, const char *delims, uintptr_t handle, char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   if (!list || !delims || strlen(list) > INT_MAX - 2 || strlen(delims) >= INT_MAX)
     return tspice_return_error(err, errMaxBytes, "Invalid lparss byte length");
   SpiceCell *set = tspice_validate_handle(handle, "cell", "tspice_lparss()", err, errMaxBytes);
@@ -720,7 +720,7 @@ int tspice_lparss(const char *list, const char *delims, uintptr_t handle, char *
 }
 
 int tspice_insrtc(const char *item, uintptr_t cellHandle, char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   if (err && errMaxBytes > 0) {
     err[0] = '\0';
   }
@@ -782,7 +782,7 @@ static int CheckCopyStorage(const SpiceCell *cell, char *err, int errMaxBytes) {
 }
 
 int tspice_appndc(const char *item, uintptr_t handle, char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   tspice_clear_error(err, errMaxBytes);
   SpiceCell *cell = tspice_validate_ordinary_cell(handle, err, errMaxBytes);
   if (!cell) return 1;
@@ -801,7 +801,7 @@ int tspice_appndc(const char *item, uintptr_t handle, char *err, int errMaxBytes
 }
 
 int tspice_appndd(double item, uintptr_t handle, char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   tspice_clear_error(err, errMaxBytes);
   SpiceCell *cell = tspice_validate_ordinary_cell(handle, err, errMaxBytes);
   if (!cell) return 1;
@@ -811,7 +811,7 @@ int tspice_appndd(double item, uintptr_t handle, char *err, int errMaxBytes) {
 }
 
 int tspice_appndi(int item, uintptr_t handle, char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   tspice_clear_error(err, errMaxBytes);
   SpiceCell *cell = tspice_validate_ordinary_cell(handle, err, errMaxBytes);
   if (!cell) return 1;
@@ -820,7 +820,7 @@ int tspice_appndi(int item, uintptr_t handle, char *err, int errMaxBytes) {
 }
 
 int tspice_elemc(const char *item, uintptr_t handle, int *out, char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   tspice_clear_error(err, errMaxBytes);
   SpiceCell *cell = tspice_validate_ordinary_cell(handle, err, errMaxBytes);
   if (!cell) return 1;
@@ -835,7 +835,7 @@ int tspice_elemc(const char *item, uintptr_t handle, int *out, char *err, int er
 }
 
 int tspice_elemd(double item, uintptr_t handle, int *out, char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   tspice_clear_error(err, errMaxBytes);
   SpiceCell *cell = tspice_validate_ordinary_cell(handle, err, errMaxBytes);
   if (!cell) return 1;
@@ -848,7 +848,7 @@ int tspice_elemd(double item, uintptr_t handle, int *out, char *err, int errMaxB
 }
 
 int tspice_elemi(int item, uintptr_t handle, int *out, char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   tspice_clear_error(err, errMaxBytes);
   SpiceCell *cell = tspice_validate_ordinary_cell(handle, err, errMaxBytes);
   if (!cell) return 1;
@@ -860,7 +860,7 @@ int tspice_elemi(int item, uintptr_t handle, int *out, char *err, int errMaxByte
 }
 
 int tspice_copy(uintptr_t sourceHandle, uintptr_t destinationHandle, char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   tspice_clear_error(err, errMaxBytes);
   SpiceCell *source = tspice_validate_ordinary_cell(sourceHandle, err, errMaxBytes);
   if (!source) return 1;
@@ -914,7 +914,7 @@ static int CheckSetOperands(SpiceCell *a, SpiceCell *b, SpiceCell *result,
 }
 
 int tspice_diff(uintptr_t aHandle, uintptr_t bHandle, uintptr_t resultHandle, char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   tspice_clear_error(err, errMaxBytes);
   SpiceCell *a = tspice_validate_ordinary_cell(aHandle, err, errMaxBytes);
   if (!a) return 1;
@@ -928,7 +928,7 @@ int tspice_diff(uintptr_t aHandle, uintptr_t bHandle, uintptr_t resultHandle, ch
 }
 
 int tspice_inter(uintptr_t aHandle, uintptr_t bHandle, uintptr_t resultHandle, char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   tspice_clear_error(err, errMaxBytes);
   SpiceCell *a = tspice_validate_ordinary_cell(aHandle, err, errMaxBytes);
   if (!a) return 1;
@@ -942,7 +942,7 @@ int tspice_inter(uintptr_t aHandle, uintptr_t bHandle, uintptr_t resultHandle, c
 }
 
 int tspice_sdiff(uintptr_t aHandle, uintptr_t bHandle, uintptr_t resultHandle, char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   tspice_clear_error(err, errMaxBytes);
   SpiceCell *a = tspice_validate_ordinary_cell(aHandle, err, errMaxBytes);
   if (!a) return 1;
@@ -956,7 +956,7 @@ int tspice_sdiff(uintptr_t aHandle, uintptr_t bHandle, uintptr_t resultHandle, c
 }
 
 int tspice_union(uintptr_t aHandle, uintptr_t bHandle, uintptr_t resultHandle, char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   tspice_clear_error(err, errMaxBytes);
   SpiceCell *a = tspice_validate_ordinary_cell(aHandle, err, errMaxBytes);
   if (!a) return 1;
@@ -970,7 +970,7 @@ int tspice_union(uintptr_t aHandle, uintptr_t bHandle, uintptr_t resultHandle, c
 }
 
 int tspice_set(uintptr_t aHandle, const char *op, uintptr_t bHandle, int *out, char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   tspice_clear_error(err, errMaxBytes);
   SpiceCell *a = tspice_validate_ordinary_cell(aHandle, err, errMaxBytes);
   if (!a) return 1;
@@ -983,7 +983,7 @@ int tspice_set(uintptr_t aHandle, const char *op, uintptr_t bHandle, int *out, c
 }
 
 int tspice_removc(const char *item, uintptr_t handle, char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   tspice_clear_error(err, errMaxBytes);
   SpiceCell *cell = tspice_validate_ordinary_cell(handle, err, errMaxBytes);
   if (!cell) return 1;
@@ -997,7 +997,7 @@ int tspice_removc(const char *item, uintptr_t handle, char *err, int errMaxBytes
 }
 
 int tspice_removd(double item, uintptr_t handle, char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   tspice_clear_error(err, errMaxBytes);
   SpiceCell *cell = tspice_validate_ordinary_cell(handle, err, errMaxBytes);
   if (!cell) return 1;
@@ -1012,7 +1012,7 @@ int tspice_removd(double item, uintptr_t handle, char *err, int errMaxBytes) {
 }
 
 int tspice_removi(int item, uintptr_t handle, char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   tspice_clear_error(err, errMaxBytes);
   SpiceCell *cell = tspice_validate_ordinary_cell(handle, err, errMaxBytes);
   if (!cell) return 1;
@@ -1025,7 +1025,7 @@ int tspice_removi(int item, uintptr_t handle, char *err, int errMaxBytes) {
 }
 
 int tspice_ordc(const char *item, uintptr_t handle, int *out, char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   tspice_clear_error(err, errMaxBytes);
   SpiceCell *cell = tspice_validate_ordinary_cell(handle, err, errMaxBytes);
   if (!cell) return 1;
@@ -1040,7 +1040,7 @@ int tspice_ordc(const char *item, uintptr_t handle, int *out, char *err, int err
 }
 
 int tspice_ordd(double item, uintptr_t handle, int *out, char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   tspice_clear_error(err, errMaxBytes);
   SpiceCell *cell = tspice_validate_ordinary_cell(handle, err, errMaxBytes);
   if (!cell) return 1;
@@ -1056,7 +1056,7 @@ int tspice_ordd(double item, uintptr_t handle, int *out, char *err, int errMaxBy
 }
 
 int tspice_ordi(int item, uintptr_t handle, int *out, char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   tspice_clear_error(err, errMaxBytes);
   SpiceCell *cell = tspice_validate_ordinary_cell(handle, err, errMaxBytes);
   if (!cell) return 1;
@@ -1070,7 +1070,7 @@ int tspice_ordi(int item, uintptr_t handle, int *out, char *err, int errMaxBytes
 }
 
 int tspice_cell_geti(uintptr_t cellHandle, int index, int *outItem, char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   if (err && errMaxBytes > 0) {
     err[0] = '\0';
   }
@@ -1114,7 +1114,7 @@ int tspice_cell_geti(uintptr_t cellHandle, int index, int *outItem, char *err, i
 
 
 int tspice_cell_getd(uintptr_t cellHandle, int index, double *outItem, char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   if (err && errMaxBytes > 0) {
     err[0] = '\0';
   }
@@ -1162,7 +1162,7 @@ int tspice_cell_getc(
     int outMaxBytes,
     char *err,
     int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   if (err && errMaxBytes > 0) {
     err[0] = '\0';
   }
@@ -1278,7 +1278,7 @@ SpiceCell *tspice_validate_input_window(uintptr_t handle, char *err, int errMaxB
 
 int tspice_wncomd(
     double left, double right, uintptr_t windowHandle, uintptr_t resultHandle, char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   tspice_clear_error(err, errMaxBytes);
   if (!isfinite(left) || !isfinite(right)) return tspice_return_error(err, errMaxBytes, "Invalid window argument or output");
   if (resultHandle == windowHandle) return tspice_return_error(err, errMaxBytes, "Result window must be distinct from each input");
@@ -1298,7 +1298,7 @@ int tspice_wncomd(
 
 int tspice_wncond(
     double left, double right, uintptr_t windowHandle, char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   tspice_clear_error(err, errMaxBytes);
   if (!isfinite(left) || !isfinite(right)) return tspice_return_error(err, errMaxBytes, "Invalid window argument or output");
   SpiceCell *window = AlgebraWindow(windowHandle, WINDOW_INPUT, err, errMaxBytes);
@@ -1314,7 +1314,7 @@ int tspice_wncond(
 
 int tspice_wndifd(
     uintptr_t aHandle, uintptr_t bHandle, uintptr_t resultHandle, char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   tspice_clear_error(err, errMaxBytes);
   if (resultHandle == aHandle || resultHandle == bHandle) return tspice_return_error(err, errMaxBytes, "Result window must be distinct from each input");
   SpiceCell *a = AlgebraWindow(aHandle, WINDOW_INPUT, err, errMaxBytes);
@@ -1338,7 +1338,7 @@ int tspice_wndifd(
 
 int tspice_wnelmd(
     double point, uintptr_t windowHandle, int *out, char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   tspice_clear_error(err, errMaxBytes);
   if (!isfinite(point) || !out) return tspice_return_error(err, errMaxBytes, "Invalid window argument or output");
   SpiceCell *window = AlgebraWindow(windowHandle, WINDOW_INPUT, err, errMaxBytes);
@@ -1353,7 +1353,7 @@ int tspice_wnelmd(
 
 int tspice_wnexpd(
     double left, double right, uintptr_t windowHandle, char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   tspice_clear_error(err, errMaxBytes);
   if (!isfinite(left) || !isfinite(right)) return tspice_return_error(err, errMaxBytes, "Invalid window argument or output");
   SpiceCell *window = AlgebraWindow(windowHandle, WINDOW_INPUT, err, errMaxBytes);
@@ -1369,7 +1369,7 @@ int tspice_wnexpd(
 
 int tspice_wnextd(
     int side, uintptr_t windowHandle, char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   tspice_clear_error(err, errMaxBytes);
   if (side < 0 || side > 127) return tspice_return_error(err, errMaxBytes, "Invalid window argument or output");
   SpiceCell *window = AlgebraWindow(windowHandle, WINDOW_INPUT, err, errMaxBytes);
@@ -1384,7 +1384,7 @@ int tspice_wnextd(
 
 int tspice_wnfild(
     double small, uintptr_t windowHandle, char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   tspice_clear_error(err, errMaxBytes);
   if (!isfinite(small)) return tspice_return_error(err, errMaxBytes, "Invalid window argument or output");
   SpiceCell *window = AlgebraWindow(windowHandle, WINDOW_INPUT, err, errMaxBytes);
@@ -1400,7 +1400,7 @@ int tspice_wnfild(
 
 int tspice_wnfltd(
     double small, uintptr_t windowHandle, char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   tspice_clear_error(err, errMaxBytes);
   if (!isfinite(small)) return tspice_return_error(err, errMaxBytes, "Invalid window argument or output");
   SpiceCell *window = AlgebraWindow(windowHandle, WINDOW_INPUT, err, errMaxBytes);
@@ -1416,7 +1416,7 @@ int tspice_wnfltd(
 
 int tspice_wnincd(
     double left, double right, uintptr_t windowHandle, int *out, char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   tspice_clear_error(err, errMaxBytes);
   if (!isfinite(left) || !isfinite(right) || !out) return tspice_return_error(err, errMaxBytes, "Invalid window argument or output");
   SpiceCell *window = AlgebraWindow(windowHandle, WINDOW_INPUT, err, errMaxBytes);
@@ -1431,7 +1431,7 @@ int tspice_wnincd(
 
 int tspice_wnintd(
     uintptr_t aHandle, uintptr_t bHandle, uintptr_t resultHandle, char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   tspice_clear_error(err, errMaxBytes);
   if (resultHandle == aHandle || resultHandle == bHandle) return tspice_return_error(err, errMaxBytes, "Result window must be distinct from each input");
   SpiceCell *a = AlgebraWindow(aHandle, WINDOW_INPUT, err, errMaxBytes);
@@ -1455,7 +1455,7 @@ int tspice_wnintd(
 
 int tspice_wnreld(
     uintptr_t aHandle, const char *op, uintptr_t bHandle, int *out, char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   tspice_clear_error(err, errMaxBytes);
   if (!out || !op) return tspice_return_error(err, errMaxBytes, "Invalid window argument or output");
   SpiceCell *a = AlgebraWindow(aHandle, WINDOW_INPUT, err, errMaxBytes);
@@ -1472,7 +1472,7 @@ int tspice_wnreld(
 
 int tspice_wnsumd(
     uintptr_t windowHandle, double *meas, double *avg, double *stddev, int *shortest, int *longest, char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   tspice_clear_error(err, errMaxBytes);
   if (!meas || !avg || !stddev || !shortest || !longest) return tspice_return_error(err, errMaxBytes, "Invalid window argument or output");
   SpiceCell *window = AlgebraWindow(windowHandle, WINDOW_SUMMARY, err, errMaxBytes);
@@ -1491,7 +1491,7 @@ int tspice_wnsumd(
 
 int tspice_wnunid(
     uintptr_t aHandle, uintptr_t bHandle, uintptr_t resultHandle, char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   tspice_clear_error(err, errMaxBytes);
   if (resultHandle == aHandle || resultHandle == bHandle) return tspice_return_error(err, errMaxBytes, "Result window must be distinct from each input");
   SpiceCell *a = AlgebraWindow(aHandle, WINDOW_INPUT, err, errMaxBytes);
@@ -1514,7 +1514,7 @@ int tspice_wnunid(
 }
 
 int tspice_wninsd(double left, double right, uintptr_t windowHandle, char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   if (err && errMaxBytes > 0) {
     err[0] = '\0';
   }
@@ -1544,7 +1544,7 @@ int tspice_wninsd(double left, double right, uintptr_t windowHandle, char *err, 
 
 
 int tspice_wncard(uintptr_t windowHandle, int *outCard, char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   if (err && errMaxBytes > 0) {
     err[0] = '\0';
   }
@@ -1586,7 +1586,7 @@ int tspice_wnfetd(
     double *outRight,
     char *err,
     int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   if (err && errMaxBytes > 0) {
     err[0] = '\0';
   }
@@ -1634,7 +1634,7 @@ int tspice_wnfetd(
 
 
 int tspice_wnvald(int size, int n, uintptr_t windowHandle, char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   if (err && errMaxBytes > 0) {
     err[0] = '\0';
   }

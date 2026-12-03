@@ -1123,6 +1123,9 @@ export function createFakeBackend(
     j2100: () => 2488070,
     jyear: () => 31557600,
     tyear: () => 31556925.9747,
+    erract: () => {
+      throw new Error("Fake backend: erract is not implemented");
+    },
     errdev: () => {
       throw new Error("Fake backend: errdev is not implemented");
     },

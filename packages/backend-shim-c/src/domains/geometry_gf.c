@@ -106,7 +106,7 @@ static int tspice_expect_double_window(uintptr_t handle, const char *argName, co
 }
 
 int tspice_gfsstp(double step, char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   if (errMaxBytes > 0) {
     err[0] = '\0';
   }
@@ -121,7 +121,7 @@ int tspice_gfsstp(double step, char *err, int errMaxBytes) {
 }
 
 int tspice_gfstep(double time, double *outStep, char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   if (errMaxBytes > 0) {
     err[0] = '\0';
   }
@@ -143,7 +143,7 @@ int tspice_gfstep(double time, double *outStep, char *err, int errMaxBytes) {
 }
 
 int tspice_gfstol(double value, char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   if (errMaxBytes > 0) {
     err[0] = '\0';
   }
@@ -165,7 +165,7 @@ int tspice_gfrefn(
     double *outT,
     char *err,
     int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   if (errMaxBytes > 0) {
     err[0] = '\0';
   }
@@ -197,7 +197,7 @@ int tspice_gfrepi(
     const char *endmss,
     char *err,
     int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   if (errMaxBytes > 0) {
     err[0] = '\0';
   }
@@ -247,7 +247,7 @@ int tspice_gfinth(int sigcode, char *err, int errMaxBytes) {
 }
 
 int tspice_gfrepu(double ivbeg, double ivend, double time, char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   if (!isfinite(ivbeg) || !isfinite(ivend) || !isfinite(time))
     return tspice_geometry_gf_invalid_arg(err, errMaxBytes, "GF progress times must be finite");
   gfrepu_c(ivbeg, ivend, time);
@@ -263,7 +263,7 @@ int tspice_gfrepu(double ivbeg, double ivend, double time, char *err, int errMax
 }
 
 int tspice_gfrepf(char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   if (errMaxBytes > 0) {
     err[0] = '\0';
   }
@@ -344,7 +344,7 @@ int tspice_gfpa(const char *target, const char *illmn, const char *abcorr,
                 double adjust, double step, int nintvls, uintptr_t input,
                 uintptr_t output, char *err, int cap) {
   if (reject_nested_search(err, cap)) return 1;
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, cap)) return 1;
   SpiceCell *cnfine = NULL, *result = NULL;
   SpiceInt intervals = 0;
   const char *text[] = {target, illmn, abcorr, obsrvr, relate};
@@ -372,7 +372,7 @@ int tspice_gfposc(const char *target, const char *frame, const char *abcorr,
                   int nintvls, uintptr_t input, uintptr_t output, char *err,
                   int cap) {
   if (reject_nested_search(err, cap)) return 1;
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, cap)) return 1;
   SpiceCell *cnfine = NULL, *result = NULL;
   SpiceInt intervals = 0;
   const char *text[] = {target, frame, abcorr, obsrvr, crdsys, coord, relate};
@@ -399,7 +399,7 @@ int tspice_gfrr(const char *target, const char *abcorr, const char *obsrvr,
                 int nintvls, uintptr_t input, uintptr_t output, char *err,
                 int cap) {
   if (reject_nested_search(err, cap)) return 1;
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, cap)) return 1;
   SpiceCell *cnfine = NULL, *result = NULL;
   SpiceInt intervals = 0;
   const char *text[] = {target, abcorr, obsrvr, relate};
@@ -427,7 +427,7 @@ int tspice_gfsntc(const char *target, const char *fixref, const char *method,
                   int nintvls, uintptr_t input, uintptr_t output, char *err,
                   int cap) {
   if (reject_nested_search(err, cap)) return 1;
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, cap)) return 1;
   SpiceCell *cnfine = NULL, *result = NULL;
   SpiceInt intervals = 0;
   const char *text[] = {target, fixref, method, abcorr, obsrvr,
@@ -459,7 +459,7 @@ int tspice_gfsubc(const char *target, const char *fixref, const char *method,
                   double adjust, double step, int nintvls, uintptr_t input,
                   uintptr_t output, char *err, int cap) {
   if (reject_nested_search(err, cap)) return 1;
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, cap)) return 1;
   SpiceCell *cnfine = NULL, *result = NULL;
   SpiceInt intervals = 0;
   const char *text[] = {target, fixref, method, abcorr,
@@ -489,7 +489,7 @@ int tspice_gfilum(const char *method, const char *angtyp, const char *target,
                   int nintvls, uintptr_t input, uintptr_t output, char *err,
                   int cap) {
   if (reject_nested_search(err, cap)) return 1;
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, cap)) return 1;
   SpiceCell *cnfine = NULL, *result = NULL;
   SpiceInt intervals = 0;
   const char *text[] = {method, angtyp, target, illmn,
@@ -587,7 +587,7 @@ static int valid_user_callback(TspiceGfCallback callback, void *context) {
 }
 
 int tspice_udf(double et, double initial, double *out, char *err, int cap) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, cap)) return 1;
   if (!out || !isfinite(et) || !isfinite(initial))
     return tspice_geometry_gf_invalid_arg(err, cap, "udf requires a finite epoch and initial value");
   /* The actual dummy routine adds zero to its in/out argument. */
@@ -596,7 +596,7 @@ int tspice_udf(double et, double initial, double *out, char *err, int cap) {
   return end_user_call(active_callback,err,cap);
 }
 int tspice_uddc(TspiceGfCallback callback, void *context, double x, double dx, int *out, char *err, int cap) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, cap)) return 1;
   if (!out || !valid_user_callback(callback, context) || !isfinite(x) || !isfinite(dx) || !isfinite(x-dx) || !isfinite(x+dx))
     return tspice_geometry_gf_invalid_arg(err, cap, "uddc requires a scalar callback and finite sample epochs");
   UserCallbackFrame previous = active_callback;
@@ -607,7 +607,7 @@ int tspice_uddc(TspiceGfCallback callback, void *context, double x, double dx, i
   return end_user_call(previous, err, cap);
 }
 int tspice_uddf(TspiceGfCallback callback, void *context, double x, double dx, double *out, char *err, int cap) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, cap)) return 1;
   if (!out || !valid_user_callback(callback, context) || !isfinite(x) || !isfinite(dx) || !isfinite(x-dx) || !isfinite(x+dx))
     return tspice_geometry_gf_invalid_arg(err, cap, "uddf requires a scalar callback and finite sample epochs");
   UserCallbackFrame previous = active_callback;
@@ -646,7 +646,7 @@ typedef struct {
 
 static int begin_user_search(uintptr_t input, uintptr_t output, double step,
                              UserSearchScope *scope, char *err, int cap) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, cap)) return 1;
   if (reject_nested_search(err, cap)) return 1;
   SpiceCell *cnfine = NULL, *result = NULL;
   if (search_windows(input, output, step, &cnfine, &result, err, cap)) return 1;
@@ -889,7 +889,7 @@ int tspice_gfoclt(const char *occtyp, const char *front, const char *fshape,
                   double step, uintptr_t input, uintptr_t output, char *err,
                   int cap) {
   if (reject_nested_search(err, cap)) return 1;
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, cap)) return 1;
   const char *text[] = {occtyp, front,  fshape, fframe, back,
                         bshape, bframe, abcorr, obsrvr};
   SpiceCell *cnfine = NULL, *result = NULL;
@@ -913,7 +913,7 @@ int tspice_gfrfov(const char *inst, const double raydir[3], const char *rframe,
                   const char *abcorr, const char *obsrvr, double step,
                   uintptr_t input, uintptr_t output, char *err, int cap) {
   if (reject_nested_search(err, cap)) return 1;
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, cap)) return 1;
   const char *text[] = {inst, rframe, abcorr, obsrvr};
   SpiceCell *cnfine = NULL, *result = NULL;
   if (search_text(text, 4, err, cap) ||
@@ -938,7 +938,7 @@ int tspice_gftfov(const char *inst, const char *target, const char *tshape,
                   double step, uintptr_t input, uintptr_t output, char *err,
                   int cap) {
   if (reject_nested_search(err, cap)) return 1;
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, cap)) return 1;
   const char *text[] = {inst, target, tshape, tframe, abcorr, obsrvr};
   SpiceCell *cnfine = NULL, *result = NULL;
   if (search_text(text, 6, err, cap) ||
@@ -975,7 +975,7 @@ int tspice_gfsep(
     char *err,
     int errMaxBytes) {
   if (reject_nested_search(err, errMaxBytes)) return 1;
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   if (errMaxBytes > 0) {
     err[0] = '\0';
   }
@@ -1034,7 +1034,7 @@ int tspice_gfdist(
     char *err,
     int errMaxBytes) {
   if (reject_nested_search(err, errMaxBytes)) return 1;
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   if (errMaxBytes > 0) {
     err[0] = '\0';
   }

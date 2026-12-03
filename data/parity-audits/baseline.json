@@ -1363,6 +1363,13 @@
       "dependsOn": ["e25-gf-user-functions"],
       "prs": [],
       "nextAction": "Run both require lanes, comparing complete configured search windows and callback sequences."
+    },
+    {
+      "id": "b08-error-action",
+      "routines": ["erract_c"],
+      "dependsOn": ["b07-error-devices"],
+      "prs": [],
+      "nextAction": "Run isolated action round trips and scientific-boundary regression on both backends."
     }
   ]
 }

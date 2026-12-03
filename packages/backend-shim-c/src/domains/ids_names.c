@@ -97,7 +97,7 @@ static int surface_pool_hashable(char *err, int errMaxBytes) {
 }
 
 int tspice_srfc2s(int code, int bodyId, int srflen, char *outText, int *outIsName, char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   if (err && errMaxBytes > 0) err[0] = 0;
   if (!outText || !outIsName) return tspice_ids_names_invalid_arg(err, errMaxBytes, "Missing srfc2s argument");
   if (code == INT32_MIN) return tspice_ids_names_invalid_arg(err, errMaxBytes, "Surface ID outside safe N0067 surface hash range");
@@ -113,7 +113,7 @@ int tspice_srfc2s(int code, int bodyId, int srflen, char *outText, int *outIsNam
 }
 
 int tspice_srfcss(int code, const char *body, int srflen, char *outText, int *outIsName, char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   if (err && errMaxBytes > 0) err[0] = 0;
   if (!body || !outText || !outIsName) return tspice_ids_names_invalid_arg(err, errMaxBytes, "Missing srfcss argument");
   if (code == INT32_MIN) return tspice_ids_names_invalid_arg(err, errMaxBytes, "Surface ID outside safe N0067 surface hash range");
@@ -129,7 +129,7 @@ int tspice_srfcss(int code, const char *body, int srflen, char *outText, int *ou
 }
 
 int tspice_srfs2c(const char *surface, const char *body, int *outCode, int *outFound, char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   if (err && errMaxBytes > 0) err[0] = 0;
   if (!surface || !body || !outCode || !outFound) return tspice_ids_names_invalid_arg(err, errMaxBytes, "Missing srfs2c argument");
   if (surface_pool_hashable(err, errMaxBytes)) return 1;
@@ -146,7 +146,7 @@ int tspice_srfs2c(const char *surface, const char *body, int *outCode, int *outF
 }
 
 int tspice_srfscc(const char *surface, int bodyId, int *outCode, int *outFound, char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   if (err && errMaxBytes > 0) err[0] = 0;
   if (!surface || !outCode || !outFound) return tspice_ids_names_invalid_arg(err, errMaxBytes, "Missing srfscc argument");
   if (surface_pool_hashable(err, errMaxBytes)) return 1;
@@ -168,7 +168,7 @@ int tspice_bodn2c(
     int *outFound,
     char *err,
     int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
 
   if (errMaxBytes > 0) {
     err[0] = '\0';
@@ -205,7 +205,7 @@ int tspice_bodc2n(
     int *outFound,
     char *err,
     int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
 
   if (errMaxBytes > 0) {
     err[0] = '\0';
@@ -244,7 +244,7 @@ int tspice_bodc2s(
     int outNameMaxBytes,
     char *err,
     int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
 
   if (errMaxBytes > 0) {
     err[0] = '\0';
@@ -281,7 +281,7 @@ int tspice_bods2c(
     int *outFound,
     char *err,
     int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
 
   if (errMaxBytes > 0) {
     err[0] = '\0';
@@ -316,7 +316,7 @@ int tspice_boddef(
     int code,
     char *err,
     int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
 
   if (errMaxBytes > 0) {
     err[0] = '\0';
@@ -338,7 +338,7 @@ int tspice_bodfnd(
     int *outResult,
     char *err,
     int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
 
   if (errMaxBytes > 0) {
     err[0] = '\0';
@@ -370,7 +370,7 @@ int tspice_bodvar(
     double *outValues,
     char *err,
     int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
 
   if (errMaxBytes > 0) {
     err[0] = '\0';

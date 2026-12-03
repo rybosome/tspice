@@ -29,7 +29,7 @@ static int surface_status(char *err, int cap) {
 }
 
 int tspice_latsrf(const char *method, const char *target, double et, const char *fixref, int npts, const double *input, double *out, char *err, int cap) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, cap)) return 1;
   if (!method || !target || !fixref || !out || !isfinite(et) ||
       npts < 0 || npts > SURFACE_MAX_ROWS || !surface_words_finite(input, (size_t)npts * 2))
     return tspice_return_error(err, cap, "Invalid surface grid inputs");
@@ -38,7 +38,7 @@ int tspice_latsrf(const char *method, const char *target, double et, const char 
 }
 
 int tspice_srfnrm(const char *method, const char *target, double et, const char *fixref, int npts, const double *input, double *out, char *err, int cap) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, cap)) return 1;
   if (!method || !target || !fixref || !out || !isfinite(et) ||
       npts < 0 || npts > SURFACE_MAX_ROWS || !surface_words_finite(input, (size_t)npts * 3))
     return tspice_return_error(err, cap, "Invalid surface grid inputs");
@@ -47,7 +47,7 @@ int tspice_srfnrm(const char *method, const char *target, double et, const char 
 }
 
 int tspice_limbpt(const char *method, const char *target, double et, const char *fixref, const char *abcorr, const char *corloc, const char *observer, const double *refvec, double rolstp, int ncuts, double schstp, double soltol, int maxn, int *npts, double *points, double *epochs, double *vectors, char *err, int cap) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, cap)) return 1;
   if (!method || !target || !fixref || !abcorr || !corloc || !observer ||
       !isfinite(et) || !isfinite(rolstp) || !isfinite(schstp) || !isfinite(soltol) ||
       !surface_words_finite(refvec, 3) || maxn > SURFACE_MAX_ROWS ||
@@ -59,7 +59,7 @@ int tspice_limbpt(const char *method, const char *target, double et, const char 
 }
 
 int tspice_termpt(const char *method, const char *ilusrc, const char *target, double et, const char *fixref, const char *abcorr, const char *corloc, const char *observer, const double *refvec, double rolstp, int ncuts, double schstp, double soltol, int maxn, int *npts, double *points, double *epochs, double *vectors, char *err, int cap) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, cap)) return 1;
   if (!method || !ilusrc || !target || !fixref || !abcorr || !corloc || !observer ||
       !isfinite(et) || !isfinite(rolstp) || !isfinite(schstp) || !isfinite(soltol) ||
       !surface_words_finite(refvec, 3) || maxn > SURFACE_MAX_ROWS ||
@@ -82,7 +82,7 @@ int tspice_subpnt(
     double *outSrfvec3,
     char *err,
     int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
 
   if (errMaxBytes > 0) {
     err[0] = '\0';
@@ -129,7 +129,7 @@ int tspice_subslr(
     double *outSrfvec3,
     char *err,
     int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
 
   if (errMaxBytes > 0) {
     err[0] = '\0';
@@ -179,7 +179,7 @@ int tspice_sincpt(
     int *outFound,
     char *err,
     int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
 
   if (errMaxBytes > 0) {
     err[0] = '\0';
@@ -245,7 +245,7 @@ int tspice_ilumin(
     double *outEmissn,
     char *err,
     int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
 
   if (errMaxBytes > 0) {
     err[0] = '\0';
@@ -317,7 +317,7 @@ int tspice_illumg(
     double *outEmissn,
     char *err,
     int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
 
   if (errMaxBytes > 0) {
     err[0] = '\0';
@@ -404,7 +404,7 @@ int tspice_illumf(
     int *outLit,
     char *err,
     int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
 
   if (errMaxBytes > 0) {
     err[0] = '\0';
@@ -545,7 +545,7 @@ static void probe_inedpl_distortion(double a, double b, double c, const SpicePla
 
 int tspice_cgv2el(
     const double *center, const double *vec1, const double *vec2, double *outEllipse, char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   tspice_clear_error(err, errMaxBytes);
   if (plane_call_status(err, errMaxBytes)) return 1;
   if (!center || !vec1 || !vec2 || !outEllipse)
@@ -559,7 +559,7 @@ int tspice_cgv2el(
 
 int tspice_el2cgv(
     const double *ellipse, double *outCenter, double *outSmajor, double *outSminor, char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   tspice_clear_error(err, errMaxBytes);
   if (plane_call_status(err, errMaxBytes)) return 1;
   if (!ellipse || !outCenter || !outSmajor || !outSminor)
@@ -578,7 +578,7 @@ int tspice_el2cgv(
 
 int tspice_saelgv(
     const double *vec1, const double *vec2, double *outSmajor, double *outSminor, char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   tspice_clear_error(err, errMaxBytes);
   if (plane_call_status(err, errMaxBytes)) return 1;
   if (!vec1 || !vec2 || !outSmajor || !outSminor)
@@ -594,7 +594,7 @@ int tspice_saelgv(
 
 int tspice_pjelpl(
     const double *ellipse, const double *plane, double *outProjected, char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   tspice_clear_error(err, errMaxBytes);
   if (plane_call_status(err, errMaxBytes)) return 1;
   if (!ellipse || !plane || !outProjected)
@@ -610,7 +610,7 @@ int tspice_pjelpl(
 
 int tspice_inedpl(
     double a, double b, double c, const double *plane, double *outEllipse, int *outFound, char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   tspice_clear_error(err, errMaxBytes);
   if (plane_call_status(err, errMaxBytes)) return 1;
   if (!plane || !outEllipse || !outFound)
@@ -630,7 +630,7 @@ int tspice_inedpl(
 
 int tspice_inelpl(
     const double *ellipse, const double *plane, int *outNxpts, double *outXpt1, double *outXpt2, char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   tspice_clear_error(err, errMaxBytes);
   if (plane_call_status(err, errMaxBytes)) return 1;
   if (!ellipse || !plane || !outNxpts || !outXpt1 || !outXpt2)
@@ -651,7 +651,7 @@ int tspice_inelpl(
 
 int tspice_npelpt(
     const double *point, const double *ellipse, double *outPnear, double *outDist, char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   tspice_clear_error(err, errMaxBytes);
   if (plane_call_status(err, errMaxBytes)) return 1;
   if (!point || !ellipse || !outPnear || !outDist)
@@ -759,7 +759,7 @@ static int check_npedln_path(double a, double b, double c, const double point[3]
 
 int tspice_nearpt(
     const double *position, double a, double b, double c, double *outNpoint, double *outAlt, char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   tspice_clear_error(err, errMaxBytes);
   if (plane_call_status(err, errMaxBytes)) return 1;
   if (!position || !outNpoint || !outAlt)
@@ -775,7 +775,7 @@ int tspice_nearpt(
 
 int tspice_npedln(
     double a, double b, double c, const double *linept, const double *linedr, double *outPnear, double *outDist, char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   tspice_clear_error(err, errMaxBytes);
   if (plane_call_status(err, errMaxBytes)) return 1;
   if (!linept || !linedr || !outPnear || !outDist)
@@ -792,7 +792,7 @@ int tspice_npedln(
 
 int tspice_edlimb(
     double a, double b, double c, const double *viewpt, double *outLimb, char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   tspice_clear_error(err, errMaxBytes);
   if (plane_call_status(err, errMaxBytes)) return 1;
   if (!viewpt || !outLimb)
@@ -807,7 +807,7 @@ int tspice_edlimb(
 
 int tspice_ednmpt(
     double a, double b, double c, const double *normal, double *outPoint, char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   tspice_clear_error(err, errMaxBytes);
   if (plane_call_status(err, errMaxBytes)) return 1;
   if (!normal || !outPoint)
@@ -821,7 +821,7 @@ int tspice_ednmpt(
 
 int tspice_edpnt(
     const double *point, double a, double b, double c, double *outSurface, char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   tspice_clear_error(err, errMaxBytes);
   if (plane_call_status(err, errMaxBytes)) return 1;
   if (!point || !outSurface)
@@ -835,7 +835,7 @@ int tspice_edpnt(
 
 int tspice_surfnm(
     double a, double b, double c, const double *point, double *outNormal, char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   tspice_clear_error(err, errMaxBytes);
   if (plane_call_status(err, errMaxBytes)) return 1;
   if (!point || !outNormal)
@@ -849,7 +849,7 @@ int tspice_surfnm(
 
 int tspice_surfpt(
     const double *position, const double *direction, double a, double b, double c, double *outPoint, int *outFound, char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   tspice_clear_error(err, errMaxBytes);
   if (plane_call_status(err, errMaxBytes)) return 1;
   if (!position || !direction || !outPoint || !outFound)
@@ -870,7 +870,7 @@ int tspice_nvp2pl(
     double *outResult,
     char *err,
     int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   tspice_clear_error(err, errMaxBytes);
   if (!normal || !point || !outResult) return tspice_return_error(err, errMaxBytes, "Missing nvp2pl storage");
   SpicePlane result = {{0}, 0};
@@ -886,7 +886,7 @@ int tspice_pl2nvp(
     double *outPoint,
     char *err,
     int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   tspice_clear_error(err, errMaxBytes);
   if (!plane || !outNormal || !outPoint) return tspice_return_error(err, errMaxBytes, "Missing pl2nvp storage");
   SpicePlane planeValue = plane_from_components(plane);
@@ -906,7 +906,7 @@ int tspice_pl2psv(
     double *outSpan2,
     char *err,
     int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   tspice_clear_error(err, errMaxBytes);
   if (!plane || !outPoint || !outSpan1 || !outSpan2) return tspice_return_error(err, errMaxBytes, "Missing pl2psv storage");
   SpicePlane planeValue = plane_from_components(plane);
@@ -928,7 +928,7 @@ int tspice_psv2pl(
     double *outResult,
     char *err,
     int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   tspice_clear_error(err, errMaxBytes);
   if (!point || !span1 || !span2 || !outResult) return tspice_return_error(err, errMaxBytes, "Missing psv2pl storage");
   SpicePlane result = {{0}, 0};
@@ -946,7 +946,7 @@ int tspice_inrypl(
     double *outXpt,
     char *err,
     int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   tspice_clear_error(err, errMaxBytes);
   if (!vertex || !dir || !plane || !outNxpts || !outXpt) return tspice_return_error(err, errMaxBytes, "Missing inrypl storage");
   SpicePlane planeValue = plane_from_components(plane);
@@ -965,7 +965,7 @@ int tspice_vprjp(
     double *outVout,
     char *err,
     int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   tspice_clear_error(err, errMaxBytes);
   if (!vin || !plane || !outVout) return tspice_return_error(err, errMaxBytes, "Missing vprjp storage");
   SpicePlane planeValue = plane_from_components(plane);
@@ -984,7 +984,7 @@ int tspice_vprjpi(
     int *outFound,
     char *err,
     int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   tspice_clear_error(err, errMaxBytes);
   if (!vin || !projpl || !invpl || !outVout || !outFound) return tspice_return_error(err, errMaxBytes, "Missing vprjpi storage");
   SpicePlane projplValue = plane_from_components(projpl);
@@ -1007,7 +1007,7 @@ int tspice_nplnpt(
     double *outDist,
     char *err,
     int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   tspice_clear_error(err, errMaxBytes);
   if (!linpt || !lindir || !point || !outPnear || !outDist) return tspice_return_error(err, errMaxBytes, "Missing nplnpt storage");
   SpiceDouble pnear[3] = {0};
@@ -1025,7 +1025,7 @@ int tspice_nvc2pl(
     double *outPlane4,
     char *err,
     int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
 
   if (errMaxBytes > 0) {
     err[0] = '\0';
@@ -1065,7 +1065,7 @@ int tspice_pl2nvc(
     double *outKonst,
     char *err,
     int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
 
   if (errMaxBytes > 0) {
     err[0] = '\0';
@@ -1119,7 +1119,7 @@ int tspice_occult(
     int *outOcltid,
     char *err,
     int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
 
   if (errMaxBytes > 0) {
     err[0] = '\0';
@@ -1156,7 +1156,7 @@ static int geometry_status(char *err, int errMaxBytes) {
 
 static int check_geometry_arguments(double et, const char *const *strings, size_t count,
                                     double *out, char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   if (err && errMaxBytes > 0) err[0] = '\0';
   if (failed_c()) return geometry_status(err, errMaxBytes);
   if (!isfinite(et) || !out) return geometry_input_error(err, errMaxBytes, "Expected finite ET and output storage");
@@ -1349,7 +1349,7 @@ done:
 // max(1, capacity) bytes and max(1, room) triples after applying the same bounds.
 static int check_fov_buffers(int room, int shapelen, int framelen, char* shape, char* frame,
                              double* bsight, int* n, double* bounds, char* err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   if (!shape || !frame || !bsight || !n || !bounds || room < INT_MIN / 3 || room > 133334 ||
       shapelen > 81 || framelen > 81)
     return geometry_input_error(err, errMaxBytes, "Invalid FOV workspace");
@@ -1407,7 +1407,7 @@ int tspice_getfvn(const char* inst, int room, int shapelen, int framelen, char* 
 
 int tspice_fovray(const char* inst, const double* dir, const char* rframe, const char* abcorr,
                   const char* observer, double et, int* visible, char* err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   const char* strings[] = {inst, rframe, abcorr, observer};
   if (!visible || !isfinite(et))
     return geometry_input_error(err, errMaxBytes, "Invalid FOV result or ET");
@@ -1428,7 +1428,7 @@ int tspice_fovray(const char* inst, const double* dir, const char* rframe, const
 int tspice_fovtrg(const char* inst, const char* target, const char* tshape, const char* tframe,
                   const char* abcorr, const char* observer, double et, int* visible, char* err,
                   int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   const char* strings[] = {inst, target, tshape, tframe, abcorr, observer};
   if (!visible || !isfinite(et))
     return geometry_input_error(err, errMaxBytes, "Invalid FOV result or ET");
@@ -1453,7 +1453,7 @@ static int finite_components(const double* values, int length) {
 }
 int tspice_dnearp(const double state[6], double a, double b, double c, double near_state[6],
                   double altitude[2], int* found, char* err, int cap) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, cap)) return 1;
   if (!found || !altitude || !near_state || !finite_components(state, 6) || !isfinite(a) ||
       !isfinite(b) || !isfinite(c))
     return geometry_input_error(err, cap, "Invalid DNEARP input or result storage");
@@ -1465,7 +1465,7 @@ int tspice_dnearp(const double state[6], double a, double b, double c, double ne
 }
 int tspice_surfpv(const double vertex[6], const double direction[6], double a, double b, double c,
                   double intercept[6], int* found, char* err, int cap) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, cap)) return 1;
   if (!found || !intercept || !finite_components(vertex, 6) || !finite_components(direction, 6) ||
       !isfinite(a) || !isfinite(b) || !isfinite(c))
     return geometry_input_error(err, cap, "Invalid SURFPV input or result storage");

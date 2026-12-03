@@ -15,6 +15,7 @@ export type {
   SpiceEllipseInput,
   SpiceBackend,
   SpiceQuaternion,
+  SpiceErrorAction,
 } from "@rybosome/tspice-backend-contract";
 
 export type {

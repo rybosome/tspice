@@ -90,7 +90,7 @@ static int tspice_validate_int_cell(
 }
 
 int tspice_dskobj(const char *dsk, uintptr_t bodidsCellHandle, char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   tspice_clear_error(err, errMaxBytes);
 
   if (tspice_validate_dsk_path(dsk, err, errMaxBytes) != 0) {
@@ -113,7 +113,7 @@ int tspice_dskobj(const char *dsk, uintptr_t bodidsCellHandle, char *err, int er
 
 int tspice_dsksrf(const char *dsk, int bodyid, uintptr_t srfidsCellHandle, char *err,
                   int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   tspice_clear_error(err, errMaxBytes);
 
   if (tspice_validate_dsk_path(dsk, err, errMaxBytes) != 0) {
@@ -147,7 +147,7 @@ static void tspice_write_dla_descr_from_ints(SpiceDLADescr *out, const int32_t *
 
 int tspice_dskgd(int handle, const int32_t *dladscInts8, int32_t *outInts6, double *outDoubles18,
                  char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   tspice_clear_error(err, errMaxBytes);
 
   if (dladscInts8 == NULL) {
@@ -204,7 +204,7 @@ int tspice_dskgd(int handle, const int32_t *dladscInts8, int32_t *outInts6, doub
 
 int tspice_dskb02(int handle, const int32_t *dladscInts8, int32_t *outInts10, double *outDoubles10,
                   char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   tspice_clear_error(err, errMaxBytes);
 
   if (dladscInts8 == NULL) {
@@ -319,7 +319,7 @@ static int check_geodetic_mesh(int nv, const double* vertices, int np, const int
 
 int tspice_pltar(int nv, const double* vertices, int np, const int* plates, double* out, char* err,
                  int cap) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, cap)) return 1;
   if (failed_c()) return plate_status(err, cap);
   if (!plate_mesh_ok(nv, vertices, np, plates) || !out)
     return tspice_return_error(err, cap, "Invalid plate array storage or shape");
@@ -328,7 +328,7 @@ int tspice_pltar(int nv, const double* vertices, int np, const int* plates, doub
 }
 
 int tspice_pltexp(const double* iverts, double delta, double* out, char* err, int cap) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, cap)) return 1;
   if (failed_c()) return plate_status(err, cap);
   if (!iverts || !out) return tspice_return_error(err, cap, "Invalid plate array storage or shape");
   pltexp_c((const SpiceDouble(*)[3])iverts, delta, (SpiceDouble(*)[3])out);
@@ -337,7 +337,7 @@ int tspice_pltexp(const double* iverts, double delta, double* out, char* err, in
 
 int tspice_pltnp(const double* point, const double* v1, const double* v2, const double* v3,
                  double* out, char* err, int cap) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, cap)) return 1;
   if (failed_c()) return plate_status(err, cap);
   if (!point || !v1 || !v2 || !v3 || !out)
     return tspice_return_error(err, cap, "Invalid plate array storage or shape");
@@ -347,7 +347,7 @@ int tspice_pltnp(const double* point, const double* v1, const double* v2, const 
 
 int tspice_pltnrm(const double* v1, const double* v2, const double* v3, double* out, char* err,
                   int cap) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, cap)) return 1;
   if (failed_c()) return plate_status(err, cap);
   if (!v1 || !v2 || !v3 || !out)
     return tspice_return_error(err, cap, "Invalid plate array storage or shape");
@@ -357,7 +357,7 @@ int tspice_pltnrm(const double* v1, const double* v2, const double* v3, double* 
 
 int tspice_pltvol(int nv, const double* vertices, int np, const int* plates, double* out, char* err,
                   int cap) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, cap)) return 1;
   if (failed_c()) return plate_status(err, cap);
   if (!plate_mesh_ok(nv, vertices, np, plates) || !out)
     return tspice_return_error(err, cap, "Invalid plate array storage or shape");
@@ -367,7 +367,7 @@ int tspice_pltvol(int nv, const double* vertices, int np, const int* plates, dou
 
 int tspice_dskrb2(int nv, const double* vertices, int np, const int* plates, int corsys, int npar,
                   const double* corpar, double* out, char* err, int cap) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, cap)) return 1;
   if (failed_c()) return plate_status(err, cap);
   if (!plate_mesh_ok(nv, vertices, np, plates) || !out || !corpar || npar < 0 ||
       (corsys == 4 && npar < 2))
@@ -401,7 +401,7 @@ typedef struct {
 // Basic file sizes and header arithmetic are checked using 64 bits before N0067
 // computes its addresses or multiplies a scale in 32-bit signed storage.
 static int data_segment(int handle, const int32_t* d, DskDataSegment* s, char* err, int cap) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, cap)) return 1;
   if (failed_c()) return data_status(err, cap);
   if (!d || d[2] < 8 || d[3] < 10 || d[4] < 0 || d[5] < 34 || d[6] < 0 || d[7] < 0)
     return tspice_return_error(err, cap, "Expected a type-2 DLA segment descriptor");
@@ -697,7 +697,7 @@ static void dsk_empty_string(const char *argument) {
 }
 
 int tspice_dskx02(int handle, const int *descr, const double *vertex, const double *dir, int *plid, double *xpt, int *found, char *err, int cap) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, cap)) return 1;
   if (failed_c()) return data_status(err,cap);
   if (!finite_ray(vertex) || !finite_ray(dir) || !plid || !xpt || !found)
     return tspice_return_error(err,cap,"Invalid DSKX02 ray or output");
@@ -709,7 +709,7 @@ int tspice_dskx02(int handle, const int *descr, const double *vertex, const doub
 }
 
 int tspice_dskxsi(int pri, const char *target, int nsurf, const int *surfaces, double et, const char *fixref, const double *vertex, const double *dir, int maxd, int maxi, double *out, int *ints, char *err, int cap) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, cap)) return 1;
   if (failed_c()) return data_status(err,cap);
   if (!intersection_inputs(pri,target,nsurf,surfaces,et,fixref) ||
       !finite_ray(vertex) || !finite_ray(dir) || !out || !ints)
@@ -748,7 +748,7 @@ int tspice_dskxsi(int pri, const char *target, int nsurf, const int *surfaces, d
 }
 
 int tspice_dskxv(int pri, const char *target, int nsurf, const int *surfaces, double et, const char *fixref, int nrays, const double *vertices, const double *dirs, double *out, int *found, char *err, int cap) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, cap)) return 1;
   if (failed_c()) return data_status(err,cap);
   if (!intersection_inputs(pri,target,nsurf,surfaces,et,fixref) || nrays<0 || nrays>11184810 ||
       !vertices || !dirs || !out || !found) return tspice_return_error(err,cap,"Invalid DSKXV array bounds");
@@ -760,7 +760,7 @@ int tspice_dskxv(int pri, const char *target, int nsurf, const int *surfaces, do
 }
 
 int tspice_dskgtl(int key, double *out, char *err, int cap) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, cap)) return 1;
   if (failed_c()) return data_status(err,cap);
   if (!out) return tspice_return_error(err,cap,"Missing tolerance output");
   dskgtl_c(key,out);
@@ -768,7 +768,7 @@ int tspice_dskgtl(int key, double *out, char *err, int cap) {
 }
 
 int tspice_dskstl(int key, double value, char *err, int cap) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, cap)) return 1;
   if (failed_c()) return data_status(err,cap);
   if (!isfinite(value)) return tspice_return_error(err,cap,"Expected finite DSK tolerance");
   dskstl_c(key,value);

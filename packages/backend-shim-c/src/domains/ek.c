@@ -54,7 +54,7 @@ static int tspice_ek_fast_handle = 0;
 static int tspice_ek_fast_segment = 0;
 
 static int begin_ek_record_call(char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   if (err && errMaxBytes > 0) err[0] = '\0';
   if (tspice_ek_fast_open) return tspice_ek_invalid_arg(err, errMaxBytes,
       "Finish the active EK fast write before a record operation");
@@ -433,9 +433,12 @@ static struct { int handle, generation; } query_loads[EK_LOAD_SLOTS];
 static int next_ek_generation;
 static int last_query_rows, query_changed, unknown_query_extent;
 static int fast_write_active, fast_write_handle, fast_write_segment;
-static int begin_metadata(char *err,int errMaxBytes){
-  tspice_init_cspice_error_handling_once();
+static int check_metadata_access(char *err,int errMaxBytes){
   return fast_write_active?tspice_ek_invalid_arg(err,errMaxBytes,"Finish the active EK fast write before inspecting metadata"):0;
+}
+static int begin_metadata(char *err,int errMaxBytes){
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
+  return check_metadata_access(err,errMaxBytes);
 }
 typedef struct { int n,handles[EK_KEEPER_SLOTS]; } EkKeeper;
 static EkKeeper keeper_before, keeper_after;
@@ -497,7 +500,8 @@ int tspice_eklef(const char *path, int *generation, char *err, int errMaxBytes) 
   return 0;
 }
 int tspice_ekuef(int generation, char *err, int errMaxBytes) {
-  if(begin_metadata(err,errMaxBytes))return 1;
+  tspice_init_cspice_error_handling_once();
+  if(check_metadata_access(err,errMaxBytes))return 1;
   int slot=find_ek_load(generation);
   // EKUEF of an already unloaded file is a documented no-op; never use a
   // handle that could now refer to a different load of that same file.
@@ -586,7 +590,7 @@ int tspice_ekpsel(const char *query, int *words, char *text, char *err, int errM
 }
 
 int tspice_ekopr(const char *path, int *outHandle, char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
 
   if (err && errMaxBytes > 0) {
     err[0] = '\0';
@@ -614,7 +618,7 @@ int tspice_ekopr(const char *path, int *outHandle, char *err, int errMaxBytes) {
 }
 
 int tspice_ekopw(const char *path, int *outHandle, char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
 
   if (err && errMaxBytes > 0) {
     err[0] = '\0';
@@ -648,7 +652,7 @@ int tspice_ekopn(
     int *outHandle,
     char *err,
     int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
 
   if (err && errMaxBytes > 0) {
     err[0] = '\0';
@@ -698,7 +702,7 @@ int tspice_ekcls(int handle, char *err, int errMaxBytes) {
 }
 
 int tspice_ekntab(int *outN, char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
 
   if (err && errMaxBytes > 0) {
     err[0] = '\0';
@@ -726,7 +730,7 @@ int tspice_ekntab(int *outN, char *err, int errMaxBytes) {
 }
 
 int tspice_ektnam(int n, char *outName, int outNameMaxBytes, char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
 
   if (err && errMaxBytes > 0) {
     err[0] = '\0';
@@ -757,7 +761,7 @@ int tspice_ektnam(int n, char *outName, int outNameMaxBytes, char *err, int errM
 }
 
 int tspice_eknseg(int handle, int *outNseg, char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
 
   if (err && errMaxBytes > 0) {
     err[0] = '\0';
@@ -793,7 +797,7 @@ int tspice_ekfind(
     char *outErrmsg,
     char *err,
     int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
 
   if (err && errMaxBytes > 0) {
     err[0] = '\0';
@@ -852,7 +856,7 @@ int tspice_ekgc(
     int *outFound,
     char *err,
     int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
 
   if (err && errMaxBytes > 0) {
     err[0] = '\0';
@@ -921,7 +925,7 @@ int tspice_ekgd(
     int *outFound,
     char *err,
     int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
 
   if (err && errMaxBytes > 0) {
     err[0] = '\0';
@@ -979,7 +983,7 @@ int tspice_ekgi(
     int *outFound,
     char *err,
     int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
 
   if (err && errMaxBytes > 0) {
     err[0] = '\0';
@@ -1098,7 +1102,7 @@ int tspice_ekifld(
     int *outRcptrs,
     char *err,
     int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
 
   if (err && errMaxBytes > 0) {
     err[0] = '\0';
@@ -1273,7 +1277,7 @@ int tspice_ekacli(
     int *rcptrs,
     char *err,
     int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
 
   if (err && errMaxBytes > 0) {
     err[0] = '\0';
@@ -1357,7 +1361,7 @@ int tspice_ekacld(
     int *rcptrs,
     char *err,
     int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
 
   if (err && errMaxBytes > 0) {
     err[0] = '\0';
@@ -1443,7 +1447,7 @@ int tspice_ekaclc(
     int *rcptrs,
     char *err,
     int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
 
   if (err && errMaxBytes > 0) {
     err[0] = '\0';
@@ -1582,7 +1586,7 @@ int tspice_ekaclc(
 }
 
 int tspice_ekffld(int handle, int segno, int nrows, int *rcptrs, char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
 
   if (err && errMaxBytes > 0) {
     err[0] = '\0';

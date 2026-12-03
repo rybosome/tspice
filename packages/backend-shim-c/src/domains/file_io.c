@@ -103,7 +103,7 @@ int tspice_release_text_owner(int owner, char *err, int errMaxBytes) {
   return text_status(err,errMaxBytes);
 }
 int tspice_rdtext(int owner, const char *path, int width, char *line, int *eof, char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   if(!path || strlen(path)>255 || !line || !eof || owner<1 || owner>next_owner || width>256*1024*1024)
     return text_failure(err,errMaxBytes,"Invalid text reader owner, resolved path or output width");
   // Claim storage is acquired before advancing the shared cursor. On EOF or
@@ -124,7 +124,7 @@ int tspice_rdtext(int owner, const char *path, int width, char *line, int *eof, 
   return 0;
 }
 int tspice_putcml(int argc, int packedBytes, const char *packed, char *observed, char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   if(argc<0 || argc>256*1024*1024/8 || packedBytes<0 || packedBytes>256*1024*1024 || argc>packedBytes || !packed || !observed)
     return text_failure(err,errMaxBytes,"Invalid packed command-line storage");
   char **args=calloc((size_t)argc+1,sizeof(char*));
@@ -155,7 +155,7 @@ int tspice_putcml(int argc, int packedBytes, const char *packed, char *observed,
 }
 
 int tspice_exists(const char *path, int *outExists, char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
 
   if (err && errMaxBytes > 0) err[0] = '\0';
   if (outExists) *outExists = 0;
@@ -184,7 +184,7 @@ int tspice_getfat(
     int outTypeMaxBytes,
     char *err,
     int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
 
   if (err && errMaxBytes > 0) err[0] = '\0';
   if (outArch && outArchMaxBytes > 0) outArch[0] = '\0';
@@ -231,7 +231,7 @@ static void summary_layout(int nd, int ni, int *n, int *m, int *bytes) {
 
 int tspice_dafps(int nd, int ni, const double *dc, int dcCount, const int *ic, int icCount,
                  unsigned char *out, int room, char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   if (DafStatus(err, errMaxBytes))
     return 1;
   int n, m, bytes;
@@ -251,7 +251,7 @@ int tspice_dafps(int nd, int ni, const double *dc, int dcCount, const int *ic, i
 
 int tspice_dafus(const unsigned char *summary, int size, int nd, int ni, double *dc, int dcRoom,
                  int *ic, int icRoom, char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   if (DafStatus(err, errMaxBytes))
     return 1;
   int n, m, bytes;
@@ -296,7 +296,7 @@ static int check_summary_record(int handle, int recno, char *err, int errMaxByte
 
 int tspice_dafgsr(int handle, int recno, int begin, int end, unsigned char *out, int room,
                   int *outFound, char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   if (DafStatus(err, errMaxBytes))
     return 1;
   if (recno > 0 && (int64_t)(recno - 1) * 1024 > LONG_MAX)
@@ -327,7 +327,7 @@ int tspice_dafgsr(int handle, int recno, int begin, int end, unsigned char *out,
 
 int tspice_dafrfr(int handle, int ifnlen, char *ifname, int room, int *fields, char *err,
                   int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   if (DafStatus(err, errMaxBytes))
     return 1;
   const int length = ifnlen > 61 ? 61 : ifnlen;
@@ -352,7 +352,7 @@ static int check_address_storage(int begin, int end, int room, char *err, int er
 
 int tspice_dafrda(int handle, int begin, int end, double *words, int room, char *err,
                   int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   if (DafStatus(err, errMaxBytes))
     return 1;
   if (!words)
@@ -366,7 +366,7 @@ int tspice_dafrda(int handle, int begin, int end, double *words, int room, char 
 
 int tspice_dafgda(int handle, int begin, int end, double *words, int room, char *err,
                   int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   if (DafStatus(err, errMaxBytes))
     return 1;
   if (!words)
@@ -379,21 +379,21 @@ int tspice_dafgda(int handle, int begin, int end, double *words, int room, char 
 }
 
 int tspice_dafbbs(int handle, char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   if (err && errMaxBytes > 0) err[0] = 0;
   dafbbs_c(handle);
   return DafStatus(err, errMaxBytes);
 }
 
 int tspice_dafcs(int handle, char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   if (err && errMaxBytes > 0) err[0] = 0;
   dafcs_c(handle);
   return DafStatus(err, errMaxBytes);
 }
 
 int tspice_daffpa(int handle, int *outFound, char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   if (err && errMaxBytes > 0) err[0] = 0;
   if (!outFound) return tspice_return_error(err, errMaxBytes, "Missing DAF search output");
   dafcs_c(handle);
@@ -409,7 +409,7 @@ int tspice_daffpa(int handle, int *outFound, char *err, int errMaxBytes) {
 }
 
 int tspice_dafgh(int *outHandle, char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   if (err && errMaxBytes > 0) err[0] = 0;
   if (!outHandle) return tspice_return_error(err, errMaxBytes, "Missing DAF handle output");
   SpiceInt handle = 0;
@@ -420,7 +420,7 @@ int tspice_dafgh(int *outHandle, char *err, int errMaxBytes) {
 }
 
 int tspice_dafgn(int handle, int namlen, char *out, char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   if (err && errMaxBytes > 0) err[0] = 0;
   if (!out || namlen > TSPICE_DAF_NAME_BYTES)
     return tspice_return_error(err, errMaxBytes, "Invalid DAF name storage");
@@ -433,7 +433,7 @@ int tspice_dafgn(int handle, int namlen, char *out, char *err, int errMaxBytes) 
 }
 
 int tspice_dafgs(int handle, unsigned char *out, int room, int *bytes, char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   if (err && errMaxBytes > 0) err[0] = 0;
   if (!out || !bytes || room < TSPICE_DAF_SUMMARY_BYTES)
     return tspice_return_error(err, errMaxBytes, "Invalid DAF packed summary storage");
@@ -453,7 +453,7 @@ int tspice_dafgs(int handle, unsigned char *out, int room, int *bytes, char *err
 }
 
 int tspice_dafhsf(int handle, int *nd, int *ni, char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   if (err && errMaxBytes > 0) err[0] = 0;
   if (!nd || !ni) return tspice_return_error(err, errMaxBytes, "Missing DAF summary format outputs");
   SpiceInt doubles = 0, integers = 0;
@@ -551,7 +551,7 @@ static int active_mutation(int handle, char *err, int room) {
 
 int tspice_dafac(int handle, int n, int width, const unsigned char *rows, int room, char *err,
                  int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   if (DafStatus(err, errMaxBytes))
     return 1;
   if (n < 0 || width < 2 || !rows || (int64_t)n * width > room || room > TSPICE_DAF_PAGE_BYTES)
@@ -601,7 +601,7 @@ int tspice_dafac(int handle, int n, int width, const unsigned char *rows, int ro
 }
 
 int tspice_dafdc(int handle, char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   if (DafStatus(err, errMaxBytes) || active_mutation(handle, err, errMaxBytes))
     return 1;
   int first = 0, freeWord = 0;
@@ -681,7 +681,7 @@ static int extract_rows(int handle, int rows, int width, char *out, int *n, int 
 
 int tspice_dafec(int handle, int rows, int width, unsigned char *out, int room, int *n, int *done, char *err,
                  int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   if (DafStatus(err, errMaxBytes))
     return 1;
   if (!out || !n || !done || room < 1 || room > TSPICE_DAF_PAGE_BYTES ||
@@ -751,7 +751,7 @@ static int finish_comment_reader(DafCommentReader *r, char *err, int room) {
 }
 
 int tspice_dafrs(int handle, const unsigned char *summary, int bytes, char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   if (DafStatus(err, errMaxBytes))
     return 1;
   if (!summary || bytes < 8 || bytes > TSPICE_DAF_SUMMARY_BYTES || bytes % 8)
@@ -772,7 +772,7 @@ int tspice_dafrs(int handle, const unsigned char *summary, int bytes, char *err,
 }
 
 int tspice_dafopw(const char *path, int *outHandle, char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   if (err && errMaxBytes > 0) err[0] = 0;
   if (!path || !outHandle) return tspice_return_error(err, errMaxBytes, "Missing DAF writer input or output");
   SpiceInt handle = 0;
@@ -783,7 +783,7 @@ int tspice_dafopw(const char *path, int *outHandle, char *err, int errMaxBytes) 
 }
 
 int tspice_dafopr(const char *path, int *outHandle, char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
 
   if (err && errMaxBytes > 0) err[0] = '\0';
   if (outHandle) *outHandle = 0;
@@ -825,7 +825,7 @@ int tspice_dafcls(int handle, char *err, int errMaxBytes) {
 }
 
 int tspice_dafbfs(int handle, char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   if (err && errMaxBytes > 0) err[0] = '\0';
 
   dafbfs_c((SpiceInt)handle);
@@ -837,7 +837,7 @@ int tspice_dafbfs(int handle, char *err, int errMaxBytes) {
 }
 
 int tspice_daffna(int handle, int *outFound, char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   if (err && errMaxBytes > 0) err[0] = '\0';
   if (!outFound) {
     return tspice_return_error(err, errMaxBytes, "tspice_daffna: outFound must be non-NULL");
@@ -947,7 +947,7 @@ static int das_mutation(int handle, int64_t added, int append, char *err, int ro
 }
 int tspice_dasac(int handle, int n, int width, const unsigned char *rows, int room, char *err,
                  int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   if (finish_das_call(err, errMaxBytes))
     return 1;
   if (!rows || n < 0 || width < 2 || (int64_t)n * width > room || room > TSPICE_DAS_COMMENT_BYTES)
@@ -973,7 +973,7 @@ int tspice_dasac(int handle, int n, int width, const unsigned char *rows, int ro
   return finish_das_call(err, errMaxBytes);
 }
 int tspice_dasdc(int handle, char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   if (finish_das_call(err, errMaxBytes) || das_mutation(handle, 0, 0, err, errMaxBytes))
     return 1;
   dasdc_c(handle);
@@ -1069,7 +1069,7 @@ static int das_extract(int h, int rows, int width, char *out, int *count, int *d
 }
 int tspice_dasec(int handle, int rows, int width, unsigned char *out, int room, int *n, int *done, char *err,
                  int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   if (finish_das_call(err, errMaxBytes))
     return 1;
   if (!out || !n || !done || room < 1 || room > TSPICE_DAS_COMMENT_BYTES ||
@@ -1282,7 +1282,7 @@ static int check_das_update_rows(int first, int last, int bpos, int epos, int da
 }
 
 int tspice_dasadc(int handle, int n, int bpos, int epos, int datlen, const unsigned char *data, int length, char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   tspice_clear_error(err, errMaxBytes);
   if (!data || length < 0 || (size_t)length > TSPICE_DAS_DATA_MAX_BYTES / sizeof(*data)) return das_data_invalid(err, errMaxBytes, "Invalid DAS transfer buffer");
   if (das_char_layout(bpos, epos, datlen, err, errMaxBytes)) return 1;
@@ -1295,7 +1295,7 @@ int tspice_dasadc(int handle, int n, int bpos, int epos, int datlen, const unsig
 }
 
 int tspice_dasadd(int handle, int n, const double *data, int length, char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   tspice_clear_error(err, errMaxBytes);
   if (!data || length < 0 || (size_t)length > TSPICE_DAS_DATA_MAX_BYTES / sizeof(*data)) return das_data_invalid(err, errMaxBytes, "Invalid DAS transfer buffer");
   int oldHigh = 0;
@@ -1307,7 +1307,7 @@ int tspice_dasadd(int handle, int n, const double *data, int length, char *err, 
 }
 
 int tspice_dasadi(int handle, int n, const int *data, int length, char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   tspice_clear_error(err, errMaxBytes);
   if (!data || length < 0 || (size_t)length > TSPICE_DAS_DATA_MAX_BYTES / sizeof(*data)) return das_data_invalid(err, errMaxBytes, "Invalid DAS transfer buffer");
   int oldHigh = 0;
@@ -1319,7 +1319,7 @@ int tspice_dasadi(int handle, int n, const int *data, int length, char *err, int
 }
 
 int tspice_dasrdc(int handle, int first, int last, int bpos, int epos, int datlen, unsigned char *data, int length, char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   tspice_clear_error(err, errMaxBytes);
   if (!data || length < 0 || (size_t)length > TSPICE_DAS_DATA_MAX_BYTES / sizeof(*data)) return das_data_invalid(err, errMaxBytes, "Invalid DAS transfer buffer");
   if (das_char_layout(bpos, epos, datlen, err, errMaxBytes)) return 1;
@@ -1330,7 +1330,7 @@ int tspice_dasrdc(int handle, int first, int last, int bpos, int epos, int datle
 }
 
 int tspice_dasrdd(int handle, int first, int last, double *data, int length, char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   tspice_clear_error(err, errMaxBytes);
   if (!data || length < 0 || (size_t)length > TSPICE_DAS_DATA_MAX_BYTES / sizeof(*data)) return das_data_invalid(err, errMaxBytes, "Invalid DAS transfer buffer");
   if (check_das_read(handle, 2, first, last, "dasrdd_c", err, errMaxBytes)) return 1;
@@ -1340,7 +1340,7 @@ int tspice_dasrdd(int handle, int first, int last, double *data, int length, cha
 }
 
 int tspice_dasrdi(int handle, int first, int last, int *data, int length, char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   tspice_clear_error(err, errMaxBytes);
   if (!data || length < 0 || (size_t)length > TSPICE_DAS_DATA_MAX_BYTES / sizeof(*data)) return das_data_invalid(err, errMaxBytes, "Invalid DAS transfer buffer");
   if (check_das_read(handle, 3, first, last, "dasrdi_c", err, errMaxBytes)) return 1;
@@ -1350,7 +1350,7 @@ int tspice_dasrdi(int handle, int first, int last, int *data, int length, char *
 }
 
 int tspice_dasudc(int handle, int first, int last, int bpos, int epos, int datlen, const unsigned char *data, int length, char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   tspice_clear_error(err, errMaxBytes);
   if (!data || length < 0 || (size_t)length > TSPICE_DAS_DATA_MAX_BYTES / sizeof(*data)) return das_data_invalid(err, errMaxBytes, "Invalid DAS transfer buffer");
   if (das_char_layout(bpos, epos, datlen, err, errMaxBytes)) return 1;
@@ -1364,7 +1364,7 @@ int tspice_dasudc(int handle, int first, int last, int bpos, int epos, int datle
 }
 
 int tspice_dasudd(int handle, int first, int last, const double *data, int length, char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   tspice_clear_error(err, errMaxBytes);
   if (!data || length < 0 || (size_t)length > TSPICE_DAS_DATA_MAX_BYTES / sizeof(*data)) return das_data_invalid(err, errMaxBytes, "Invalid DAS transfer buffer");
   int high, freeRecord;
@@ -1377,7 +1377,7 @@ int tspice_dasudd(int handle, int first, int last, const double *data, int lengt
 }
 
 int tspice_dasudi(int handle, int first, int last, const int *data, int length, char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   tspice_clear_error(err, errMaxBytes);
   if (!data || length < 0 || (size_t)length > TSPICE_DAS_DATA_MAX_BYTES / sizeof(*data)) return das_data_invalid(err, errMaxBytes, "Invalid DAS transfer buffer");
   int high, freeRecord;
@@ -1390,7 +1390,7 @@ int tspice_dasudi(int handle, int first, int last, const int *data, int length, 
 }
 
 int tspice_dasonw(const char *path, const char *ftype, const char *ifname, int ncomr, int *out, char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   if (err && errMaxBytes > 0) err[0] = '\0';
   if (!path || !ftype || !ifname || !out) return tspice_return_error(err, errMaxBytes, "Invalid dasonw storage");
   // The DDH filename field is 255 bytes; never open a silently truncated path.
@@ -1408,7 +1408,7 @@ int tspice_dasonw(const char *path, const char *ftype, const char *ifname, int n
 }
 
 int tspice_dasops(int *out, char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   if (err && errMaxBytes > 0) err[0] = '\0';
   if (!out) return tspice_return_error(err, errMaxBytes, "Invalid dasops storage");
   SpiceInt value = 0;
@@ -1419,7 +1419,7 @@ int tspice_dasops(int *out, char *err, int errMaxBytes) {
 }
 
 int tspice_dasopw(const char *path, int *out, char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   if (err && errMaxBytes > 0) err[0] = '\0';
   if (!path || !out) return tspice_return_error(err, errMaxBytes, "Invalid dasopw storage");
   // The DDH filename field is 255 bytes; never open a silently truncated path.
@@ -1433,7 +1433,7 @@ int tspice_dasopw(const char *path, int *out, char *err, int errMaxBytes) {
 }
 
 int tspice_dashfn(int handle, int namlen, char *name, char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   if (err && errMaxBytes > 0) err[0] = '\0';
   if (!name || namlen > TSPICE_DAS_PATH_BYTES) return tspice_return_error(err, errMaxBytes, "Invalid dashfn storage");
   // INQUIRE does not write a filename for an unnamed scratch unit.
@@ -1444,7 +1444,7 @@ int tspice_dashfn(int handle, int namlen, char *name, char *err, int errMaxBytes
 }
 
 int tspice_dashfs(int handle, int *out, char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   if (err && errMaxBytes > 0) err[0] = '\0';
   if (!out) return tspice_return_error(err, errMaxBytes, "Invalid dashfs storage");
   SpiceInt values[14] = {0};
@@ -1455,7 +1455,7 @@ int tspice_dashfs(int handle, int *out, char *err, int errMaxBytes) {
 }
 
 int tspice_daslla(int handle, int *out, char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   if (err && errMaxBytes > 0) err[0] = '\0';
   if (!out) return tspice_return_error(err, errMaxBytes, "Invalid daslla storage");
   SpiceInt values[3] = {0};
@@ -1475,7 +1475,7 @@ int tspice_dasllc(int handle, char *err, int errMaxBytes) {
 }
 
 int tspice_dasrfr(int handle, int idwlen, int ifnlen, char *idword, char *ifname, int *out, char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   if (err && errMaxBytes > 0) err[0] = '\0';
   if (!idword || !ifname || !out || idwlen > TSPICE_DAS_ID_BYTES || ifnlen > TSPICE_DAS_IFNAME_BYTES) return tspice_return_error(err, errMaxBytes, "Invalid dasrfr storage");
   if (idwlen > 0) memset(idword, 0, (size_t)idwlen);
@@ -1488,14 +1488,14 @@ int tspice_dasrfr(int handle, int idwlen, int ifnlen, char *idword, char *ifname
 }
 
 int tspice_daswbr(int handle, char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   if (err && errMaxBytes > 0) err[0] = '\0';
   daswbr_c(handle);
   return finish_das_call(err, errMaxBytes);
 }
 
 int tspice_dasopr(const char *path, int *outHandle, char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   if (err && errMaxBytes > 0) err[0] = '\0';
   if (outHandle) *outHandle = 0;
 
@@ -1532,7 +1532,7 @@ int tspice_dascls(int handle, char *err, int errMaxBytes) {
 }
 
 int tspice_dlacls(int handle, char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   if (err && errMaxBytes > 0) err[0] = '\0';
 
   // DLA segments are stored in DAS files; close via DAS close helper.
@@ -1548,7 +1548,7 @@ int tspice_dlaopn(
     int *outHandle,
     char *err,
     int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   if (err && errMaxBytes > 0) err[0] = '\0';
   if (outHandle) *outHandle = 0;
 
@@ -1649,7 +1649,7 @@ static int dla_prepare(int h, const char *outer, const char *inner, enum DlaOper
 }
 
 int tspice_dlabns(int handle, char *err, int room) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, room)) return 1;
   if (finish_das_call(err, room)) return 1;
   int oldHigh = 0;
   if (dla_prepare(handle, "dlabns_c", "DLABNS", DLA_BEGIN, 0, &oldHigh, err, room) ||
@@ -1662,7 +1662,7 @@ int tspice_dlabns(int handle, char *err, int room) {
 }
 
 int tspice_dlaens(int handle, char *err, int room) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, room)) return 1;
   if (finish_das_call(err, room)) return 1;
   int high = 0;
   if (dla_prepare(handle, "dlaens_c", "DLAENS", DLA_END, 0, &high, err, room)) return 1;
@@ -1671,7 +1671,7 @@ int tspice_dlaens(int handle, char *err, int room) {
 }
 
 int tspice_dlabbs(int handle, int32_t *out, int32_t *found, char *err, int room) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, room)) return 1;
   if (finish_das_call(err, room)) return 1;
   if (!out || !found) return das_data_invalid(err, room, "Missing DLA output storage");
   int high = 0;
@@ -1686,7 +1686,7 @@ int tspice_dlabbs(int handle, int32_t *out, int32_t *found, char *err, int room)
 }
 
 int tspice_dlafps(int handle, const int32_t *input, int32_t *out, int32_t *found, char *err, int room) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, room)) return 1;
   if (finish_das_call(err, room)) return 1;
   if (!input || !out || !found) return das_data_invalid(err, room, "Missing DLA descriptor storage");
   int high = 0;
@@ -1704,7 +1704,7 @@ int tspice_dlafps(int handle, const int32_t *input, int32_t *out, int32_t *found
 }
 
 int tspice_dlabfs(int handle, int32_t *outDescr8, int32_t *outFound, char *err, int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   if (err && errMaxBytes > 0) err[0] = '\0';
 
   if (!outDescr8) {
@@ -1740,7 +1740,7 @@ int tspice_dlafns(
     int32_t *outFound,
     char *err,
     int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   if (err && errMaxBytes > 0) err[0] = '\0';
 
   if (!descr8) {
@@ -1784,7 +1784,7 @@ int tspice_dskopn(
     int *outHandle,
     char *err,
     int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   if (err && errMaxBytes > 0) err[0] = '\0';
   if (outHandle) *outHandle = 0;
 
@@ -1833,7 +1833,7 @@ int tspice_dskmi2(
     int outSpaixiLen,
     char *err,
     int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   if (err && errMaxBytes > 0) err[0] = '\0';
 
   if (nv < 0) {
@@ -1955,7 +1955,7 @@ int tspice_dskw02(
     int spaixiLen,
     char *err,
     int errMaxBytes) {
-  tspice_init_cspice_error_handling_once();
+  if (tspice_begin_scientific_call(err, errMaxBytes)) return 1;
   if (err && errMaxBytes > 0) err[0] = '\0';
 
   if (!frame || frame[0] == '\0') {
