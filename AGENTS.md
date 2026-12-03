@@ -22,7 +22,7 @@
 | Shared C ABI, errors, and handle registries               | `packages/backend-shim-c`     |
 | Deterministic facade/testing backend                      | `packages/backend-fake`       |
 | Live SpiceyPy oracle, case registry, and fixtures         | `packages/py-parity-checking` |
-| Published native addon wrappers                           | `packages/tspice-native-*`    |
+| Native npm packages (arm64/x64)                           | `packages/tspice-native-*`    |
 | Consumer typecheck without DOM libraries                  | `fixtures/consumer-nodom`     |
 | Documentation site and API reference generation           | `apps/docs`                   |
 | Contributor docs, mapping, inventory, and reset plan      | `docs`                        |

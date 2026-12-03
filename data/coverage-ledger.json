@@ -34,7 +34,8 @@
       "matrix": {
         "os": [
           "ubuntu-latest",
-          "macos-latest"
+          "macos-latest",
+          "ubuntu-22.04-arm"
         ],
         "node": [
           "20",
@@ -63,7 +64,8 @@
       "matrix": {
         "os": [
           "ubuntu-latest",
-          "macos-latest"
+          "macos-latest",
+          "ubuntu-22.04-arm"
         ],
         "node": [
           "20",

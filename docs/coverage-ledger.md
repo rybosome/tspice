@@ -61,8 +61,8 @@ No raw WASM methods are currently recorded as unsupported. kplfrm uses its actua
 
 | Job | Backends | Matrix | Native flag configured | Forwarded by Turbo |
 | --- | --- | --- | --- | --- |
-| `check` | wasm | {"os":["ubuntu-latest","macos-latest"],"node":["20","22"]} | false | false |
-| `check-native` | node, wasm | {"os":["ubuntu-latest","macos-latest"],"node":["20","22"]} | true | true |
+| `check` | wasm | {"os":["ubuntu-latest","macos-latest","ubuntu-22.04-arm"],"node":["20","22"]} | false | false |
+| `check-native` | node, wasm | {"os":["ubuntu-latest","macos-latest","ubuntu-22.04-arm"],"node":["20","22"]} | true | true |
 
 These fields describe configuration, not a recorded successful execution. The generator verifies the root check-to-test script chain, accepts only understood Turbo test scopes that include the parity package, and requires its unfiltered `vitest run` command. Unknown command forms fail closed.
 

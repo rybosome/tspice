@@ -1,0 +1,17 @@
+name: Set up CSPICE for Linux arm64
+description: Build pinned AArch64 CSPICE archives with Nix for the system Node toolchain.
+
+runs:
+  using: composite
+  steps:
+    - name: Install Nix
+      uses: cachix/install-nix-action@382a9ed9481c7c1f94f68b72ef105b3417c73877 # v32.1.0
+      with:
+        enable_kvm: false
+
+    - name: Build CSPICE
+      shell: bash
+      run: |
+        set -euo pipefail
+        cspice_dir="$(nix build .#cspice-linux-arm64 --no-link --print-out-paths --no-update-lock-file)"
+        printf 'TSPICE_CSPICE_DIR=%s\n' "$cspice_dir" >> "$GITHUB_ENV"
