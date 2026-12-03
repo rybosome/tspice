@@ -56965,7 +56965,8 @@
       ],
       "id": "local-cp05-ebe2b110db04-node",
       "kind": "local",
-      "observation": "Required JS and native lanes passed locally on macOS arm64 with Node 22 and the locked SpiceyPy oracle at ebe2b110db04905133c17057425c55c6944291b2. The native-required lane executed 9298 live comparisons across both backends with zero unexpected skips. The local run logs and exit codes are retained with the checkpoint records."
+      "observation": "Required JS and native lanes passed locally on macOS arm64 with Node 22 and the locked SpiceyPy oracle at ebe2b110db04905133c17057425c55c6944291b2. The native-required lane executed 9298 live comparisons across both backends with zero unexpected skips. The local run logs and exit codes are retained with the checkpoint records.",
+      "historical": true
     },
     {
       "backend": "node",
@@ -57133,7 +57134,8 @@
       "kind": "ci",
       "commit": "d9cf6197938def5e0747455ea82ccd09c3e18132",
       "url": "https://github.com/rybosome/tspice/actions/runs/46953246169/job/143720229327",
-      "observation": "The canonical job check-native (ubuntu-latest, 20) / run tested the source revision tree and exercised 9298 live comparisons without unexpected skips."
+      "observation": "The canonical job check-native (ubuntu-latest, 20) / run tested the source revision tree and exercised 9298 live comparisons without unexpected skips.",
+      "historical": true
     },
     {
       "backend": "wasm",
@@ -57299,7 +57301,8 @@
       ],
       "id": "local-cp05-ebe2b110db04-wasm",
       "kind": "local",
-      "observation": "Required JS and native lanes passed locally on macOS arm64 with Node 22 and the locked SpiceyPy oracle at ebe2b110db04905133c17057425c55c6944291b2. The native-required lane executed 9298 live comparisons across both backends with zero unexpected skips. The local run logs and exit codes are retained with the checkpoint records."
+      "observation": "Required JS and native lanes passed locally on macOS arm64 with Node 22 and the locked SpiceyPy oracle at ebe2b110db04905133c17057425c55c6944291b2. The native-required lane executed 9298 live comparisons across both backends with zero unexpected skips. The local run logs and exit codes are retained with the checkpoint records.",
+      "historical": true
     },
     {
       "backend": "wasm",
@@ -57467,7 +57470,8 @@
       "kind": "ci",
       "commit": "d9cf6197938def5e0747455ea82ccd09c3e18132",
       "url": "https://github.com/rybosome/tspice/actions/runs/46953246169/job/143720229327",
-      "observation": "The canonical job check-native (ubuntu-latest, 20) / run tested the source revision tree and exercised 9298 live comparisons without unexpected skips."
+      "observation": "The canonical job check-native (ubuntu-latest, 20) / run tested the source revision tree and exercised 9298 live comparisons without unexpected skips.",
+      "historical": true
     },
     {
       "id": "local-e26-732e8469-node",
@@ -59721,14 +59725,12 @@
             "reviewed",
             "verified",
             "reviewed",
-            "verified"
+            "verified",
+            "reviewed"
           ],
           "route": "direct",
           "trace": "raw.spkez -> typed node adapter -> actual N-API registered spkez binding -> shared tspice_spkez -> spkez_c. Workflow dispatcher calls the actual raw method; Python invokes actual locked SpiceyPy spkez. No substitute/composed numerical query.",
-          "executions": [
-            "local-cp05-ebe2b110db04-node",
-            "ci-cp05-ebe2b110db04-node"
-          ]
+          "executions": []
         },
         "wasm": {
           "history": [
@@ -59755,14 +59757,12 @@
             "reviewed",
             "verified",
             "reviewed",
-            "verified"
+            "verified",
+            "reviewed"
           ],
           "route": "direct",
           "trace": "raw.spkez -> typed wasm adapter -> actual compiled _tspice_spkez export -> shared tspice_spkez -> spkez_c. Workflow dispatcher calls the actual raw method; Python invokes actual locked SpiceyPy spkez. No substitute/composed numerical query.",
-          "executions": [
-            "local-cp05-ebe2b110db04-wasm",
-            "ci-cp05-ebe2b110db04-wasm"
-          ]
+          "executions": []
         }
       }
     },
@@ -60000,14 +60000,12 @@
             "reviewed",
             "verified",
             "reviewed",
-            "verified"
+            "verified",
+            "reviewed"
           ],
           "route": "direct",
           "trace": "raw.spkezp -> typed node adapter -> actual N-API registered spkezp binding -> shared tspice_spkezp -> spkezp_c. Workflow dispatcher calls the actual raw method; Python invokes actual locked SpiceyPy spkezp. No substitute/composed numerical query.",
-          "executions": [
-            "local-cp05-ebe2b110db04-node",
-            "ci-cp05-ebe2b110db04-node"
-          ]
+          "executions": []
         },
         "wasm": {
           "history": [
@@ -60034,14 +60032,12 @@
             "reviewed",
             "verified",
             "reviewed",
-            "verified"
+            "verified",
+            "reviewed"
           ],
           "route": "direct",
           "trace": "raw.spkezp -> typed wasm adapter -> actual compiled _tspice_spkezp export -> shared tspice_spkezp -> spkezp_c. Workflow dispatcher calls the actual raw method; Python invokes actual locked SpiceyPy spkezp. No substitute/composed numerical query.",
-          "executions": [
-            "local-cp05-ebe2b110db04-wasm",
-            "ci-cp05-ebe2b110db04-wasm"
-          ]
+          "executions": []
         }
       }
     },
@@ -60307,14 +60303,12 @@
             "reviewed",
             "verified",
             "reviewed",
-            "verified"
+            "verified",
+            "reviewed"
           ],
           "route": "direct",
           "trace": "raw.spkezr -> typed node adapter -> actual N-API registered spkezr binding -> shared tspice_spkezr -> spkezr_c. Workflow dispatcher calls the actual raw method; Python invokes actual locked SpiceyPy spkezr. No substitute/composed numerical query.",
-          "executions": [
-            "local-cp05-ebe2b110db04-node",
-            "ci-cp05-ebe2b110db04-node"
-          ]
+          "executions": []
         },
         "wasm": {
           "history": [
@@ -60341,14 +60335,12 @@
             "reviewed",
             "verified",
             "reviewed",
-            "verified"
+            "verified",
+            "reviewed"
           ],
           "route": "direct",
           "trace": "raw.spkezr -> typed wasm adapter -> actual compiled _tspice_spkezr export -> shared tspice_spkezr -> spkezr_c. Workflow dispatcher calls the actual raw method; Python invokes actual locked SpiceyPy spkezr. No substitute/composed numerical query.",
-          "executions": [
-            "local-cp05-ebe2b110db04-wasm",
-            "ci-cp05-ebe2b110db04-wasm"
-          ]
+          "executions": []
         }
       }
     },
@@ -60614,14 +60606,12 @@
             "reviewed",
             "verified",
             "reviewed",
-            "verified"
+            "verified",
+            "reviewed"
           ],
           "route": "direct",
           "trace": "raw.spkpos -> typed node adapter -> actual N-API registered spkpos binding -> shared tspice_spkpos -> spkpos_c. Workflow dispatcher calls the actual raw method; Python invokes actual locked SpiceyPy spkpos. No substitute/composed numerical query.",
-          "executions": [
-            "local-cp05-ebe2b110db04-node",
-            "ci-cp05-ebe2b110db04-node"
-          ]
+          "executions": []
         },
         "wasm": {
           "history": [
@@ -60648,14 +60638,12 @@
             "reviewed",
             "verified",
             "reviewed",
-            "verified"
+            "verified",
+            "reviewed"
           ],
           "route": "direct",
           "trace": "raw.spkpos -> typed wasm adapter -> actual compiled _tspice_spkpos export -> shared tspice_spkpos -> spkpos_c. Workflow dispatcher calls the actual raw method; Python invokes actual locked SpiceyPy spkpos. No substitute/composed numerical query.",
-          "executions": [
-            "local-cp05-ebe2b110db04-wasm",
-            "ci-cp05-ebe2b110db04-wasm"
-          ]
+          "executions": []
         }
       }
     },
@@ -60817,14 +60805,12 @@
             "reviewed",
             "verified",
             "reviewed",
-            "verified"
+            "verified",
+            "reviewed"
           ],
           "route": "direct",
           "trace": "raw.spkgeo -> typed node adapter -> actual N-API registered spkgeo binding -> shared tspice_spkgeo -> spkgeo_c. Workflow dispatcher calls the actual raw method; Python invokes actual locked SpiceyPy spkgeo. No substitute/composed numerical query.",
-          "executions": [
-            "local-cp05-ebe2b110db04-node",
-            "ci-cp05-ebe2b110db04-node"
-          ]
+          "executions": []
         },
         "wasm": {
           "history": [
@@ -60851,14 +60837,12 @@
             "reviewed",
             "verified",
             "reviewed",
-            "verified"
+            "verified",
+            "reviewed"
           ],
           "route": "direct",
           "trace": "raw.spkgeo -> typed wasm adapter -> actual compiled _tspice_spkgeo export -> shared tspice_spkgeo -> spkgeo_c. Workflow dispatcher calls the actual raw method; Python invokes actual locked SpiceyPy spkgeo. No substitute/composed numerical query.",
-          "executions": [
-            "local-cp05-ebe2b110db04-wasm",
-            "ci-cp05-ebe2b110db04-wasm"
-          ]
+          "executions": []
         }
       }
     },
@@ -61020,14 +61004,12 @@
             "reviewed",
             "verified",
             "reviewed",
-            "verified"
+            "verified",
+            "reviewed"
           ],
           "route": "direct",
           "trace": "raw.spkgps -> typed node adapter -> actual N-API registered spkgps binding -> shared tspice_spkgps -> spkgps_c. Workflow dispatcher calls the actual raw method; Python invokes actual locked SpiceyPy spkgps. No substitute/composed numerical query.",
-          "executions": [
-            "local-cp05-ebe2b110db04-node",
-            "ci-cp05-ebe2b110db04-node"
-          ]
+          "executions": []
         },
         "wasm": {
           "history": [
@@ -61054,14 +61036,12 @@
             "reviewed",
             "verified",
             "reviewed",
-            "verified"
+            "verified",
+            "reviewed"
           ],
           "route": "direct",
           "trace": "raw.spkgps -> typed wasm adapter -> actual compiled _tspice_spkgps export -> shared tspice_spkgps -> spkgps_c. Workflow dispatcher calls the actual raw method; Python invokes actual locked SpiceyPy spkgps. No substitute/composed numerical query.",
-          "executions": [
-            "local-cp05-ebe2b110db04-wasm",
-            "ci-cp05-ebe2b110db04-wasm"
-          ]
+          "executions": []
         }
       }
     },
@@ -61217,14 +61197,12 @@
             "reviewed",
             "verified",
             "reviewed",
-            "verified"
+            "verified",
+            "reviewed"
           ],
           "route": "direct",
           "trace": "raw.spkssb -> typed node adapter -> actual N-API registered spkssb binding -> shared tspice_spkssb -> spkssb_c. Workflow dispatcher calls the actual raw method; Python invokes actual locked SpiceyPy spkssb. No substitute/composed numerical query.",
-          "executions": [
-            "local-cp05-ebe2b110db04-node",
-            "ci-cp05-ebe2b110db04-node"
-          ]
+          "executions": []
         },
         "wasm": {
           "history": [
@@ -61251,14 +61229,12 @@
             "reviewed",
             "verified",
             "reviewed",
-            "verified"
+            "verified",
+            "reviewed"
           ],
           "route": "direct",
           "trace": "raw.spkssb -> typed wasm adapter -> actual compiled _tspice_spkssb export -> shared tspice_spkssb -> spkssb_c. Workflow dispatcher calls the actual raw method; Python invokes actual locked SpiceyPy spkssb. No substitute/composed numerical query.",
-          "executions": [
-            "local-cp05-ebe2b110db04-wasm",
-            "ci-cp05-ebe2b110db04-wasm"
-          ]
+          "executions": []
         }
       }
     },
@@ -61421,14 +61397,12 @@
             "reviewed",
             "verified",
             "reviewed",
-            "verified"
+            "verified",
+            "reviewed"
           ],
           "route": "direct",
           "trace": "raw.spksfs -> typed node adapter -> actual N-API registered spksfs binding -> shared tspice_spksfs -> spksfs_c. Workflow dispatcher calls the actual raw method; Python invokes actual locked SpiceyPy spksfs. No substitute/composed numerical query.",
-          "executions": [
-            "local-cp05-ebe2b110db04-node",
-            "ci-cp05-ebe2b110db04-node"
-          ]
+          "executions": []
         },
         "wasm": {
           "history": [
@@ -61455,14 +61429,12 @@
             "reviewed",
             "verified",
             "reviewed",
-            "verified"
+            "verified",
+            "reviewed"
           ],
           "route": "direct",
           "trace": "raw.spksfs -> typed wasm adapter -> actual compiled _tspice_spksfs export -> shared tspice_spksfs -> spksfs_c. Workflow dispatcher calls the actual raw method; Python invokes actual locked SpiceyPy spksfs. No substitute/composed numerical query.",
-          "executions": [
-            "local-cp05-ebe2b110db04-wasm",
-            "ci-cp05-ebe2b110db04-wasm"
-          ]
+          "executions": []
         }
       }
     }

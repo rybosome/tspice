@@ -94,11 +94,11 @@ test("baseline derives breadth and preserves direct/non-direct evidence", (t) =>
   assert.deepEqual(ledger.summary, {
     total: 652,
     eligible: 649,
-    implemented: 627,
-    planned: 22,
+    implemented: 649,
+    planned: 0,
     excluded: 3,
-    caseFiles: 627,
-    scenarios: 4649,
+    caseFiles: 649,
+    scenarios: 4885,
     wasmRawUnsupported: 0,
   });
   for (const name of [
@@ -737,7 +737,7 @@ test("maintained audit separates reviewed findings from verified backend executi
   const f = fixture(t);
   const ledger = f.build();
   assert.equal(ledger.audit.baselineRoutines, 162);
-  assert.equal(ledger.audit.expansionRoutines, 465);
+  assert.equal(ledger.audit.expansionRoutines, 487);
   for (const name of [
     "nearpt",
     "npedln",

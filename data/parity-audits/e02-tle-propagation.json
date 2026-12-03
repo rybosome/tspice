@@ -371,7 +371,8 @@
       ],
       "id": "local-cp05-ebe2b110db04-node",
       "kind": "local",
-      "observation": "Required JS and native lanes passed locally on macOS arm64 with Node 22 and the locked SpiceyPy oracle at ebe2b110db04905133c17057425c55c6944291b2. The native-required lane executed 9298 live comparisons across both backends with zero unexpected skips. The local run logs and exit codes are retained with the checkpoint records."
+      "observation": "Required JS and native lanes passed locally on macOS arm64 with Node 22 and the locked SpiceyPy oracle at ebe2b110db04905133c17057425c55c6944291b2. The native-required lane executed 9298 live comparisons across both backends with zero unexpected skips. The local run logs and exit codes are retained with the checkpoint records.",
+      "historical": true
     },
     {
       "backend": "node",
@@ -408,7 +409,8 @@
       "kind": "ci",
       "commit": "d9cf6197938def5e0747455ea82ccd09c3e18132",
       "url": "https://github.com/rybosome/tspice/actions/runs/46953246169/job/143720229327",
-      "observation": "The canonical job check-native (ubuntu-latest, 20) / run tested the source revision tree and exercised 9298 live comparisons without unexpected skips."
+      "observation": "The canonical job check-native (ubuntu-latest, 20) / run tested the source revision tree and exercised 9298 live comparisons without unexpected skips.",
+      "historical": true
     },
     {
       "backend": "wasm",
@@ -443,7 +445,8 @@
       ],
       "id": "local-cp05-ebe2b110db04-wasm",
       "kind": "local",
-      "observation": "Required JS and native lanes passed locally on macOS arm64 with Node 22 and the locked SpiceyPy oracle at ebe2b110db04905133c17057425c55c6944291b2. The native-required lane executed 9298 live comparisons across both backends with zero unexpected skips. The local run logs and exit codes are retained with the checkpoint records."
+      "observation": "Required JS and native lanes passed locally on macOS arm64 with Node 22 and the locked SpiceyPy oracle at ebe2b110db04905133c17057425c55c6944291b2. The native-required lane executed 9298 live comparisons across both backends with zero unexpected skips. The local run logs and exit codes are retained with the checkpoint records.",
+      "historical": true
     },
     {
       "backend": "wasm",
@@ -480,7 +483,8 @@
       "kind": "ci",
       "commit": "d9cf6197938def5e0747455ea82ccd09c3e18132",
       "url": "https://github.com/rybosome/tspice/actions/runs/46953246169/job/143720229327",
-      "observation": "The canonical job check-native (ubuntu-latest, 20) / run tested the source revision tree and exercised 9298 live comparisons without unexpected skips."
+      "observation": "The canonical job check-native (ubuntu-latest, 20) / run tested the source revision tree and exercised 9298 live comparisons without unexpected skips.",
+      "historical": true
     }
   ],
   "routines": [
@@ -580,14 +584,12 @@
             "reviewed",
             "verified",
             "reviewed",
-            "verified"
+            "verified",
+            "reviewed"
           ],
           "route": "direct",
           "trace": "raw.getelm -> validated Node adapter, actual mutex-protected N-API entry point -> tspice_getelm -> getelm_c. The independent oracle calls the actual operation from locked SpiceyPy.",
-          "executions": [
-            "local-cp05-ebe2b110db04-node",
-            "ci-cp05-ebe2b110db04-node"
-          ]
+          "executions": []
         },
         "wasm": {
           "history": [
@@ -598,14 +600,12 @@
             "reviewed",
             "verified",
             "reviewed",
-            "verified"
+            "verified",
+            "reviewed"
           ],
           "route": "direct",
           "trace": "raw.getelm -> validated module-local WASM adapter, actual generated export -> tspice_getelm -> getelm_c. The independent oracle calls the actual operation from locked SpiceyPy.",
-          "executions": [
-            "local-cp05-ebe2b110db04-wasm",
-            "ci-cp05-ebe2b110db04-wasm"
-          ]
+          "executions": []
         }
       },
       "semantics": "Parse the supplied pair to TDB seconds after J2000 and ten model elements, preserving the signed exponents, angle/rate conversions and repeated epoch. The fractional UTC day uses the loaded leap-seconds kernel and firstYear selects the two-digit century.",
@@ -713,14 +713,12 @@
             "reviewed",
             "verified",
             "reviewed",
-            "verified"
+            "verified",
+            "reviewed"
           ],
           "route": "direct",
           "trace": "raw.evsgp4 -> validated Node adapter, actual mutex-protected N-API entry point -> tspice_evsgp4 -> evsgp4_c. The independent oracle calls the actual operation from locked SpiceyPy.",
-          "executions": [
-            "local-cp05-ebe2b110db04-node",
-            "ci-cp05-ebe2b110db04-node"
-          ]
+          "executions": []
         },
         "wasm": {
           "history": [
@@ -731,14 +729,12 @@
             "reviewed",
             "verified",
             "reviewed",
-            "verified"
+            "verified",
+            "reviewed"
           ],
           "route": "direct",
           "trace": "raw.evsgp4 -> validated module-local WASM adapter, actual generated export -> tspice_evsgp4 -> evsgp4_c. The independent oracle calls the actual operation from locked SpiceyPy.",
-          "executions": [
-            "local-cp05-ebe2b110db04-wasm",
-            "ci-cp05-ebe2b110db04-wasm"
-          ]
+          "executions": []
         }
       },
       "semantics": "Initialize from the complete Earth constants and elements at the UTC Julian date corresponding to the elements TDB epoch, then return all six TEME state components (km and km/s) at the requested TDB epoch. Initialization is repeated even after a different prior orbit.",

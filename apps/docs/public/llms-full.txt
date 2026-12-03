@@ -98,6 +98,12 @@ Source: `packages/tspice/src/index.ts`
 - `CustomKernelPick`
 - `FrameName`
 - `GetStateArgs`
+- `GfControl`
+- `GfControlEvent`
+- `GfEventSearch`
+- `GfFovSearch`
+- `GfOccultationSearch`
+- `GfQuantityParameter`
 - `KernelPack`
 - `KernelPackKernel`
 - `KernelSource`
@@ -117,11 +123,13 @@ Source: `packages/tspice/src/index.ts`
 - `SpiceEllipse`
 - `SpiceEllipseInput`
 - `SpiceEquinoctialElements`
+- `SpiceErrorAction`
 - `SpiceExtendedConicElements`
 - `SpiceKit`
 - `SpiceQuaternion`
 - `SpiceSync`
 - `SpiceTime`
+- `SpiceWorker`
 - `StateVector`
 - `TspiceKernelCatalog`
 - `TspiceKernelId`

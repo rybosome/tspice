@@ -13,8 +13,8 @@ SpiceRawBackend is composed from: `TimeApi`, `StringsApi`, `KernelsApi`, `Kernel
 ## Summary
 
 - Total routines (NAIF index): 652
-- Implemented now (SpiceRawBackend): 627
-- Planned (not yet implemented): 22
+- Implemented now (SpiceRawBackend): 649
+- Planned (not yet implemented): 0
 - Excluded: 3
 
 ## Implemented now
@@ -241,6 +241,7 @@ SpiceRawBackend is composed from: `TimeApi`, `StringsApi`, `KernelsApi`, `Kernel
 | `elemi_c` | Element of an integer set |
 | `eqncpv_c` | Equinoctial Elements to position and velocity |
 | `eqstr_c` | Equivalent strings |
+| `erract_c` | Get/Set Default Error Action |
 | `errch_c` | Insert String into Error Message Text |
 | `errdev_c` | Get/Set Error Output Device Name |
 | `errdp_c` | Insert D.P. Number into Error Message Text |
@@ -272,14 +273,32 @@ SpiceRawBackend is composed from: `TimeApi`, `StringsApi`, `KernelsApi`, `Kernel
 | `getfov_c` | Get instrument FOV parameters |
 | `getfvn_c` | Get instrument FOV parameters, by instrument name |
 | `getmsg_c` | Get Error Message |
+| `gfbail_c` | GF, interrupt signal indicator |
+| `gfclrh_c` | GF, clear interrupt signal handler status |
 | `gfdist_c` | GF, distance search |
+| `gfevnt_c` | GF, geometric event finder |
+| `gffove_c` | GF, is target in FOV? |
+| `gfilum_c` | GF, illumination angle search |
+| `gfinth_c` | GF, interrupt signal handler |
+| `gfocce_c` | GF, occultation event |
+| `gfoclt_c` | GF, find occultation |
+| `gfpa_c` | GF, phase angle search |
+| `gfposc_c` | GF, observer-target vector coordinate search |
 | `gfrefn_c` | GF, default refinement estimator |
 | `gfrepf_c` | GF, progress report finalization |
 | `gfrepi_c` | GF, progress report initialization |
+| `gfrepu_c` | GF, progress report update |
+| `gfrfov_c` | GF, is ray in FOV? |
+| `gfrr_c` | GF, range rate search |
 | `gfsep_c` | GF, angular separation search |
+| `gfsntc_c` | GF, surface intercept vector coordinate search |
 | `gfsstp_c` | Geometry finder set step size |
 | `gfstep_c` | Geometry finder step size |
 | `gfstol_c` | GF, set a tolerance value for GF |
+| `gfsubc_c` | GF, subpoint vector coordinate search |
+| `gftfov_c` | GF, is target in FOV? |
+| `gfudb_c` | GF, user defined boolean |
+| `gfuds_c` | GF, user defined scalar |
 | `gipool_c` | Get integers from the kernel pool |
 | `gnpool_c` | Get names of kernel pool variables |
 | `halfpi_c` | Half the value of pi |
@@ -580,6 +599,9 @@ SpiceRawBackend is composed from: `TimeApi`, `StringsApi`, `KernelsApi`, `Kernel
 | `tyear_c` | Seconds per tropical year |
 | `ucase_c` | Convert to uppercase |
 | `ucrss_c` | Unitized cross product, 3x3 |
+| `uddc_c` | Derivative of function less than zero, df(x)/dx < 0 |
+| `uddf_c` | First derivative of a function, df(x)/dx |
+| `udf_c` | GF, dummy function |
 | `union_c` | Union of two sets |
 | `unitim_c` | Uniform time scale transformation |
 | `unload_c` | Unload a kernel |
@@ -653,28 +675,6 @@ SpiceRawBackend is composed from: `TimeApi`, `StringsApi`, `KernelsApi`, `Kernel
 
 | Routine | Purpose (1 line) |
 | --- | --- |
-| `erract_c` | Get/Set Default Error Action |
-| `gfbail_c` | GF, interrupt signal indicator |
-| `gfclrh_c` | GF, clear interrupt signal handler status |
-| `gfevnt_c` | GF, geometric event finder |
-| `gffove_c` | GF, is target in FOV? |
-| `gfilum_c` | GF, illumination angle search |
-| `gfinth_c` | GF, interrupt signal handler |
-| `gfocce_c` | GF, occultation event |
-| `gfoclt_c` | GF, find occultation |
-| `gfpa_c` | GF, phase angle search |
-| `gfposc_c` | GF, observer-target vector coordinate search |
-| `gfrepu_c` | GF, progress report update |
-| `gfrfov_c` | GF, is ray in FOV? |
-| `gfrr_c` | GF, range rate search |
-| `gfsntc_c` | GF, surface intercept vector coordinate search |
-| `gfsubc_c` | GF, subpoint vector coordinate search |
-| `gftfov_c` | GF, is target in FOV? |
-| `gfudb_c` | GF, user defined boolean |
-| `gfuds_c` | GF, user defined scalar |
-| `uddc_c` | Derivative of function less than zero, df(x)/dx < 0 |
-| `uddf_c` | First derivative of a function, df(x)/dx |
-| `udf_c` | GF, dummy function |
 
 ## Excluded
 

@@ -149,7 +149,8 @@
         "geometry-gf-gfsubc-unknown-target",
         "geometry-gf-gfsubc-workspace"
       ],
-      "observation": "Both complete required lanes passed locally on 26fc22007aaedd69cc3a9ef73fb0fea6894ed611. JavaScript: 3,012 parity tests and one expected guard skip. Native-required: 2,764 registered Node/WASM live comparisons; 3,013 parity-package tests with no skips, including the native-required guard; 76 native wrapper, 639 WASM, 28 core and 150 facade tests passed."
+      "observation": "Both complete required lanes passed locally on 26fc22007aaedd69cc3a9ef73fb0fea6894ed611. JavaScript: 3,012 parity tests and one expected guard skip. Native-required: 2,764 registered Node/WASM live comparisons; 3,013 parity-package tests with no skips, including the native-required guard; 76 native wrapper, 639 WASM, 28 core and 150 facade tests passed.",
+      "historical": true
     },
     {
       "id": "local-e22-26fc2200-wasm",
@@ -256,7 +257,8 @@
         "geometry-gf-gfsubc-unknown-target",
         "geometry-gf-gfsubc-workspace"
       ],
-      "observation": "Both complete required lanes passed locally on 26fc22007aaedd69cc3a9ef73fb0fea6894ed611. JavaScript: 3,012 parity tests and one expected guard skip. Native-required: 2,764 registered Node/WASM live comparisons; 3,013 parity-package tests with no skips, including the native-required guard; 76 native wrapper, 639 WASM, 28 core and 150 facade tests passed."
+      "observation": "Both complete required lanes passed locally on 26fc22007aaedd69cc3a9ef73fb0fea6894ed611. JavaScript: 3,012 parity tests and one expected guard skip. Native-required: 2,764 registered Node/WASM live comparisons; 3,013 parity-package tests with no skips, including the native-required guard; 76 native wrapper, 639 WASM, 28 core and 150 facade tests passed.",
+      "historical": true
     },
     {
       "id": "ci-e22-26fc2200-node",
@@ -365,7 +367,8 @@
       ],
       "commit": "26fc22007aaedd69cc3a9ef73fb0fea6894ed611",
       "url": "https://github.com/rybosome/tspice/actions/runs/43588989390/job/132429481563",
-      "observation": "Inspected successful Linux Node 22 native-required job 132429481563 on 26fc22007aaedd69cc3a9ef73fb0fea6894ed611: 2,764 registered Node/WASM live comparisons; 3,013 parity-package tests with no skips, including the native-required guard; 76 native wrapper, 639 WASM, 28 core and 150 facade tests passed."
+      "observation": "Inspected successful Linux Node 22 native-required job 132429481563 on 26fc22007aaedd69cc3a9ef73fb0fea6894ed611: 2,764 registered Node/WASM live comparisons; 3,013 parity-package tests with no skips, including the native-required guard; 76 native wrapper, 639 WASM, 28 core and 150 facade tests passed.",
+      "historical": true
     },
     {
       "id": "ci-e22-26fc2200-wasm",
@@ -474,7 +477,8 @@
       ],
       "commit": "26fc22007aaedd69cc3a9ef73fb0fea6894ed611",
       "url": "https://github.com/rybosome/tspice/actions/runs/43588989390/job/132429481563",
-      "observation": "Inspected successful Linux Node 22 native-required job 132429481563 on 26fc22007aaedd69cc3a9ef73fb0fea6894ed611: 2,764 registered Node/WASM live comparisons; 3,013 parity-package tests with no skips, including the native-required guard; 76 native wrapper, 639 WASM, 28 core and 150 facade tests passed."
+      "observation": "Inspected successful Linux Node 22 native-required job 132429481563 on 26fc22007aaedd69cc3a9ef73fb0fea6894ed611: 2,764 registered Node/WASM live comparisons; 3,013 parity-package tests with no skips, including the native-required guard; 76 native wrapper, 639 WASM, 28 core and 150 facade tests passed.",
+      "historical": true
     }
   ],
   "routines": [
@@ -579,16 +583,28 @@
       "tolerance": "All registered interval endpoints use the shared 1e-12 absolute or relative component-wise comparator, including empty and single-point windows. Analytic crossing checks allow the supplied GF boundary tolerance of 1e-6 seconds.",
       "backends": {
         "node": {
-          "history": ["unreviewed", "needs-repair", "reviewed", "verified"],
+          "history": [
+            "unreviewed",
+            "needs-repair",
+            "reviewed",
+            "verified",
+            "reviewed"
+          ],
           "route": "direct",
           "trace": "raw.gfpa -> serialized N-API binding -> tspice_gfpa -> gfpa_c",
-          "executions": ["local-e22-26fc2200-node", "ci-e22-26fc2200-node"]
+          "executions": []
         },
         "wasm": {
-          "history": ["unreviewed", "needs-repair", "reviewed", "verified"],
+          "history": [
+            "unreviewed",
+            "needs-repair",
+            "reviewed",
+            "verified",
+            "reviewed"
+          ],
           "route": "direct",
           "trace": "raw.gfpa -> scoped WASM adapter and compiled export -> tspice_gfpa -> gfpa_c",
-          "executions": ["local-e22-26fc2200-wasm", "ci-e22-26fc2200-wasm"]
+          "executions": []
         }
       },
       "findings": [
@@ -714,16 +730,28 @@
       "tolerance": "All registered interval endpoints use the shared 1e-12 absolute or relative component-wise comparator, including empty and single-point windows. Analytic crossing checks allow the supplied GF boundary tolerance of 1e-6 seconds.",
       "backends": {
         "node": {
-          "history": ["unreviewed", "needs-repair", "reviewed", "verified"],
+          "history": [
+            "unreviewed",
+            "needs-repair",
+            "reviewed",
+            "verified",
+            "reviewed"
+          ],
           "route": "direct",
           "trace": "raw.gfposc -> serialized N-API binding -> tspice_gfposc -> gfposc_c",
-          "executions": ["local-e22-26fc2200-node", "ci-e22-26fc2200-node"]
+          "executions": []
         },
         "wasm": {
-          "history": ["unreviewed", "needs-repair", "reviewed", "verified"],
+          "history": [
+            "unreviewed",
+            "needs-repair",
+            "reviewed",
+            "verified",
+            "reviewed"
+          ],
           "route": "direct",
           "trace": "raw.gfposc -> scoped WASM adapter and compiled export -> tspice_gfposc -> gfposc_c",
-          "executions": ["local-e22-26fc2200-wasm", "ci-e22-26fc2200-wasm"]
+          "executions": []
         }
       },
       "findings": [
@@ -844,16 +872,28 @@
       "tolerance": "All registered interval endpoints use the shared 1e-12 absolute or relative component-wise comparator, including empty and single-point windows. Analytic crossing checks allow the supplied GF boundary tolerance of 1e-6 seconds.",
       "backends": {
         "node": {
-          "history": ["unreviewed", "needs-repair", "reviewed", "verified"],
+          "history": [
+            "unreviewed",
+            "needs-repair",
+            "reviewed",
+            "verified",
+            "reviewed"
+          ],
           "route": "direct",
           "trace": "raw.gfrr -> serialized N-API binding -> tspice_gfrr -> gfrr_c",
-          "executions": ["local-e22-26fc2200-node", "ci-e22-26fc2200-node"]
+          "executions": []
         },
         "wasm": {
-          "history": ["unreviewed", "needs-repair", "reviewed", "verified"],
+          "history": [
+            "unreviewed",
+            "needs-repair",
+            "reviewed",
+            "verified",
+            "reviewed"
+          ],
           "route": "direct",
           "trace": "raw.gfrr -> scoped WASM adapter and compiled export -> tspice_gfrr -> gfrr_c",
-          "executions": ["local-e22-26fc2200-wasm", "ci-e22-26fc2200-wasm"]
+          "executions": []
         }
       },
       "findings": [
@@ -984,16 +1024,28 @@
       "tolerance": "All registered interval endpoints use the shared 1e-12 absolute or relative component-wise comparator, including empty and single-point windows. Analytic crossing checks allow the supplied GF boundary tolerance of 1e-6 seconds.",
       "backends": {
         "node": {
-          "history": ["unreviewed", "needs-repair", "reviewed", "verified"],
+          "history": [
+            "unreviewed",
+            "needs-repair",
+            "reviewed",
+            "verified",
+            "reviewed"
+          ],
           "route": "direct",
           "trace": "raw.gfsntc -> serialized N-API binding -> tspice_gfsntc -> gfsntc_c",
-          "executions": ["local-e22-26fc2200-node", "ci-e22-26fc2200-node"]
+          "executions": []
         },
         "wasm": {
-          "history": ["unreviewed", "needs-repair", "reviewed", "verified"],
+          "history": [
+            "unreviewed",
+            "needs-repair",
+            "reviewed",
+            "verified",
+            "reviewed"
+          ],
           "route": "direct",
           "trace": "raw.gfsntc -> scoped WASM adapter and compiled export -> tspice_gfsntc -> gfsntc_c",
-          "executions": ["local-e22-26fc2200-wasm", "ci-e22-26fc2200-wasm"]
+          "executions": []
         }
       },
       "findings": [
@@ -1119,16 +1171,28 @@
       "tolerance": "All registered interval endpoints use the shared 1e-12 absolute or relative component-wise comparator, including empty and single-point windows. Analytic crossing checks allow the supplied GF boundary tolerance of 1e-6 seconds.",
       "backends": {
         "node": {
-          "history": ["unreviewed", "needs-repair", "reviewed", "verified"],
+          "history": [
+            "unreviewed",
+            "needs-repair",
+            "reviewed",
+            "verified",
+            "reviewed"
+          ],
           "route": "direct",
           "trace": "raw.gfsubc -> serialized N-API binding -> tspice_gfsubc -> gfsubc_c",
-          "executions": ["local-e22-26fc2200-node", "ci-e22-26fc2200-node"]
+          "executions": []
         },
         "wasm": {
-          "history": ["unreviewed", "needs-repair", "reviewed", "verified"],
+          "history": [
+            "unreviewed",
+            "needs-repair",
+            "reviewed",
+            "verified",
+            "reviewed"
+          ],
           "route": "direct",
           "trace": "raw.gfsubc -> scoped WASM adapter and compiled export -> tspice_gfsubc -> gfsubc_c",
-          "executions": ["local-e22-26fc2200-wasm", "ci-e22-26fc2200-wasm"]
+          "executions": []
         }
       },
       "findings": [
@@ -1254,16 +1318,28 @@
       "tolerance": "All registered interval endpoints use the shared 1e-12 absolute or relative component-wise comparator, including empty and single-point windows. Analytic crossing checks allow the supplied GF boundary tolerance of 1e-6 seconds.",
       "backends": {
         "node": {
-          "history": ["unreviewed", "needs-repair", "reviewed", "verified"],
+          "history": [
+            "unreviewed",
+            "needs-repair",
+            "reviewed",
+            "verified",
+            "reviewed"
+          ],
           "route": "direct",
           "trace": "raw.gfilum -> serialized N-API binding -> tspice_gfilum -> gfilum_c",
-          "executions": ["local-e22-26fc2200-node", "ci-e22-26fc2200-node"]
+          "executions": []
         },
         "wasm": {
-          "history": ["unreviewed", "needs-repair", "reviewed", "verified"],
+          "history": [
+            "unreviewed",
+            "needs-repair",
+            "reviewed",
+            "verified",
+            "reviewed"
+          ],
           "route": "direct",
           "trace": "raw.gfilum -> scoped WASM adapter and compiled export -> tspice_gfilum -> gfilum_c",
-          "executions": ["local-e22-26fc2200-wasm", "ci-e22-26fc2200-wasm"]
+          "executions": []
         }
       },
       "findings": [

@@ -2713,7 +2713,8 @@
       ],
       "id": "local-cp05-ebe2b110db04-node",
       "kind": "local",
-      "observation": "Required JS and native lanes passed locally on macOS arm64 with Node 22 and the locked SpiceyPy oracle at ebe2b110db04905133c17057425c55c6944291b2. The native-required lane executed 9298 live comparisons across both backends with zero unexpected skips. The local run logs and exit codes are retained with the checkpoint records."
+      "observation": "Required JS and native lanes passed locally on macOS arm64 with Node 22 and the locked SpiceyPy oracle at ebe2b110db04905133c17057425c55c6944291b2. The native-required lane executed 9298 live comparisons across both backends with zero unexpected skips. The local run logs and exit codes are retained with the checkpoint records.",
+      "historical": true
     },
     {
       "backend": "node",
@@ -2805,7 +2806,8 @@
       "kind": "ci",
       "commit": "d9cf6197938def5e0747455ea82ccd09c3e18132",
       "url": "https://github.com/rybosome/tspice/actions/runs/46953246169/job/143720229327",
-      "observation": "The canonical job check-native (ubuntu-latest, 20) / run tested the source revision tree and exercised 9298 live comparisons without unexpected skips."
+      "observation": "The canonical job check-native (ubuntu-latest, 20) / run tested the source revision tree and exercised 9298 live comparisons without unexpected skips.",
+      "historical": true
     },
     {
       "backend": "wasm",
@@ -2895,7 +2897,8 @@
       ],
       "id": "local-cp05-ebe2b110db04-wasm",
       "kind": "local",
-      "observation": "Required JS and native lanes passed locally on macOS arm64 with Node 22 and the locked SpiceyPy oracle at ebe2b110db04905133c17057425c55c6944291b2. The native-required lane executed 9298 live comparisons across both backends with zero unexpected skips. The local run logs and exit codes are retained with the checkpoint records."
+      "observation": "Required JS and native lanes passed locally on macOS arm64 with Node 22 and the locked SpiceyPy oracle at ebe2b110db04905133c17057425c55c6944291b2. The native-required lane executed 9298 live comparisons across both backends with zero unexpected skips. The local run logs and exit codes are retained with the checkpoint records.",
+      "historical": true
     },
     {
       "backend": "wasm",
@@ -2987,7 +2990,8 @@
       "kind": "ci",
       "commit": "d9cf6197938def5e0747455ea82ccd09c3e18132",
       "url": "https://github.com/rybosome/tspice/actions/runs/46953246169/job/143720229327",
-      "observation": "The canonical job check-native (ubuntu-latest, 20) / run tested the source revision tree and exercised 9298 live comparisons without unexpected skips."
+      "observation": "The canonical job check-native (ubuntu-latest, 20) / run tested the source revision tree and exercised 9298 live comparisons without unexpected skips.",
+      "historical": true
     }
   ],
   "routines": [
@@ -3074,14 +3078,12 @@
             "reviewed",
             "verified",
             "reviewed",
-            "verified"
+            "verified",
+            "reviewed"
           ],
           "route": "direct",
           "trace": "raw.wncomd -> checked Node adapter and addon, resolving owned handles under the native SPICE lock -> shared tspice_wncomd -> canonical wncomd_c. The independent sidecar calls the typed caller-owned result-cell binding to wncomd_c on the locked N0067 library.",
-          "executions": [
-            "local-cp05-ebe2b110db04-node",
-            "ci-cp05-ebe2b110db04-node"
-          ]
+          "executions": []
         },
         "wasm": {
           "history": [
@@ -3100,14 +3102,12 @@
             "reviewed",
             "verified",
             "reviewed",
-            "verified"
+            "verified",
+            "reviewed"
           ],
           "route": "direct",
           "trace": "raw.wncomd -> WASM adapter, resolving handles registered to the module and calling the corresponding exported shim -> shared tspice_wncomd -> canonical wncomd_c. The independent sidecar calls the typed caller-owned result-cell binding to wncomd_c on the locked N0067 library.",
-          "executions": [
-            "local-cp05-ebe2b110db04-wasm",
-            "ci-cp05-ebe2b110db04-wasm"
-          ]
+          "executions": []
         }
       }
     },
@@ -3167,14 +3167,12 @@
             "reviewed",
             "verified",
             "reviewed",
-            "verified"
+            "verified",
+            "reviewed"
           ],
           "route": "direct",
           "trace": "raw.wncond -> checked Node adapter and addon, resolving owned handles under the native SPICE lock -> shared tspice_wncond -> canonical wncond_c. The independent sidecar calls the installed SpiceyPy wncond wrapper on the locked N0067 library.",
-          "executions": [
-            "local-cp05-ebe2b110db04-node",
-            "ci-cp05-ebe2b110db04-node"
-          ]
+          "executions": []
         },
         "wasm": {
           "history": [
@@ -3192,14 +3190,12 @@
             "reviewed",
             "verified",
             "reviewed",
-            "verified"
+            "verified",
+            "reviewed"
           ],
           "route": "direct",
           "trace": "raw.wncond -> WASM adapter, resolving handles registered to the module and calling the corresponding exported shim -> shared tspice_wncond -> canonical wncond_c. The independent sidecar calls the installed SpiceyPy wncond wrapper on the locked N0067 library.",
-          "executions": [
-            "local-cp05-ebe2b110db04-wasm",
-            "ci-cp05-ebe2b110db04-wasm"
-          ]
+          "executions": []
         }
       }
     },
@@ -3286,14 +3282,12 @@
             "reviewed",
             "verified",
             "reviewed",
-            "verified"
+            "verified",
+            "reviewed"
           ],
           "route": "direct",
           "trace": "raw.wndifd -> checked Node adapter and addon, resolving owned handles under the native SPICE lock -> shared tspice_wndifd -> canonical wndifd_c. The independent sidecar calls the typed caller-owned result-cell binding to wndifd_c on the locked N0067 library.",
-          "executions": [
-            "local-cp05-ebe2b110db04-node",
-            "ci-cp05-ebe2b110db04-node"
-          ]
+          "executions": []
         },
         "wasm": {
           "history": [
@@ -3312,14 +3306,12 @@
             "reviewed",
             "verified",
             "reviewed",
-            "verified"
+            "verified",
+            "reviewed"
           ],
           "route": "direct",
           "trace": "raw.wndifd -> WASM adapter, resolving handles registered to the module and calling the corresponding exported shim -> shared tspice_wndifd -> canonical wndifd_c. The independent sidecar calls the typed caller-owned result-cell binding to wndifd_c on the locked N0067 library.",
-          "executions": [
-            "local-cp05-ebe2b110db04-wasm",
-            "ci-cp05-ebe2b110db04-wasm"
-          ]
+          "executions": []
         }
       }
     },
@@ -3374,14 +3366,12 @@
             "reviewed",
             "verified",
             "reviewed",
-            "verified"
+            "verified",
+            "reviewed"
           ],
           "route": "direct",
           "trace": "raw.wnelmd -> checked Node adapter and addon, resolving owned handles under the native SPICE lock -> shared tspice_wnelmd -> canonical wnelmd_c. The independent sidecar calls the installed SpiceyPy wnelmd wrapper on the locked N0067 library.",
-          "executions": [
-            "local-cp05-ebe2b110db04-node",
-            "ci-cp05-ebe2b110db04-node"
-          ]
+          "executions": []
         },
         "wasm": {
           "history": [
@@ -3399,14 +3389,12 @@
             "reviewed",
             "verified",
             "reviewed",
-            "verified"
+            "verified",
+            "reviewed"
           ],
           "route": "direct",
           "trace": "raw.wnelmd -> WASM adapter, resolving handles registered to the module and calling the corresponding exported shim -> shared tspice_wnelmd -> canonical wnelmd_c. The independent sidecar calls the installed SpiceyPy wnelmd wrapper on the locked N0067 library.",
-          "executions": [
-            "local-cp05-ebe2b110db04-wasm",
-            "ci-cp05-ebe2b110db04-wasm"
-          ]
+          "executions": []
         }
       }
     },
@@ -3466,14 +3454,12 @@
             "reviewed",
             "verified",
             "reviewed",
-            "verified"
+            "verified",
+            "reviewed"
           ],
           "route": "direct",
           "trace": "raw.wnexpd -> checked Node adapter and addon, resolving owned handles under the native SPICE lock -> shared tspice_wnexpd -> canonical wnexpd_c. The independent sidecar calls the installed SpiceyPy wnexpd wrapper on the locked N0067 library.",
-          "executions": [
-            "local-cp05-ebe2b110db04-node",
-            "ci-cp05-ebe2b110db04-node"
-          ]
+          "executions": []
         },
         "wasm": {
           "history": [
@@ -3491,14 +3477,12 @@
             "reviewed",
             "verified",
             "reviewed",
-            "verified"
+            "verified",
+            "reviewed"
           ],
           "route": "direct",
           "trace": "raw.wnexpd -> WASM adapter, resolving handles registered to the module and calling the corresponding exported shim -> shared tspice_wnexpd -> canonical wnexpd_c. The independent sidecar calls the installed SpiceyPy wnexpd wrapper on the locked N0067 library.",
-          "executions": [
-            "local-cp05-ebe2b110db04-wasm",
-            "ci-cp05-ebe2b110db04-wasm"
-          ]
+          "executions": []
         }
       }
     },
@@ -3580,14 +3564,12 @@
             "reviewed",
             "verified",
             "reviewed",
-            "verified"
+            "verified",
+            "reviewed"
           ],
           "route": "direct",
           "trace": "raw.wnextd -> checked Node adapter and addon, resolving owned handles under the native SPICE lock -> shared tspice_wnextd -> canonical wnextd_c. The independent sidecar calls the locked wrapper for uppercase selectors or typed canonical byte call for remaining single ASCII selectors on the locked N0067 library.",
-          "executions": [
-            "local-cp05-ebe2b110db04-node",
-            "ci-cp05-ebe2b110db04-node"
-          ]
+          "executions": []
         },
         "wasm": {
           "history": [
@@ -3606,14 +3588,12 @@
             "reviewed",
             "verified",
             "reviewed",
-            "verified"
+            "verified",
+            "reviewed"
           ],
           "route": "direct",
           "trace": "raw.wnextd -> WASM adapter, resolving handles registered to the module and calling the corresponding exported shim -> shared tspice_wnextd -> canonical wnextd_c. The independent sidecar calls the locked wrapper for uppercase selectors or typed canonical byte call for remaining single ASCII selectors on the locked N0067 library.",
-          "executions": [
-            "local-cp05-ebe2b110db04-wasm",
-            "ci-cp05-ebe2b110db04-wasm"
-          ]
+          "executions": []
         }
       }
     },
@@ -3673,14 +3653,12 @@
             "reviewed",
             "verified",
             "reviewed",
-            "verified"
+            "verified",
+            "reviewed"
           ],
           "route": "direct",
           "trace": "raw.wnfild -> checked Node adapter and addon, resolving owned handles under the native SPICE lock -> shared tspice_wnfild -> canonical wnfild_c. The independent sidecar calls the installed SpiceyPy wnfild wrapper on the locked N0067 library.",
-          "executions": [
-            "local-cp05-ebe2b110db04-node",
-            "ci-cp05-ebe2b110db04-node"
-          ]
+          "executions": []
         },
         "wasm": {
           "history": [
@@ -3698,14 +3676,12 @@
             "reviewed",
             "verified",
             "reviewed",
-            "verified"
+            "verified",
+            "reviewed"
           ],
           "route": "direct",
           "trace": "raw.wnfild -> WASM adapter, resolving handles registered to the module and calling the corresponding exported shim -> shared tspice_wnfild -> canonical wnfild_c. The independent sidecar calls the installed SpiceyPy wnfild wrapper on the locked N0067 library.",
-          "executions": [
-            "local-cp05-ebe2b110db04-wasm",
-            "ci-cp05-ebe2b110db04-wasm"
-          ]
+          "executions": []
         }
       }
     },
@@ -3765,14 +3741,12 @@
             "reviewed",
             "verified",
             "reviewed",
-            "verified"
+            "verified",
+            "reviewed"
           ],
           "route": "direct",
           "trace": "raw.wnfltd -> checked Node adapter and addon, resolving owned handles under the native SPICE lock -> shared tspice_wnfltd -> canonical wnfltd_c. The independent sidecar calls the installed SpiceyPy wnfltd wrapper on the locked N0067 library.",
-          "executions": [
-            "local-cp05-ebe2b110db04-node",
-            "ci-cp05-ebe2b110db04-node"
-          ]
+          "executions": []
         },
         "wasm": {
           "history": [
@@ -3790,14 +3764,12 @@
             "reviewed",
             "verified",
             "reviewed",
-            "verified"
+            "verified",
+            "reviewed"
           ],
           "route": "direct",
           "trace": "raw.wnfltd -> WASM adapter, resolving handles registered to the module and calling the corresponding exported shim -> shared tspice_wnfltd -> canonical wnfltd_c. The independent sidecar calls the installed SpiceyPy wnfltd wrapper on the locked N0067 library.",
-          "executions": [
-            "local-cp05-ebe2b110db04-wasm",
-            "ci-cp05-ebe2b110db04-wasm"
-          ]
+          "executions": []
         }
       }
     },
@@ -3852,14 +3824,12 @@
             "reviewed",
             "verified",
             "reviewed",
-            "verified"
+            "verified",
+            "reviewed"
           ],
           "route": "direct",
           "trace": "raw.wnincd -> checked Node adapter and addon, resolving owned handles under the native SPICE lock -> shared tspice_wnincd -> canonical wnincd_c. The independent sidecar calls the installed SpiceyPy wnincd wrapper on the locked N0067 library.",
-          "executions": [
-            "local-cp05-ebe2b110db04-node",
-            "ci-cp05-ebe2b110db04-node"
-          ]
+          "executions": []
         },
         "wasm": {
           "history": [
@@ -3877,14 +3847,12 @@
             "reviewed",
             "verified",
             "reviewed",
-            "verified"
+            "verified",
+            "reviewed"
           ],
           "route": "direct",
           "trace": "raw.wnincd -> WASM adapter, resolving handles registered to the module and calling the corresponding exported shim -> shared tspice_wnincd -> canonical wnincd_c. The independent sidecar calls the installed SpiceyPy wnincd wrapper on the locked N0067 library.",
-          "executions": [
-            "local-cp05-ebe2b110db04-wasm",
-            "ci-cp05-ebe2b110db04-wasm"
-          ]
+          "executions": []
         }
       }
     },
@@ -3971,14 +3939,12 @@
             "reviewed",
             "verified",
             "reviewed",
-            "verified"
+            "verified",
+            "reviewed"
           ],
           "route": "direct",
           "trace": "raw.wnintd -> checked Node adapter and addon, resolving owned handles under the native SPICE lock -> shared tspice_wnintd -> canonical wnintd_c. The independent sidecar calls the typed caller-owned result-cell binding to wnintd_c on the locked N0067 library.",
-          "executions": [
-            "local-cp05-ebe2b110db04-node",
-            "ci-cp05-ebe2b110db04-node"
-          ]
+          "executions": []
         },
         "wasm": {
           "history": [
@@ -3997,14 +3963,12 @@
             "reviewed",
             "verified",
             "reviewed",
-            "verified"
+            "verified",
+            "reviewed"
           ],
           "route": "direct",
           "trace": "raw.wnintd -> WASM adapter, resolving handles registered to the module and calling the corresponding exported shim -> shared tspice_wnintd -> canonical wnintd_c. The independent sidecar calls the typed caller-owned result-cell binding to wnintd_c on the locked N0067 library.",
-          "executions": [
-            "local-cp05-ebe2b110db04-wasm",
-            "ci-cp05-ebe2b110db04-wasm"
-          ]
+          "executions": []
         }
       }
     },
@@ -4079,14 +4043,12 @@
             "reviewed",
             "verified",
             "reviewed",
-            "verified"
+            "verified",
+            "reviewed"
           ],
           "route": "direct",
           "trace": "raw.wnreld -> checked Node adapter and addon, resolving owned handles under the native SPICE lock -> shared tspice_wnreld -> canonical wnreld_c. The independent sidecar calls the installed SpiceyPy wnreld wrapper on the locked N0067 library.",
-          "executions": [
-            "local-cp05-ebe2b110db04-node",
-            "ci-cp05-ebe2b110db04-node"
-          ]
+          "executions": []
         },
         "wasm": {
           "history": [
@@ -4104,14 +4066,12 @@
             "reviewed",
             "verified",
             "reviewed",
-            "verified"
+            "verified",
+            "reviewed"
           ],
           "route": "direct",
           "trace": "raw.wnreld -> WASM adapter, resolving handles registered to the module and calling the corresponding exported shim -> shared tspice_wnreld -> canonical wnreld_c. The independent sidecar calls the installed SpiceyPy wnreld wrapper on the locked N0067 library.",
-          "executions": [
-            "local-cp05-ebe2b110db04-wasm",
-            "ci-cp05-ebe2b110db04-wasm"
-          ]
+          "executions": []
         }
       }
     },
@@ -4199,14 +4159,12 @@
             "reviewed",
             "verified",
             "reviewed",
-            "verified"
+            "verified",
+            "reviewed"
           ],
           "route": "direct",
           "trace": "raw.wnsumd -> checked Node adapter and addon, resolving owned handles under the native SPICE lock -> shared tspice_wnsumd -> canonical wnsumd_c. The independent sidecar calls the installed SpiceyPy wnsumd wrapper on the locked N0067 library.",
-          "executions": [
-            "local-cp05-ebe2b110db04-node",
-            "ci-cp05-ebe2b110db04-node"
-          ]
+          "executions": []
         },
         "wasm": {
           "history": [
@@ -4225,14 +4183,12 @@
             "reviewed",
             "verified",
             "reviewed",
-            "verified"
+            "verified",
+            "reviewed"
           ],
           "route": "direct",
           "trace": "raw.wnsumd -> WASM adapter, resolving handles registered to the module and calling the corresponding exported shim -> shared tspice_wnsumd -> canonical wnsumd_c. The independent sidecar calls the installed SpiceyPy wnsumd wrapper on the locked N0067 library.",
-          "executions": [
-            "local-cp05-ebe2b110db04-wasm",
-            "ci-cp05-ebe2b110db04-wasm"
-          ]
+          "executions": []
         }
       }
     },
@@ -4336,14 +4292,12 @@
             "reviewed",
             "verified",
             "reviewed",
-            "verified"
+            "verified",
+            "reviewed"
           ],
           "route": "direct",
           "trace": "raw.wnunid -> checked Node adapter and addon, resolving owned handles under the native SPICE lock -> shared tspice_wnunid -> canonical wnunid_c. The independent sidecar calls the typed caller-owned result-cell binding to wnunid_c on the locked N0067 library.",
-          "executions": [
-            "local-cp05-ebe2b110db04-node",
-            "ci-cp05-ebe2b110db04-node"
-          ]
+          "executions": []
         },
         "wasm": {
           "history": [
@@ -4362,14 +4316,12 @@
             "reviewed",
             "verified",
             "reviewed",
-            "verified"
+            "verified",
+            "reviewed"
           ],
           "route": "direct",
           "trace": "raw.wnunid -> WASM adapter, resolving handles registered to the module and calling the corresponding exported shim -> shared tspice_wnunid -> canonical wnunid_c. The independent sidecar calls the typed caller-owned result-cell binding to wnunid_c on the locked N0067 library.",
-          "executions": [
-            "local-cp05-ebe2b110db04-wasm",
-            "ci-cp05-ebe2b110db04-wasm"
-          ]
+          "executions": []
         }
       }
     }
