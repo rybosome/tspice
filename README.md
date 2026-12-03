@@ -142,7 +142,7 @@ main().catch(console.error);
 
 The current source implements all **649 eligible inventory entries** on Node native and WASM. These include 648 routines from the CSPICE index and the tspice alias `dlacls` for `dascls_c`. The inventory excludes `ftncls_c` (Fortran-unit I/O) and `getcml_c` and `prompt_c` (interactive I/O).
 
-The live SpiceyPy suite registers **4,885 workflows** covering specific inputs, outputs, errors, and state changes. Wrapper behavior can differ from a direct CSPICE call. For example, on WASM `kxtrct` uses the shared JavaScript implementation.
+The live SpiceyPy suite registers **4,885 workflows** covering specific inputs, outputs, errors, and state changes. The native-required CI lanes execute all of them on both backends, for 9,770 comparisons per lane. Wrapper behavior can differ from a direct CSPICE call. For example, on WASM `kxtrct` uses the shared JavaScript implementation.
 
 - **Detailed function inventory:** [`docs/cspice-function-inventory.md`](docs/cspice-function-inventory.md)
 - **Backend and scenario evidence:** [generated coverage ledger](docs/coverage-ledger.md), with [machine-readable routine records](data/coverage-ledger.json). This distinguishes contract presence, backend routes, registered scenarios, and known fallbacks. GitHub Actions records live parity results.

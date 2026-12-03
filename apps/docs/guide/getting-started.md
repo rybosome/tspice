@@ -22,8 +22,9 @@ pnpm add @rybosome/tspice
 | Node.js on macOS x64       | Native addon, WASM   | Packed native install on Node 22.                                         |
 | Browser with WebAssembly   | WASM and Web Workers | Chromium worker integration exercised by the Step 8 browser probe.        |
 
-Use the WASM backend when running without a compatible native package. The
-browser guide explains how to [serve the WASM asset and use a worker](/guide/browser).
+Prebuilt native packages target the three Node.js platforms in the table.
+On other platforms, including Linux arm64, use the WASM backend. The browser
+guide explains how to [serve the WASM asset and use a worker](/guide/browser).
 See the [CI workflow](https://github.com/rybosome/tspice/blob/main/.github/workflows/ci.yml)
 for the automated matrix and the [Step 8 integration PR](https://github.com/rybosome/tspice/pull/791)
 for the browser probe.
