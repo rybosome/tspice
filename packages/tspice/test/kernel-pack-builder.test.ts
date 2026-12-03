@@ -152,18 +152,18 @@ describe("kernels.naif()", () => {
 });
 
 describe("kernels.tspice()", () => {
-  it("defaults to the tspice-viewer hosted mirror and preserves ordering", () => {
+  it("uses Orrery's hosted assets and preserves virtual paths and ordering", () => {
     const pack = kernels.tspice().pick("pck/pck00011.tpc", "lsk/naif0012.tls");
 
     expect(pack.baseUrl).toBeUndefined();
     expect(Object.prototype.hasOwnProperty.call(pack, "baseUrl")).toBe(false);
     expect(pack.kernels).toEqual([
       {
-        url: "https://tspice-viewer.ryboso.me/kernels/naif/pck/pck00011.tpc",
+        url: "https://orrery.ryboso.me/static/kernels/naif/pck/pck00011.tpc",
         path: "naif/pck/pck00011.tpc",
       },
       {
-        url: "https://tspice-viewer.ryboso.me/kernels/naif/lsk/naif0012.tls",
+        url: "https://orrery.ryboso.me/static/kernels/naif/lsk/naif0012.tls",
         path: "naif/lsk/naif0012.tls",
       },
     ]);

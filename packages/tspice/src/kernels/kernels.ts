@@ -180,7 +180,7 @@ export type NaifKernelCatalog = {
 
 // --- tspice (curated) ---
 
-const DEFAULT_TSPICE_ORIGIN = "https://tspice-viewer.ryboso.me/kernels/naif/";
+const DEFAULT_TSPICE_ORIGIN = "https://orrery.ryboso.me/static/kernels/naif/";
 const DEFAULT_TSPICE_PATH_BASE = "naif/";
 
 export const TSPICE_KERNEL_IDS = [
