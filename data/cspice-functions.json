@@ -632,7 +632,8 @@
   {
     "name": "dlacls",
     "purpose": "Close a DAS-backed DLA handle",
-    "decision": "planned"
+    "decision": "planned",
+    "aliasOf": "dascls_c"
   },
   {
     "name": "dlaens_c",

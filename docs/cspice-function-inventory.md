@@ -12,7 +12,9 @@ SpiceRawBackend is composed from: `TimeApi`, `StringsApi`, `KernelsApi`, `Kernel
 
 ## Summary
 
-- Total routines (NAIF index): 652
+- Total inventory entries: 652
+- NAIF index entries: 651
+- tspice alias: `dlacls` maps to `dascls_c`
 - Implemented now (SpiceRawBackend): 649
 - Planned (not yet implemented): 0
 - Excluded: 3

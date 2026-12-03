@@ -13,6 +13,22 @@ pnpm add @rybosome/tspice
 
 > `@rybosome/tspice` is **ESM-only**. In CommonJS, use `await import("@rybosome/tspice")`.
 
+## Backend and platform matrix
+
+| Runtime and platform       | Backend              | Validation                                                                |
+| -------------------------- | -------------------- | ------------------------------------------------------------------------- |
+| Node.js on Linux x64 glibc | Native addon, WASM   | Live SpiceyPy parity on Node 20 and 22. Packed native install on Node 22. |
+| Node.js on macOS arm64     | Native addon, WASM   | Live SpiceyPy parity on Node 20 and 22. Packed native install on Node 22. |
+| Node.js on macOS x64       | Native addon, WASM   | Packed native install on Node 22.                                         |
+| Browser with WebAssembly   | WASM and Web Workers | Chromium worker integration exercised by the Step 8 browser probe.        |
+
+Prebuilt native packages target the three Node.js platforms in the table.
+On other platforms, including Linux arm64, use the WASM backend. The browser
+guide explains how to [serve the WASM asset and use a worker](/guide/browser).
+See the [CI workflow](https://github.com/rybosome/tspice/blob/main/.github/workflows/ci.yml)
+for the automated matrix and the [Step 8 integration PR](https://github.com/rybosome/tspice/pull/791)
+for the browser probe.
+
 ## Quickstart (portable WASM)
 
 This snippet:
