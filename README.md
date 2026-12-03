@@ -29,6 +29,7 @@ If your target runtime is a browser, or your application is already TypeScript/N
 
 - **Node.js:** 20+ (tested on **Node 20** and **Node 22**).
 - **Module format:** `@rybosome/tspice` is **ESM-only**.
+- **Native packages:** macOS arm64 and x64, and Linux x64 with glibc. See the [backend and platform matrix](apps/docs/guide/getting-started.md#backend-and-platform-matrix) for validation details.
 - **Browsers (WASM backend):** a modern browser with WebAssembly, plus a bundler/dev server that can serve `.wasm` assets (you may need to provide an explicit `wasmUrl` depending on your tooling).
 - **Kernel hosting / CORS:** browsers can only fetch kernels from a CORS-enabled origin; NAIF’s kernel servers typically don’t set CORS headers, so for production you’ll need to self-host kernels (or proxy them).
 
@@ -139,7 +140,9 @@ main().catch(console.error);
 
 ## Coverage
 
-The generated routine inventory records the current implemented, planned, and explicitly excluded CSPICE routines. Implementation breadth, per-backend support, and meaningful parity scenario coverage are separate measures; contract or case-file presence alone does not establish per-backend correctness or scenario quality.
+The current source implements all **649 eligible inventory entries** on Node native and WASM. These include 648 routines from the CSPICE index and the tspice alias `dlacls` for `dascls_c`. The inventory excludes `ftncls_c` (Fortran-unit I/O) and `getcml_c` and `prompt_c` (interactive I/O).
+
+The live SpiceyPy suite registers **4,885 workflows** covering specific inputs, outputs, errors, and state changes. Wrapper behavior can differ from a direct CSPICE call. For example, on WASM `kxtrct` uses the shared JavaScript implementation.
 
 - **Detailed function inventory:** [`docs/cspice-function-inventory.md`](docs/cspice-function-inventory.md)
 - **Backend and scenario evidence:** [generated coverage ledger](docs/coverage-ledger.md), with [machine-readable routine records](data/coverage-ledger.json). This distinguishes contract presence, backend routes, registered scenarios, and known fallbacks. GitHub Actions records live parity results.
@@ -158,7 +161,7 @@ In addition to typical unit testing, `tspice` runs **parity tests** with **CSPIC
 
 - **CSPICE reference parity:** the fixed-case SpiceyPy oracle harness (`packages/py-parity-checking`) executes matching workflows against `tspice`, comparing normalized outputs against live CSPICE-backed SpiceyPy behavior.
 - **Method-level contract coverage:** the backend contract is documented method-by-method against CSPICE in [`docs/spicebackend-cspice-mapping.md`](docs/spicebackend-cspice-mapping.md).
-- **Unit + cross-backend tests:** per-package tests cover API behavior, error handling, and a growing set of direct Node ↔ WASM parity cases.
+- **Unit and integration tests:** package suites cover public API behavior, error handling, resource lifecycles, and worker transport.
 
 ## Architecture
 
@@ -193,7 +196,6 @@ flowchart TD
 ## Roadmap (high-level)
 
 - Expand parity test coverage (Node ↔ WASM) with more fixtures and scenarios.
-- Expand CSPICE implementation coverage (see [`docs/cspice-function-inventory.md`](docs/cspice-function-inventory.md))
 - Performance measurement and improvement
 - Additional `kit` functions and client functionality - e.g. batching
 
