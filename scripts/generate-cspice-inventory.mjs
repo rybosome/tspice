@@ -113,7 +113,7 @@ function usage() {
     "",
     "Modes:",
     "  --refresh-from-naif  Fetch NAIF index and update/merge data/cspice-functions.json.",
-    "  --check              Fail if data/cspice-functions.json drifts from NAIF index.",
+    "  --check              Check upstream inventory entries against the NAIF index.",
   ].join("\n");
 }
 
@@ -302,6 +302,22 @@ function loadCspiceFunctionsJson(jsonText) {
         `Invalid item at index ${i}: justification must be string`,
       );
     }
+    if (item.aliasOf !== undefined && typeof item.aliasOf !== "string") {
+      throw new Error(`Invalid item at index ${i}: aliasOf must be a string`);
+    }
+  }
+
+  const upstreamNames = new Set(
+    parsed
+      .filter((item) => item.aliasOf === undefined)
+      .map((item) => item.name),
+  );
+  for (const item of parsed) {
+    if (item.aliasOf !== undefined && !upstreamNames.has(item.aliasOf)) {
+      throw new Error(
+        `Alias ${item.name} has no upstream target: ${item.aliasOf}`,
+      );
+    }
   }
 
   return parsed;
@@ -321,6 +337,15 @@ function autoDecisionForNewRoutine({ name, purpose }) {
 
 function mergeCspiceFunctionsFromNaif({ existing, naifRoutines }) {
   const existingByName = new Map(existing.map((r) => [r.name, r]));
+  const aliases = existing.filter((r) => r.aliasOf !== undefined);
+  const upstreamNames = new Set(naifRoutines.map((r) => r.name));
+  for (const alias of aliases) {
+    if (upstreamNames.has(alias.name) || !upstreamNames.has(alias.aliasOf)) {
+      throw new Error(
+        `Review tspice alias ${alias.name} of ${alias.aliasOf} against the updated NAIF index`,
+      );
+    }
+  }
 
   const merged = naifRoutines.map((r) => {
     const prev = existingByName.get(r.name);
@@ -336,6 +361,7 @@ function mergeCspiceFunctionsFromNaif({ existing, naifRoutines }) {
     };
   });
 
+  merged.push(...aliases);
   merged.sort((a, b) => a.name.localeCompare(b.name));
   return merged;
 }
@@ -418,7 +444,14 @@ function renderMarkdown({ functions, implementedNormalized, extendsNames }) {
 
   lines.push("## Summary");
   lines.push("");
-  lines.push(`- Total routines (NAIF index): ${functions.length}`);
+  const aliases = functions.filter((routine) => routine.aliasOf !== undefined);
+  lines.push(`- Total inventory entries: ${functions.length}`);
+  lines.push(`- NAIF index entries: ${functions.length - aliases.length}`);
+  for (const alias of aliases) {
+    lines.push(
+      `- tspice alias: \`${alias.name}\` maps to \`${alias.aliasOf}\``,
+    );
+  }
   lines.push(`- Implemented now (SpiceRawBackend): ${implementedNow.length}`);
   lines.push(`- Planned (not yet implemented): ${planned.length}`);
   lines.push(`- Excluded: ${excluded.length}`);
@@ -513,9 +546,8 @@ async function refreshJsonFromNaif() {
   let existing = [];
   try {
     existing = await readCspiceFunctionsJson();
-  } catch {
-    // If missing, we'll create it.
-    existing = [];
+  } catch (error) {
+    if (error.code !== "ENOENT") throw error;
   }
 
   const merged = mergeCspiceFunctionsFromNaif({ existing, naifRoutines });
@@ -529,7 +561,9 @@ async function refreshJsonFromNaif() {
 async function checkJsonDriftAgainstNaif() {
   const html = await fetchCspiceIndex();
   const naifRoutines = parseCspiceIndexHtml(html);
-  const functions = await readCspiceFunctionsJson();
+  const functions = (await readCspiceFunctionsJson()).filter(
+    (routine) => routine.aliasOf === undefined,
+  );
 
   const byNameNaif = new Map(naifRoutines.map((r) => [r.name, r]));
   const byNameJson = new Map(functions.map((r) => [r.name, r]));
@@ -571,7 +605,9 @@ async function checkJsonDriftAgainstNaif() {
     throw new Error(parts.join("\n"));
   }
 
-  process.stdout.write("OK: data/cspice-functions.json matches NAIF index.\n");
+  process.stdout.write(
+    "OK: upstream inventory entries match the NAIF index.\n",
+  );
 }
 
 async function main() {
