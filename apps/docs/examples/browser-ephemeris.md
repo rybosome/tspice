@@ -21,8 +21,8 @@ For basic planet-to-planet state vectors you typically need:
 - **PCK** (`pck00011.tpc`): body radii + orientation models; required once you start working in
   body-fixed frames (and used by many geometry/lighting routines).
 
-These three kernels are a common “starter set”. For quickstarts, `kernels.tspice()` is a zero-config way to load them.
-For production, self-host kernels and use `kernels.naif({ ... })` / `kernels.custom(...)`.
+Download these kernels from NAIF and serve them as static assets. Use
+`kernels.naif({ ... })` or `kernels.custom(...)` to point the client at your host.
 
 ## Create a worker-backed client (recommended)
 

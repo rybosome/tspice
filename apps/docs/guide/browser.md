@@ -11,7 +11,7 @@ You have two main options:
 
 ## Recommended: `toWebWorker()`
 
-`toWebWorker()` returns the async client type (`SpiceAsync`) but moves the backend into a worker so heavy SPICE calls don’t block rendering.
+`toWebWorker()` returns a `SpiceWorker` client. It runs SPICE calls in the worker so expensive computations can run while the page renders.
 
 ```ts
 import { kernels, spiceClients } from "@rybosome/tspice";

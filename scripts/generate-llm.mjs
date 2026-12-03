@@ -337,7 +337,7 @@ Repo paths:
 
 ## Non-goals / do not assume
 
-- This repo does **not** ship SPICE kernels; callers must provide kernels (LSK/SPK/FK/etc) appropriate to their use case.
+- The npm package excludes SPICE kernels. Supply the kernels (LSK/SPK/FK/etc) for your use case.
 - Do not assume \`backend: "node"\` is available everywhere; it depends on a native addon (Node.js (native addon)). Prefer \`backend: "wasm"\` for browser/WebWorker (WASM) portability.
 - Do not assume network access; kernel bytes may come from local files, fetch, or other sources.
 `;
@@ -349,7 +349,7 @@ function buildLlmsFullTxt({
   spiceClientsWebWorkerOptionsType,
   examples,
 }) {
-  const quickstartDecisionGuideSection = `## Quickstart Decision Guide\n\n1. **Fastest browser demo (no kernel hosting):** use \`kernels.tspice().pick(...)\` + \`.toAsync({ backend: "wasm" })\` (main thread, async).\n2. **Browser app with heavier workloads:** still use async APIs, but switch to \`.toWebWorker()\` so SPICE work runs off the main thread.\n3. **Node service/CLI:** use \`.toSync(...)\` or \`.toAsync(...)\` with explicit backend selection and your own kernel strategy.\n4. **Production deployments:** prefer \`kernels.naif(...)\` or \`kernels.custom(...)\` with self-hosted/proxied kernels; treat \`kernels.tspice()\` as quickstart/demo-only.\n`;
+  const quickstartDecisionGuideSection = `## Quickstart Decision Guide\n\n1. **Browser setup check (no kernels):** use \`.toAsync({ backend: "wasm" })\` and read \`spice.kit.toolkitVersion()\`.\n2. **Browser app with heavier workloads:** still use async APIs, but switch to \`.toWebWorker()\` so SPICE work runs off the main thread.\n3. **Node service/CLI:** use \`.toSync(...)\` or \`.toAsync(...)\` with explicit backend selection and your own kernel strategy.\n4. **Browser calculations that need kernels:** use \`kernels.naif(...)\` or \`kernels.custom(...)\` with a CORS-enabled host or proxy.\n`;
 
   const mentalModelSection = `## Mental model\n\n- Configure a client builder first (optional \`.caching(...)\`, \`.withFetch(...)\`, \`.withKernels(...)\`).\n- Call one terminal builder method (\`.toSync()\`, \`.toAsync()\`, or \`.toWebWorker()\`) to create the client.\n- Terminal methods eagerly validate/setup and may preload kernel packs.\n- You always get \`{ spice, dispose }\`; call \`dispose()\` when done.\n`;
 
@@ -357,33 +357,36 @@ function buildLlmsFullTxt({
 | --- | --- | --- | --- |
 | \`toSync(opts?)\` | In-process | \`Spice\` (sync-style methods) | Node scripts/tests or call-sites that prefer direct return values. |
 | \`toAsync(opts?)\` | In-process | \`SpiceAsync\` (Promise-returning methods) | Browser demos or lightweight async flows on the main thread. |
-| \`toWebWorker(opts?)\` | Browser WebWorker | \`SpiceAsync\` (Promise-returning methods) | Recommended for heavier browser workloads to keep UI responsive. |
-\nNotes:\n\n- \`toAsync()\` and \`toWebWorker()\` are both async and both return \`SpiceAsync\`; the main difference is **where SPICE executes** (main thread vs worker thread).\n- Sync/async APIs are intentionally symmetric: the same \`spice.raw.*\` and \`spice.kit.*\` method names exist on both; async variants return Promises.\n- \`toWebWorker()\` uses an inline blob-module worker by default. If your bundler/deployment cannot resolve the worker's WASM asset automatically, pass \`wasmUrl\` (or provide a custom \`worker\`).\n`;
+| \`toWebWorker(opts?)\` | Browser WebWorker | \`SpiceWorker\` (Promise-returning methods) | Recommended for heavier browser workloads to keep UI responsive. |
+\nNotes:\n\n- \`toAsync()\` returns \`SpiceAsync\` on the calling thread. \`toWebWorker()\` returns \`SpiceWorker\` and runs SPICE in the worker. Worker Geometry Finder callbacks can return promises.\n- Sync/async APIs are intentionally symmetric: the same \`spice.raw.*\` and \`spice.kit.*\` method names exist on both; async variants return Promises.\n- \`toWebWorker()\` uses an inline blob-module worker by default. If your bundler/deployment cannot resolve the worker's WASM asset automatically, pass \`wasmUrl\` (or provide a custom \`worker\`).\n`;
 
   const kernelCatalogsSection = `## Kernel catalogs (choose intentionally)\n\n| Catalog | Best for | Defaults / shape | Caveats |
 | --- | --- | --- | --- |
-| \`kernels.tspice()\` | Zero-config quickstarts and demos | Curated ids from a hosted community mirror; call \`.pick(...)\` to build a \`KernelPack\`. | **Not for production.** Community-hosted/best-effort; use for demos and quickstarts. |
+| \`kernels.tspice()\` | Fixed curated IDs | Builds a \`KernelPack\` from fixed URLs. | The configured community host currently returns HTML for kernel URLs. Use NAIF in Node or a host you control. |
 | \`kernels.naif(opts?)\` | Full typed NAIF \`generic_kernels\` inventory | Defaults to NAIF host + typed \`NaifKernelId\`; optional \`origin\`, \`pathBase\`, \`baseUrl\`. | NAIF canonical host typically lacks browser CORS headers. In browsers, self-host/proxy (often relative \`origin\` + \`baseUrl\`); in Node, use absolute URLs. |
 | \`kernels.custom(...)\` | Mission/app-specific kernel sets | Two modes: \`kernels.custom()\` accepts explicit \`{ url, path? }\` entries; \`kernels.custom({ origin, pathBase, baseUrl? })\` also accepts string ids mapped to \`{ url: origin + id, path: pathBase + id }\`. | You own hosting + path conventions. Ensure ordering and coverage match your use case. |
 `;
 
-  const minimalBrowserExampleSection = `## Minimal Browser Example (No Kernel Hosting Required)\n\nThis quickstart-style snippet uses \`kernels.tspice()\` for a no-hosting demo path:\n\n\`\`\`ts\nimport { kernels, spiceClients } from "@rybosome/tspice";
+  const minimalBrowserExampleSection = `## Minimal Browser Example (No Kernels)
 
-const pack = kernels.tspice().pick("lsk/naif0012.tls");
+Read the version to verify that the browser can load and run the WASM module.
 
-const { spice, dispose } = await spiceClients
-  .withKernels(pack)
-  .toAsync({ backend: "wasm" });
+\`\`\`ts
+import { spiceClients } from "@rybosome/tspice";
+
+const { spice, dispose } = await spiceClients.toAsync({ backend: "wasm" });
 
 try {
-  const et = await spice.kit.utcToEt("2000 JAN 01 12:00:00");
-  console.log(et);
+  console.log(await spice.kit.toolkitVersion());
 } finally {
   await dispose();
 }
-\`\`\`\n\nSee: \`packages/tspice/test/llm-examples/browser-minimal-no-hosting.example.ts\`\n\nImportant: this \`kernels.tspice()\` path is for quickstarts/demos. For production, use \`kernels.naif(...)\` or \`kernels.custom(...)\` with kernels you host/control.\n`;
+\`\`\`
 
-  const commonMistakesSection = `## Common mistakes\n\n- Forgetting to call \`dispose()\` on returned clients.\n- Treating \`kernels.tspice()\` as a production dependency instead of a quickstart/demo convenience.\n- Assuming browser direct-fetch from canonical NAIF URLs always works (CORS often blocks this).\n- Using \`toAsync({ backend: "wasm" })\` for heavy interactive workloads where \`toWebWorker()\` is a better fit.\n- Assuming \`toWebWorker()\` requires hand-rolled message protocols; tspice owns the worker RPC layer.\n`;
+See: \`packages/tspice/test/llm-examples/browser-minimal-no-hosting.example.ts\`
+`;
+
+  const commonMistakesSection = `## Common mistakes\n\n- Forgetting to call \`dispose()\` on returned clients.\n- Assuming an HTTP success response contains a valid kernel. Verify the response when SPICE reports missing kernel data.\n- Assuming browser direct-fetch from canonical NAIF URLs always works (CORS often blocks this).\n- Using \`toAsync({ backend: "wasm" })\` for heavy interactive workloads where \`toWebWorker()\` is a better fit.\n- Assuming \`toWebWorker()\` requires hand-rolled message protocols; tspice owns the worker RPC layer.\n`;
 
   const exportSection = `## Public API surface (generated)\n\nSource: \`packages/tspice/src/index.ts\`\n\n### Value exports\n\n${exports.valueExports.map((n) => `- \`${n}\``).join("\n")}\n\n### Type exports\n\n${exports.typeExports.map((n) => `- \`${n}\``).join("\n")}\n`;
 
@@ -513,7 +516,7 @@ function buildTspiceSchemaSummary({ exports, kernelSourceType, examples }) {
     "packages/tspice/test/llm-examples/backend-env-selection.example.ts":
       "Backend selection (Node vs WASM) + spiceClients lifecycle/dispose.",
     "packages/tspice/test/llm-examples/browser-minimal-no-hosting.example.ts":
-      "Minimal browser quickstart using kernels.tspice() + toAsync({ backend: 'wasm' }).",
+      "Minimal browser quickstart that reads the WASM toolkit version without kernels.",
     "packages/tspice/test/llm-examples/kernel-loading.example.ts":
       "Kernel loading patterns via KernelSource (filesystem path vs bytes).",
     "packages/tspice/test/llm-examples/state-and-frame-transform.example.ts":

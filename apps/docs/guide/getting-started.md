@@ -31,33 +31,21 @@ for the browser probe.
 
 ## Quickstart (portable WASM)
 
-This snippet:
-
-- uses the WASM backend (works in browsers and Node)
-- preloads a small kernel pack from `kernels.tspice()`
-- always disposes the client in a `finally`
+This example loads CSPICE in Node.js or a browser and prints the toolkit version. The call works without kernels.
 
 ```ts
-import { kernels, spiceClients } from "@rybosome/tspice";
+import { spiceClients } from "@rybosome/tspice";
 
-const kernelPack = kernels.tspice().pick(
-  "lsk/naif0012.tls",
-  "pck/pck00011.tpc",
-);
-
-const { spice, dispose } = await spiceClients
-  .withKernels(kernelPack)
-  .toAsync({ backend: "wasm" });
+const { spice, dispose } = await spiceClients.toAsync({ backend: "wasm" });
 
 try {
-  const et = await spice.kit.utcToEt("2000 JAN 01 12:00:00");
-  const j2000ToEarthFixed = await spice.kit.frameTransform("J2000", "IAU_EARTH", et);
-
-  console.log(et, j2000ToEarthFixed.toRowMajor());
+  console.log(await spice.kit.toolkitVersion());
 } finally {
   await dispose();
 }
 ```
+
+For a calculation that uses kernels, try the [browser ephemeris example](/examples/browser-ephemeris).
 
 ### Kernel hosting note
 
@@ -68,8 +56,6 @@ That means:
 - in browsers, you typically serve the kernel files as static assets (often from `/kernels/naif/...` relative to your app base)
 - in Node, `fetch()` requires absolute URLs, so you must pass an **absolute** `baseUrl` (or use an absolute `origin`)
 - kernel URLs are just URLs; you can host them wherever you want
-
-`kernels.tspice()` is a best-effort community catalog intended for quickstarts/demos (not production).
 
 See [/guide/kernels](/guide/kernels) for details (including `baseUrl` and custom hosting).
 

@@ -82,6 +82,24 @@ node scripts/build-backend-wasm.mjs
 
 The script fetches the pinned CSPICE source into the ignored `.cache/` tree, stages a patched build copy, runs Emscripten, and writes the generated assets under `packages/backend-wasm/emscripten/`. Review and commit those generated assets with the source change. Normal JS checks consume the checked-in artifacts and do not rebuild them.
 
+### Linux arm64 source build
+
+On AArch64 Linux, the repository's Nix flake builds the pinned CSPICE archives
+from source and checks that their object files are AArch64. After installing the
+workspace prerequisites, build CSPICE and pass its output to the native lane:
+
+```bash
+cspice_dir="$(nix build .#cspice-linux-arm64 --no-link --print-out-paths)"
+export TSPICE_CSPICE_DIR="$cspice_dir"
+pnpm doctor:native
+TSPICE_EXPECT_NATIVE=true pnpm run check:native:required
+```
+
+The output contains `include/` and `lib/`. For the build tools in an interactive
+shell, use `nix develop .#devShells.aarch64-linux.default`. The
+[platform matrix](https://rybosome.github.io/tspice/guide/getting-started#backend-and-platform-matrix)
+lists the prebuilt native npm packages and their CI coverage.
+
 ## Task and artifact ownership
 
 Turbo owns preparation inside the workspace graph: builds depend on dependency builds, and tests and typechecks depend on their package build. Package lifecycle hooks use `scripts/prepare-package.mjs`; inside a Turbo task they recognize Turbo's supplied `TURBO_HASH` and do not start a second build. Direct package test/typecheck commands still prepare the same filtered build graph. Direct contract builds prepare dependency builds. Parity's sidecar setup still runs before Vitest starts.

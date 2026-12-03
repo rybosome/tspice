@@ -159,6 +159,7 @@ export default defineConfig({
           items: [
             { text: "Overview", link: "/guide/" },
             { text: "Getting started", link: "/guide/getting-started" },
+            { text: "Upgrading to 0.1.0", link: "/guide/upgrading" },
             { text: "Creating clients", link: "/guide/creating-clients" },
             { text: "Kernels", link: "/guide/kernels" },
             { text: "Kernel inventory", link: "/guide/kernel-inventory" },

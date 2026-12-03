@@ -298,12 +298,11 @@ export const kernels = {
   },
 
   /**
-   * Zero-config, browser-friendly curated kernel catalog.
+   * Build a kernel pack from the fixed IDs at the community host.
    *
-   * This is intended for quickstarts/demos and is **not recommended for
-   * production**. For production, self-host kernels (or proxy) and use
-   * `kernels.naif()`/`kernels.naif({ origin?, pathBase?, baseUrl? })` or
-   * `kernels.custom(...)`.
+   * Check the community host before relying on these URLs. Use `kernels.naif()`
+   * for direct NAIF downloads in Node, or configure your own host with
+   * `kernels.naif({ origin, pathBase, baseUrl })` or `kernels.custom(...)`.
    */
   tspice: (): TspiceKernelCatalog => {
     const origin = ensureTrailingSlash(DEFAULT_TSPICE_ORIGIN);

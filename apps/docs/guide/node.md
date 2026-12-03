@@ -2,10 +2,10 @@
 
 In Node, you can choose between:
 
-- **Native backend** (`backend: "node"`): fastest, uses a native addon
-- **WASM backend** (`backend: "wasm"`): portable, no native build
+- **Native backend** (`backend: "node"`) loads a platform-specific addon and can read kernel files from disk.
+- **WASM backend** (`backend: "wasm"`) uses a prebuilt WebAssembly module and stages kernel bytes in a virtual filesystem.
 
-## Native backend (recommended for performance)
+## Native backend
 
 ```ts
 import { spiceClients } from "@rybosome/tspice";
@@ -19,9 +19,7 @@ try {
 }
 ```
 
-If you see errors about missing native bindings, see the backend package docs:
-
-- `@rybosome/tspice-backend-node`
+See the [platform matrix](/guide/getting-started#backend-and-platform-matrix) for the native packages that npm can install.
 
 For a broader error catalog (native addon resolution, wasm fallback, kernel preload/fetch issues), see [/guide/troubleshooting](/guide/troubleshooting).
 
@@ -36,8 +34,7 @@ const { spice, dispose } = await spiceClients.toSync({ backend: "node" });
 
 try {
   spice.kit.loadKernel("/abs/path/to/naif0012.tls");
-  // Or the low-level equivalent:
-  spice.raw.furnsh("/abs/path/to/pck00011.tpc");
+  console.log(spice.kit.utcToEt("2000 JAN 01 12:00:00 UTC"));
 } finally {
   await dispose();
 }
@@ -64,4 +61,4 @@ try {
 ## Notes
 
 - `@rybosome/tspice` is **ESM-only**. In CommonJS, use `await import("@rybosome/tspice")`.
-- Kernel preload via `.withKernels(pack)` fetches bytes via `fetch` (best for URL-hosted kernels). Node 18+ has `fetch` built in. In Node, `fetch()` requires absolute URLs (either use absolute `kernel.url` values, or set `pack.baseUrl` to an absolute URL like `https://…/`).
+- `.withKernels(pack)` preloads kernels with `fetch()`. In Node, use absolute kernel URLs or an absolute directory URL in `pack.baseUrl`.

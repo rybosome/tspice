@@ -8,7 +8,7 @@ The **canonical** way to construct SPICE clients is the `spiceClients` builder:
 
 - configure caching + kernel preload
 - pick an execution mode via a terminal method:
-  - `toSync()` (in-process, sync-ish calls)
+  - `toSync()` (in-process, synchronous calls after asynchronous setup)
   - `toAsync()` (in-process, async calls)
   - `toWebWorker()` (async calls in a Web Worker)
 
@@ -34,38 +34,23 @@ const { kernels, spiceClients } = await import("@rybosome/tspice");
 
 ### Browser / WASM (async)
 
-> Note: NAIF-hosted kernel URLs are blocked by browser CORS.
-> For browsers, `kernels.tspice()` provides a small CORS-enabled community mirror for quickstart/testing.
-> It is **not recommended for production**.
-> It is self-funded and may be rate-limited, disabled, or trimmed if hosting costs become an issue.
-> For production, self-host kernels (or proxy) and use `kernels.naif({ ... })` / `kernels.custom(...)`.
+This example loads WASM and prints the toolkit version without loading kernels.
+For geometry calculations in a browser, serve kernels from a CORS-enabled host
+and follow the [browser ephemeris guide](https://rybosome.github.io/tspice/examples/browser-ephemeris).
 
 ```ts
-import { kernels, spiceClients } from "@rybosome/tspice";
+import { spiceClients } from "@rybosome/tspice";
 
-const kernelPack = kernels.tspice().pick(
-  "lsk/naif0012.tls",
-  "pck/pck00011.tpc",
-  "spk/planets/de432s.bsp",
-);
-
-const { spice, dispose } = await spiceClients
-  // Optional: memoize responses at the transport/RPC layer.
-  .caching({ maxEntries: 2_000 })
-  // Optional: preload kernels over fetch().
-  .withKernels(kernelPack)
-  .toAsync({ backend: "wasm" });
+const { spice, dispose } = await spiceClients.toAsync({ backend: "wasm" });
 
 try {
-  const et = await spice.kit.utcToEt("2000 JAN 01 12:00:00");
-  const state = await spice.kit.getState({ target: "EARTH", observer: "SUN", at: et });
-  console.log(state.position, state.velocity);
+  console.log(await spice.kit.toolkitVersion());
 } finally {
   await dispose();
 }
 ```
 
-### Node / native addon (sync-ish)
+### Node / native addon
 
 ```ts
 import { spiceClients } from "@rybosome/tspice";
@@ -84,12 +69,6 @@ try {
 
 ### Public kernel packs
 
-Use `kernels.tspice()` for a small, typed, zero-config kernel catalog rooted at tspice's hosted mirror (`https://tspice-viewer.ryboso.me/`).
-
-- Intended for quickstart/testing.
-- Not recommended for production.
-- Returns **fixed absolute URLs** and does not accept configuration.
-
 Use `kernels.naif()` to target the full NAIF `generic_kernels` inventory.
 
 - IDs are leaf paths like `"lsk/naif0012.tls"`.
@@ -104,11 +83,11 @@ Use `kernels.naif()` to target the full NAIF `generic_kernels` inventory.
 ```ts
 import { kernels, type NaifKernelId } from "@rybosome/tspice";
 
-const NAIF_KERNEL_IDS: NaifKernelId[] = [
+const NAIF_KERNEL_IDS = [
   "lsk/naif0012.tls",
   "pck/pck00011.tpc",
   "spk/planets/de432s.bsp",
-];
+] as const satisfies readonly [NaifKernelId, ...NaifKernelId[]];
 
 const pack = kernels.naif().pick(NAIF_KERNEL_IDS);
 
@@ -151,9 +130,15 @@ const pack = kernels
     { url: "https://example.com/weird/location/attitude.ck" },
   );
 
-const { spice } = await spiceClients
+const { spice, dispose } = await spiceClients
   .withKernels(pack)
   .toAsync({ backend: "wasm" });
+
+try {
+  console.log(await spice.kit.toolkitVersion());
+} finally {
+  await dispose();
+}
 ```
 
 ```ts
@@ -245,4 +230,6 @@ For more details (including `TSPICE_BACKEND_NODE_BINDING_PATH`), see [`@rybosome
 
 ## Versioning
 
-This package is under active development and the API shape is expected to churn.
+Before 1.0, minor releases may introduce breaking changes. Patch releases
+preserve the public API within a minor line. See the
+[0.1.0 migration guide](https://rybosome.github.io/tspice/guide/upgrading).
