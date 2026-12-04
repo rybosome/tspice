@@ -1,11 +1,17 @@
-import { spiceClients } from "@rybosome/tspice";
+import { kernels, spiceClients } from "@rybosome/tspice";
 
-/** Load the browser-compatible WASM backend and read its toolkit version without kernels. */
-export async function browserToolkitVersionQuickstart() {
-  const { spice, dispose } = await spiceClients.toAsync({ backend: "wasm" });
+/**
+ * Convert UTC to ephemeris time in a browser using WASM and an Orrery-hosted leap-seconds kernel.
+ * In production, use a kernel host you control. For heavier UI workloads, use `toWebWorker()`.
+ */
+export async function browserUtcToEtQuickstart() {
+  const pack = kernels.tspice().pick("lsk/naif0012.tls");
+  const { spice, dispose } = await spiceClients
+    .withKernels(pack)
+    .toAsync({ backend: "wasm" });
 
   try {
-    return await spice.kit.toolkitVersion();
+    return await spice.kit.utcToEt("2000 JAN 01 12:00:00 UTC");
   } finally {
     await dispose();
   }

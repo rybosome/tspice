@@ -15,39 +15,48 @@ pnpm add @rybosome/tspice
 
 ## Backend and platform matrix
 
-| Runtime and platform       | Backend              | Validation                                                                |
-| -------------------------- | -------------------- | ------------------------------------------------------------------------- |
-| Node.js on Linux x64 glibc | Native addon, WASM   | Live SpiceyPy parity on Node 20 and 22. Packed native install on Node 22. |
-| Node.js on macOS arm64     | Native addon, WASM   | Live SpiceyPy parity on Node 20 and 22. Packed native install on Node 22. |
-| Node.js on macOS x64       | Native addon, WASM   | Packed native install on Node 22.                                         |
-| Browser with WebAssembly   | WASM and Web Workers | Chromium worker integration exercised by the Step 8 browser probe.        |
+The 0.1.0 native packages cover four Node.js platforms.
 
-Prebuilt native packages target the three Node.js platforms in the table.
-On other platforms, including Linux arm64, use the WASM backend. The browser
-guide explains how to [serve the WASM asset and use a worker](/guide/browser).
+| Runtime and platform         | Backend              | Validation                                                                |
+| ---------------------------- | -------------------- | ------------------------------------------------------------------------- |
+| Node.js on Linux x64 glibc   | Native addon, WASM   | Live SpiceyPy parity on Node 20 and 22. Packed native install on Node 22. |
+| Node.js on Linux arm64 glibc | Native addon, WASM   | Live SpiceyPy parity on Node 20 and 22. Packed native install on Node 22. |
+| Node.js on macOS arm64       | Native addon, WASM   | Live SpiceyPy parity on Node 20 and 22. Packed native install on Node 22. |
+| Node.js on macOS x64         | Native addon, WASM   | Packed native install on Node 22.                                         |
+| Browser with WebAssembly     | WASM and Web Workers | Chromium worker integration exercised by the Step 8 browser probe.        |
+
+The Linux arm64 native baseline is Ubuntu 22.04 with glibc 2.35 and its
+system C++ runtime. Use WASM on platforms without a compatible native
+package. The browser guide explains how to [serve the WASM asset and use a
+worker](/guide/browser).
 See the [CI workflow](https://github.com/rybosome/tspice/blob/main/.github/workflows/ci.yml)
 for the automated matrix and the [Step 8 integration PR](https://github.com/rybosome/tspice/pull/791)
 for the browser probe.
 
 ## Quickstart (portable WASM)
 
-This example loads CSPICE in Node.js or a browser and prints the toolkit version. The call works without kernels.
+This example uses a hosted leap-seconds kernel to convert UTC to ephemeris time in Node.js or a browser.
 
 ```ts
-import { spiceClients } from "@rybosome/tspice";
+import { kernels, spiceClients } from "@rybosome/tspice";
 
-const { spice, dispose } = await spiceClients.toAsync({ backend: "wasm" });
+const pack = kernels.tspice().pick("lsk/naif0012.tls");
+const { spice, dispose } = await spiceClients
+  .withKernels(pack)
+  .toAsync({ backend: "wasm" });
 
 try {
-  console.log(await spice.kit.toolkitVersion());
+  console.log(await spice.kit.utcToEt("2000 JAN 01 12:00:00 UTC"));
 } finally {
   await dispose();
 }
 ```
 
-For a calculation that uses kernels, try the [browser ephemeris example](/examples/browser-ephemeris).
+To compute a position and velocity, try the [browser ephemeris example](/examples/browser-ephemeris).
 
 ### Kernel hosting note
+
+The curated catalog is suitable for examples. Use files from a host you control in production.
 
 `kernels.naif()` defaults to NAIF-hosted `generic_kernels`, and `kernels.naif({ origin?, baseUrl?, pathBase? })` can build packs with **relative** URLs like `kernels/naif/lsk/naif0012.tls`.
 

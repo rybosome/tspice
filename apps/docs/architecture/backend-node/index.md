@@ -62,6 +62,7 @@ In addition to local builds (`packages/backend-node/native/build/Release/tspice_
 
 - `packages/tspice-native-darwin-arm64/`
 - `packages/tspice-native-darwin-x64/`
+- `packages/tspice-native-linux-arm64-gnu/`
 - `packages/tspice-native-linux-x64-gnu/`
 
 The loader (`packages/backend-node/src/runtime/addon.ts`) chooses the addon in this order:

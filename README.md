@@ -15,16 +15,16 @@ npm install @rybosome/tspice
 # or: pnpm add @rybosome/tspice
 ```
 
-The package is ESM-only. CI tests Node.js 20 and 22. Prebuilt native packages target Linux x64 with glibc, macOS arm64, and macOS x64. See the [backend and platform matrix](apps/docs/guide/getting-started.md#backend-and-platform-matrix) for details.
+The package is ESM-only. CI tests Node.js 20 and 22. The 0.1.0 prebuilt native packages target arm64 and x64 on macOS and on glibc Linux. See the [backend and platform matrix](apps/docs/guide/getting-started.md#backend-and-platform-matrix) for details.
 
 ## Quickstart
 
-This Node.js example uses the WASM backend and fetches a leap-seconds kernel directly from NAIF.
+This 0.1.0 example uses the WASM backend in Node.js or a browser and fetches a leap-seconds kernel from the curated catalog hosted by Orrery.
 
 ```ts
 import { kernels, spiceClients } from "@rybosome/tspice";
 
-const pack = kernels.naif().pick("lsk/naif0012.tls");
+const pack = kernels.tspice().pick("lsk/naif0012.tls");
 const { spice, dispose } = await spiceClients
   .withKernels(pack)
   .toAsync({ backend: "wasm" });

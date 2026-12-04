@@ -249,7 +249,7 @@
     },
     {
       "repoPath": "packages/tspice/test/llm-examples/browser-minimal-no-hosting.example.ts",
-      "description": "Minimal browser quickstart that reads the WASM toolkit version without kernels."
+      "description": "Minimal WASM browser quickstart that converts UTC to ephemeris time with an Orrery-hosted kernel."
     },
     {
       "repoPath": "packages/tspice/test/llm-examples/kernel-loading.example.ts",

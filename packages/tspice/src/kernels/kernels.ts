@@ -298,11 +298,11 @@ export const kernels = {
   },
 
   /**
-   * Build a kernel pack from the fixed IDs at the community host.
+   * Build a kernel pack from the fixed IDs hosted by Orrery for examples.
    *
-   * Check the community host before relying on these URLs. Use `kernels.naif()`
-   * for direct NAIF downloads in Node, or configure your own host with
-   * `kernels.naif({ origin, pathBase, baseUrl })` or `kernels.custom(...)`.
+   * Use `kernels.naif()` for direct NAIF downloads in Node. To use your own
+   * host, configure `kernels.naif({ origin, pathBase, baseUrl })` or
+   * `kernels.custom(...)`.
    */
   tspice: (): TspiceKernelCatalog => {
     const origin = ensureTrailingSlash(DEFAULT_TSPICE_ORIGIN);

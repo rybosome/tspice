@@ -96,8 +96,9 @@ TSPICE_EXPECT_NATIVE=true pnpm run check:native:required
 ```
 
 The output contains `include/` and `lib/`. For the build tools in an interactive
-shell, use `nix develop .#devShells.aarch64-linux.default`. The
-[platform matrix](https://rybosome.github.io/tspice/guide/getting-started#backend-and-platform-matrix)
+shell, use `nix develop .#devShells.aarch64-linux.default`. The ARM64 CI and
+release jobs use these same pinned CSPICE libraries and link the addon with
+Ubuntu 22.04's system toolchain. The [platform matrix](https://rybosome.github.io/tspice/guide/getting-started#backend-and-platform-matrix)
 lists the prebuilt native npm packages and their CI coverage.
 
 ## Task and artifact ownership

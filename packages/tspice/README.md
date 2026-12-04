@@ -34,23 +34,30 @@ const { kernels, spiceClients } = await import("@rybosome/tspice");
 
 ### Browser / WASM (async)
 
-This example loads WASM and prints the toolkit version without loading kernels.
-For geometry calculations in a browser, serve kernels from a CORS-enabled host
-and follow the [browser ephemeris guide](https://rybosome.github.io/tspice/examples/browser-ephemeris).
+This example loads a leap-seconds kernel from the curated catalog.
+For production deployments, serve kernels from a host you control. The
+[browser ephemeris guide](https://rybosome.github.io/tspice/examples/browser-ephemeris)
+shows how to configure it.
 
 ```ts
-import { spiceClients } from "@rybosome/tspice";
+import { kernels, spiceClients } from "@rybosome/tspice";
 
-const { spice, dispose } = await spiceClients.toAsync({ backend: "wasm" });
+const { spice, dispose } = await spiceClients
+  .withKernels(kernels.tspice().pick("lsk/naif0012.tls"))
+  .toAsync({ backend: "wasm" });
 
 try {
-  console.log(await spice.kit.toolkitVersion());
+  console.log(await spice.kit.utcToEt("2000 JAN 01 12:00:00 UTC"));
 } finally {
   await dispose();
 }
 ```
 
 ### Node / native addon
+
+The 0.1.0 native packages cover macOS and glibc Linux on x64 and arm64.
+See the [platform matrix](https://rybosome.github.io/tspice/guide/getting-started#backend-and-platform-matrix)
+for the Linux arm64 baseline and CI checks.
 
 ```ts
 import { spiceClients } from "@rybosome/tspice";
@@ -68,6 +75,9 @@ try {
 > Note: `KernelPack` now carries an optional `baseUrl`; set `pack.baseUrl` (instead of passing a `{ baseUrl }` options object to `spiceClients.withKernels(...)`).
 
 ### Public kernel packs
+
+`kernels.tspice()` builds packs from a small, fixed set of kernel IDs hosted by
+Orrery for demos and quickstarts.
 
 Use `kernels.naif()` to target the full NAIF `generic_kernels` inventory.
 

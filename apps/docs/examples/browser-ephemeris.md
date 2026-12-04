@@ -23,6 +23,8 @@ For basic planet-to-planet state vectors you typically need:
 
 Download these kernels from NAIF and serve them as static assets. Use
 `kernels.naif({ ... })` or `kernels.custom(...)` to point the client at your host.
+For a quick test, the same three IDs are available from the
+[curated catalog](/guide/kernels#kernels-tspice-curated-community-mirror).
 
 ## Create a worker-backed client (recommended)
 

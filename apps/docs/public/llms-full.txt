@@ -4,10 +4,10 @@ This document is intended for LLMs and tool builders. It describes the public su
 
 ## Quickstart Decision Guide
 
-1. **Browser setup check (no kernels):** use `.toAsync({ backend: "wasm" })` and read `spice.kit.toolkitVersion()`.
+1. **Browser or Node quickstart:** use `.toAsync({ backend: "wasm" })` with a leap-seconds kernel from `kernels.tspice()` to convert UTC to ephemeris time.
 2. **Browser app with heavier workloads:** still use async APIs, but switch to `.toWebWorker()` so SPICE work runs off the main thread.
 3. **Node service/CLI:** use `.toSync(...)` or `.toAsync(...)` with explicit backend selection and your own kernel strategy.
-4. **Browser calculations that need kernels:** use `kernels.naif(...)` or `kernels.custom(...)` with a CORS-enabled host or proxy.
+4. **Production browser kernel loading:** use `kernels.naif(...)` or `kernels.custom(...)` with a CORS-enabled host or proxy you control.
 
 
 ## Mental model
@@ -37,22 +37,25 @@ Notes:
 
 | Catalog | Best for | Defaults / shape | Caveats |
 | --- | --- | --- | --- |
-| `kernels.tspice()` | Fixed curated IDs | Builds a `KernelPack` from fixed URLs. | The configured community host currently returns HTML for kernel URLs. Use NAIF in Node or a host you control. |
+| `kernels.tspice()` | Fixed curated IDs | Builds a `KernelPack` from CORS-enabled URLs hosted by Orrery. | Use for demos and quickstarts. Use a host you control for production. |
 | `kernels.naif(opts?)` | Full typed NAIF `generic_kernels` inventory | Defaults to NAIF host + typed `NaifKernelId`; optional `origin`, `pathBase`, `baseUrl`. | NAIF canonical host typically lacks browser CORS headers. In browsers, self-host/proxy (often relative `origin` + `baseUrl`); in Node, use absolute URLs. |
 | `kernels.custom(...)` | Mission/app-specific kernel sets | Two modes: `kernels.custom()` accepts explicit `{ url, path? }` entries; `kernels.custom({ origin, pathBase, baseUrl? })` also accepts string ids mapped to `{ url: origin + id, path: pathBase + id }`. | You own hosting + path conventions. Ensure ordering and coverage match your use case. |
 
 
-## Minimal Browser Example (No Kernels)
+## Minimal Browser Example
 
-Read the version to verify that the browser can load and run the WASM module.
+Convert UTC to ephemeris time with WASM and an Orrery-hosted leap-seconds kernel.
 
 ```ts
-import { spiceClients } from "@rybosome/tspice";
+import { kernels, spiceClients } from "@rybosome/tspice";
 
-const { spice, dispose } = await spiceClients.toAsync({ backend: "wasm" });
+const pack = kernels.tspice().pick("lsk/naif0012.tls");
+const { spice, dispose } = await spiceClients
+  .withKernels(pack)
+  .toAsync({ backend: "wasm" });
 
 try {
-  console.log(await spice.kit.toolkitVersion());
+  console.log(await spice.kit.utcToEt("2000 JAN 01 12:00:00 UTC"));
 } finally {
   await dispose();
 }
@@ -259,14 +262,20 @@ export async function getToolkitVersion(backend: "wasm" | "node") {
 ### `packages/tspice/test/llm-examples/browser-minimal-no-hosting.example.ts`
 
 ```ts
-import { spiceClients } from "@rybosome/tspice";
+import { kernels, spiceClients } from "@rybosome/tspice";
 
-/** Load the browser-compatible WASM backend and read its toolkit version without kernels. */
-export async function browserToolkitVersionQuickstart() {
-  const { spice, dispose } = await spiceClients.toAsync({ backend: "wasm" });
+/**
+ * Convert UTC to ephemeris time in a browser using WASM and an Orrery-hosted leap-seconds kernel.
+ * In production, use a kernel host you control. For heavier UI workloads, use `toWebWorker()`.
+ */
+export async function browserUtcToEtQuickstart() {
+  const pack = kernels.tspice().pick("lsk/naif0012.tls");
+  const { spice, dispose } = await spiceClients
+    .withKernels(pack)
+    .toAsync({ backend: "wasm" });
 
   try {
-    return await spice.kit.toolkitVersion();
+    return await spice.kit.utcToEt("2000 JAN 01 12:00:00 UTC");
   } finally {
     await dispose();
   }

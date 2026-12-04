@@ -349,7 +349,7 @@ function buildLlmsFullTxt({
   spiceClientsWebWorkerOptionsType,
   examples,
 }) {
-  const quickstartDecisionGuideSection = `## Quickstart Decision Guide\n\n1. **Browser setup check (no kernels):** use \`.toAsync({ backend: "wasm" })\` and read \`spice.kit.toolkitVersion()\`.\n2. **Browser app with heavier workloads:** still use async APIs, but switch to \`.toWebWorker()\` so SPICE work runs off the main thread.\n3. **Node service/CLI:** use \`.toSync(...)\` or \`.toAsync(...)\` with explicit backend selection and your own kernel strategy.\n4. **Browser calculations that need kernels:** use \`kernels.naif(...)\` or \`kernels.custom(...)\` with a CORS-enabled host or proxy.\n`;
+  const quickstartDecisionGuideSection = `## Quickstart Decision Guide\n\n1. **Browser or Node quickstart:** use \`.toAsync({ backend: "wasm" })\` with a leap-seconds kernel from \`kernels.tspice()\` to convert UTC to ephemeris time.\n2. **Browser app with heavier workloads:** still use async APIs, but switch to \`.toWebWorker()\` so SPICE work runs off the main thread.\n3. **Node service/CLI:** use \`.toSync(...)\` or \`.toAsync(...)\` with explicit backend selection and your own kernel strategy.\n4. **Production browser kernel loading:** use \`kernels.naif(...)\` or \`kernels.custom(...)\` with a CORS-enabled host or proxy you control.\n`;
 
   const mentalModelSection = `## Mental model\n\n- Configure a client builder first (optional \`.caching(...)\`, \`.withFetch(...)\`, \`.withKernels(...)\`).\n- Call one terminal builder method (\`.toSync()\`, \`.toAsync()\`, or \`.toWebWorker()\`) to create the client.\n- Terminal methods eagerly validate/setup and may preload kernel packs.\n- You always get \`{ spice, dispose }\`; call \`dispose()\` when done.\n`;
 
@@ -362,22 +362,25 @@ function buildLlmsFullTxt({
 
   const kernelCatalogsSection = `## Kernel catalogs (choose intentionally)\n\n| Catalog | Best for | Defaults / shape | Caveats |
 | --- | --- | --- | --- |
-| \`kernels.tspice()\` | Fixed curated IDs | Builds a \`KernelPack\` from fixed URLs. | The configured community host currently returns HTML for kernel URLs. Use NAIF in Node or a host you control. |
+| \`kernels.tspice()\` | Fixed curated IDs | Builds a \`KernelPack\` from CORS-enabled URLs hosted by Orrery. | Use for demos and quickstarts. Use a host you control for production. |
 | \`kernels.naif(opts?)\` | Full typed NAIF \`generic_kernels\` inventory | Defaults to NAIF host + typed \`NaifKernelId\`; optional \`origin\`, \`pathBase\`, \`baseUrl\`. | NAIF canonical host typically lacks browser CORS headers. In browsers, self-host/proxy (often relative \`origin\` + \`baseUrl\`); in Node, use absolute URLs. |
 | \`kernels.custom(...)\` | Mission/app-specific kernel sets | Two modes: \`kernels.custom()\` accepts explicit \`{ url, path? }\` entries; \`kernels.custom({ origin, pathBase, baseUrl? })\` also accepts string ids mapped to \`{ url: origin + id, path: pathBase + id }\`. | You own hosting + path conventions. Ensure ordering and coverage match your use case. |
 `;
 
-  const minimalBrowserExampleSection = `## Minimal Browser Example (No Kernels)
+  const minimalBrowserExampleSection = `## Minimal Browser Example
 
-Read the version to verify that the browser can load and run the WASM module.
+Convert UTC to ephemeris time with WASM and an Orrery-hosted leap-seconds kernel.
 
 \`\`\`ts
-import { spiceClients } from "@rybosome/tspice";
+import { kernels, spiceClients } from "@rybosome/tspice";
 
-const { spice, dispose } = await spiceClients.toAsync({ backend: "wasm" });
+const pack = kernels.tspice().pick("lsk/naif0012.tls");
+const { spice, dispose } = await spiceClients
+  .withKernels(pack)
+  .toAsync({ backend: "wasm" });
 
 try {
-  console.log(await spice.kit.toolkitVersion());
+  console.log(await spice.kit.utcToEt("2000 JAN 01 12:00:00 UTC"));
 } finally {
   await dispose();
 }
@@ -516,7 +519,7 @@ function buildTspiceSchemaSummary({ exports, kernelSourceType, examples }) {
     "packages/tspice/test/llm-examples/backend-env-selection.example.ts":
       "Backend selection (Node vs WASM) + spiceClients lifecycle/dispose.",
     "packages/tspice/test/llm-examples/browser-minimal-no-hosting.example.ts":
-      "Minimal browser quickstart that reads the WASM toolkit version without kernels.",
+      "Minimal WASM browser quickstart that converts UTC to ephemeris time with an Orrery-hosted kernel.",
     "packages/tspice/test/llm-examples/kernel-loading.example.ts":
       "Kernel loading patterns via KernelSource (filesystem path vs bytes).",
     "packages/tspice/test/llm-examples/state-and-frame-transform.example.ts":

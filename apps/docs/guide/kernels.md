@@ -40,11 +40,11 @@ This means _you_ control (and are responsible for) kernel load order.
 
 ## `kernels.tspice()` (curated community mirror)
 
-`kernels.tspice()` builds packs for a fixed set of LSK, PCK, and SPK IDs.
-Its configured community host currently serves an HTML page in place of the
-kernel files. Use `kernels.naif()` for direct downloads in Node, or
-`kernels.naif({ origin, pathBase, baseUrl })` or `kernels.custom(...)` with a
-host you control for browser apps.
+`kernels.tspice()` builds packs for a fixed set of LSK, PCK, and SPK IDs
+served by [Orrery](https://orrery.ryboso.me/) under `/static/kernels/naif/`.
+The assets allow cross-origin fetches for use in browser examples.
+For production browser apps, use `kernels.naif({ origin, pathBase, baseUrl })`
+or `kernels.custom(...)` with a host you control.
 
 ```ts
 import { kernels } from "@rybosome/tspice";
