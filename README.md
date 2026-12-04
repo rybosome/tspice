@@ -38,7 +38,7 @@ try {
   const target = "EARTH";
   const observer = "SUN";
 
-  // kit
+  // kit - higher-level, idiomatic TypeScript APIs
   const kitEt = await spice.kit.utcToEt(utc); // seconds past J2000
   const earth = await spice.kit.getState({ target, observer, at: kitEt });
 
@@ -55,7 +55,7 @@ try {
     lightTime: earth.lightTime, // seconds
   });
 
-  // raw
+  // raw - APIs that mirror CSPICE routines
   const rawEt = await spice.raw.str2et(utc);
   const frame = "J2000";
   const aberration = "NONE";
