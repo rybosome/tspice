@@ -11,6 +11,7 @@ const NATIVE_PLATFORM_PACKAGES = {
     x64: "@rybosome/tspice-native-darwin-x64",
   },
   linux: {
+    arm64: "@rybosome/tspice-native-linux-arm64-gnu",
     x64: "@rybosome/tspice-native-linux-x64-gnu",
   },
 } as const;

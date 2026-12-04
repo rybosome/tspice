@@ -254,11 +254,12 @@ function main() {
     exports: buildExports(),
 
     // Platform-native packages (optional install).
-    optionalDependencies: {
-      "@rybosome/tspice-native-darwin-arm64": version,
-      "@rybosome/tspice-native-darwin-x64": version,
-      "@rybosome/tspice-native-linux-x64-gnu": version,
-    },
+    optionalDependencies: Object.fromEntries(
+      Object.keys(tspicePkg.optionalDependencies).map((name) => [
+        name,
+        version,
+      ]),
+    ),
 
     // Keep publish output tight.
     files: [
