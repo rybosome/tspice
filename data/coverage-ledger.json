@@ -16153,9 +16153,14 @@
             "expectation": "error",
             "operations": [
               "frames.ckgp",
-              "frames.cklpf"
+              "frames.cklpf",
+              "kernels.furnsh"
             ],
             "paths": [
+              {
+                "path": "kernels/audit-ck-clock.tsc",
+                "kind": "checked-in-fixture"
+              },
               {
                 "path": "kernels/audit-pointing.bc",
                 "kind": "checked-in-fixture"
