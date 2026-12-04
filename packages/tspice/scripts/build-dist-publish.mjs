@@ -231,6 +231,7 @@ function main() {
     name: tspicePkg.name,
     version,
     license: tspicePkg.license,
+    repository: tspicePkg.repository,
     type: "module",
 
     // Internal-only aliases for the vendored workspace packages.

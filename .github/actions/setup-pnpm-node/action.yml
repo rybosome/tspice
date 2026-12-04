@@ -5,6 +5,9 @@ inputs:
   node-version:
     description: Node version to install
     required: true
+  cache-pnpm:
+    description: Whether to cache the pnpm store.
+    default: "true"
 
 outputs:
   pnpm-version:
@@ -63,4 +66,4 @@ runs:
       uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
       with:
         node-version: ${{ inputs.node-version }}
-        cache: pnpm
+        cache: ${{ inputs.cache-pnpm == 'true' && 'pnpm' || '' }}
