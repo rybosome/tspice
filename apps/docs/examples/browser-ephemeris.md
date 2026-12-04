@@ -14,7 +14,7 @@ If client creation or kernel loading fails while following this recipe, see [/gu
 
 ## Kernels required (and why)
 
-For basic planet-to-planet state vectors you typically need:
+For this Earth–Moon example, use the leap-seconds and ephemeris kernels listed below. The planetary constants kernel also supports later calculations in body-fixed frames.
 
 - **LSK** (`naif0012.tls`): leap seconds; required for `kit.utcToEt()` / `kit.etToUtc()`.
 - **SPK** (`de432s.bsp` or similar): ephemerides; required for `kit.getState()` / `raw.spkezr()`.
@@ -126,13 +126,13 @@ for (const kernel of pack.kernels) {
 }
 ```
 
-## Example: Mars state relative to Earth at a UTC
+## Find the Moon’s position and velocity relative to Earth
 
 ```ts
 const at = await spice.kit.utcToEt('2024-01-01T00:00:00Z')
 
 const state = await spice.kit.getState({
-  target: 'MARS',
+  target: 'MOON',
   observer: 'EARTH',
   at,
   frame: 'J2000',
@@ -147,6 +147,8 @@ console.log({
 ```
 
 ## Interpreting the result
+
+At this time, the magnitude of `state.position` is about 404,668 km.
 
 - **Frame:** `J2000` is the canonical inertial frame.
 - **Units:** `position` is **km** and `velocity` is **km/s** (this matches CSPICE `spkezr`).
