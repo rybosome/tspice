@@ -44,13 +44,13 @@ By default, `toWebWorker()` uses an **inline blob worker**. The worker still nee
 
 Most bundlers handle this automatically.
 
-If your deployment moves the WASM asset, pass `wasmUrl`:
+If your deployment moves the WASM asset, pass its absolute URL in `wasmUrl` so the inline worker can fetch it.
 
 ```ts
 import { spiceClients } from "@rybosome/tspice";
 
 const { spice, dispose } = await spiceClients.toWebWorker({
-  wasmUrl: "/assets/tspice_backend_wasm.wasm",
+  wasmUrl: new URL("/assets/tspice_backend_wasm.wasm", window.location.origin),
 });
 
 try {

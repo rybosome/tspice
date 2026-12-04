@@ -197,14 +197,14 @@ consumers do not need to separately bundle/host a worker entry JS file.
 The worker still uses the WASM backend and must be able to fetch the `.wasm`
 binary. Most bundlers handle this automatically.
 
-If your bundler or deployment setup relocates the `.wasm` asset, pass an explicit
-`wasmUrl` to `toWebWorker()`:
+If your bundler or deployment relocates the `.wasm` asset, pass its absolute
+URL in `wasmUrl` so the inline worker can fetch it.
 
 ```ts
 import { spiceClients } from "@rybosome/tspice";
 
 const { spice, dispose } = await spiceClients.toWebWorker({
-  wasmUrl: "/assets/tspice_backend_wasm.wasm",
+  wasmUrl: new URL("/assets/tspice_backend_wasm.wasm", window.location.origin),
 });
 
 try {
