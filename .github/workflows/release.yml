@@ -23,6 +23,10 @@ jobs:
           - runs_on: ubuntu-latest
             node_version: "22"
             pkg: tspice-native-linux-x64-gnu
+          # Match the oldest system toolchain used by the ARM64 CI lanes.
+          - runs_on: ubuntu-22.04-arm
+            node_version: "22"
+            pkg: tspice-native-linux-arm64-gnu
 
     runs-on: ${{ matrix.runs_on }}
 
@@ -79,7 +83,12 @@ jobs:
           brew update
           brew install ncompress
 
+      - name: Set up CSPICE for Linux arm64
+        if: ${{ runner.os == 'Linux' && runner.arch == 'ARM64' }}
+        uses: ./.github/actions/setup-cspice-linux-arm64
+
       - name: Cache CSPICE
+        if: ${{ !(runner.os == 'Linux' && runner.arch == 'ARM64') }}
         uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
         with:
           path: .cache/cspice
@@ -121,7 +130,7 @@ jobs:
 
           npm install --include=optional "${TSPICE_TARBALL_PATH}" "${NATIVE_TARBALL_PATH}"
 
-          node "${GITHUB_WORKSPACE}/scripts/smoke-tspice-native.mjs"
+          node "${GITHUB_WORKSPACE}/scripts/smoke-tspice-native.mjs" "@rybosome/${{ matrix.pkg }}"
 
       - name: Configure npm auth
         shell: bash
@@ -232,6 +241,9 @@ jobs:
           - runs_on: ubuntu-latest
             node_version: "22"
             native_pkg: "@rybosome/tspice-native-linux-x64-gnu"
+          - runs_on: ubuntu-22.04-arm
+            node_version: "22"
+            native_pkg: "@rybosome/tspice-native-linux-arm64-gnu"
           # macos-13 is retired; use an Intel runner label for x64 builds.
           - runs_on: macos-15-intel
             node_version: "22"
@@ -335,6 +347,7 @@ jobs:
         shell: bash
         env:
           TARBALL_PATH: ${{ steps.pack.outputs.tarball_path }}
+          NATIVE_PKG: ${{ matrix.native_pkg }}
         run: |
           set -euo pipefail
 
@@ -368,4 +381,4 @@ jobs:
             exit 1
           fi
 
-          node "${GITHUB_WORKSPACE}/scripts/smoke-tspice-native.mjs"
+          node "${GITHUB_WORKSPACE}/scripts/smoke-tspice-native.mjs" "$NATIVE_PKG"

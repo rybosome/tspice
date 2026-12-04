@@ -21,7 +21,7 @@ on:
         required: true
         type: string
       enable_cspice_cache:
-        description: Enable the CSPICE cache used by `pnpm run check:native`.
+        description: Prepare CSPICE from the archive cache or the Linux arm64 source build.
         required: false
         type: boolean
         default: false
@@ -60,6 +60,10 @@ jobs:
         if: ${{ inputs.pre_install != '' }}
         run: ${{ inputs.pre_install }}
 
+      - name: Set up CSPICE for Linux arm64
+        if: ${{ inputs.enable_cspice_cache && runner.os == 'Linux' && runner.arch == 'ARM64' }}
+        uses: ./.github/actions/setup-cspice-linux-arm64
+
       - name: Cache CSPICE
         # .cache/cspice is populated by `pnpm run fetch:cspice` (invoked via `pnpm run check:native`).
         # The `.cache/cspice` path is defined in scripts/fetch-cspice.mjs.
@@ -67,7 +71,7 @@ jobs:
         # `fetch:cspice` output is controlled by `scripts/cspice.manifest.json`.
         # Cache key intentionally does not include Node version (cache contains CSPICE archives only).
         # Cache key includes an explicit schema version (`v1`) we control; bump it if the on-disk cache layout changes.
-        if: ${{ inputs.enable_cspice_cache }}
+        if: ${{ inputs.enable_cspice_cache && !(runner.os == 'Linux' && runner.arch == 'ARM64') }}
         uses: actions/cache@v4
         with:
           path: .cache/cspice

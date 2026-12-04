@@ -11,7 +11,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, macos-latest]
+        os: [ubuntu-latest, macos-latest, ubuntu-22.04-arm]
         node: ["20", "22"]
 
     uses: ./.github/workflows/reusable-node-pnpm.yml
@@ -103,7 +103,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, macos-latest]
+        os: [ubuntu-latest, macos-latest, ubuntu-22.04-arm]
         node: ["20", "22"]
 
     uses: ./.github/workflows/reusable-node-pnpm.yml
@@ -126,7 +126,7 @@ jobs:
 
         # Smoke-test packaging for the platform-native optionalDependency that
         # was just staged/built on this runner.
-        TARGET_PKG=$(node -e 'const TARGETS={darwin:{arm64:"tspice-native-darwin-arm64",x64:"tspice-native-darwin-x64"},linux:{x64:"tspice-native-linux-x64-gnu"}};process.stdout.write(TARGETS[process.platform]?.[process.arch] ?? "");')
+        TARGET_PKG=$(node scripts/stage-native-platform.mjs --print-target)
         if [ -z "$TARGET_PKG" ]; then
           echo "[native-pack-smoke] No supported platform package for runner; skipping."
           exit 0
@@ -192,7 +192,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, macos-15, macos-15-intel]
+        os: [ubuntu-latest, macos-15, macos-15-intel, ubuntu-22.04-arm]
 
     uses: ./.github/workflows/reusable-node-pnpm.yml
     with:
@@ -215,7 +215,7 @@ jobs:
         pnpm -C packages/backend-node run build:native
         pnpm run stage:native-platform
 
-        TARGET_PKG=$(node -e 'const TARGETS={darwin:{arm64:"tspice-native-darwin-arm64",x64:"tspice-native-darwin-x64"},linux:{x64:"tspice-native-linux-x64-gnu"}};process.stdout.write(TARGETS[process.platform]?.[process.arch] ?? "");')
+        TARGET_PKG=$(node scripts/stage-native-platform.mjs --print-target)
         if [ -z "$TARGET_PKG" ]; then
           echo "[tspice-native-smoke] No supported platform package for runner; skipping."
           exit 0
@@ -252,4 +252,4 @@ jobs:
 
         npm install --include=optional --no-audit --no-fund --loglevel=error "${TSPICE_TARBALL_PATH}" "${NATIVE_TARBALL_PATH}"
 
-        node "${GITHUB_WORKSPACE}/scripts/smoke-tspice-native.mjs"
+        node "${GITHUB_WORKSPACE}/scripts/smoke-tspice-native.mjs" "@rybosome/$TARGET_PKG"

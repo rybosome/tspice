@@ -1,3 +1,4 @@
+import { execFileSync } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -23,6 +24,7 @@ const TARGETS = {
     x64: "tspice-native-darwin-x64",
   },
   linux: {
+    arm64: "tspice-native-linux-arm64-gnu",
     x64: "tspice-native-linux-x64-gnu",
   },
 };
@@ -32,6 +34,11 @@ const arch = process.arch;
 
 const platformTargets = TARGETS[platform];
 const targetPkg = platformTargets?.[arch];
+
+if (process.argv.includes("--print-target")) {
+  process.stdout.write(targetPkg ?? "");
+  process.exit(0);
+}
 
 if (!targetPkg) {
   // No supported platform package for this runtime.
@@ -54,6 +61,14 @@ if (!targetPkg) {
 if (!fs.existsSync(SRC_ADDON_PATH)) {
   throw new Error(
     `Missing native addon at ${SRC_ADDON_PATH}. Run: pnpm -C packages/backend-node build:native`,
+  );
+}
+
+if (platform === "linux" && arch === "arm64") {
+  execFileSync(
+    "bash",
+    [path.join(__dirname, "ci", "check-linux-arm64-addon.sh"), SRC_ADDON_PATH],
+    { stdio: "inherit" },
   );
 }
 

@@ -156,6 +156,27 @@ console.log(
   `[smoke] resolving ${tspiceSpecifier} via ${resolutionMethod} => ${tspiceResolved}`,
 );
 
+const expectedNativePackage = process.argv[2];
+if (expectedNativePackage) {
+  const manifest = JSON.parse(
+    fs.readFileSync(new URL("../package.json", tspiceResolved), "utf8"),
+  );
+  if (
+    manifest.optionalDependencies?.[expectedNativePackage] !== manifest.version
+  ) {
+    throw new Error(
+      `Expected the facade to declare ${expectedNativePackage}@${manifest.version} as an optional dependency`,
+    );
+  }
+  // Resolve from the installed facade, just as its backend loader does.
+  const { bindingPath } = createRequire(tspiceResolved)(expectedNativePackage);
+  if (typeof bindingPath !== "string" || !fs.existsSync(bindingPath)) {
+    throw new Error(
+      `Missing installed native addon from ${expectedNativePackage}`,
+    );
+  }
+}
+
 const mod = await import(tspiceResolved);
 console.log("[smoke] @rybosome/tspice export keys:", Object.keys(mod));
 console.log("[smoke] spiceClients typeof:", typeof mod.spiceClients);

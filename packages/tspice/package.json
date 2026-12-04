@@ -39,6 +39,7 @@
   "optionalDependencies": {
     "@rybosome/tspice-native-darwin-arm64": "workspace:*",
     "@rybosome/tspice-native-darwin-x64": "workspace:*",
+    "@rybosome/tspice-native-linux-arm64-gnu": "workspace:*",
     "@rybosome/tspice-native-linux-x64-gnu": "workspace:*"
   },
   "peerDependencies": {
