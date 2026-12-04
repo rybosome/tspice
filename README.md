@@ -2,9 +2,9 @@
 
 [![CI](https://github.com/rybosome/tspice/actions/workflows/ci.yml/badge.svg)](https://github.com/rybosome/tspice/actions/workflows/ci.yml) [![npm version](https://img.shields.io/npm/v/%40rybosome%2Ftspice)](https://www.npmjs.com/package/@rybosome/tspice) [![License](https://img.shields.io/github/license/rybosome/tspice)](LICENSE)
 
-Calculate where planets and spacecraft are, how they’re oriented, and when events like eclipses occur. `tspice` brings CSPICE, the C implementation of NASA/JPL’s SPICE toolkit, to **TypeScript** in **Node.js** and the **browser**.
+`tspice` brings CSPICE, the C implementation of NASA/JPL’s SPICE toolkit, to **TypeScript** in **Node.js** and the **browser**.
 
-SPICE reads data files called _kernels_. They describe things like where planets and spacecraft are over time, how instruments are pointed, and when leap seconds were added.
+SPICE reads data files called _kernels_. They describe things like where planets and spacecraft are over time, how instruments are pointed, and when leap seconds were added. `tspice` can load these kernels to calculate where planets and spacecraft are, how they’re oriented, and when events like eclipses occur. 
 
 ![Earth partly in shadow in the Orrery solar system demo](docs/images/orrery-earth-lighting.png)
 
