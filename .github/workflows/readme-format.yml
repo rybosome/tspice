@@ -1,0 +1,31 @@
+name: Root README format
+
+on:
+  pull_request:
+    paths:
+      - README.md
+  push:
+    branches:
+      - main
+    paths:
+      - README.md
+
+permissions:
+  contents: read
+
+jobs:
+  format:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup pnpm + Node
+        uses: ./.github/actions/setup-pnpm-node
+        with:
+          node-version: "22"
+
+      - name: Install root tooling
+        run: pnpm --filter . install --frozen-lockfile
+
+      - name: Check root README formatting
+        run: pnpm exec prettier --check README.md
