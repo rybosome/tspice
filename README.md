@@ -34,11 +34,49 @@ const { spice, dispose } = await spiceClients
   .toAsync({ backend: "wasm" });
 
 try {
-  // Ephemeris time is SPICE's time coordinate, in seconds past J2000.
-  const at = await spice.kit.utcToEt("2000 JAN 01 12:00:00 UTC");
-  const earth = await spice.kit.getState({ target: "EARTH", observer: "SUN", at });
+  const utc = "2000 JAN 01 12:00:00 UTC";
+  const target = "EARTH";
+  const observer = "SUN";
+
+  // kit
+  const kitEt = await spice.kit.utcToEt(utc); // seconds past J2000
+  const earth = await spice.kit.getState({ target, observer, at: kitEt });
+
   const distanceKm = Math.round(Math.hypot(...earth.position));
   console.log(`${distanceKm} km`); // 147103726 km
+  console.log("kit", {
+    target: earth.target,
+    observer: earth.observer,
+    et: earth.et,
+    frame: earth.frame,
+    aberration: earth.aberration,
+    position: earth.position, // km
+    velocity: earth.velocity, // km/s
+    lightTime: earth.lightTime, // seconds
+  });
+
+  // raw
+  const rawEt = await spice.raw.str2et(utc);
+  const frame = "J2000";
+  const aberration = "NONE";
+  const { state: [x, y, z, vx, vy, vz], lt } = await spice.raw.spkezr(
+    target,
+    rawEt,
+    frame,
+    aberration,
+    observer,
+  );
+
+  console.log("raw", {
+    target,
+    observer,
+    et: rawEt,
+    frame,
+    aberration,
+    position: [x, y, z], // km
+    velocity: [vx, vy, vz], // km/s
+    lightTime: lt, // seconds
+  });
 } finally {
   await dispose();
 }
@@ -47,43 +85,6 @@ try {
 `getState()` defaults to the J2000 reference frame and returns the geometric state with no aberration correction. Its position is in kilometers and its velocity is in kilometers per second.
 
 The `kernels.tspice()` catalog points to demo kernels served by Orrery, the visualization above. In production, serve kernels from your app or a host you control. If the kernel host is on a different origin from your app, configure it to allow cross-origin requests (CORS). See the [kernel loading and hosting guide](https://rybosome.github.io/tspice/guide/kernels).
-
-## From TypeScript helpers to CSPICE routines
-
-```ts
-// Run inside the quickstart's try block, with both kernels loaded.
-const utc = "2000 JAN 01 12:00:00 UTC";
-const target = "EARTH";
-const observer = "SUN";
-
-// kit: named inputs and a state with query metadata.
-const kitEt = await spice.kit.utcToEt(utc);
-const kitState = await spice.kit.getState({ target, observer, at: kitEt });
-console.log("kit", kitState);
-
-// raw: explicit CSPICE arguments and a six-component state.
-const rawEt = await spice.raw.str2et(utc);
-const frame = "J2000";
-const aberration = "NONE";
-const { state: [x, y, z, vx, vy, vz], lt } = await spice.raw.spkezr(
-  target,
-  rawEt,
-  frame,
-  aberration,
-  observer,
-);
-
-console.log("raw", {
-  target,
-  observer,
-  et: rawEt,
-  frame,
-  aberration,
-  position: [x, y, z], // km
-  velocity: [vx, vy, vz], // km/s
-  lightTime: lt, // seconds
-});
-```
 
 ## Coverage
 
