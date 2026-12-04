@@ -2,9 +2,9 @@
 
 [![CI](https://github.com/rybosome/tspice/actions/workflows/ci.yml/badge.svg)](https://github.com/rybosome/tspice/actions/workflows/ci.yml) [![npm version](https://img.shields.io/npm/v/%40rybosome%2Ftspice)](https://www.npmjs.com/package/@rybosome/tspice) [![License](https://img.shields.io/github/license/rybosome/tspice)](LICENSE)
 
-`tspice` brings CSPICE, the C implementation of NASA/JPL’s SPICE toolkit, to **TypeScript** in **Node.js** and the **browser**.
+`tspice` brings [CSPICE](https://naif.jpl.nasa.gov/pub/naif/toolkit_docs/C/req/cspice.html), the C implementation of NASA/JPL’s [SPICE toolkit](https://naif.jpl.nasa.gov/naif/spiceconcept.html), to **TypeScript** in **Node.js** and the **browser**.
 
-SPICE reads data files called _kernels_. They describe things like where planets and spacecraft are over time, how instruments are pointed, and when leap seconds were added. `tspice` can load these kernels to calculate where planets and spacecraft are, how they’re oriented, and when events like eclipses occur.
+SPICE reads data files called [_kernels_](https://naif.jpl.nasa.gov/naif/data.html). They describe things like where planets and spacecraft are over time, how instruments are pointed, and when leap seconds were added. `tspice` can load these kernels to calculate where planets and spacecraft are, how they’re oriented, and when events like eclipses occur.
 
 ![Earth partly in shadow in the Orrery solar system demo](docs/images/orrery-earth-lighting.png)
 
@@ -34,11 +34,49 @@ const { spice, dispose } = await spiceClients
   .toAsync({ backend: "wasm" });
 
 try {
-  // Ephemeris time is SPICE's time coordinate, in seconds past J2000.
-  const at = await spice.kit.utcToEt("2000 JAN 01 12:00:00 UTC");
-  const earth = await spice.kit.getState({ target: "EARTH", observer: "SUN", at });
+  const utc = "2000 JAN 01 12:00:00 UTC";
+  const target = "EARTH";
+  const observer = "SUN";
+
+  // kit - higher-level, idiomatic TypeScript APIs
+  const kitEt = await spice.kit.utcToEt(utc); // seconds past J2000
+  const earth = await spice.kit.getState({ target, observer, at: kitEt });
+
   const distanceKm = Math.round(Math.hypot(...earth.position));
   console.log(`${distanceKm} km`); // 147103726 km
+  console.log("kit", {
+    target: earth.target,
+    observer: earth.observer,
+    et: earth.et,
+    frame: earth.frame,
+    aberration: earth.aberration,
+    position: earth.position, // km
+    velocity: earth.velocity, // km/s
+    lightTime: earth.lightTime, // seconds
+  });
+
+  // raw - APIs that mirror CSPICE routines
+  const rawEt = await spice.raw.str2et(utc);
+  const frame = "J2000";
+  const aberration = "NONE";
+  const { state: [x, y, z, vx, vy, vz], lt } = await spice.raw.spkezr(
+    target,
+    rawEt,
+    frame,
+    aberration,
+    observer,
+  );
+
+  console.log("raw", {
+    target,
+    observer,
+    et: rawEt,
+    frame,
+    aberration,
+    position: [x, y, z], // km
+    velocity: [vx, vy, vz], // km/s
+    lightTime: lt, // seconds
+  });
 } finally {
   await dispose();
 }
@@ -47,16 +85,6 @@ try {
 `getState()` defaults to the J2000 reference frame and returns the geometric state with no aberration correction. Its position is in kilometers and its velocity is in kilometers per second.
 
 The `kernels.tspice()` catalog points to demo kernels served by Orrery, the visualization above. In production, serve kernels from your app or a host you control. If the kernel host is on a different origin from your app, configure it to allow cross-origin requests (CORS). See the [kernel loading and hosting guide](https://rybosome.github.io/tspice/guide/kernels).
-
-## From TypeScript helpers to CSPICE routines
-
-`spice.kit` offers TypeScript helpers such as `getState()`, which wraps `spkezr` and gives the position and velocity their own fields. Use `spice.raw` for CSPICE-style calls with explicit parameters. Here’s the corresponding raw call to try inside the same `try` block.
-
-```ts
-const { state, lt } = await spice.raw.spkezr("EARTH", at, "J2000", "NONE", "SUN");
-// state = [x, y, z, vx, vy, vz]
-// lt is the one-way light time in seconds.
-```
 
 ## Coverage
 
