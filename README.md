@@ -2,9 +2,9 @@
 
 [![CI](https://github.com/rybosome/tspice/actions/workflows/ci.yml/badge.svg)](https://github.com/rybosome/tspice/actions/workflows/ci.yml) [![npm version](https://img.shields.io/npm/v/%40rybosome%2Ftspice)](https://www.npmjs.com/package/@rybosome/tspice) [![License](https://img.shields.io/github/license/rybosome/tspice)](LICENSE)
 
-`tspice` brings CSPICE, the C implementation of NASA/JPL’s SPICE toolkit, to **TypeScript** in **Node.js** and the **browser**.
+`tspice` brings [CSPICE](https://naif.jpl.nasa.gov/pub/naif/toolkit_docs/C/req/cspice.html), the C implementation of NASA/JPL’s [SPICE toolkit](https://naif.jpl.nasa.gov/naif/spiceconcept.html), to **TypeScript** in **Node.js** and the **browser**.
 
-SPICE reads data files called _kernels_. They describe things like where planets and spacecraft are over time, how instruments are pointed, and when leap seconds were added. `tspice` can load these kernels to calculate where planets and spacecraft are, how they’re oriented, and when events like eclipses occur.
+SPICE reads data files called [_kernels_](https://naif.jpl.nasa.gov/naif/data.html). They describe things like where planets and spacecraft are over time, how instruments are pointed, and when leap seconds were added. `tspice` can load these kernels to calculate where planets and spacecraft are, how they’re oriented, and when events like eclipses occur.
 
 ![Earth partly in shadow in the Orrery solar system demo](docs/images/orrery-earth-lighting.png)
 
@@ -50,12 +50,39 @@ The `kernels.tspice()` catalog points to demo kernels served by Orrery, the visu
 
 ## From TypeScript helpers to CSPICE routines
 
-`spice.kit` offers TypeScript helpers such as `getState()`, which wraps `spkezr` and gives the position and velocity their own fields. Use `spice.raw` for CSPICE-style calls with explicit parameters. Here’s the corresponding raw call to try inside the same `try` block.
-
 ```ts
-const { state, lt } = await spice.raw.spkezr("EARTH", at, "J2000", "NONE", "SUN");
-// state = [x, y, z, vx, vy, vz]
-// lt is the one-way light time in seconds.
+// Run inside the quickstart's try block, with both kernels loaded.
+const utc = "2000 JAN 01 12:00:00 UTC";
+const target = "EARTH";
+const observer = "SUN";
+
+// kit: named inputs and a state with query metadata.
+const kitEt = await spice.kit.utcToEt(utc);
+const kitState = await spice.kit.getState({ target, observer, at: kitEt });
+console.log("kit", kitState);
+
+// raw: explicit CSPICE arguments and a six-component state.
+const rawEt = await spice.raw.str2et(utc);
+const frame = "J2000";
+const aberration = "NONE";
+const { state: [x, y, z, vx, vy, vz], lt } = await spice.raw.spkezr(
+  target,
+  rawEt,
+  frame,
+  aberration,
+  observer,
+);
+
+console.log("raw", {
+  target,
+  observer,
+  et: rawEt,
+  frame,
+  aberration,
+  position: [x, y, z], // km
+  velocity: [vx, vy, vz], // km/s
+  lightTime: lt, // seconds
+});
 ```
 
 ## Coverage
