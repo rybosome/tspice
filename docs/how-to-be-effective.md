@@ -48,6 +48,19 @@ The [routine inventory](./cspice-function-inventory.md) lists the contract surfa
 
 The public facade is `@rybosome/tspice`; `pnpm run build` creates its `packages/tspice/dist-publish/` output. The [release workflow](../.github/workflows/release.yml) owns version-tag publishing and native platform package checks. Publishing is a separate maintainer decision from routine development.
 
+For each published package, configure npm's GitHub Actions trusted publisher
+with owner `rybosome`, repository `tspice`, and workflow filename
+`release.yml`. Leave the environment blank and enable direct `npm publish`.
+Create a connection close to the release so the workflow can complete its
+first publish within npm's two-day validation window. See the
+[npm trusted publishing guide](https://docs.npmjs.com/trusted-publishers/).
+
+For a new native package, first build and smoke-test the real release tarball
+on its target platform. A maintainer can publish that tarball once using an
+interactive npm login and 2FA. The tag workflow skips an already-published
+version and then verifies the native dependency through a fresh install.
+Configure trusted publishing for the new package before its next release.
+
 Before publishing or changing CSPICE-derived components, read the [disclosure](./cspice-naif-disclosure.md), [project policy](./cspice-policy.md), and [third-party notices](../THIRD_PARTY_NOTICES.md). Keep the [Node](../packages/backend-node/NOTICE) and [WASM](../packages/backend-wasm/NOTICE) notices with their artifacts.
 
 ```bash

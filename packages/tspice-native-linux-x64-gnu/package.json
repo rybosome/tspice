@@ -2,6 +2,11 @@
   "name": "@rybosome/tspice-native-linux-x64-gnu",
   "version": "0.0.8",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/rybosome/tspice.git",
+    "directory": "packages/tspice-native-linux-x64-gnu"
+  },
   "type": "commonjs",
   "main": "./index.js",
   "os": [

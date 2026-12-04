@@ -32,6 +32,7 @@ jobs:
 
     permissions:
       contents: read
+      id-token: write
 
     steps:
       - name: Checkout
@@ -41,13 +42,14 @@ jobs:
         uses: ./.github/actions/setup-pnpm-node
         with:
           node-version: ${{ matrix.node_version }}
+          cache-pnpm: "false"
 
       - name: Set package versions from tag
         shell: bash
         run: |
           set -euo pipefail
 
-          if [[ "${GITHUB_REF_NAME}" != v* ]]; then
+          if [[ "${GITHUB_REF_TYPE}" != tag || "${GITHUB_REF_NAME}" != v* ]]; then
             echo "Release workflow must be run from a tag like vX.Y.Z (got: ${GITHUB_REF_NAME})." >&2
             exit 1
           fi
@@ -132,13 +134,6 @@ jobs:
 
           node "${GITHUB_WORKSPACE}/scripts/smoke-tspice-native.mjs" "@rybosome/${{ matrix.pkg }}"
 
-      - name: Configure npm auth
-        shell: bash
-        run: |
-          echo "//registry.npmjs.org/:_authToken=${NPM_TOKEN}" > "$HOME/.npmrc"
-        env:
-          NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
-
       - name: Publish platform package
         shell: bash
         run: |
@@ -155,7 +150,9 @@ jobs:
 
           # IMPORTANT: without a leading `./`, npm can interpret `packages/foo/bar` as a
           # GitHub repo shorthand and try to fetch over SSH.
-          npm publish "./$PKG_DIR" --access public
+          # npm 11 uses GitHub's OIDC identity for publication.
+          npm install --global --ignore-scripts npm@11.21.3
+          npm publish "./$PKG_DIR" --access public --registry=https://registry.npmjs.org
 
   publish-tspice:
     name: Publish @rybosome/tspice
@@ -167,6 +164,7 @@ jobs:
 
     permissions:
       contents: read
+      id-token: write
 
     steps:
       - name: Checkout
@@ -176,13 +174,14 @@ jobs:
         uses: ./.github/actions/setup-pnpm-node
         with:
           node-version: "22"
+          cache-pnpm: "false"
 
       - name: Set package versions from tag
         shell: bash
         run: |
           set -euo pipefail
 
-          if [[ "${GITHUB_REF_NAME}" != v* ]]; then
+          if [[ "${GITHUB_REF_TYPE}" != tag || "${GITHUB_REF_NAME}" != v* ]]; then
             echo "Release workflow must be run from a tag like vX.Y.Z (got: ${GITHUB_REF_NAME})." >&2
             exit 1
           fi
@@ -204,13 +203,6 @@ jobs:
           pnpm -w build
           pnpm -C packages/tspice run verify:dist-publish
 
-      - name: Configure npm auth
-        shell: bash
-        run: |
-          echo "//registry.npmjs.org/:_authToken=${NPM_TOKEN}" > "$HOME/.npmrc"
-        env:
-          NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
-
       - name: Publish @rybosome/tspice
         shell: bash
         run: |
@@ -227,7 +219,9 @@ jobs:
 
           # IMPORTANT: without a leading `./`, npm can interpret `packages/foo/bar` as a
           # GitHub repo shorthand and try to fetch over SSH.
-          npm publish "./$PKG_DIR" --access public
+          # npm 11 uses GitHub's OIDC identity for publication.
+          npm install --global --ignore-scripts npm@11.21.3
+          npm publish "./$PKG_DIR" --access public --registry=https://registry.npmjs.org
 
   validate-native-optional-deps:
     name: Validate native optionalDependencies (${{ matrix.runs_on }})
@@ -271,7 +265,7 @@ jobs:
         run: |
           set -euo pipefail
 
-          if [[ "${GITHUB_REF_NAME}" != v* ]]; then
+          if [[ "${GITHUB_REF_TYPE}" != tag || "${GITHUB_REF_NAME}" != v* ]]; then
             echo "Release workflow must be run from a tag like vX.Y.Z (got: ${GITHUB_REF_NAME})." >&2
             exit 1
           fi
@@ -279,13 +273,6 @@ jobs:
           VERSION="${GITHUB_REF_NAME#v}"
           node scripts/set-release-version.mjs "$VERSION"
           node scripts/verify-native-package-versions.mjs
-
-      - name: Configure npm auth
-        shell: bash
-        run: |
-          echo "//registry.npmjs.org/:_authToken=${NPM_TOKEN}" > "$HOME/.npmrc"
-        env:
-          NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
 
       - name: Wait for native package to propagate
         shell: bash
