@@ -4,7 +4,7 @@
 
 `tspice` brings CSPICE, the C implementation of NASA/JPL’s SPICE toolkit, to **TypeScript** in **Node.js** and the **browser**.
 
-SPICE reads data files called _kernels_. They describe things like where planets and spacecraft are over time, how instruments are pointed, and when leap seconds were added. `tspice` can load these kernels to calculate where planets and spacecraft are, how they’re oriented, and when events like eclipses occur. 
+SPICE reads data files called _kernels_. They describe things like where planets and spacecraft are over time, how instruments are pointed, and when leap seconds were added. `tspice` can load these kernels to calculate where planets and spacecraft are, how they’re oriented, and when events like eclipses occur.
 
 ![Earth partly in shadow in the Orrery solar system demo](docs/images/orrery-earth-lighting.png)
 
