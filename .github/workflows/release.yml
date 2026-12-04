@@ -43,6 +43,7 @@ jobs:
         with:
           node-version: ${{ matrix.node_version }}
           cache-pnpm: "false"
+          enable-uv: "true"
 
       - name: Set package versions from tag
         shell: bash
@@ -175,6 +176,7 @@ jobs:
         with:
           node-version: "22"
           cache-pnpm: "false"
+          enable-uv: "true"
 
       - name: Set package versions from tag
         shell: bash

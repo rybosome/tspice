@@ -8,6 +8,9 @@ inputs:
   cache-pnpm:
     description: Whether to cache the pnpm store.
     default: "true"
+  enable-uv:
+    description: Install uv for the SpiceyPy parity tests.
+    default: "false"
 
 outputs:
   pnpm-version:
@@ -67,3 +70,7 @@ runs:
       with:
         node-version: ${{ inputs.node-version }}
         cache: ${{ inputs.cache-pnpm == 'true' && 'pnpm' || '' }}
+
+    - name: Setup uv
+      if: ${{ inputs.enable-uv == 'true' }}
+      uses: astral-sh/setup-uv@v5
