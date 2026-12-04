@@ -26,7 +26,7 @@ try {
 
 ## Execution modes
 
-### `toSync()` (in-process, sync-ish API)
+### `toSync()` (in-process, synchronous calls)
 
 - Returns `Spice` (methods are synchronous)
 - Still async to construct: `await spiceClients.toSync(...)`
@@ -62,7 +62,8 @@ try {
 
 ### `toWebWorker()` (browser Web Worker)
 
-- Returns `SpiceAsync` running in a worker (WASM backend)
+- Returns a `SpiceWorker` client that sends asynchronous requests to a WASM backend in the worker.
+- Geometry Finder callbacks run on the calling thread and can await supported measurements on the worker.
 - Recommended for browsers so SPICE work doesn’t block the main thread
 
 See [/guide/browser](/guide/browser).

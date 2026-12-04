@@ -298,11 +298,10 @@ export const kernels = {
   },
 
   /**
-   * Zero-config, browser-friendly curated kernel catalog.
+   * Build a kernel pack from the fixed IDs hosted by Orrery for examples.
    *
-   * This is intended for quickstarts/demos and is **not recommended for
-   * production**. For production, self-host kernels (or proxy) and use
-   * `kernels.naif()`/`kernels.naif({ origin?, pathBase?, baseUrl? })` or
+   * Use `kernels.naif()` for direct NAIF downloads in Node. To use your own
+   * host, configure `kernels.naif({ origin, pathBase, baseUrl })` or
    * `kernels.custom(...)`.
    */
   tspice: (): TspiceKernelCatalog => {

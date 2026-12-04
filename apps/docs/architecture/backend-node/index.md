@@ -38,11 +38,11 @@ It also compiles in the shared C shim from `packages/backend-shim-c/` (see the `
 
 CSPICE is not treated as re-entrant.
 
-The native addon serializes _all_ CSPICE + shared-registry operations behind a single process-global mutex:
+The native addon serializes CSPICE and shared-registry operations behind a process-global recursive mutex:
 
 - `packages/backend-node/native/src/addon_common.{h,cc}` (`g_cspice_mutex`)
 
-This is why you should assume the backend is logically single-threaded even if you call it from concurrent JS tasks.
+The recursive lock lets a Geometry Finder callback make supported measurements on the same thread while other threads wait. Use separate processes for independent native CSPICE state.
 
 ## Kernel + output staging
 
@@ -62,6 +62,7 @@ In addition to local builds (`packages/backend-node/native/build/Release/tspice_
 
 - `packages/tspice-native-darwin-arm64/`
 - `packages/tspice-native-darwin-x64/`
+- `packages/tspice-native-linux-arm64-gnu/`
 - `packages/tspice-native-linux-x64-gnu/`
 
 The loader (`packages/backend-node/src/runtime/addon.ts`) chooses the addon in this order:

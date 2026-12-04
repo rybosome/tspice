@@ -2,207 +2,92 @@
 
 [![CI](https://github.com/rybosome/tspice/actions/workflows/ci.yml/badge.svg)](https://github.com/rybosome/tspice/actions/workflows/ci.yml) [![npm version](https://img.shields.io/npm/v/%40rybosome%2Ftspice)](https://www.npmjs.com/package/@rybosome/tspice) [![License](https://img.shields.io/github/license/rybosome/tspice)](LICENSE)
 
-TypeScript-first access to NASA’s SPICE geometry toolkit — in **Node.js** and the **browser** (via WebAssembly).
+Calculate where planets and spacecraft are, how they’re oriented, and when events like eclipses occur. `tspice` brings CSPICE, the C implementation of NASA/JPL’s SPICE toolkit, to **TypeScript** in **Node.js** and the **browser**.
 
-- **Docs:** https://rybosome.github.io/tspice
-- **Live demo (WebGL + WASM):** https://orrery.ryboso.me/
-- **Canonical Orrery repo:** https://github.com/rybosome/orrery
+SPICE reads data files called _kernels_. They describe things like where planets and spacecraft are over time, how instruments are pointed, and when leap seconds were added.
 
-![tspice solar system (orrery) screenshot](docs/images/orrery-earth-lighting.png)
+![Earth partly in shadow in the Orrery solar system demo](docs/images/orrery-earth-lighting.png)
 
-SPICE is a toolkit (and data format ecosystem) developed by **NAIF (NASA’s Navigation and Ancillary Information Facility)** for space-mission geometry. It computes positions, orientations, frames, and time conversions using mission-provided “kernels” (ephemerides, constants, pointing, etc.). It’s widely used across NASA and the planetary science community to make geometry calculations reproducible and shareable.
-
-`tspice` is a set of TypeScript packages that let you load SPICE kernels and execute common SPICE workflows (time conversion, ephemerides, frames, geometry) from modern JS runtimes.
-
-## Why tspice
-
-- **CSPICE** is the official NAIF toolkit, battle-tested and widely used in mission operations and research. It’s the reference implementation and the right choice if you’re working directly in C/C++/Fortran or maintaining your own bindings.
-- **SpiceyPy** is a mature, well-maintained Python wrapper around CSPICE. It’s widely adopted in the planetary science community and excellent for Python-first analysis workflows.
-- **ANISE** is a modern Rust-based reimplementation of key SPICE capabilities, focused on performance, concurrency, and a strongly typed API. It offers an alternative design philosophy and is well suited for high-performance or cloud-scale workloads.
-- **tspice** targets a different niche: **TypeScript-first**, **browser-capable**, and designed for app-style workloads (interactive visualization, UI tooling, Web Workers).
-
-If your target runtime is a browser, or your application is already TypeScript/Node and you want a first-class, typed API over CSPICE, `tspice` is designed to fill that gap.
-
-`tspice` links against CSPICE (or a CSPICE-derived build) behind a TypeScript API. If you need CSPICE directly, download it from [NAIF](https://naif.jpl.nasa.gov/naif/toolkit_C.html).
-
-## Installation & requirements
-
-- **Node.js:** 20+ (tested on **Node 20** and **Node 22**).
-- **Module format:** `@rybosome/tspice` is **ESM-only**.
-- **Native packages:** macOS arm64 and x64, and Linux x64 with glibc. See the [backend and platform matrix](apps/docs/guide/getting-started.md#backend-and-platform-matrix) for validation details.
-- **Browsers (WASM backend):** a modern browser with WebAssembly, plus a bundler/dev server that can serve `.wasm` assets (you may need to provide an explicit `wasmUrl` depending on your tooling).
-- **Kernel hosting / CORS:** browsers can only fetch kernels from a CORS-enabled origin; NAIF’s kernel servers typically don’t set CORS headers, so for production you’ll need to self-host kernels (or proxy them).
-
-## Mental model
-
-SPICE is stateful: loading kernels changes the kernel pool that later operations read. Node backend objects in the same process share native CSPICE state. Each WASM module instance owns its state. Use separate processes for independent native workloads and separate WASM instances/workers for independent portable workloads.
+_Orrery uses `tspice` to calculate the geometry for this view of Earth._ [Live demo](https://orrery.ryboso.me/) · [Demo source](https://github.com/rybosome/orrery)
 
 ## Quickstart
 
-### Installation
+How far was Earth from the Sun at noon UTC on January 1, 2000? The same code runs in Node.js and in a browser app using the precompiled WebAssembly (WASM) backend.
 
-```bash
-pnpm add @rybosome/tspice
-# or: npm i @rybosome/tspice
+```sh
+npm install @rybosome/tspice
+# or: pnpm add @rybosome/tspice
 ```
 
-### Browser (WASM backend)
+The package is ESM-only. With Node.js 20 or newer, save the example as `earth-sun.mjs` and run `node earth-sun.mjs`.
 
 ```ts
 import { kernels, spiceClients } from "@rybosome/tspice";
 
-async function main() {
-  // A small, CORS-enabled catalog hosted for quickstart/testing.
-  // Not suitable for production.
-  const kernelPack = kernels.tspice().pick(
-    "lsk/naif0012.tls",
-    "pck/pck00011.tpc",
-    "spk/planets/de432s.bsp",
-  );
+const pack = kernels.tspice().pick(
+  "lsk/naif0012.tls", // Leap seconds for time conversion
+  "spk/planets/de432s.bsp", // Positions of solar system bodies over time
+);
 
-  // Build the client and load the given kernels
-  const { spice, dispose } = await spiceClients
-    .withKernels(kernelPack)
-    .toAsync({ backend: "wasm" });
+const { spice, dispose } = await spiceClients
+  .withKernels(pack)
+  .toAsync({ backend: "wasm" });
 
-  try {
-    const et = await spice.kit.utcToEt("2000 JAN 01 12:00:00");
-    const state = await spice.kit.getState({ target: "EARTH", observer: "SUN", at: et });
-    console.log(state.position, state.velocity);
-  } finally {
-    await dispose();
-  }
+try {
+  // Ephemeris time is SPICE's time coordinate, in seconds past J2000.
+  const at = await spice.kit.utcToEt("2000 JAN 01 12:00:00 UTC");
+  const earth = await spice.kit.getState({ target: "EARTH", observer: "SUN", at });
+  const distanceKm = Math.round(Math.hypot(...earth.position));
+  console.log(`${distanceKm} km`); // 147103726 km
+} finally {
+  await dispose();
 }
-
-main().catch(console.error);
 ```
 
-In a production application, it is recommended to host kernels yourself or enable a proxy.
+`getState()` defaults to the J2000 reference frame and returns the geometric state with no aberration correction. Its position is in kilometers and its velocity is in kilometers per second.
 
-The `kernels.naif()` catalog can be configured to point at your hosted entries, or you can load bespoke kernels.
+The `kernels.tspice()` catalog points to demo kernels served by Orrery, the visualization above. In production, serve kernels from your app or a host you control. If the kernel host is on a different origin from your app, configure it to allow cross-origin requests (CORS). See the [kernel loading and hosting guide](https://rybosome.github.io/tspice/guide/kernels).
 
-```ts
-import { kernels } from "@rybosome/tspice";
+## From TypeScript helpers to CSPICE routines
 
-// Hosting a mirror of NAIF's catalog at https://your-app.example/kernels/naif
-const naifKernels = kernels
-  .naif({
-    origin: "https://your-app.example/kernels/naif/",
-    pathBase: "naif/",
-  })
-  .pick(
-    "lsk/naif0012.tls",
-    "pck/pck00011.tpc",
-    "spk/planets/de432s.bsp",
-  );
-
-// Hosting a custom catalog at https://your-app.example/kernels/custom
-const customKernels = kernels
-  .custom({
-    origin: "https://your-app.example/kernels/custom/",
-    pathBase: "custom/",
-  })
-  .pick("planets/my_custom_kernel.bsp");
-```
-
-### Node
+`spice.kit` offers TypeScript helpers such as `getState()`, which wraps `spkezr` and gives the position and velocity their own fields. Use `spice.raw` for CSPICE-style calls with explicit parameters. Here’s the corresponding raw call to try inside the same `try` block.
 
 ```ts
-import { kernels, spiceClients } from "@rybosome/tspice";
-
-async function main() {
-  // We can download kernels directly from NAIF servers in Node.
-  const kernelPack = kernels.naif()
-    .pick(
-      "lsk/naif0012.tls",
-      "pck/pck00011.tpc",
-      "spk/planets/de432s.bsp",
-    );
-
-  // Use the builder to create a synchronous, caching client.
-  // `dispose()` is still async and should be awaited.
-  const { spice, dispose } = await spiceClients
-    .caching({ maxEntries: 10_000, ttlMs: null })
-    .withKernels(kernelPack)
-    .toSync({ backend: "node" });
-
-  try {
-    const et = spice.kit.utcToEt("2000 JAN 01 12:00:00");
-    const state = spice.kit.getState({ target: "EARTH", observer: "SUN", at: et });
-    console.log(state.position, state.velocity);
-  } finally {
-    await dispose();
-  }
-}
-
-main().catch(console.error);
+const { state, lt } = await spice.raw.spkezr("EARTH", at, "J2000", "NONE", "SUN");
+// state = [x, y, z, vx, vy, vz]
+// lt is the one-way light time in seconds.
 ```
 
 ## Coverage
 
-The current source implements all **649 eligible inventory entries** on Node native and WASM. These include 648 routines from the CSPICE index and the tspice alias `dlacls` for `dascls_c`. The inventory excludes `ftncls_c` (Fortran-unit I/O) and `getcml_c` and `prompt_c` (interactive I/O).
+The raw API exposes **648 of the 651 routines in NAIF’s CSPICE index** on both the native Node.js and WebAssembly backends. The three exclusions handle Fortran-unit or interactive console I/O. See the [CSPICE function inventory](docs/cspice-function-inventory.md).
 
-The live SpiceyPy suite registers **4,885 workflows** covering specific inputs, outputs, errors, and state changes. The native-required CI lanes execute all of them on both backends, for 9,770 comparisons per lane. Wrapper behavior can differ from a direct CSPICE call. For example, on WASM `kxtrct` uses the shared JavaScript implementation.
+In CI, we run **4,885 test scenarios** on both backends and compare their results and error behavior with SpiceyPy, a Python wrapper for CSPICE. See the [parity test suite](packages/py-parity-checking/README.md).
 
-- **Detailed function inventory:** [`docs/cspice-function-inventory.md`](docs/cspice-function-inventory.md)
-- **Backend and scenario evidence:** [generated coverage ledger](docs/coverage-ledger.md), with [machine-readable routine records](data/coverage-ledger.json). This distinguishes contract presence, backend routes, registered scenarios, and known fallbacks. GitHub Actions records live parity results.
+## Where tspice fits
 
-## API Stability
+- **CSPICE** is the C implementation of SPICE from NASA’s Navigation and Ancillary Information Facility (NAIF). It powers `tspice`’s native and WebAssembly backends. [NAIF C Toolkit](https://naif.jpl.nasa.gov/naif/toolkit_C.html)
+- **SpiceyPy** provides Python bindings to CSPICE for scripts, notebooks, and analysis workflows. [SpiceyPy documentation](https://spiceypy.readthedocs.io/en/main/)
+- **ANISE** implements space-geometry calculations independently in Rust and provides Python bindings. [ANISE project](https://github.com/nyx-space/anise)
 
-`tspice` exposes a stable backend contract that models the CSPICE routine surface. That contract is designed to evolve conservatively as additional CSPICE functions are implemented.
+`tspice` is for projects that want that geometry in a TypeScript or JavaScript application, from Node.js data processing to browser visualizations like Orrery.
 
-`tspice` follows SemVer. As a pre-1.0.0 project, **minor versions may introduce breaking changes**. Within a given minor line (e.g. `0.1.x`), patch releases are guaranteed not to break the public API.
+## Choosing a runtime
 
-Because CSPICE itself is a mature and stable toolkit, long-term API churn in `tspice` is expected to be low.
+- **Browser.** The quickstart runs SPICE on the calling thread. Use `.toWebWorker()` in place of `.toAsync({ backend: "wasm" })` to keep expensive calls off the UI thread. Serve the `.wasm` asset with your app and pass its absolute URL as `wasmUrl` if your bundler can’t resolve it automatically. See the [browser and Web Worker guide](https://rybosome.github.io/tspice/guide/browser).
+- **Node.js.** Use `.toSync({ backend: "node" })` for synchronous SPICE calls after async setup. The native backend can load kernels directly from disk with `spice.kit.loadKernel(path)`. See the [Node.js guide](https://rybosome.github.io/tspice/guide/node).
 
-## Validation
+Prebuilt native addons target macOS and glibc Linux on arm64 and x64. Use WASM on platforms without a compatible addon. See the [platform matrix](https://rybosome.github.io/tspice/guide/getting-started#backend-and-platform-matrix).
 
-In addition to typical unit testing, `tspice` runs **parity tests** with **CSPICE as the reference**, and also checks that the Node and WASM backends stay consistent for the same kernels and inputs. `tspice` preserves CSPICE double-precision semantics; numeric comparisons are verified against CSPICE with defined tolerances.
+**Kernel state.** Loading a kernel changes the data available to later calls. Native clients in the same Node.js process share those loaded kernels. Use separate processes to isolate native workloads. Each WASM instance has its own kernel state.
 
-- **CSPICE reference parity:** the fixed-case SpiceyPy oracle harness (`packages/py-parity-checking`) executes matching workflows against `tspice`, comparing normalized outputs against live CSPICE-backed SpiceyPy behavior.
-- **Method-level contract coverage:** the backend contract is documented method-by-method against CSPICE in [`docs/spicebackend-cspice-mapping.md`](docs/spicebackend-cspice-mapping.md).
-- **Unit and integration tests:** package suites cover public API behavior, error handling, resource lifecycles, and worker transport.
+## Next steps
 
-## Architecture
-
-1. **`@rybosome/tspice` (facade)** — the user-facing entrypoint (`packages/tspice/`).
-2. **`SpiceBackend` (contract)** — the shared TypeScript interface all backends implement (`packages/backend-contract/`).
-3. **Backend implementations** — concrete runtimes that satisfy the contract:
-   - Node native addon: `packages/backend-node/`
-   - WASM (Emscripten): `packages/backend-wasm/`
-4. **`backend-shim-c` (shared C shim)** — a shared C integration layer reused by both backends (`packages/backend-shim-c/`).
-5. **CSPICE** — the NAIF toolkit, linked into the native addon or compiled into the `.wasm`.
-
-```mermaid
-flowchart TD
-  Facade["@rybosome/tspice (facade)"] --> Contract["SpiceBackend (contract)"]
-  Contract --> Node["backend-node (native addon)"]
-  Contract --> Wasm["backend-wasm (Emscripten)"]
-  Node --> Shim["backend-shim-c (shared C shim)"]
-  Wasm --> Shim
-  Shim --> CSPICE["CSPICE (NAIF toolkit)"]
-```
-
-## Backend comparison (Node native vs WASM)
-
-|                         | Node native (`backend: "node"`)                                                                                 | WASM (`backend: "wasm"`)                                                                                        |
-| ----------------------- | --------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------- |
-| Runs in                 | Node.js only                                                                                                    | Browsers + Node.js                                                                                              |
-| Artifact                | Native addon (`.node`)                                                                                          | Prebuilt WebAssembly (`.wasm`) + JS glue                                                                        |
-| Best for                | Node services, local kernel archives, potential performance wins                                                | Browsers, Web Workers, portability                                                                              |
-| Kernel I/O shape        | OS filesystem paths (plus optional byte staging)                                                                | Byte-backed loads into a virtual filesystem                                                                     |
-| Operational constraints | Requires a compatible platform addon; CSPICE state is shared within the process and native calls are serialized | Needs the `.wasm` asset to be served/bundled correctly (often via bundler asset handling or explicit `wasmUrl`) |
-
-## Roadmap (high-level)
-
-- Expand parity test coverage (Node ↔ WASM) with more fixtures and scenarios.
-- Performance measurement and improvement
-- Additional `kit` functions and client functionality - e.g. batching
-
-## Contributing
-
-See [`CONTRIBUTING.md`](CONTRIBUTING.md).
+- [Read the documentation](https://rybosome.github.io/tspice/)
+- [Build a browser ephemeris with a Web Worker](https://rybosome.github.io/tspice/examples/browser-ephemeris)
+- [Upgrade from 0.0.8 to 0.1.0](https://rybosome.github.io/tspice/guide/upgrading)
+- [Explore the architecture](https://rybosome.github.io/tspice/architecture/) or [contribute to tspice](CONTRIBUTING.md)
 
 ## License
 
-MIT — see [`LICENSE`](LICENSE).
+`tspice` is [MIT licensed](LICENSE). Its backend packages include components derived from NAIF’s CSPICE toolkit, subject to NAIF’s rules. See the [CSPICE disclosure](docs/cspice-naif-disclosure.md) and [third-party notices](THIRD_PARTY_NOTICES.md).

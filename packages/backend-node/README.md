@@ -12,9 +12,7 @@ This backend uses CSPICE-derived components via the native addon built under `na
 
 ## Purpose / Why this exists
 
-This package is the “native” backend implementation that `@rybosome/tspice` uses when you select `spiceClients.toSync({ backend: "node" })` (or `toAsync`). It’s where we expect the real SPICE bindings to live.
-
-Right now the addon is a stub that only implements `spiceVersion()`.
+This package implements the native backend used by `spiceClients.toSync({ backend: "node" })` and `toAsync({ backend: "node" })`. Its Node-API addon links CSPICE and the shared C shim. Native clients in a process share CSPICE state and serialize calls.
 
 ## How it fits into `tspice`
 
@@ -37,7 +35,7 @@ import { spiceClients } from "@rybosome/tspice";
 async function main() {
   const { spice, dispose } = await spiceClients.toSync({ backend: "node" });
   try {
-    console.log(spice.raw.spiceVersion());
+    console.log(spice.raw.tkvrsn("TOOLKIT"));
   } finally {
     await dispose();
   }
@@ -52,12 +50,12 @@ main().catch(console.error);
 import { createNodeBackend } from "@rybosome/tspice-backend-node";
 
 const backend = createNodeBackend();
-console.log(backend.spiceVersion());
+console.log(backend.raw.tkvrsn("TOOLKIT"));
 ```
 
 ## API surface
 
-- `createNodeBackend(): SpiceBackend` (returns an object with methods like `spiceVersion(): string`)
+- `createNodeBackend(): SpiceBackend` exposes CSPICE-shaped methods under `backend.raw`.
 - `spiceVersion(): string` (exported convenience wrapper around the loaded native addon)
 
 ## Requirements (contributors)
@@ -71,13 +69,13 @@ Building the native addon requires a working `node-gyp` toolchain.
 
 ### Building the native addon
 
-This will fetch pinned CSPICE into the repo-local cache automatically (unless `TSPICE_CSPICE_DIR` is set).
+This fetches pinned CSPICE into the repo-local cache on macOS arm64, macOS x64, and Linux x64. For Linux arm64, use the [Nix source build instructions](../../docs/development-setup.md#linux-arm64-source-build) and supply `TSPICE_CSPICE_DIR`.
 
 ```bash
 pnpm --filter @rybosome/tspice-backend-node run build:native
 ```
 
-### Building everything in this package (native + TS)
+### Building the TypeScript adapter
 
 ```bash
 pnpm --filter @rybosome/tspice-backend-node run build
@@ -105,11 +103,9 @@ If you set `TSPICE_CSPICE_DIR`, native builds will use CSPICE from that path ins
 
 ### `TSPICE_BACKEND_NODE_BINDING_PATH`
 
-By default, this package tries to load the addon from:
-
-- `packages/backend-node/native/build/Release/tspice_backend_node.node`
-
-If you set `TSPICE_BACKEND_NODE_BINDING_PATH`, that overrides the `.node` file location.
+The loader tries an explicit `TSPICE_BACKEND_NODE_BINDING_PATH`, then a matching
+`@rybosome/tspice-native-*` package, then the workspace build under
+`packages/backend-node/native/build/Release/`.
 
 - If the value is an absolute path, it will be used as-is.
 - If the value is relative, it’s resolved relative to this package root (the directory containing `packages/backend-node/package.json`).
@@ -163,10 +159,6 @@ pnpm --filter @rybosome/tspice-backend-node run build:native
 
 - Native build definition: `native/binding.gyp`
 - Native addon entrypoint: `native/src/addon.cc`
-- Loader + error handling: `src/native.ts`
+- Native addon resolution: `src/runtime/addon.ts`
 
 Note: the addon configures CSPICE error handling globally (e.g. sets the error action to `RETURN` so errors can be surfaced as JS exceptions).
-
-## Versioning
-
-This backend is under active development. Expect changes to the addon build, layout, and exported surface as real bindings are implemented.

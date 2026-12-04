@@ -32,9 +32,9 @@ If you’re looking to use `tspice` as a library, install the main supported pac
 import { createFakeBackend } from "@rybosome/tspice-backend-fake";
 
 const backend = createFakeBackend();
-console.log(backend.spiceVersion());
+console.log(backend.kit.spiceVersion());
 
-const moonFromEarth = backend.spkpos("MOON", 123.456, "J2000", "NONE", "EARTH");
+const moonFromEarth = backend.raw.spkpos("MOON", 123.456, "J2000", "NONE", "EARTH");
 console.log(moonFromEarth.pos);
 ```
 

@@ -36,11 +36,11 @@ CI runs JS and native lanes on Linux/macOS with Node 20/22, plus packed-install 
 - Native builds use the pinned archive in [`scripts/cspice.manifest.json`](../scripts/cspice.manifest.json), or a compatible installation supplied through `TSPICE_CSPICE_DIR`.
 - `pnpm run stage:native-platform` copies a local addon into its matching platform wrapper package for packaging checks.
 - Ordinary JS work uses the checked-in WASM artifact. `node scripts/build-backend-wasm.mjs` regenerates it using Emscripten and the shared C shim; it stages downloaded and patched CSPICE source under ignored `.cache/` paths.
-- The Linux ARM64 source-build path is defined by [`flake.nix`](../flake.nix). On an AArch64 Linux builder, `nix build .#cspice-linux-arm64` produces the CSPICE `include/` and `lib/` tree. The development shell is `nix develop .#devShells.aarch64-linux.default`. Linux ARM64 is not currently a published native package target.
+- For the Nix-backed CSPICE build and native parity commands, see [Linux arm64 source build](./development-setup.md#linux-arm64-source-build).
 
 ## Generated docs and coverage planning
 
-The [routine inventory](./cspice-function-inventory.md) is generated from the canonical JSON and backend contract. Use it to select current planned routines, then use the [mapping](./spicebackend-cspice-mapping.md) and [reset plan](./project-reset-and-coverage-plan.md) to assess backend semantics and parity requirements.
+The [routine inventory](./cspice-function-inventory.md) lists the contract surface and exclusions. The [mapping](./spicebackend-cspice-mapping.md) describes backend behavior, and the [coverage ledger](./coverage-ledger.md) records backend routes and registered parity cases.
 
 `pnpm docs:api` generates API reference pages, `pnpm docs:build` builds the VitePress site, and `pnpm generate:llm` regenerates LLM artifacts from their owning source inputs. The [script catalog](../scripts/README.md) lists each generator's inputs and outputs.
 

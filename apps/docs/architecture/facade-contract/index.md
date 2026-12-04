@@ -12,7 +12,7 @@ This page focuses on how the facade selects/creates a backend, and how the contr
 
 Source: `packages/tspice/src/backend.ts`
 
-`createBackend()` forces callers (even JS callers) to pick a backend explicitly:
+The public `spiceClients` builder defaults to WASM. It passes the selected backend to the internal `createBackend()` function:
 
 - `{ backend: "node" }` → load `@rybosome/tspice-backend-node`
 - `{ backend: "wasm", wasmUrl?: string | URL }` → load `@rybosome/tspice-backend-wasm`
@@ -36,7 +36,7 @@ Source: `packages/tspice/src/spice.ts`
 
 It then returns:
 
-- `raw`: a `SpiceBackend` proxy around the backend instance
+- `raw`: a proxy around `backend.raw`, with the backend's `kind` discriminator
 - `kit`: a thin, higher-level convenience layer built on top of `raw`
 
 ### Why `raw` is a Proxy
@@ -59,7 +59,7 @@ Because `kclear()` resets the CSPICE kernel pool globally, `createSpice()` also 
 
 Source: `packages/backend-contract/src/index.ts`
 
-`SpiceBackend` is built by _composing_ a set of small “domain” interfaces:
+`SpiceBackend.raw` implements `SpiceRawBackend`, which composes domain interfaces:
 
 - `TimeApi`
 - `KernelsApi`

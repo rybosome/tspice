@@ -4,11 +4,11 @@
 
 Shared TypeScript types that define the low-level **CSPICE-like** contract implemented by backend runtimes (native addon, WASM, etc.).
 
-> This package intentionally exports **no runtime values** (types only). Always `import type` from it.
+Most exports are TypeScript types. The package also exports the runtime constants `SPICE_INT32_MIN` and `SPICE_INT32_MAX`.
 
 ## What’s in this package
 
-- `SpiceBackend`: the raw CSPICE-like function surface (`furnsh`, `kclear`, `pxform`, `spkezr`, ...)
+- `SpiceBackend`: the composed backend interface. `backend.raw` exposes CSPICE-shaped methods such as `furnsh`, `kclear`, `pxform`, and `spkezr`.
 - Supporting types used by that surface (for example `KernelSource`, `KernelKind`, `AbCorr`, matrix/vector shapes, etc.)
 
 Notably, this contract intentionally keeps backend/runtime details minimal. It includes a
@@ -43,14 +43,14 @@ import fs from "node:fs/promises";
 import type { SpiceBackend } from "@rybosome/tspice-backend-contract";
 
 export async function acceptsBackend(backend: SpiceBackend) {
-  backend.kclear();
+  backend.raw.kclear();
   // Prefer byte-backed kernel loading for backend portability.
   const bytes = await fs.readFile("/path/to/kernel.tm");
-  backend.furnsh({ path: "kernel.tm", bytes });
+  backend.raw.furnsh({ path: "kernel.tm", bytes });
 
   // When unloading byte-backed kernels, pass the same `path` you used above.
-  backend.unload("kernel.tm");
-  return backend.tkvrsn("TOOLKIT");
+  backend.raw.unload("kernel.tm");
+  return backend.raw.tkvrsn("TOOLKIT");
 }
 ```
 
@@ -59,7 +59,7 @@ In browser/worker environments, you can fetch kernel bytes instead:
 ```ts
 const res = await fetch("https://example.com/kernel.tm");
 const bytes = new Uint8Array(await res.arrayBuffer());
-backend.furnsh({ path: "kernel.tm", bytes });
+backend.raw.furnsh({ path: "kernel.tm", bytes });
 ```
 
 ### `furnsh(string)` is backend-dependent

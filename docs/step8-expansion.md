@@ -1,5 +1,9 @@
 # Step 8 expansion queue
 
+Step 8 landed through [PR #791](https://github.com/rybosome/tspice/pull/791).
+The entries below record its planning and delivery history. For current
+implementation and parity registrations, see the [coverage ledger](coverage-ledger.md).
+
 The [maintained queue](../data/expansion-queue.json) assigns every eligible routine
 absent from main at `73f3fec8788ed926351f891b459ac75d434f6446` to exactly one bounded
 implementation batch. That commit merged [Step 7 PR #706](https://github.com/rybosome/tspice/pull/706).

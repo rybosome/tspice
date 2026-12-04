@@ -6,13 +6,22 @@ Reset the project’s planning surface, restore confidence in the developer and 
 
 This is the working plan for the reset and subsequent coverage work. Phase 0 was completed on 2026-11-02: after harvesting the live backlog and PR feedback, all 42 open issues and 5 open PRs were closed without merging, and the repository’s open issue and PR lists were verified empty. The setup and inventory checkpoint below records subsequent work.
 
+## Status after Step 9
+
+Step 8 landed through [PR #791](https://github.com/rybosome/tspice/pull/791), and
+[PR #794](https://github.com/rybosome/tspice/pull/794) closed the inventory and
+support documentation work. The [coverage ledger](coverage-ledger.md) lists
+649 implemented entries and 4,885 registered parity workflows. The
+[platform matrix](../apps/docs/guide/getting-started.md#backend-and-platform-matrix)
+shows the available native packages and their validation scope.
+
 ## Execution checkpoint — 2026-11-02
 
 Steps 1 and 2 have completed their first implementation/audit pass. Step 1 now has a tiered setup guide and read-only prerequisite profiles; the required JS and native lanes passed locally. Step 2 records the package, workflow, script, fixture, and generated-artifact inventory. The audit recommends removing the isolated `perf-analysis` scaffold in a follow-up after confirming there is no private use. It also records unresolved gates, doc drift, setup quirks, and the native SDK mismatch. No CSPICE API expansion or broad package cleanup has started.
 
 Step 6 has a concrete CI finding to carry forward: CI sets `TSPICE_EXPECT_NATIVE=true`, but root `turbo.json` uses strict environment filtering and omits that variable from `globalEnv`. The native-presence sanity test is therefore skipped inside Turbo. The small configuration fix and proof that the assertion runs can proceed alongside steps 3–5; the broader lane audit in step 6 retains its other prerequisites.
 
-## Current baseline
+## Initial baseline
 
 Snapshot reviewed 2026-11-02:
 

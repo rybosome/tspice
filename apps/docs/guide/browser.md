@@ -11,7 +11,7 @@ You have two main options:
 
 ## Recommended: `toWebWorker()`
 
-`toWebWorker()` returns the async client type (`SpiceAsync`) but moves the backend into a worker so heavy SPICE calls don’t block rendering.
+`toWebWorker()` returns a `SpiceWorker` client. It runs SPICE calls in the worker so expensive computations can run while the page renders.
 
 ```ts
 import { kernels, spiceClients } from "@rybosome/tspice";
@@ -44,13 +44,13 @@ By default, `toWebWorker()` uses an **inline blob worker**. The worker still nee
 
 Most bundlers handle this automatically.
 
-If your deployment moves the WASM asset, pass `wasmUrl`:
+If your deployment moves the WASM asset, pass its absolute URL in `wasmUrl` so the inline worker can fetch it.
 
 ```ts
 import { spiceClients } from "@rybosome/tspice";
 
 const { spice, dispose } = await spiceClients.toWebWorker({
-  wasmUrl: "/assets/tspice_backend_wasm.wasm",
+  wasmUrl: new URL("/assets/tspice_backend_wasm.wasm", window.location.origin),
 });
 
 try {

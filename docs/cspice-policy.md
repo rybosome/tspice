@@ -73,7 +73,7 @@ NAIF distributes SPICE worldwide and describes the toolkit as publicly available
 
 This section is not legal advice. It documents the project’s release review process to reduce the risk of accidentally shipping controlled content.
 
-This repo does not currently distribute any kernels, datasets, or other bundled data files. Before publishing a release, maintainers should confirm:
+The repository contains documented [parity fixtures](../packages/py-parity-checking/fixtures/README.md) and integration fixtures under `packages/tspice/test/fixtures/kernels/`. The npm release excludes these test datasets. Before publishing a release, maintainers should confirm:
 
 - The release does not add non-CSPICE datasets, kernels, or other bundled data files.
 - The release does not introduce domain-specific “controlled content” beyond the CSPICE-derived backend artifacts described elsewhere in this policy.

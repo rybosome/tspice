@@ -7,7 +7,7 @@ VitePress documentation site for `tspice`.
 From the repo root:
 
 - Dev server: `pnpm --filter @rybosome/docs dev`
-- Production build: `pnpm --filter @rybosome/docs build`
+- Production build with generated API reference: `pnpm docs:build`
 - Preview build output: `pnpm --filter @rybosome/docs preview`
 
 > Note: the VitePress `base` is environment-aware (see `.vitepress/config.mts`).

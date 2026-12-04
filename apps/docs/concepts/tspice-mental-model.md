@@ -6,9 +6,9 @@ This page is the “shape of the world” for tspice: what runs where, what’s 
 
 `tspice` is a TypeScript facade over SPICE (CSPICE), with multiple interchangeable backends:
 
-- **Node/native addon** backend (fast, sync-ish)
-- **WASM** backend (browser-friendly; async)
-- **Web Worker** wrapper (WASM in a worker; async)
+- **Node native addon** for Node.js and local filesystem access.
+- **WASM** for portable execution in Node.js and browsers.
+- **Web Worker client** for asynchronous calls to a WASM backend on a separate browser thread.
 
 All backends expose the same two API layers:
 
@@ -56,12 +56,12 @@ const { state: rawState, lt } = await spice.raw.spkezr("EARTH", et2, "J2000", "N
 ### Error handling (`throw`, SPICE messages, and `reset()`)
 
 - On SPICE failures, tspice surfaces a **thrown JS error**.
-- Backends configure CSPICE to **return control** instead of aborting (`ERRACT = RETURN`) and to **not print** directly (`ERRPRT = NONE`).
+- The default CSPICE error action is `RETURN`, with diagnostic printing disabled. `raw.erract` lets callers select an error action for advanced workflows.
 - When a SPICE failure happens, tspice captures the SPICE error message(s) and **automatically calls SPICE `reset()`** before throwing.
 
 In practice: after catching an exception, you can usually keep making SPICE calls without doing anything special.
 
-Many thrown errors also include structured fields (when available):
+Backend errors can include structured fields. A `SpiceError` from the facade can carry the backend error in its `cause`:
 
 - `spiceShort`
 - `spiceLong`
@@ -87,7 +87,7 @@ Kernel loading is where environment differences matter most:
 
 - **Node/native backend:** `raw.furnsh("/abs/or/relative/path")` reads from the OS filesystem.
 - **Browser/WASM backend:** you typically load **bytes** into a virtual filesystem path (often under `/kernels/...`).
-  - Use `spiceClients.withKernels(pack)` for the common case (build `pack` via `kernels.custom(...)` / `kernels.naif()` / `kernels.tspice()`).
+  - Use `spiceClients.withKernels(pack)` for the common case (build `pack` via `kernels.custom(...)` or `kernels.naif(...)`).
   - Or call `kit.loadKernel({ path, bytes })` if you already have the bytes.
 
 ### Conventions you should assume everywhere
