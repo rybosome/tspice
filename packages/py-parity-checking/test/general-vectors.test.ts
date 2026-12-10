@@ -95,104 +95,110 @@ describe("raw general vectors", () => {
   for (const backend of ["wasm", "node"] as const) {
     const testBackend =
       backend === "node" ? it.runIf(nodeBackendAvailable) : it;
-    testBackend(
-      `${backend}: observes every dimension-zero output through independent actual C calls`,
-      async () => {
+    testBackend.each(names)(
+      `${backend}: observes the dimension-zero %s output through an independent actual C call`,
+      async (name) => {
         const { spice, dispose } = await spiceClients.toSync({ backend });
         try {
-          for (const name of names) {
-            const c = caseFor(`${name}-dimension-zero`);
-            const oracle = await runCaseInSidecar(c, fixturesRoot),
-              actual = runCaseInTspice(spice, c, fixturesRoot);
-            if (!oracle.ok) throw new Error(oracle.error.message);
-            if (!actual.ok) throw new Error(actual.error.message);
-            expect(actual.outputs).toEqual(oracle.outputs);
-            expect(actual.outputs).toHaveLength(1);
-            const value = actual.outputs[0]?.value;
-            const expected =
-              name === "vzerog"
-                ? false
-                : name === "unormg"
-                  ? { unit: [], norm: 0 }
-                  : ["vdistg", "vdotg", "vnormg", "vrelg", "vsepg"].includes(
-                        name,
-                      )
-                    ? 0
-                    : [];
-            expect(value).toEqual(expected);
-            expect(spice.raw.failed()).toBe(false);
+          const c = caseFor(`${name}-dimension-zero`);
+          const oracle = await runCaseInSidecar(c, fixturesRoot),
+            actual = runCaseInTspice(spice, c, fixturesRoot);
+          if (!oracle.ok) throw new Error(oracle.error.message);
+          if (!actual.ok) throw new Error(actual.error.message);
+          expect(actual.outputs).toEqual(oracle.outputs);
+          expect(actual.outputs).toHaveLength(1);
+          const value = actual.outputs[0]?.value;
+          const expected =
+            name === "vzerog"
+              ? false
+              : name === "unormg"
+                ? { unit: [], norm: 0 }
+                : ["vdistg", "vdotg", "vnormg", "vrelg", "vsepg"].includes(name)
+                  ? 0
+                  : [];
+          expect(value).toEqual(expected);
+          expect(spice.raw.failed()).toBe(false);
+        } finally {
+          await dispose();
+        }
+      },
+      20_000,
+    );
+
+    testBackend.each(names.filter((name) => name !== "vzerog"))(
+      `${backend}: compares tiny and large %s outputs component by component after scaling`,
+      async (name) => {
+        const { spice, dispose } = await spiceClients.toSync({ backend });
+        try {
+          const c = caseFor(`${name}-scaled-magnitudes`);
+          const oracle = await runCaseInSidecar(c, fixturesRoot),
+            actual = runCaseInTspice(spice, c, fixturesRoot);
+          if (!oracle.ok) throw new Error(oracle.error.message);
+          if (!actual.ok) throw new Error(actual.error.message);
+          expect(actual.outputs).toHaveLength(2);
+          expect(oracle.outputs).toHaveLength(2);
+          for (let i = 0; i < 2; i++) {
+            const left = actual.outputs[i],
+              right = oracle.outputs[i];
+            if (!left || !right || left.op !== right.op)
+              throw new Error("Missing scaled general-vector observation");
+            const scale =
+              name === "vdotg"
+                ? i === 0
+                  ? 1e-200
+                  : 1e200
+                : ["vhatg", "vrelg", "vsepg"].includes(name)
+                  ? 1
+                  : i === 0
+                    ? 1e-100
+                    : 1e100;
+            if (left.op === "coords-vectors.unormg" && right.op === left.op) {
+              vectorClose(left.value.unit, right.value.unit);
+              expect(right.value.unit).toHaveLength(4);
+              expect(right.value.norm * scale).toBeCloseTo(13, 12);
+              expect(left.value.norm * scale).toBeCloseTo(
+                right.value.norm * scale,
+                12,
+              );
+            } else if (
+              Array.isArray(left.value) &&
+              Array.isArray(right.value)
+            ) {
+              const a: unknown[] = left.value,
+                b: unknown[] = right.value;
+              if (
+                !a.every((value) => typeof value === "number") ||
+                !b.every((value) => typeof value === "number")
+              )
+                throw new Error("Expected numeric vector");
+              vectorClose(
+                a.map((value) => value * scale),
+                b.map((value) => value * scale),
+              );
+              expect(b).toHaveLength(4);
+              expect(b.some((value) => Math.abs(value * scale) > 0.1)).toBe(
+                true,
+              );
+            } else if (
+              typeof left.value === "number" &&
+              typeof right.value === "number"
+            ) {
+              expect(Math.abs(right.value * scale)).toBeGreaterThan(0.1);
+              expect(left.value * scale).toBeCloseTo(right.value * scale, 12);
+            } else throw new Error("Unexpected general-vector result shape");
           }
         } finally {
           await dispose();
         }
       },
-      40_000,
+      20_000,
     );
 
     testBackend(
-      `${backend}: compares tiny and large outputs component by component after scaling`,
+      `${backend}: compares the small relative difference of nearby large vectors`,
       async () => {
         const { spice, dispose } = await spiceClients.toSync({ backend });
         try {
-          for (const name of names.filter((name) => name !== "vzerog")) {
-            const c = caseFor(`${name}-scaled-magnitudes`);
-            const oracle = await runCaseInSidecar(c, fixturesRoot),
-              actual = runCaseInTspice(spice, c, fixturesRoot);
-            if (!oracle.ok) throw new Error(oracle.error.message);
-            if (!actual.ok) throw new Error(actual.error.message);
-            expect(actual.outputs).toHaveLength(2);
-            expect(oracle.outputs).toHaveLength(2);
-            for (let i = 0; i < 2; i++) {
-              const left = actual.outputs[i],
-                right = oracle.outputs[i];
-              if (!left || !right || left.op !== right.op)
-                throw new Error("Missing scaled general-vector observation");
-              const scale =
-                name === "vdotg"
-                  ? i === 0
-                    ? 1e-200
-                    : 1e200
-                  : ["vhatg", "vrelg", "vsepg"].includes(name)
-                    ? 1
-                    : i === 0
-                      ? 1e-100
-                      : 1e100;
-              if (left.op === "coords-vectors.unormg" && right.op === left.op) {
-                vectorClose(left.value.unit, right.value.unit);
-                expect(right.value.unit).toHaveLength(4);
-                expect(right.value.norm * scale).toBeCloseTo(13, 12);
-                expect(left.value.norm * scale).toBeCloseTo(
-                  right.value.norm * scale,
-                  12,
-                );
-              } else if (
-                Array.isArray(left.value) &&
-                Array.isArray(right.value)
-              ) {
-                const a: unknown[] = left.value,
-                  b: unknown[] = right.value;
-                if (
-                  !a.every((value) => typeof value === "number") ||
-                  !b.every((value) => typeof value === "number")
-                )
-                  throw new Error("Expected numeric vector");
-                vectorClose(
-                  a.map((value) => value * scale),
-                  b.map((value) => value * scale),
-                );
-                expect(b).toHaveLength(4);
-                expect(b.some((value) => Math.abs(value * scale) > 0.1)).toBe(
-                  true,
-                );
-              } else if (
-                typeof left.value === "number" &&
-                typeof right.value === "number"
-              ) {
-                expect(Math.abs(right.value * scale)).toBeGreaterThan(0.1);
-                expect(left.value * scale).toBeCloseTo(right.value * scale, 12);
-              } else throw new Error("Unexpected general-vector result shape");
-            }
-          }
           const c = caseFor("vrelg-nearby-large-components");
           const oracle = await runCaseInSidecar(c, fixturesRoot),
             actual = runCaseInTspice(spice, c, fixturesRoot);
@@ -208,7 +214,7 @@ describe("raw general vectors", () => {
           await dispose();
         }
       },
-      40_000,
+      20_000,
     );
 
     testBackend(
