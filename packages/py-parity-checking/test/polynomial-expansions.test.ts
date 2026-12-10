@@ -99,31 +99,41 @@ describe("raw polynomial expansions", () => {
   for (const backend of ["wasm", "node"] as const) {
     const testBackend =
       backend === "node" ? it.runIf(nodeBackendAvailable) : it;
+    testBackend.each(names)(
+      `${backend}: makes every small %s output field observable`,
+      async (name) => {
+        const { spice, dispose } = await spiceClients.toSync({ backend });
+        try {
+          const c = caseFor(`${name}-scaled-coefficients`),
+            oracle = await runCaseInSidecar(c, fixturesRoot),
+            actual = runCaseInTspice(spice, c, fixturesRoot);
+          if (!oracle.ok) throw new Error(oracle.error.message);
+          if (!actual.ok) throw new Error(actual.error.message);
+          expect(actual.outputs).toHaveLength(2);
+          expect(oracle.outputs).toHaveLength(2);
+          for (let i = 0; i < 2; i++) {
+            const left = actual.outputs[i],
+              right = oracle.outputs[i];
+            if (!left || !right || left.op !== right.op)
+              throw new Error("Missing scaled polynomial output");
+            const scale = name === "rquad" ? 1 : i === 0 ? 1e-100 : 1e100;
+            const a = numericFields(left.value).map((x) => x * scale),
+              b = numericFields(right.value).map((x) => x * scale);
+            vectorClose(a, b);
+            expect(b.some((value) => Math.abs(value) > 0.1)).toBe(true);
+          }
+        } finally {
+          await dispose();
+        }
+      },
+      20_000,
+    );
+
     testBackend(
-      `${backend}: makes every small polynomial field and tiny quadratic root observable`,
+      `${backend}: makes both tiny quadratic roots observable`,
       async () => {
         const { spice, dispose } = await spiceClients.toSync({ backend });
         try {
-          for (const name of names) {
-            const c = caseFor(`${name}-scaled-coefficients`),
-              oracle = await runCaseInSidecar(c, fixturesRoot),
-              actual = runCaseInTspice(spice, c, fixturesRoot);
-            if (!oracle.ok) throw new Error(oracle.error.message);
-            if (!actual.ok) throw new Error(actual.error.message);
-            expect(actual.outputs).toHaveLength(2);
-            expect(oracle.outputs).toHaveLength(2);
-            for (let i = 0; i < 2; i++) {
-              const left = actual.outputs[i],
-                right = oracle.outputs[i];
-              if (!left || !right || left.op !== right.op)
-                throw new Error("Missing scaled polynomial output");
-              const scale = name === "rquad" ? 1 : i === 0 ? 1e-100 : 1e100;
-              const a = numericFields(left.value).map((x) => x * scale),
-                b = numericFields(right.value).map((x) => x * scale);
-              vectorClose(a, b);
-              expect(b.some((value) => Math.abs(value) > 0.1)).toBe(true);
-            }
-          }
           const c = caseFor("rquad-unequal-root-magnitudes"),
             oracle = await runCaseInSidecar(c, fixturesRoot),
             actual = runCaseInTspice(spice, c, fixturesRoot);
@@ -154,7 +164,7 @@ describe("raw polynomial expansions", () => {
           await dispose();
         }
       },
-      30_000,
+      20_000,
     );
 
     testBackend(

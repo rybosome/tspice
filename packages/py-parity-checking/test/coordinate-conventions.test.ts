@@ -85,48 +85,56 @@ describe("raw coordinate conventions", () => {
   for (const backend of ["wasm", "node"] as const) {
     const testBackend =
       backend === "node" ? it.runIf(nodeBackendAvailable) : it;
+    testBackend.each(calls.map(({ name }) => name))(
+      `${backend}: compares every scaled %s component against the actual live oracle`,
+      async (name) => {
+        const fixturesRoot = path.resolve(import.meta.dirname, "../fixtures");
+        const { spice, dispose } = await spiceClients.toSync({ backend });
+        try {
+          const id = `coords-vectors-${name}-${name === "srfrec" ? "scaled-radii" : "scaled-magnitudes"}`;
+          const c = allCases.find((entry) => entry.caseId === id);
+          if (!c) throw new Error(`Missing scaled case ${id}`);
+          const oracle = await runCaseInSidecar(c, fixturesRoot),
+            actual = runCaseInTspice(spice, c, fixturesRoot);
+          if (!oracle.ok) throw new Error(oracle.error.message);
+          if (!actual.ok) throw new Error(actual.error.message);
+          const expected = oracle.outputs.filter(
+              (output) => output.op === `coords-vectors.${name}`,
+            ),
+            observed = actual.outputs.filter(
+              (output) => output.op === `coords-vectors.${name}`,
+            );
+          expect(expected).toHaveLength(2);
+          expect(observed).toHaveLength(2);
+          const magnitude =
+            name === "pgrrec" || name === "recpgr" || name === "srfrec"
+              ? 1e100
+              : 1e200;
+          for (let i = 0; i < 2; i++) {
+            const scale = i === 0 ? 1 / magnitude : magnitude;
+            expectComponents(
+              scaledComponents(observed[i]!, scale),
+              scaledComponents(expected[i]!, scale),
+            );
+          }
+        } finally {
+          try {
+            spice.raw.reset();
+            spice.raw.kclear();
+          } finally {
+            await dispose();
+          }
+        }
+      },
+      20_000,
+    );
+
     testBackend(
-      `${backend}: compares every scaled component and tiny RA against the actual live oracle`,
+      `${backend}: compares tiny positive RA against the actual live oracle`,
       async () => {
         const fixturesRoot = path.resolve(import.meta.dirname, "../fixtures");
         const { spice, dispose } = await spiceClients.toSync({ backend });
         try {
-          for (const name of [
-            "azlrec",
-            "recazl",
-            "radrec",
-            "recrad",
-            "pgrrec",
-            "recpgr",
-            "srfrec",
-          ]) {
-            const id = `coords-vectors-${name}-${name === "srfrec" ? "scaled-radii" : "scaled-magnitudes"}`;
-            const c = allCases.find((entry) => entry.caseId === id);
-            if (!c) throw new Error(`Missing scaled case ${id}`);
-            const oracle = await runCaseInSidecar(c, fixturesRoot),
-              actual = runCaseInTspice(spice, c, fixturesRoot);
-            if (!oracle.ok) throw new Error(oracle.error.message);
-            if (!actual.ok) throw new Error(actual.error.message);
-            const expected = oracle.outputs.filter(
-                (output) => output.op === `coords-vectors.${name}`,
-              ),
-              observed = actual.outputs.filter(
-                (output) => output.op === `coords-vectors.${name}`,
-              );
-            expect(expected).toHaveLength(2);
-            expect(observed).toHaveLength(2);
-            const magnitude =
-              name === "pgrrec" || name === "recpgr" || name === "srfrec"
-                ? 1e100
-                : 1e200;
-            for (let i = 0; i < 2; i++) {
-              const scale = i === 0 ? 1 / magnitude : magnitude;
-              expectComponents(
-                scaledComponents(observed[i]!, scale),
-                scaledComponents(expected[i]!, scale),
-              );
-            }
-          }
           const c = allCases.find(
             (entry) => entry.caseId === "coords-vectors-recrad-near-axis",
           );
@@ -150,7 +158,7 @@ describe("raw coordinate conventions", () => {
           }
         }
       },
-      40_000,
+      20_000,
     );
 
     testBackend(
